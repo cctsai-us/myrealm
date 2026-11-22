@@ -1,0 +1,681 @@
+{
+  "_comment": "外觀屬性池。每個屬性是一組選項，程式依 weight 抽一個（weight 越小越稀有，<= 3 算稀有）。每個屬性只抽一個值。requires 是限制條件。四位候選人一組時，unique_in_set 列出的屬性四人不能重複。",
+  "version": 2,
+  "rare_weight_max": 3,
+  "unique_in_set": [
+    "height",
+    "body_type",
+    "face",
+    "eye_shape",
+    "eye_color",
+    "skin",
+    "hair_color",
+    "hair_style",
+    "signature_color"
+  ],
+  "attributes": {
+    "height": [
+      {
+        "id": "petite",
+        "zh": "嬌小",
+        "cm": [
+          148,
+          154
+        ],
+        "en": "petite and short",
+        "weight": 10
+      },
+      {
+        "id": "short",
+        "zh": "偏矮",
+        "cm": [
+          155,
+          159
+        ],
+        "en": "slightly short",
+        "weight": 12
+      },
+      {
+        "id": "average",
+        "zh": "中等",
+        "cm": [
+          160,
+          164
+        ],
+        "en": "average height",
+        "weight": 14
+      },
+      {
+        "id": "tallish",
+        "zh": "偏高",
+        "cm": [
+          165,
+          169
+        ],
+        "en": "slightly tall",
+        "weight": 12
+      },
+      {
+        "id": "tall",
+        "zh": "高挑",
+        "cm": [
+          170,
+          176
+        ],
+        "en": "very tall",
+        "weight": 10
+      }
+    ],
+    "body_type": [
+      {
+        "id": "slim",
+        "zh": "纖細",
+        "en": "slim small frame",
+        "weight": 12
+      },
+      {
+        "id": "slender",
+        "zh": "纖瘦修長",
+        "en": "slender long-limbed figure",
+        "weight": 12
+      },
+      {
+        "id": "balanced",
+        "zh": "勻稱",
+        "en": "well-balanced figure",
+        "weight": 14
+      },
+      {
+        "id": "curvy",
+        "zh": "豐腴",
+        "en": "full, curvy, well-proportioned figure",
+        "weight": 10
+      },
+      {
+        "id": "athletic",
+        "zh": "健美",
+        "en": "toned athletic figure",
+        "weight": 8
+      }
+    ],
+    "face": [
+      {
+        "id": "oval",
+        "zh": "鵝蛋臉",
+        "en": "oval face with a clean jawline",
+        "weight": 12
+      },
+      {
+        "id": "round",
+        "zh": "圓臉",
+        "en": "round soft apple-cheeked face",
+        "weight": 12
+      },
+      {
+        "id": "baby",
+        "zh": "娃娃臉",
+        "en": "youthful round face with a small rounded chin",
+        "weight": 10
+      },
+      {
+        "id": "v_shape",
+        "zh": "瓜子臉",
+        "en": "V-shaped face with high cheekbones",
+        "weight": 12
+      },
+      {
+        "id": "soft_square",
+        "zh": "方圓臉",
+        "en": "soft square face with a defined jaw",
+        "weight": 8
+      },
+      {
+        "id": "long",
+        "zh": "長臉",
+        "en": "long elegant face",
+        "weight": 8
+      }
+    ],
+    "eye_shape": [
+      {
+        "id": "phoenix",
+        "zh": "鳳眼",
+        "en": "narrow upswept almond-shaped eyes",
+        "weight": 10
+      },
+      {
+        "id": "almond",
+        "zh": "杏眼",
+        "en": "large almond-shaped eyes",
+        "weight": 12
+      },
+      {
+        "id": "round",
+        "zh": "圓眼",
+        "en": "big round eyes",
+        "weight": 12
+      },
+      {
+        "id": "droopy",
+        "zh": "下垂眼",
+        "en": "gentle drooping eyes",
+        "weight": 10
+      },
+      {
+        "id": "cat",
+        "zh": "上挑貓眼",
+        "en": "upturned cat-like eyes",
+        "weight": 10
+      },
+      {
+        "id": "hooded",
+        "zh": "慵懶半月眼",
+        "en": "sleepy half-lidded eyes",
+        "weight": 8
+      }
+    ],
+    "eye_color": [
+      {
+        "id": "black",
+        "zh": "黑色",
+        "en": "deep black irises",
+        "weight": 12
+      },
+      {
+        "id": "dark_gray",
+        "zh": "深灰色",
+        "en": "dark gray irises",
+        "weight": 10
+      },
+      {
+        "id": "brown",
+        "zh": "深棕色",
+        "en": "warm dark brown irises",
+        "weight": 12
+      },
+      {
+        "id": "amber",
+        "zh": "琥珀色",
+        "en": "warm amber irises",
+        "weight": 8
+      },
+      {
+        "id": "emerald",
+        "zh": "翡翠綠",
+        "en": "bright emerald green irises",
+        "weight": 7
+      },
+      {
+        "id": "ice_blue",
+        "zh": "冰藍色",
+        "en": "icy pale blue irises",
+        "weight": 7
+      },
+      {
+        "id": "violet",
+        "zh": "紫羅蘭色",
+        "en": "violet irises",
+        "weight": 3
+      },
+      {
+        "id": "ruby",
+        "zh": "紅寶石色",
+        "en": "ruby red irises",
+        "weight": 2
+      },
+      {
+        "id": "heterochromia",
+        "zh": "異色瞳（藍與金）",
+        "en": "heterochromia, one blue eye and one gold eye",
+        "weight": 1
+      }
+    ],
+    "brows": [
+      {
+        "id": "straight_thick",
+        "zh": "平直濃眉",
+        "en": "straight thick eyebrows",
+        "weight": 10
+      },
+      {
+        "id": "soft_arch",
+        "zh": "柔和弧眉",
+        "en": "soft arched eyebrows",
+        "weight": 12
+      },
+      {
+        "id": "thin_angled",
+        "zh": "細挑眉",
+        "en": "thin sharply angled eyebrows",
+        "weight": 10
+      },
+      {
+        "id": "short_thick",
+        "zh": "短粗眉",
+        "en": "short thick eyebrows",
+        "weight": 8
+      },
+      {
+        "id": "worried",
+        "zh": "八字眉",
+        "en": "slightly worried downturned eyebrows",
+        "weight": 6
+      }
+    ],
+    "skin": [
+      {
+        "id": "porcelain",
+        "zh": "極白",
+        "en": "very pale porcelain skin",
+        "weight": 8
+      },
+      {
+        "id": "cool_fair",
+        "zh": "冷白",
+        "en": "cool fair skin",
+        "weight": 12
+      },
+      {
+        "id": "warm_fair",
+        "zh": "白裡透紅",
+        "en": "warm rosy fair skin",
+        "weight": 12
+      },
+      {
+        "id": "natural",
+        "zh": "自然膚色",
+        "en": "natural light beige skin",
+        "weight": 12
+      },
+      {
+        "id": "tan",
+        "zh": "小麥色",
+        "en": "healthy sun-tanned skin",
+        "weight": 8
+      },
+      {
+        "id": "deep_tan",
+        "zh": "深小麥色",
+        "en": "deep golden-brown skin",
+        "weight": 5
+      }
+    ],
+    "hair_length": [
+      {
+        "id": "short",
+        "zh": "短髮",
+        "en": "short",
+        "rank": 1,
+        "weight": 10
+      },
+      {
+        "id": "bob",
+        "zh": "及下巴",
+        "en": "chin-length",
+        "rank": 2,
+        "weight": 10
+      },
+      {
+        "id": "shoulder",
+        "zh": "及肩",
+        "en": "shoulder-length",
+        "rank": 3,
+        "weight": 12
+      },
+      {
+        "id": "chest",
+        "zh": "及胸",
+        "en": "long",
+        "rank": 4,
+        "weight": 12
+      },
+      {
+        "id": "waist",
+        "zh": "及腰",
+        "en": "waist-length",
+        "rank": 5,
+        "weight": 8
+      }
+    ],
+    "hair_texture": [
+      {
+        "id": "straight",
+        "zh": "直髮",
+        "en": "straight",
+        "weight": 14
+      },
+      {
+        "id": "slight_wave",
+        "zh": "微捲",
+        "en": "slightly wavy",
+        "weight": 10
+      },
+      {
+        "id": "wavy",
+        "zh": "大波浪",
+        "en": "wavy",
+        "weight": 8
+      },
+      {
+        "id": "curly",
+        "zh": "捲髮",
+        "en": "curly",
+        "weight": 6
+      }
+    ],
+    "hair_color": [
+      {
+        "id": "jet_black",
+        "zh": "烏黑",
+        "en": "jet-black",
+        "weight": 12
+      },
+      {
+        "id": "dark_brown",
+        "zh": "深棕",
+        "en": "dark brown",
+        "weight": 12
+      },
+      {
+        "id": "chestnut",
+        "zh": "栗棕",
+        "en": "chestnut brown",
+        "weight": 10
+      },
+      {
+        "id": "auburn",
+        "zh": "紅棕",
+        "en": "auburn",
+        "weight": 7
+      },
+      {
+        "id": "honey_blonde",
+        "zh": "蜂蜜金",
+        "en": "honey-blonde",
+        "weight": 7
+      },
+      {
+        "id": "platinum",
+        "zh": "鉑金",
+        "en": "platinum blonde",
+        "weight": 5
+      },
+      {
+        "id": "silver",
+        "zh": "銀白",
+        "en": "silver-white",
+        "weight": 4
+      },
+      {
+        "id": "blue_black",
+        "zh": "藍黑",
+        "en": "blue-black",
+        "weight": 5
+      },
+      {
+        "id": "pink",
+        "zh": "櫻花粉",
+        "en": "soft sakura pink",
+        "weight": 2
+      },
+      {
+        "id": "lavender",
+        "zh": "薰衣草紫",
+        "en": "lavender",
+        "weight": 2
+      }
+    ],
+    "hair_style": [
+      {
+        "id": "down",
+        "zh": "放下",
+        "en": "worn down",
+        "min_rank": 1,
+        "weight": 10
+      },
+      {
+        "id": "blunt_bangs",
+        "zh": "放下，齊瀏海",
+        "en": "worn down with blunt bangs",
+        "min_rank": 2,
+        "weight": 8
+      },
+      {
+        "id": "asym_bob",
+        "zh": "不對稱鮑伯頭",
+        "en": "cut in an asymmetric bob, longer on one side",
+        "min_rank": 2,
+        "max_rank": 2,
+        "weight": 5
+      },
+      {
+        "id": "half_up",
+        "zh": "公主頭",
+        "en": "in a half-up style",
+        "min_rank": 3,
+        "weight": 8
+      },
+      {
+        "id": "low_pony",
+        "zh": "低馬尾",
+        "en": "tied in a low ponytail",
+        "min_rank": 3,
+        "weight": 8
+      },
+      {
+        "id": "high_pony",
+        "zh": "高馬尾",
+        "en": "tied in a high ponytail",
+        "min_rank": 3,
+        "weight": 8
+      },
+      {
+        "id": "twin_tails",
+        "zh": "雙馬尾",
+        "en": "tied in twin tails",
+        "min_rank": 1,
+        "weight": 8
+      },
+      {
+        "id": "bun",
+        "zh": "盤髮",
+        "en": "pinned up in a loose bun with side locks framing the face",
+        "min_rank": 3,
+        "weight": 7
+      },
+      {
+        "id": "side_braid",
+        "zh": "側編辮",
+        "en": "in a single side braid over the shoulder",
+        "min_rank": 4,
+        "weight": 6
+      },
+      {
+        "id": "double_buns",
+        "zh": "雙丸子頭",
+        "en": "in two buns on top of the head",
+        "min_rank": 2,
+        "weight": 5
+      }
+    ],
+    "mole": [
+      {
+        "id": "none",
+        "position": null,
+        "zh": "無",
+        "en": "",
+        "weight": 30
+      },
+      {
+        "id": "left_under_eye",
+        "position": "left_under_eye",
+        "zh": "左眼下",
+        "en": "a small beauty mark under her left eye",
+        "weight": 4
+      },
+      {
+        "id": "right_under_eye",
+        "position": "right_under_eye",
+        "zh": "右眼下",
+        "en": "a small beauty mark under her right eye",
+        "weight": 4
+      },
+      {
+        "id": "left_mouth",
+        "position": "left_mouth",
+        "zh": "左嘴角",
+        "en": "a small beauty mark near the left corner of her mouth",
+        "weight": 4
+      },
+      {
+        "id": "right_mouth",
+        "position": "right_mouth",
+        "zh": "右嘴角",
+        "en": "a small beauty mark near the right corner of her mouth",
+        "weight": 4
+      },
+      {
+        "id": "chin",
+        "position": "chin",
+        "zh": "下巴",
+        "en": "a small beauty mark on her chin",
+        "weight": 3
+      },
+      {
+        "id": "left_neck",
+        "position": "left_neck",
+        "zh": "左頸",
+        "en": "a small beauty mark on the left side of her neck",
+        "weight": 3
+      }
+    ],
+    "features": [
+      {
+        "id": "none",
+        "zh": "無",
+        "en": "",
+        "weight": 24
+      },
+      {
+        "id": "dimples",
+        "zh": "酒窩",
+        "en": "dimples when smiling",
+        "weight": 6
+      },
+      {
+        "id": "freckles",
+        "zh": "鼻頭雀斑",
+        "en": "light freckles across the nose",
+        "weight": 6
+      },
+      {
+        "id": "fang",
+        "zh": "虎牙",
+        "en": "a small visible fang when grinning",
+        "weight": 5
+      },
+      {
+        "id": "full_lips",
+        "zh": "豐唇",
+        "en": "full lips",
+        "weight": 5
+      }
+    ],
+    "accessories": [
+      {
+        "id": "none",
+        "zh": "無",
+        "en": "",
+        "weight": 24
+      },
+      {
+        "id": "glasses_thin",
+        "zh": "細框眼鏡",
+        "en": "thin silver-rimmed glasses",
+        "weight": 5
+      },
+      {
+        "id": "glasses_round",
+        "zh": "圓框眼鏡",
+        "en": "round tortoiseshell glasses",
+        "weight": 4
+      },
+      {
+        "id": "ear_cuff",
+        "zh": "耳骨夾",
+        "en": "a small silver ear cuff",
+        "weight": 4
+      },
+      {
+        "id": "hairpins",
+        "zh": "交叉髮夾",
+        "en": "two crossed hairpins",
+        "weight": 5
+      },
+      {
+        "id": "monocle",
+        "zh": "單片眼鏡",
+        "en": "a monocle on a thin chain",
+        "weight": 1
+      }
+    ],
+    "signature_color": [
+      {
+        "id": "navy",
+        "zh": "深藍",
+        "hex": "#1F3A68",
+        "en": "deep navy blue hair ribbon",
+        "weight": 10
+      },
+      {
+        "id": "rose",
+        "zh": "玫瑰粉",
+        "hex": "#D9718C",
+        "en": "rose pink hair ribbon",
+        "weight": 10
+      },
+      {
+        "id": "amber",
+        "zh": "橘黃",
+        "hex": "#F2A33A",
+        "en": "orange-yellow hair ribbon",
+        "weight": 10
+      },
+      {
+        "id": "lilac",
+        "zh": "銀紫",
+        "hex": "#9A8FB8",
+        "en": "lavender silver hair ribbon",
+        "weight": 10
+      },
+      {
+        "id": "crimson",
+        "zh": "緋紅",
+        "hex": "#B3263A",
+        "en": "crimson red hair ribbon",
+        "weight": 8
+      },
+      {
+        "id": "mint",
+        "zh": "薄荷綠",
+        "hex": "#5BB89A",
+        "en": "mint green hair ribbon",
+        "weight": 8
+      },
+      {
+        "id": "sky",
+        "zh": "天藍",
+        "hex": "#5DA9E9",
+        "en": "sky blue hair ribbon",
+        "weight": 8
+      },
+      {
+        "id": "gold",
+        "zh": "金",
+        "hex": "#C9A227",
+        "en": "gold hair ribbon",
+        "weight": 5
+      }
+    ]
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "_comment": "《我的女僕》候選女僕原型定義。這裡只定義四種原型的個性、過去、面試台詞、年齡與預設表情；外觀由 gen_personas.py 從 traits.json 抽出，每組候選人都不一樣。",
+  "version": 2,
+  "shared": {
+    "uniform": {
+      "zh": "YoDiio 星願局女僕裝：灰紫色及膝蓬裙洋裝、多層白色襯裙；到手肘的泡泡袖，白色蕾絲袖口綁粉紅緞帶；白色襯衫領、領口黑色大蝴蝶結；寬版多層白色蕾絲披肩領，粉紅緞帶滾邊、胸前粉紅蝴蝶結；前襟兩排珍珠釦與白色蕾絲；白色條紋薄紗蕾絲圍裙與白色腰帶；裙擺黑色滾邊與粉白蕾絲；白色蕾絲頭飾；黑色鞋子",
+      "en": "wearing the same maid association uniform: a dusty mauve grayish-purple dress with knee-length full skirt over a layered white petticoat, elbow-length puff sleeves with white lace cuffs tied with pink satin ribbon bows, white blouse collar with a large black bow at the neck, a wide white layered lace capelet collar edged with pink ribbon and tied in front with a pink bow, bodice front panel with two vertical rows of small pearl buttons and white lace trim, sheer white striped apron with lace edging and a white waistband, skirt hem with a black band and pink-and-white lace trim, white lace headdress, black shoes"
+    },
+    "pose": {
+      "zh": "全身站姿、正面、雙手自然下垂不擋身體、眼睛清楚可見、瀏海不遮臉、純淺灰背景、無文字無浮水印（方便之後拆部件）",
+      "en": "full body standing pose, front view, arms relaxed at her sides not covering the body, eyes clearly visible, hair not covering the face, plain light gray background, no text, no watermark"
+    },
+    "age_rule": {
+      "zh": "所有女僕都是成年女性（20 歲以上），提示詞一律寫明 adult woman",
+      "en": "adult woman"
+    },
+    "styles": {
+      "game": {
+        "zh": "日系手遊立繪",
+        "en": "Japanese mobile game character art, 2D anime style, clean crisp lineart, cel shading, vivid colors, high detail"
+      },
+      "novel": {
+        "zh": "輕小說插畫厚塗",
+        "en": "Japanese light novel illustration, painterly thick coating (atsunuri), rich lighting and soft shadows, delicate detailed rendering"
+      },
+      "watercolor": {
+        "zh": "水彩繪本風",
+        "en": "soft watercolor picture-book illustration, gentle pastel colors, light pencil lines, warm and cozy mood"
+      },
+      "chibi": {
+        "zh": "Q 版",
+        "en": "chibi super-deformed anime style, big head small body (2-head proportion), cute simple shapes, flat colors"
+      }
+    },
+    "lineup_scene": {
+      "zh": "霧之館大廳，四人並排，牆上掛著一幅背對觀者的肖像，清晨光線",
+      "en": "standing side by side in a row in the grand hall of an old Victorian mansion, a portrait of a person seen from behind hangs on the wall, soft morning light, no text"
+    }
+  },
+  "personas": [
+    {
+      "default_name": "紗月",
+      "role": {
+        "zh": "沉著的護衛",
+        "en": "composed guardian"
+      },
+      "personality": {
+        "traits": "沉著寡言、一板一眼，偶爾冷面笑話",
+        "speech": "句子很短，敬語一絲不苟",
+        "remonstrance": "一句話點出重點，然後靜靜等主人改主意",
+        "cover": "笨手笨腳的新人，會打破盤子",
+        "deepened": "第一次說出很長一段真心話",
+        "signature_move": "雙手交握在圍裙前，微微低頭",
+        "catchphrase": "「……屬下明白了。」"
+      },
+      "profile_card": {
+        "skills": [
+          "料理",
+          "插花"
+        ],
+        "keywords": [
+          "沉著",
+          "寡言"
+        ],
+        "association_comment": "技能全科優秀。實習期間打破的盤子數量，全期第一。"
+      },
+      "backstory": {
+        "affiliation": "影之派的影，代號「朧」",
+        "reason": "影之派命令她監視霧之館與第八門；她自己則是想找到小時候救過她的前任當主",
+        "ch7_secret": "推薦信是偽造的",
+        "relation_to_former_master": "救命恩人。命令要她封鎖第八門，恩人卻可能在門的另一邊"
+      },
+      "interview": {
+        "why_maid": "「因為有想守護的人。……現在還沒有。」",
+        "best_at": "「料理與插花。……還有，安靜。」",
+        "dangerous_decision": "「屬下會說一次『不可以』。主人還是要去的話，屬下走在前面。」",
+        "tea": "（泡出一杯完美的煎茶，放下時卻把茶托碰破了。）"
+      },
+      "age": {
+        "zh": "20 代中段",
+        "en": "an adult woman in her mid 20s"
+      },
+      "expression": {
+        "zh": "沉著",
+        "en": "calm composed expression"
+      },
+      "archetype": "cand1"
+    },
+    {
+      "default_name": "艾琳",
+      "role": {
+        "zh": "溫柔的管家",
+        "en": "gentle housekeeper"
+      },
+      "personality": {
+        "traits": "溫柔包容、像姊姊，笑著生氣時最可怕",
+        "speech": "語氣柔和，常先關心主人的身體",
+        "remonstrance": "先肯定主人，再委婉但不退讓地反對",
+        "cover": "只懂茶會與禮儀的溫室女僕",
+        "deepened": "承認自己也會害怕，第一次在主人面前哭",
+        "signature_move": "歪頭微笑，一手輕放臉頰",
+        "catchphrase": "「主人，今天也辛苦了呢。」"
+      },
+      "profile_card": {
+        "skills": [
+          "紅茶",
+          "禮儀",
+          "帳務"
+        ],
+        "keywords": [
+          "溫柔",
+          "會照顧人"
+        ],
+        "association_comment": "待客滿分。曾讓三位以嚴格出名的當主同時稱讚。"
+      },
+      "backstory": {
+        "affiliation": "不屬任何派系",
+        "reason": "十年前，她的姊姊是前任當主的女僕，和他一起失蹤；她想找回姊姊",
+        "ch7_secret": "她的姊姊就是和前任當主一起失蹤的女僕",
+        "relation_to_former_master": "姊姊的主人。她懷疑是他害了姊姊，卻又希望不是"
+      },
+      "interview": {
+        "why_maid": "「照顧別人的時候，屬下最像自己。」",
+        "best_at": "「紅茶與帳務。主人的錢包，屬下會管得很緊喔。」",
+        "dangerous_decision": "「先問主人為什麼。……然後笑著反對，直到主人改變心意為止。」",
+        "tea": "（泡了紅茶，另外附上一顆方糖。）「主人看起來累了。」"
+      },
+      "age": {
+        "zh": "20 代中段",
+        "en": "an adult woman in her mid 20s"
+      },
+      "expression": {
+        "zh": "溫柔微笑",
+        "en": "kind warm smile"
+      },
+      "archetype": "cand2"
+    },
+    {
+      "default_name": "小鈴",
+      "role": {
+        "zh": "元氣的跑腿",
+        "en": "energetic runner"
+      },
+      "personality": {
+        "traits": "元氣直率、情緒寫在臉上，愛吃、愛開玩笑",
+        "speech": "口語、驚嘆號多，常說錯敬語再改口",
+        "remonstrance": "直接大聲說「不行！」，鬧彆扭後還是跟上",
+        "cover": "什麼都不懂的小笨蛋",
+        "deepened": "認真起來眼神完全變了，總是第一個擋在主人前面",
+        "signature_move": "比 YA 後原地轉一圈",
+        "catchphrase": "「交給屬下吧！」"
+      },
+      "profile_card": {
+        "skills": [
+          "打掃",
+          "跑腿"
+        ],
+        "keywords": [
+          "元氣",
+          "直率"
+        ],
+        "association_comment": "體力與速度全期第一。筆試……請多包涵。"
+      },
+      "backstory": {
+        "affiliation": "革新派暗中保護的人",
+        "reason": "她來自另一個時代；十年前前任當主透過門把她帶到小鎮，答應有一天送她回家",
+        "ch7_secret": "協會沒有她的任何紀錄",
+        "relation_to_former_master": "答應送她回家的人。找到他，她才能回去；但回去，就要離開主人"
+      },
+      "interview": {
+        "why_maid": "「協會的伙食最好吃！……啊，還有，想讓主人每天都笑。」",
+        "best_at": "「三分鐘掃完一個房間！……盤子不算。」",
+        "dangerous_decision": "「不行！……可是主人一定要去的話，屬下也要去！」",
+        "tea": "（飛快地端來，灑出一點。）「味道很好喔！真的！」"
+      },
+      "age": {
+        "zh": "20 歲",
+        "en": "an adult woman aged 20"
+      },
+      "expression": {
+        "zh": "大大的笑容",
+        "en": "wide cheerful grin"
+      },
+      "archetype": "cand3"
+    },
+    {
+      "default_name": "詩織",
+      "role": {
+        "zh": "理性的參謀",
+        "en": "analytical strategist"
+      },
+      "personality": {
+        "traits": "理性、完美主義、有點毒舌，不擅長表達感情",
+        "speech": "精準簡潔，常引用數字與機率",
+        "remonstrance": "列出風險與成功率，請主人自己判斷",
+        "cover": "只會整理文件的書呆子",
+        "deepened": "用笨拙的方式關心主人：「……計算過了，主人在的話，屬下比較安心。」",
+        "signature_move": "用中指推眼鏡",
+        "catchphrase": "「依屬下的計算……」"
+      },
+      "profile_card": {
+        "skills": [
+          "情報整理",
+          "行程管理"
+        ],
+        "keywords": [
+          "理性",
+          "完美主義"
+        ],
+        "association_comment": "筆試全期第一。曾對教官的教材提出 37 處修正。"
+      },
+      "backstory": {
+        "affiliation": "傳統派的調查員",
+        "reason": "協會派她重新調查十年前的失蹤案；協會懷疑前任當主私自打開門、危害小鎮",
+        "ch7_secret": "她每晚都在寫關於主人的報告給協會",
+        "relation_to_former_master": "調查對象。她只相信證據，越查越發現協會隱瞞了什麼"
+      },
+      "interview": {
+        "why_maid": "「適性測驗 92 分。其他職業都沒有超過 80 分。」",
+        "best_at": "「主人的行程、帳單、待辦事項，屬下都能整理成一張表。」",
+        "dangerous_decision": "「超過三成風險就反對；主人仍要執行，屬下會把它降到一成以下。」",
+        "tea": "（看著懷錶精準計時。）「3 分 00 秒，最佳萃取時間。」"
+      },
+      "age": {
+        "zh": "20 代中段",
+        "en": "an adult woman in her mid 20s"
+      },
+      "expression": {
+        "zh": "冷靜知性",
+        "en": "cool intelligent expression"
+      },
+      "archetype": "cand4"
+    }
+  ]
+}
