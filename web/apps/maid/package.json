@@ -1,0 +1,26 @@
+{
+  "name": "@myrealm/maid",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H localhost -p 4900",
+    "build": "next build",
+    "start": "next start -H localhost -p 4900",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "^16.4.6",
+    "next-intl": "^4.14.10",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "autoprefixer": "^10.4.0",
+    "postcss": "^8.4.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.0.0"
+  }
+}

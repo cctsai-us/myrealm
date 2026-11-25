@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "title": "My Maid Admin"
+  },
+  "menu": {
+    "brand": "My Maid Admin",
+    "assets": "Maid assets",
+    "maids": "Maid pool",
+    "outfits": "Outfits",
+    "players": "Players",
+    "mansions": "Mansions",
+    "pbl": "Points, badges, leaderboards",
+    "words": "Blocked words",
+    "settings": "Settings",
+    "coming": "coming soon"
+  },
+  "assets": {
+    "title": "Asset review",
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "count": "{n} items",
+    "empty": "No assets",
+    "note": "Review note (required to reject)",
+    "noteRequired": "Please give a reason to reject",
+    "approve": "Approve",
+    "reject": "Reject",
+    "approveForever": "Approved files are kept forever and cannot be changed or deleted.",
+    "close": "Close",
+    "kind": {
+      "full_body": "Full body",
+      "face": "Face",
+      "outfit": "Outfit",
+      "exterior": "Mansion exterior",
+      "floor_plan": "Floor plan",
+      "room": "Room"
+    }
+  },
+  "maids": {
+    "title": "Maid pool",
+    "state": {
+      "all": "All",
+      "available": "Available",
+      "offered": "Offered",
+      "taken": "Taken"
+    },
+    "count": "{n} maids",
+    "empty": "No maids",
+    "registry": "Registry no.",
+    "archetype": "Archetype",
+    "name": "Default name",
+    "stateCol": "State",
+    "created": "Created"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "title": "マイメイド 管理画面"
+  },
+  "menu": {
+    "brand": "マイメイド 管理画面",
+    "assets": "メイド素材",
+    "maids": "メイドプール",
+    "outfits": "衣装",
+    "players": "プレイヤー",
+    "mansions": "館",
+    "pbl": "ポイント・バッジ・ランキング",
+    "words": "禁止ワード",
+    "settings": "システム設定",
+    "coming": "準備中"
+  },
+  "assets": {
+    "title": "素材の審査",
+    "status": {
+      "pending": "審査待ち",
+      "approved": "承認済み",
+      "rejected": "差し戻し"
+    },
+    "count": "{n} 件",
+    "empty": "素材はありません",
+    "note": "審査メモ（差し戻し時は必須）",
+    "noteRequired": "差し戻しの理由を入力してください",
+    "approve": "承認",
+    "reject": "差し戻し",
+    "approveForever": "承認した素材は永久に保存され、変更・削除できません。",
+    "close": "閉じる",
+    "kind": {
+      "full_body": "全身立ち絵",
+      "face": "顔",
+      "outfit": "衣装",
+      "exterior": "館の外観",
+      "floor_plan": "間取り図",
+      "room": "部屋"
+    }
+  },
+  "maids": {
+    "title": "メイドプール",
+    "state": {
+      "all": "すべて",
+      "available": "選択可",
+      "offered": "候補中",
+      "taken": "選択済み"
+    },
+    "count": "{n} 人",
+    "empty": "メイドはいません",
+    "registry": "登録番号",
+    "archetype": "タイプ",
+    "name": "初期名",
+    "stateCol": "状態",
+    "created": "作成日時"
+  }
+}

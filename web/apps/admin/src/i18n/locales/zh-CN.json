@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "title": "我的女仆 后台"
+  },
+  "menu": {
+    "brand": "我的女仆 后台",
+    "assets": "女仆素材",
+    "maids": "女仆池",
+    "outfits": "服装",
+    "players": "玩家",
+    "mansions": "馆",
+    "pbl": "积分・徽章・排行榜",
+    "words": "禁用词",
+    "settings": "系统设置",
+    "coming": "即将推出"
+  },
+  "assets": {
+    "title": "女仆素材审核",
+    "status": {
+      "pending": "待审",
+      "approved": "已通过",
+      "rejected": "已退回"
+    },
+    "count": "共 {n} 张",
+    "empty": "没有素材",
+    "note": "审核说明（退回时必填）",
+    "noteRequired": "退回请填写原因",
+    "approve": "通过",
+    "reject": "退回",
+    "approveForever": "通过后永久保存，不能修改或删除。",
+    "close": "关闭",
+    "kind": {
+      "full_body": "全身立绘",
+      "face": "脸部",
+      "outfit": "服装",
+      "exterior": "馆外观",
+      "floor_plan": "平面图",
+      "room": "房间"
+    }
+  },
+  "maids": {
+    "title": "女仆池",
+    "state": {
+      "all": "全部",
+      "available": "可抽",
+      "offered": "候选中",
+      "taken": "已被选走"
+    },
+    "count": "共 {n} 位",
+    "empty": "没有女仆",
+    "registry": "登录编号",
+    "archetype": "原型",
+    "name": "默认名",
+    "stateCol": "状态",
+    "created": "创建时间"
+  }
+}

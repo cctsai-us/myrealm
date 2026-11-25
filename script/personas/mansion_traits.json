@@ -1,0 +1,886 @@
+{
+  "_comment": "館的特徵屬性池。目前有 19 個地方（含美洲、南亞、中東、非洲）與 23 種建築樣式。程式先抽「通往的地方與時代」，再從該地允許的建築樣式中抽一個，其餘屬性各抽一個值；weight 越小越稀有（<= 3 算稀有）。requires_coastal 的選項只會出現在靠海的地方。房間：大廳與東廂固定，其餘從 rooms 抽 10 間，共 12 間。zh 給企劃與遊戲文字用，en 是外觀插圖的提示詞片段。",
+  "version": 4,
+  "rare_weight_max": 3,
+  "destinations": [
+    {
+      "id": "victorian_london",
+      "zh": "維多利亞時代的倫敦",
+      "en": "Victorian-era London",
+      "coastal": false,
+      "styles": [
+        "victorian_gothic",
+        "georgian"
+      ],
+      "weight": 10
+    },
+    {
+      "id": "english_country",
+      "zh": "愛德華時代的英國鄉間",
+      "en": "Edwardian English countryside",
+      "coastal": false,
+      "styles": [
+        "country_manor",
+        "tudor"
+      ],
+      "weight": 8
+    },
+    {
+      "id": "belle_epoque_paris",
+      "zh": "美好年代的巴黎",
+      "en": "Belle Epoque Paris",
+      "coastal": false,
+      "styles": [
+        "art_nouveau",
+        "haussmann"
+      ],
+      "weight": 7
+    },
+    {
+      "id": "vienna_1900",
+      "zh": "1900 年代的維也納",
+      "en": "Vienna around 1900",
+      "coastal": false,
+      "styles": [
+        "art_nouveau",
+        "haussmann"
+      ],
+      "weight": 5
+    },
+    {
+      "id": "venice_18c",
+      "zh": "18 世紀的威尼斯",
+      "en": "18th-century Venice",
+      "coastal": true,
+      "styles": [
+        "venetian_palazzo"
+      ],
+      "weight": 5
+    },
+    {
+      "id": "nordic_forest",
+      "zh": "19 世紀的北歐森林",
+      "en": "a 19th-century Nordic forest",
+      "coastal": false,
+      "styles": [
+        "nordic_timber"
+      ],
+      "weight": 6
+    },
+    {
+      "id": "taisho_tokyo",
+      "zh": "大正時代的東京",
+      "en": "Taisho-era Tokyo",
+      "coastal": false,
+      "styles": [
+        "taisho_western",
+        "wayo"
+      ],
+      "weight": 9
+    },
+    {
+      "id": "edo_kyoto",
+      "zh": "江戶時代的京都",
+      "en": "Edo-period Kyoto",
+      "coastal": false,
+      "styles": [
+        "kyoto_estate"
+      ],
+      "weight": 7
+    },
+    {
+      "id": "colonial_taipei",
+      "zh": "日治時期的台北",
+      "en": "1920s Taipei",
+      "coastal": false,
+      "styles": [
+        "red_brick_western"
+      ],
+      "weight": 9
+    },
+    {
+      "id": "keelung_1930",
+      "zh": "1930 年代的基隆港",
+      "en": "the 1930s port of Keelung",
+      "coastal": true,
+      "styles": [
+        "harbor_western",
+        "red_brick_western"
+      ],
+      "weight": 7
+    },
+    {
+      "id": "penang_1920",
+      "zh": "1920 年代的檳城",
+      "en": "1920s Penang",
+      "coastal": true,
+      "styles": [
+        "peranakan",
+        "harbor_western"
+      ],
+      "weight": 6
+    },
+    {
+      "id": "sf_1890",
+      "zh": "1890 年代的舊金山",
+      "en": "1890s San Francisco",
+      "coastal": true,
+      "styles": [
+        "queen_anne"
+      ],
+      "weight": 7
+    },
+    {
+      "id": "gilded_ny",
+      "zh": "鍍金時代的紐約",
+      "en": "Gilded Age New York",
+      "coastal": true,
+      "styles": [
+        "beaux_arts",
+        "georgian"
+      ],
+      "weight": 6
+    },
+    {
+      "id": "jaipur_19c",
+      "zh": "19 世紀的齋浦爾",
+      "en": "19th-century Jaipur",
+      "coastal": false,
+      "styles": [
+        "haveli"
+      ],
+      "weight": 5
+    },
+    {
+      "id": "isfahan_17c",
+      "zh": "17 世紀的伊斯法罕",
+      "en": "17th-century Isfahan",
+      "coastal": false,
+      "styles": [
+        "persian_pavilion"
+      ],
+      "weight": 5
+    },
+    {
+      "id": "istanbul_19c",
+      "zh": "19 世紀的伊斯坦堡",
+      "en": "19th-century Istanbul on the Bosphorus",
+      "coastal": true,
+      "styles": [
+        "ottoman_yali"
+      ],
+      "weight": 5
+    },
+    {
+      "id": "marrakech_1920",
+      "zh": "1920 年代的馬拉喀什",
+      "en": "1920s Marrakech",
+      "coastal": false,
+      "styles": [
+        "riad"
+      ],
+      "weight": 5
+    },
+    {
+      "id": "zanzibar_19c",
+      "zh": "19 世紀的尚吉巴石頭城",
+      "en": "19th-century Stone Town, Zanzibar",
+      "coastal": true,
+      "styles": [
+        "swahili_stone"
+      ],
+      "weight": 4
+    },
+    {
+      "id": "unknown_era",
+      "zh": "無法辨認的時代",
+      "en": "an unknown era hidden in mist",
+      "coastal": false,
+      "styles": [
+        "*"
+      ],
+      "weight": 1
+    }
+  ],
+  "styles": {
+    "victorian_gothic": {
+      "zh": "維多利亞哥德式洋館",
+      "en": "Victorian Gothic manor with steep gables, pointed spires and bay windows"
+    },
+    "georgian": {
+      "zh": "喬治亞式紅磚宅邸",
+      "en": "symmetrical Georgian red-brick mansion with white sash windows"
+    },
+    "country_manor": {
+      "zh": "英式鄉間莊園",
+      "en": "English country manor of honey-colored stone covered in ivy"
+    },
+    "tudor": {
+      "zh": "都鐸式半木構宅邸",
+      "en": "Tudor half-timbered mansion with tall chimneys"
+    },
+    "art_nouveau": {
+      "zh": "新藝術風格宅邸",
+      "en": "Art Nouveau mansion with curving wrought ironwork and stained glass"
+    },
+    "haussmann": {
+      "zh": "奧斯曼式石造宅邸",
+      "en": "cream stone Haussmann-style mansion with wrought-iron balconies and a mansard roof"
+    },
+    "venetian_palazzo": {
+      "zh": "威尼斯水岸宮殿",
+      "en": "Venetian Gothic palazzo with pointed arched windows rising from a canal"
+    },
+    "nordic_timber": {
+      "zh": "北歐木造莊園",
+      "en": "Nordic timber manor of dark wood with a steep roof and carved gables"
+    },
+    "taisho_western": {
+      "zh": "大正洋館",
+      "en": "Taisho-era Japanese Western-style mansion with pastel wooden siding and a small tower"
+    },
+    "wayo": {
+      "zh": "和洋折衷宅邸",
+      "en": "Japanese-Western fusion mansion with a tiled Japanese roof and a Western wing"
+    },
+    "kyoto_estate": {
+      "zh": "京都屋敷",
+      "en": "traditional Kyoto estate with wooden lattices, earthen walls and a tiled roof"
+    },
+    "red_brick_western": {
+      "zh": "紅磚洋樓",
+      "en": "red-brick Western-style building with white stone bands and arched verandas"
+    },
+    "harbor_western": {
+      "zh": "港邊洋樓",
+      "en": "colonial harbor-side mansion with deep arched verandas facing the sea"
+    },
+    "peranakan": {
+      "zh": "娘惹宅邸",
+      "en": "Peranakan mansion with a pastel facade, shuttered windows and painted tiles"
+    },
+    "queen_anne": {
+      "zh": "安妮女王式彩繪洋館",
+      "en": "painted Queen Anne Victorian house with a round corner turret, wraparound porch and colorful trim"
+    },
+    "beaux_arts": {
+      "zh": "布雜藝術風格宅邸",
+      "en": "Beaux-Arts limestone mansion with grand columns and arched windows"
+    },
+    "haveli": {
+      "zh": "齋浦爾哈維利宅邸",
+      "en": "Rajasthani haveli of rose-pink sandstone with carved jharokha balconies and latticed screens"
+    },
+    "persian_pavilion": {
+      "zh": "波斯庭園宅邸",
+      "en": "Persian garden mansion with a tiled iwan arch, turquoise mosaics and a long reflecting pool"
+    },
+    "ottoman_yali": {
+      "zh": "鄂圖曼水岸木宅",
+      "en": "Ottoman wooden waterfront yali mansion with overhanging bay windows above the water"
+    },
+    "riad": {
+      "zh": "摩洛哥庭院宅邸",
+      "en": "Moroccan riad with an inner courtyard, zellige tiles, horseshoe arches and a central fountain"
+    },
+    "swahili_stone": {
+      "zh": "斯瓦希里石屋",
+      "en": "Swahili coral-stone mansion with an ornately carved wooden door and a rooftop terrace"
+    }
+  },
+  "attributes": {
+    "size": [
+      {
+        "id": "cottage",
+        "zh": "小巧的兩層館",
+        "en": "a small two-story house",
+        "weight": 8
+      },
+      {
+        "id": "house",
+        "zh": "三層的館",
+        "en": "a three-story mansion",
+        "weight": 12
+      },
+      {
+        "id": "grand",
+        "zh": "有東西兩翼的大宅",
+        "en": "a grand mansion with east and west wings",
+        "weight": 8
+      },
+      {
+        "id": "estate",
+        "zh": "帶別館的莊園",
+        "en": "a sprawling estate with a separate annex",
+        "weight": 3
+      }
+    ],
+    "accent_color": [
+      {
+        "id": "white",
+        "zh": "白",
+        "en": "white trim",
+        "weight": 10
+      },
+      {
+        "id": "ivory",
+        "zh": "象牙",
+        "en": "ivory trim",
+        "weight": 10
+      },
+      {
+        "id": "slate",
+        "zh": "藍灰",
+        "en": "slate blue trim",
+        "weight": 8
+      },
+      {
+        "id": "forest",
+        "zh": "墨綠",
+        "en": "deep forest green trim",
+        "weight": 8
+      },
+      {
+        "id": "rose",
+        "zh": "淡粉",
+        "en": "dusty rose trim",
+        "weight": 7
+      },
+      {
+        "id": "wine",
+        "zh": "酒紅",
+        "en": "wine red trim",
+        "weight": 7
+      },
+      {
+        "id": "charcoal",
+        "zh": "炭黑",
+        "en": "charcoal black trim",
+        "weight": 7
+      }
+    ],
+    "landmark": [
+      {
+        "id": "clock_tower",
+        "zh": "鐘樓",
+        "en": "a clock tower",
+        "effect": "全服事件時會敲響鐘聲；解鎖「時刻」類密令",
+        "weight": 8
+      },
+      {
+        "id": "greenhouse",
+        "zh": "玻璃溫室",
+        "en": "a glass greenhouse",
+        "effect": "可以種花草與藥草；飲食與休息類家務加成",
+        "weight": 9
+      },
+      {
+        "id": "observatory",
+        "zh": "天文台圓頂",
+        "en": "a small observatory dome",
+        "effect": "可以觀測天幕；解鎖「星象」類線索",
+        "weight": 6
+      },
+      {
+        "id": "underground_library",
+        "zh": "地下書庫",
+        "en": "a hidden underground library entrance",
+        "effect": "閱讀類家務加成；解鎖暗號密令",
+        "weight": 6
+      },
+      {
+        "id": "spiral_stair",
+        "zh": "外露的迴旋樓梯",
+        "en": "an exterior spiral staircase",
+        "effect": "女僕巡邏範圍擴大；夜間密令加成",
+        "weight": 7
+      },
+      {
+        "id": "stained_glass",
+        "zh": "大片彩繪玻璃窗",
+        "en": "a large stained-glass window",
+        "effect": "晴天時大廳會映出彩光；見面劇情的特別背景",
+        "weight": 7
+      },
+      {
+        "id": "courtyard_pond",
+        "zh": "中庭水池",
+        "en": "an inner courtyard with a pond",
+        "effect": "可以養錦鯉；心情與休息類家務加成",
+        "weight": 7
+      },
+      {
+        "id": "lighthouse",
+        "zh": "小燈塔",
+        "en": "a small lighthouse",
+        "effect": "館的燈照得更遠，鄰近同盟的霧也會退去",
+        "requires_coastal": true,
+        "weight": 4
+      },
+      {
+        "id": "windmill",
+        "zh": "風車",
+        "en": "an old windmill",
+        "effect": "資源產量加成",
+        "weight": 3
+      },
+      {
+        "id": "sealed_door",
+        "zh": "被封住的第九扇門",
+        "en": "a mysterious sealed door in the garden wall",
+        "effect": "隱藏劇情：不在任何紀錄中的門",
+        "weight": 1
+      }
+    ],
+    "garden": [
+      {
+        "id": "overgrown",
+        "zh": "荒廢的庭園",
+        "en": "an overgrown neglected garden",
+        "weight": 12
+      },
+      {
+        "id": "rose",
+        "zh": "玫瑰花園",
+        "en": "a rose garden",
+        "weight": 9
+      },
+      {
+        "id": "dry_landscape",
+        "zh": "枯山水",
+        "en": "a raked-gravel dry landscape garden",
+        "weight": 6
+      },
+      {
+        "id": "orchard",
+        "zh": "果樹園",
+        "en": "a small fruit orchard",
+        "weight": 7
+      },
+      {
+        "id": "herb",
+        "zh": "藥草園",
+        "en": "an herb garden",
+        "weight": 7
+      },
+      {
+        "id": "bamboo",
+        "zh": "竹林",
+        "en": "a bamboo grove",
+        "weight": 6
+      },
+      {
+        "id": "water_lily",
+        "zh": "睡蓮池",
+        "en": "a water lily pond",
+        "weight": 6
+      },
+      {
+        "id": "grape_arbor",
+        "zh": "葡萄藤架",
+        "en": "a grapevine arbor",
+        "weight": 5
+      }
+    ],
+    "lamp_color": [
+      {
+        "id": "warm",
+        "zh": "暖黃",
+        "hex": "#F5C26B",
+        "en": "warm golden",
+        "weight": 12
+      },
+      {
+        "id": "pink",
+        "zh": "粉紅",
+        "hex": "#F2C9D4",
+        "en": "soft pink",
+        "weight": 9
+      },
+      {
+        "id": "moon",
+        "zh": "月白",
+        "hex": "#E9EEF5",
+        "en": "pale moonlight white",
+        "weight": 9
+      },
+      {
+        "id": "jade",
+        "zh": "翠綠",
+        "hex": "#7FD1A8",
+        "en": "jade green",
+        "weight": 6
+      },
+      {
+        "id": "indigo",
+        "zh": "靛藍",
+        "hex": "#6F86D6",
+        "en": "indigo blue",
+        "weight": 6
+      },
+      {
+        "id": "amber",
+        "zh": "琥珀",
+        "hex": "#E08A3C",
+        "en": "amber orange",
+        "weight": 7
+      },
+      {
+        "id": "violet",
+        "zh": "淡紫",
+        "hex": "#B79AE0",
+        "en": "pale violet",
+        "weight": 5
+      },
+      {
+        "id": "aurora",
+        "zh": "極光色",
+        "hex": "#7FE0D2",
+        "en": "shimmering aurora-colored",
+        "weight": 1
+      }
+    ],
+    "ambience": [
+      {
+        "id": "old_books",
+        "zh": "舊書的味道",
+        "weight": 8
+      },
+      {
+        "id": "sea_breeze",
+        "zh": "海風的鹹味",
+        "requires_coastal": true,
+        "weight": 8
+      },
+      {
+        "id": "pine",
+        "zh": "松木香",
+        "weight": 7
+      },
+      {
+        "id": "tea",
+        "zh": "淡淡的茶香",
+        "weight": 8
+      },
+      {
+        "id": "rain",
+        "zh": "總像是剛下過雨",
+        "weight": 6
+      },
+      {
+        "id": "bells",
+        "zh": "遠處傳來的鐘聲",
+        "weight": 6
+      },
+      {
+        "id": "incense",
+        "zh": "若有似無的檀香",
+        "weight": 5
+      },
+      {
+        "id": "flowers",
+        "zh": "庭園的花香",
+        "weight": 7
+      }
+    ]
+  },
+  "rooms": {
+    "fixed": [
+      {
+        "id": "hall",
+        "zh": "大廳",
+        "effect": "一開始唯一可用的房間；面試與見面劇情的舞台",
+        "floor": 1,
+        "en": "grand hall"
+      },
+      {
+        "id": "east_wing",
+        "zh": "東廂",
+        "effect": "第 9 章的舞台：前任館主的書房",
+        "floor": 1,
+        "en": "east wing parlor"
+      }
+    ],
+    "pick": 10,
+    "pool": [
+      {
+        "id": "kitchen",
+        "zh": "廚房",
+        "effect": "解鎖女僕料理；飲食類家務加成",
+        "floor": 1,
+        "en": "kitchen"
+      },
+      {
+        "id": "tea_room",
+        "zh": "茶室",
+        "effect": "每週茶會的場景升級",
+        "floor": 0,
+        "en": "tea room"
+      },
+      {
+        "id": "study",
+        "zh": "書房",
+        "effect": "解鎖暗號解讀類密令",
+        "floor": 0,
+        "en": "study"
+      },
+      {
+        "id": "library",
+        "zh": "圖書室",
+        "effect": "閱讀與學習類家務加成",
+        "floor": 0,
+        "en": "library"
+      },
+      {
+        "id": "music_room",
+        "zh": "音樂室",
+        "effect": "女僕才藝表演；可更換背景音樂",
+        "floor": 0,
+        "en": "music room"
+      },
+      {
+        "id": "atelier",
+        "zh": "畫室",
+        "effect": "回憶相簿可加框與裝飾",
+        "floor": 0,
+        "en": "painting atelier"
+      },
+      {
+        "id": "maid_quarters",
+        "zh": "女僕房",
+        "effect": "可以招募第二位女僕",
+        "floor": 1,
+        "en": "maid's quarters"
+      },
+      {
+        "id": "guest_room",
+        "zh": "客房",
+        "effect": "同盟的主人與女僕可以來訪",
+        "floor": 2,
+        "en": "guest bedroom"
+      },
+      {
+        "id": "balcony",
+        "zh": "陽台",
+        "effect": "節日見面劇情（煙火、賞月）",
+        "floor": 2,
+        "en": "open-air balcony"
+      },
+      {
+        "id": "bath",
+        "zh": "浴室",
+        "effect": "休息日的女僕專屬對話",
+        "floor": 2,
+        "en": "bathroom with a clawfoot tub"
+      },
+      {
+        "id": "basement",
+        "zh": "地下室",
+        "effect": "隱藏線索；夜間密令",
+        "floor": 1,
+        "en": "stairway down to the basement"
+      },
+      {
+        "id": "attic",
+        "zh": "閣樓",
+        "effect": "前任館主的舊物與日記碎片",
+        "floor": 2,
+        "en": "attic with sloped ceiling"
+      },
+      {
+        "id": "pantry",
+        "zh": "食材儲藏室",
+        "effect": "家門資源上限提高",
+        "floor": 1,
+        "en": "pantry with shelves"
+      },
+      {
+        "id": "training_room",
+        "zh": "訓練室",
+        "effect": "運動類家務加成；女僕體力提升",
+        "floor": 0,
+        "en": "exercise room"
+      },
+      {
+        "id": "wardrobe",
+        "zh": "衣帽間",
+        "effect": "保管與更換女僕的服裝",
+        "floor": 0,
+        "en": "walk-in wardrobe"
+      },
+      {
+        "id": "sunroom",
+        "zh": "日光室",
+        "effect": "早起類家務加成；清晨訪客支線",
+        "floor": 2,
+        "en": "glass sunroom"
+      }
+    ],
+    "_floor_comment": "floor：1＝只能在一樓，2＝只能在二樓，0＝哪一層都可以"
+  },
+  "layout": {
+    "_comment": "平面圖範本。rect 是 [x, y, w, h]，以整層為 0–1 的比例；上方為館的後側（館的門所在），下方為正門。App 依 rect 在產出的平面圖插圖上疊房名與霧。",
+    "floors": [
+      {
+        "id": "1F",
+        "zh": "一樓",
+        "slots": [
+          {
+            "id": "1F_center",
+            "rect": [
+              0.32,
+              0,
+              0.36,
+              1
+            ],
+            "room": "hall",
+            "marks": [
+              {
+                "id": "door",
+                "zh": "館的門",
+                "at": [
+                  0.5,
+                  0.03
+                ]
+              },
+              {
+                "id": "entrance",
+                "zh": "正門",
+                "at": [
+                  0.5,
+                  0.97
+                ]
+              }
+            ]
+          },
+          {
+            "id": "1F_right_top",
+            "rect": [
+              0.68,
+              0,
+              0.32,
+              0.42
+            ],
+            "room": "east_wing"
+          },
+          {
+            "id": "1F_left_top",
+            "rect": [
+              0,
+              0,
+              0.32,
+              0.38
+            ]
+          },
+          {
+            "id": "1F_left_mid",
+            "rect": [
+              0,
+              0.38,
+              0.32,
+              0.29
+            ]
+          },
+          {
+            "id": "1F_left_bottom",
+            "rect": [
+              0,
+              0.67,
+              0.32,
+              0.33
+            ]
+          },
+          {
+            "id": "1F_right_mid",
+            "rect": [
+              0.68,
+              0.42,
+              0.32,
+              0.3
+            ]
+          },
+          {
+            "id": "1F_right_bottom",
+            "rect": [
+              0.68,
+              0.72,
+              0.32,
+              0.28
+            ]
+          }
+        ]
+      },
+      {
+        "id": "2F",
+        "zh": "二樓",
+        "slots": [
+          {
+            "id": "2F_center_top",
+            "rect": [
+              0.32,
+              0,
+              0.36,
+              0.63
+            ],
+            "room": "stairs",
+            "zh": "走廊・樓梯",
+            "en": "central corridor with a staircase"
+          },
+          {
+            "id": "2F_left_top",
+            "rect": [
+              0,
+              0,
+              0.32,
+              0.5
+            ]
+          },
+          {
+            "id": "2F_left_bottom",
+            "rect": [
+              0,
+              0.5,
+              0.32,
+              0.5
+            ]
+          },
+          {
+            "id": "2F_center_bottom",
+            "rect": [
+              0.32,
+              0.63,
+              0.36,
+              0.37
+            ]
+          },
+          {
+            "id": "2F_right_top",
+            "rect": [
+              0.68,
+              0,
+              0.32,
+              0.63
+            ]
+          },
+          {
+            "id": "2F_right_bottom",
+            "rect": [
+              0.68,
+              0.63,
+              0.32,
+              0.37
+            ]
+          }
+        ]
+      }
+    ],
+    "render": {
+      "size": [
+        1024,
+        1024
+      ],
+      "en": "top-down architectural floor plan illustration of one floor of {size}, {style}, interior seen from directly above with the roof removed, thick dark walls, wooden and tiled floors, furniture drawn in each room, {layout}, {lamp} lamplight, no text, no labels, no letters, no numbers, no people, no watermark. {style_en}, clean game map art",
+      "_comment": "插圖一律畫成所有房間都清楚可見；哪些房間在霧中，由 App 依進度疊霧，不畫進圖裡。"
+    }
+  }
+}

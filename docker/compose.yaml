@@ -1,0 +1,15 @@
+# Local dev database for myrealm (owner 2026-11-22: "db - local for now").
+# docker compose -f docker/compose.yaml --env-file envs/.env.dev up -d
+name: myrealm
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: myrealm
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in envs/.env.dev}
+      POSTGRES_DB: myrealm
+    ports:
+      - "127.0.0.1:5434:5432"          # local only
+    volumes:
+      - /media/cctsai/ai-data-02/cctsai/myrealm/pgdata:/var/lib/postgresql/data   # data on the 19 TB disk

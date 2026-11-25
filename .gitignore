@@ -1,4 +1,15 @@
-envs/
+# Secrets: only the example (names, no values) is tracked
+envs/*
+!envs/.env.example
 .env*
+!envs/.env.example
 __pycache__/
+.pytest_cache/
 script/personas/manifests/
+
+# Web
+node_modules/
+.next/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts

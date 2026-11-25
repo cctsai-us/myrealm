@@ -1,0 +1,333 @@
+{
+  "seed": 44,
+  "full_name": "青燈館・029",
+  "name": "青燈館",
+  "number": "029",
+  "first": "青",
+  "first_group": "顏色",
+  "second": "燈",
+  "second_group": "器物",
+  "destination": {
+    "id": "edo_kyoto",
+    "zh": "江戶時代的京都",
+    "en": "Edo-period Kyoto",
+    "coastal": false
+  },
+  "style": {
+    "id": "kyoto_estate",
+    "zh": "京都屋敷",
+    "en": "traditional Kyoto estate with wooden lattices, earthen walls and a tiled roof"
+  },
+  "size": {
+    "id": "cottage",
+    "zh": "小巧的兩層館",
+    "en": "a small two-story house",
+    "weight": 8
+  },
+  "accent_color": {
+    "id": "forest",
+    "zh": "墨綠",
+    "en": "deep forest green trim",
+    "weight": 8
+  },
+  "landmark": {
+    "id": "clock_tower",
+    "zh": "鐘樓",
+    "en": "a clock tower",
+    "effect": "全服事件時會敲響鐘聲；解鎖「時刻」類密令",
+    "weight": 8
+  },
+  "garden": {
+    "id": "bamboo",
+    "zh": "竹林",
+    "en": "a bamboo grove",
+    "weight": 6
+  },
+  "lamp_color": {
+    "id": "indigo",
+    "zh": "靛藍",
+    "hex": "#6F86D6",
+    "en": "indigo blue",
+    "weight": 6
+  },
+  "ambience": {
+    "id": "pine",
+    "zh": "松木香",
+    "weight": 7
+  },
+  "rooms": [
+    {
+      "id": "hall",
+      "zh": "大廳",
+      "effect": "一開始唯一可用的房間；面試與見面劇情的舞台",
+      "floor": 1,
+      "en": "grand hall"
+    },
+    {
+      "id": "east_wing",
+      "zh": "東廂",
+      "effect": "第 9 章的舞台：前任館主的書房",
+      "floor": 1,
+      "en": "east wing parlor"
+    },
+    {
+      "id": "pantry",
+      "zh": "食材儲藏室",
+      "effect": "家門資源上限提高",
+      "floor": 1,
+      "en": "pantry with shelves"
+    },
+    {
+      "id": "bath",
+      "zh": "浴室",
+      "effect": "休息日的女僕專屬對話",
+      "floor": 2,
+      "en": "bathroom with a clawfoot tub"
+    },
+    {
+      "id": "maid_quarters",
+      "zh": "女僕房",
+      "effect": "可以招募第二位女僕",
+      "floor": 1,
+      "en": "maid's quarters"
+    },
+    {
+      "id": "sunroom",
+      "zh": "日光室",
+      "effect": "早起類家務加成；清晨訪客支線",
+      "floor": 2,
+      "en": "glass sunroom"
+    },
+    {
+      "id": "attic",
+      "zh": "閣樓",
+      "effect": "前任館主的舊物與日記碎片",
+      "floor": 2,
+      "en": "attic with sloped ceiling"
+    },
+    {
+      "id": "basement",
+      "zh": "地下室",
+      "effect": "隱藏線索；夜間密令",
+      "floor": 1,
+      "en": "stairway down to the basement"
+    },
+    {
+      "id": "atelier",
+      "zh": "畫室",
+      "effect": "回憶相簿可加框與裝飾",
+      "floor": 0,
+      "en": "painting atelier"
+    },
+    {
+      "id": "wardrobe",
+      "zh": "衣帽間",
+      "effect": "保管與更換女僕的服裝",
+      "floor": 0,
+      "en": "walk-in wardrobe"
+    },
+    {
+      "id": "tea_room",
+      "zh": "茶室",
+      "effect": "每週茶會的場景升級",
+      "floor": 0,
+      "en": "tea room"
+    },
+    {
+      "id": "study",
+      "zh": "書房",
+      "effect": "解鎖暗號解讀類密令",
+      "floor": 0,
+      "en": "study"
+    }
+  ],
+  "floor_plan": [
+    {
+      "floor": "1F",
+      "zh": "一樓",
+      "cells": [
+        {
+          "slot": "1F_center",
+          "room": "hall",
+          "zh": "大廳",
+          "en": "grand hall",
+          "rect": [
+            0.32,
+            0,
+            0.36,
+            1
+          ],
+          "marks": [
+            {
+              "id": "door",
+              "zh": "館的門",
+              "at": [
+                0.5,
+                0.03
+              ]
+            },
+            {
+              "id": "entrance",
+              "zh": "正門",
+              "at": [
+                0.5,
+                0.97
+              ]
+            }
+          ]
+        },
+        {
+          "slot": "1F_right_top",
+          "room": "east_wing",
+          "zh": "東廂",
+          "en": "east wing parlor",
+          "rect": [
+            0.68,
+            0,
+            0.32,
+            0.42
+          ]
+        },
+        {
+          "slot": "1F_left_top",
+          "room": "basement",
+          "zh": "地下室",
+          "en": "stairway down to the basement",
+          "rect": [
+            0,
+            0,
+            0.32,
+            0.38
+          ]
+        },
+        {
+          "slot": "1F_left_mid",
+          "room": "maid_quarters",
+          "zh": "女僕房",
+          "en": "maid's quarters",
+          "rect": [
+            0,
+            0.38,
+            0.32,
+            0.29
+          ]
+        },
+        {
+          "slot": "1F_left_bottom",
+          "room": "pantry",
+          "zh": "食材儲藏室",
+          "en": "pantry with shelves",
+          "rect": [
+            0,
+            0.67,
+            0.32,
+            0.33
+          ]
+        },
+        {
+          "slot": "1F_right_mid",
+          "room": "atelier",
+          "zh": "畫室",
+          "en": "painting atelier",
+          "rect": [
+            0.68,
+            0.42,
+            0.32,
+            0.3
+          ]
+        },
+        {
+          "slot": "1F_right_bottom",
+          "room": "study",
+          "zh": "書房",
+          "en": "study",
+          "rect": [
+            0.68,
+            0.72,
+            0.32,
+            0.28
+          ]
+        }
+      ]
+    },
+    {
+      "floor": "2F",
+      "zh": "二樓",
+      "cells": [
+        {
+          "slot": "2F_center_top",
+          "room": "stairs",
+          "zh": "走廊・樓梯",
+          "en": "central corridor with a staircase",
+          "rect": [
+            0.32,
+            0,
+            0.36,
+            0.63
+          ]
+        },
+        {
+          "slot": "2F_left_top",
+          "room": "sunroom",
+          "zh": "日光室",
+          "en": "glass sunroom",
+          "rect": [
+            0,
+            0,
+            0.32,
+            0.5
+          ]
+        },
+        {
+          "slot": "2F_left_bottom",
+          "room": "wardrobe",
+          "zh": "衣帽間",
+          "en": "walk-in wardrobe",
+          "rect": [
+            0,
+            0.5,
+            0.32,
+            0.5
+          ]
+        },
+        {
+          "slot": "2F_center_bottom",
+          "room": "tea_room",
+          "zh": "茶室",
+          "en": "tea room",
+          "rect": [
+            0.32,
+            0.63,
+            0.36,
+            0.37
+          ]
+        },
+        {
+          "slot": "2F_right_top",
+          "room": "attic",
+          "zh": "閣樓",
+          "en": "attic with sloped ceiling",
+          "rect": [
+            0.68,
+            0,
+            0.32,
+            0.63
+          ]
+        },
+        {
+          "slot": "2F_right_bottom",
+          "room": "bath",
+          "zh": "浴室",
+          "en": "bathroom with a clawfoot tub",
+          "rect": [
+            0.68,
+            0.63,
+            0.32,
+            0.37
+          ]
+        }
+      ]
+    }
+  ],
+  "rare": []
+}

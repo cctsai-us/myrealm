@@ -1,0 +1,797 @@
+{
+  "set_id": "set_1123",
+  "seed": 1123,
+  "traits_version": 3,
+  "personas_version": 4,
+  "maids": [
+    {
+      "archetype": "cand1",
+      "default_name": "紗月",
+      "registry_no": "No.128550",
+      "image_seed": 130963990090755,
+      "role": {
+        "zh": "沉著的護衛",
+        "en": "composed guardian"
+      },
+      "age": {
+        "zh": "20 代中段",
+        "en": "an adult woman in her mid 20s"
+      },
+      "expression": {
+        "zh": "沉著",
+        "en": "calm composed expression"
+      },
+      "personality": {
+        "traits": "沉著寡言、一板一眼，偶爾冷面笑話",
+        "speech": "句子很短，敬語一絲不苟",
+        "remonstrance": "一句話點出重點，然後靜靜等主人改主意",
+        "cover": "笨手笨腳的新人，會打破盤子",
+        "deepened": "第一次說出很長一段真心話",
+        "signature_move": "雙手交握在圍裙前，微微低頭",
+        "catchphrase": "「……屬下明白了。」"
+      },
+      "profile_card": {
+        "skills": [
+          "料理",
+          "插花"
+        ],
+        "keywords": [
+          "沉著",
+          "寡言"
+        ],
+        "association_comment": "技能全科優秀。實習期間打破的盤子數量，全期第一。"
+      },
+      "backstory": {
+        "affiliation": "影之派的影，代號「朧」",
+        "reason": "影之派命令她監視霧之館與第八門；她自己則是想找到小時候救過她的前任當主",
+        "ch7_secret": "推薦信是偽造的",
+        "relation_to_former_master": "救命恩人。命令要她封鎖第八門，恩人卻可能在門的另一邊"
+      },
+      "about": {
+        "birthday": "8 月 1 日",
+        "line": "「……屬下的事，沒什麼好說的。不過主人想知道的話，屬下會回答。」",
+        "likes": [
+          {
+            "v": "清晨的庭院",
+            "say": "「天剛亮的時候，露水還沒乾。那是屬下一天裡最喜歡的時刻。」"
+          },
+          {
+            "v": "雨天",
+            "say": "「下雨的時候，街上很安靜。屬下喜歡那種安靜。」"
+          },
+          {
+            "v": "整齊的抽屜",
+            "say": "「每樣東西都在該在的地方。……這樣比較安心。」"
+          }
+        ],
+        "dislikes": [
+          {
+            "v": "被人從背後拍肩膀",
+            "say": "「請不要這樣做。屬下會……反射動作。」"
+          },
+          {
+            "v": "甜膩的點心",
+            "say": "「一口就夠了。……主人喜歡的話，屬下不會攔。」"
+          }
+        ],
+        "hobby": [
+          {
+            "v": "拼千片拼圖",
+            "say": "「最後一片放進去的聲音，屬下很喜歡。」"
+          },
+          {
+            "v": "書法",
+            "say": "「寫字的時候，手不能抖。心也是。」"
+          }
+        ],
+        "favorite_food": [
+          {
+            "v": "醃梅子",
+            "say": "「很酸。……屬下就是喜歡這個。」"
+          }
+        ],
+        "weak_point": [
+          {
+            "v": "聊天",
+            "say": "「話題……屬下想不到。主人說，屬下聽。」"
+          }
+        ]
+      },
+      "look": {
+        "height": {
+          "id": "short",
+          "zh": "偏矮",
+          "cm": [
+            155,
+            159
+          ],
+          "en": "slightly short",
+          "weight": 12,
+          "cm_value": 159
+        },
+        "body_type": {
+          "id": "balanced",
+          "zh": "勻稱",
+          "en": "well-balanced figure",
+          "weight": 14
+        },
+        "face": {
+          "id": "oval",
+          "zh": "鵝蛋臉",
+          "en": "oval face with a clean jawline",
+          "weight": 12
+        },
+        "eye_shape": {
+          "id": "round",
+          "zh": "圓眼",
+          "en": "big round eyes",
+          "weight": 12
+        },
+        "eye_color": {
+          "id": "brown",
+          "zh": "深棕色",
+          "en": "warm dark brown irises",
+          "weight": 12
+        },
+        "brows": {
+          "id": "soft_arch",
+          "zh": "柔和弧眉",
+          "en": "soft arched eyebrows",
+          "weight": 12
+        },
+        "skin": {
+          "id": "porcelain",
+          "zh": "極白",
+          "en": "very pale porcelain skin",
+          "weight": 8
+        },
+        "hair_length": {
+          "id": "short",
+          "zh": "短髮",
+          "en": "short",
+          "rank": 1,
+          "weight": 10
+        },
+        "hair_texture": {
+          "id": "straight",
+          "zh": "直髮",
+          "en": "straight",
+          "weight": 14
+        },
+        "hair_color": {
+          "id": "dark_brown",
+          "zh": "深棕",
+          "en": "dark brown",
+          "weight": 12
+        },
+        "hair_style": {
+          "id": "down",
+          "zh": "放下",
+          "en": "worn down",
+          "min_rank": 1,
+          "weight": 10
+        },
+        "mole": {
+          "id": "left_neck",
+          "position": "left_neck",
+          "zh": "左頸",
+          "en": "a small beauty mark on the left side of her neck",
+          "weight": 3
+        },
+        "features": {
+          "id": "none",
+          "zh": "無",
+          "en": "",
+          "weight": 24
+        },
+        "accessories": {
+          "id": "ear_cuff",
+          "zh": "耳骨夾",
+          "en": "a small silver ear cuff",
+          "weight": 4
+        },
+        "signature_color": {
+          "id": "lilac",
+          "zh": "銀紫",
+          "hex": "#9A8FB8",
+          "en": "lavender silver hair ribbon",
+          "weight": 10
+        }
+      },
+      "rare": [
+        "mole:左頸"
+      ]
+    },
+    {
+      "archetype": "cand2",
+      "default_name": "艾琳",
+      "registry_no": "No.368078",
+      "image_seed": 80069835522968,
+      "role": {
+        "zh": "溫柔的管家",
+        "en": "gentle housekeeper"
+      },
+      "age": {
+        "zh": "20 代中段",
+        "en": "an adult woman in her mid 20s"
+      },
+      "expression": {
+        "zh": "溫柔微笑",
+        "en": "kind warm smile"
+      },
+      "personality": {
+        "traits": "溫柔包容、像姊姊，笑著生氣時最可怕",
+        "speech": "語氣柔和，常先關心主人的身體",
+        "remonstrance": "先肯定主人，再委婉但不退讓地反對",
+        "cover": "只懂茶會與禮儀的溫室女僕",
+        "deepened": "承認自己也會害怕，第一次在主人面前哭",
+        "signature_move": "歪頭微笑，一手輕放臉頰",
+        "catchphrase": "「主人，今天也辛苦了呢。」"
+      },
+      "profile_card": {
+        "skills": [
+          "紅茶",
+          "禮儀",
+          "帳務"
+        ],
+        "keywords": [
+          "溫柔",
+          "會照顧人"
+        ],
+        "association_comment": "待客滿分。曾讓三位以嚴格出名的當主同時稱讚。"
+      },
+      "backstory": {
+        "affiliation": "不屬任何派系",
+        "reason": "十年前，她的姊姊是前任當主的女僕，和他一起失蹤；她想找回姊姊",
+        "ch7_secret": "她的姊姊就是和前任當主一起失蹤的女僕",
+        "relation_to_former_master": "姊姊的主人。她懷疑是他害了姊姊，卻又希望不是"
+      },
+      "about": {
+        "birthday": "1 月 13 日",
+        "line": "「屬下的事嗎？呵呵，那就說一點點吧。」",
+        "likes": [
+          {
+            "v": "照顧植物",
+            "say": "「它們長出新葉子的時候，我會偷偷高興一整天。」"
+          },
+          {
+            "v": "午後的紅茶",
+            "say": "「三點的紅茶，是一天裡最溫柔的時間呢。」"
+          },
+          {
+            "v": "雨後的彩虹",
+            "say": "「看到彩虹的時候，總覺得會有好事發生。」"
+          }
+        ],
+        "dislikes": [
+          {
+            "v": "被人說謊",
+            "say": "「就算是善意的謊言，我也比較想聽真話呢。」"
+          },
+          {
+            "v": "打雷的晚上",
+            "say": "「……那種晚上，我會把燈全部點亮。」"
+          }
+        ],
+        "hobby": [
+          {
+            "v": "烤司康",
+            "say": "「剛出爐的時候最好吃。主人要第一個試吃嗎？」"
+          },
+          {
+            "v": "寫日記",
+            "say": "「每天的事情，都值得記下來。主人的事也是喔。」"
+          }
+        ],
+        "favorite_food": [
+          {
+            "v": "司康配果醬",
+            "say": "「果醬是我自己熬的喔。」"
+          }
+        ],
+        "weak_point": [
+          {
+            "v": "早起",
+            "say": "「其實……我很怕冷，被窩總是捨不得離開。」"
+          }
+        ]
+      },
+      "look": {
+        "height": {
+          "id": "tall",
+          "zh": "高挑",
+          "cm": [
+            170,
+            176
+          ],
+          "en": "very tall",
+          "weight": 10,
+          "cm_value": 172
+        },
+        "body_type": {
+          "id": "slim",
+          "zh": "纖細",
+          "en": "slim small frame",
+          "weight": 12
+        },
+        "face": {
+          "id": "v_shape",
+          "zh": "瓜子臉",
+          "en": "V-shaped face with high cheekbones",
+          "weight": 12
+        },
+        "eye_shape": {
+          "id": "phoenix",
+          "zh": "鳳眼",
+          "en": "narrow upswept almond-shaped eyes",
+          "weight": 10
+        },
+        "eye_color": {
+          "id": "black",
+          "zh": "黑色",
+          "en": "deep black irises",
+          "weight": 12
+        },
+        "brows": {
+          "id": "straight_thick",
+          "zh": "平直濃眉",
+          "en": "straight thick eyebrows",
+          "weight": 10
+        },
+        "skin": {
+          "id": "cool_fair",
+          "zh": "冷白",
+          "en": "cool fair skin",
+          "weight": 12
+        },
+        "hair_length": {
+          "id": "shoulder",
+          "zh": "及肩",
+          "en": "shoulder-length",
+          "rank": 3,
+          "weight": 12
+        },
+        "hair_texture": {
+          "id": "slight_wave",
+          "zh": "微捲",
+          "en": "slightly wavy",
+          "weight": 10
+        },
+        "hair_color": {
+          "id": "chestnut",
+          "zh": "栗棕",
+          "en": "chestnut brown",
+          "weight": 10
+        },
+        "hair_style": {
+          "id": "blunt_bangs",
+          "zh": "放下，齊瀏海",
+          "en": "worn down with blunt bangs",
+          "min_rank": 2,
+          "weight": 8
+        },
+        "mole": {
+          "id": "none",
+          "position": null,
+          "zh": "無",
+          "en": "",
+          "weight": 30
+        },
+        "features": {
+          "id": "freckles",
+          "zh": "鼻頭雀斑",
+          "en": "light freckles across the nose",
+          "weight": 6
+        },
+        "accessories": {
+          "id": "none",
+          "zh": "無",
+          "en": "",
+          "weight": 24
+        },
+        "signature_color": {
+          "id": "navy",
+          "zh": "深藍",
+          "hex": "#1F3A68",
+          "en": "deep navy blue hair ribbon",
+          "weight": 10
+        }
+      },
+      "rare": []
+    },
+    {
+      "archetype": "cand3",
+      "default_name": "小鈴",
+      "registry_no": "No.355380",
+      "image_seed": 170297107739022,
+      "role": {
+        "zh": "元氣的跑腿",
+        "en": "energetic runner"
+      },
+      "age": {
+        "zh": "20 歲",
+        "en": "an adult woman aged 20"
+      },
+      "expression": {
+        "zh": "大大的笑容",
+        "en": "wide cheerful grin"
+      },
+      "personality": {
+        "traits": "元氣直率、情緒寫在臉上，愛吃、愛開玩笑",
+        "speech": "口語、驚嘆號多，常說錯敬語再改口",
+        "remonstrance": "直接大聲說「不行！」，鬧彆扭後還是跟上",
+        "cover": "什麼都不懂的小笨蛋",
+        "deepened": "認真起來眼神完全變了，總是第一個擋在主人前面",
+        "signature_move": "比 YA 後原地轉一圈",
+        "catchphrase": "「交給屬下吧！」"
+      },
+      "profile_card": {
+        "skills": [
+          "打掃",
+          "跑腿"
+        ],
+        "keywords": [
+          "元氣",
+          "直率"
+        ],
+        "association_comment": "體力與速度全期第一。筆試……請多包涵。"
+      },
+      "backstory": {
+        "affiliation": "革新派暗中保護的人",
+        "reason": "她來自另一個時代；十年前前任當主透過門把她帶到小鎮，答應有一天送她回家",
+        "ch7_secret": "協會沒有她的任何紀錄",
+        "relation_to_former_master": "答應送她回家的人。找到他，她才能回去；但回去，就要離開主人"
+      },
+      "about": {
+        "birthday": "2 月 14 日",
+        "line": "「屬下的事？好喔！主人想從哪一個開始聽？」",
+        "likes": [
+          {
+            "v": "新鮮事",
+            "say": "「這個時代好多沒見過的東西！每天都好好玩！」"
+          },
+          {
+            "v": "唱歌",
+            "say": "「主人要聽嗎？我只會兩首，可是唱得很大聲喔！」"
+          },
+          {
+            "v": "下雪",
+            "say": "「我那邊……我以前住的地方，很少下雪耶。」"
+          }
+        ],
+        "dislikes": [
+          {
+            "v": "被當成小孩",
+            "say": "「我可是很能幹的女僕喔！……應該啦。」"
+          },
+          {
+            "v": "數學",
+            "say": "「數字一多，頭就會痛……主人可以幫我嗎？」"
+          }
+        ],
+        "hobby": [
+          {
+            "v": "蒐集彈珠汽水的彈珠",
+            "say": "「我已經有 37 顆了！每一顆顏色都不一樣喔！」"
+          },
+          {
+            "v": "放風箏",
+            "say": "「風大的日子，風箏可以飛得比屋頂還高！」"
+          }
+        ],
+        "favorite_food": [
+          {
+            "v": "烤地瓜",
+            "say": "「冬天的烤地瓜，聞到味道就會跑過去！」"
+          }
+        ],
+        "weak_point": [
+          {
+            "v": "早起",
+            "say": "「起得來啦！只是起來之後要發呆十分鐘。」"
+          }
+        ]
+      },
+      "look": {
+        "height": {
+          "id": "average",
+          "zh": "中等",
+          "cm": [
+            160,
+            164
+          ],
+          "en": "average height",
+          "weight": 14,
+          "cm_value": 163
+        },
+        "body_type": {
+          "id": "curvy",
+          "zh": "豐腴",
+          "en": "full, curvy, well-proportioned figure",
+          "weight": 10
+        },
+        "face": {
+          "id": "baby",
+          "zh": "娃娃臉",
+          "en": "youthful round face with a small rounded chin",
+          "weight": 10
+        },
+        "eye_shape": {
+          "id": "almond",
+          "zh": "杏眼",
+          "en": "large almond-shaped eyes",
+          "weight": 12
+        },
+        "eye_color": {
+          "id": "dark_gray",
+          "zh": "深灰色",
+          "en": "dark gray irises",
+          "weight": 10
+        },
+        "brows": {
+          "id": "straight_thick",
+          "zh": "平直濃眉",
+          "en": "straight thick eyebrows",
+          "weight": 10
+        },
+        "skin": {
+          "id": "warm_fair",
+          "zh": "白裡透紅",
+          "en": "warm rosy fair skin",
+          "weight": 12
+        },
+        "hair_length": {
+          "id": "short",
+          "zh": "短髮",
+          "en": "short",
+          "rank": 1,
+          "weight": 10
+        },
+        "hair_texture": {
+          "id": "wavy",
+          "zh": "大波浪",
+          "en": "wavy",
+          "weight": 8
+        },
+        "hair_color": {
+          "id": "jet_black",
+          "zh": "烏黑",
+          "en": "jet-black",
+          "weight": 12
+        },
+        "hair_style": {
+          "id": "twin_tails",
+          "zh": "雙馬尾",
+          "en": "tied in twin tails",
+          "min_rank": 1,
+          "weight": 8
+        },
+        "mole": {
+          "id": "none",
+          "position": null,
+          "zh": "無",
+          "en": "",
+          "weight": 30
+        },
+        "features": {
+          "id": "dimples",
+          "zh": "酒窩",
+          "en": "dimples when smiling",
+          "weight": 6
+        },
+        "accessories": {
+          "id": "none",
+          "zh": "無",
+          "en": "",
+          "weight": 24
+        },
+        "signature_color": {
+          "id": "rose",
+          "zh": "玫瑰粉",
+          "hex": "#D9718C",
+          "en": "rose pink hair ribbon",
+          "weight": 10
+        }
+      },
+      "rare": []
+    },
+    {
+      "archetype": "cand4",
+      "default_name": "詩織",
+      "registry_no": "No.366998",
+      "image_seed": 136381510735422,
+      "role": {
+        "zh": "理性的參謀",
+        "en": "analytical strategist"
+      },
+      "age": {
+        "zh": "20 代中段",
+        "en": "an adult woman in her mid 20s"
+      },
+      "expression": {
+        "zh": "冷靜知性",
+        "en": "cool intelligent expression"
+      },
+      "personality": {
+        "traits": "理性、完美主義、有點毒舌，不擅長表達感情",
+        "speech": "精準簡潔，常引用數字與機率",
+        "remonstrance": "列出風險與成功率，請主人自己判斷",
+        "cover": "只會整理文件的書呆子",
+        "deepened": "用笨拙的方式關心主人：「……計算過了，主人在的話，屬下比較安心。」",
+        "signature_move": "用中指推眼鏡",
+        "catchphrase": "「依屬下的計算……」"
+      },
+      "profile_card": {
+        "skills": [
+          "情報整理",
+          "行程管理"
+        ],
+        "keywords": [
+          "理性",
+          "完美主義"
+        ],
+        "association_comment": "筆試全期第一。曾對教官的教材提出 37 處修正。"
+      },
+      "backstory": {
+        "affiliation": "傳統派的調查員",
+        "reason": "協會派她重新調查十年前的失蹤案；協會懷疑前任當主私自打開門、危害小鎮",
+        "ch7_secret": "她每晚都在寫關於主人的報告給協會",
+        "relation_to_former_master": "調查對象。她只相信證據，越查越發現協會隱瞞了什麼"
+      },
+      "about": {
+        "birthday": "2 月 11 日",
+        "line": "「自我介紹的資料，屬下已經整理好了。……主人想看的話。」",
+        "likes": [
+          {
+            "v": "黑咖啡",
+            "say": "「不加糖。味道最原本的樣子，比較好判斷。」"
+          },
+          {
+            "v": "整齊的資料",
+            "say": "「分類好的東西，十秒內就找得到。這是效率。」"
+          },
+          {
+            "v": "舊地圖",
+            "say": "「地圖上被改掉的地名，常常藏著故事。」"
+          }
+        ],
+        "dislikes": [
+          {
+            "v": "遲到",
+            "say": "「約定的時間，也是約定。」"
+          },
+          {
+            "v": "吵雜的音樂",
+            "say": "「無法思考的環境，屬下會很不安。」"
+          }
+        ],
+        "hobby": [
+          {
+            "v": "整理書架",
+            "say": "「按作者？按年代？……今天想按顏色試試。」"
+          },
+          {
+            "v": "做筆記",
+            "say": "「主人說過的話，屬下都有記。……當然是為了工作。」"
+          }
+        ],
+        "favorite_food": [
+          {
+            "v": "清湯麵",
+            "say": "「材料越少，越能吃出廚師的本事。」"
+          }
+        ],
+        "weak_point": [
+          {
+            "v": "猜別人的心情",
+            "say": "「資料不足的事，屬下判斷不出來。」"
+          }
+        ]
+      },
+      "look": {
+        "height": {
+          "id": "petite",
+          "zh": "嬌小",
+          "cm": [
+            148,
+            154
+          ],
+          "en": "petite and short",
+          "weight": 10,
+          "cm_value": 148
+        },
+        "body_type": {
+          "id": "athletic",
+          "zh": "健美",
+          "en": "toned athletic figure",
+          "weight": 8
+        },
+        "face": {
+          "id": "round",
+          "zh": "圓臉",
+          "en": "round soft apple-cheeked face",
+          "weight": 12
+        },
+        "eye_shape": {
+          "id": "cat",
+          "zh": "上挑貓眼",
+          "en": "upturned cat-like eyes",
+          "weight": 10
+        },
+        "eye_color": {
+          "id": "ruby",
+          "zh": "紅寶石色",
+          "en": "ruby red irises",
+          "weight": 2
+        },
+        "brows": {
+          "id": "worried",
+          "zh": "八字眉",
+          "en": "slightly worried downturned eyebrows",
+          "weight": 6
+        },
+        "skin": {
+          "id": "natural",
+          "zh": "自然膚色",
+          "en": "natural light beige skin",
+          "weight": 12
+        },
+        "hair_length": {
+          "id": "chest",
+          "zh": "及胸",
+          "en": "long",
+          "rank": 4,
+          "weight": 12
+        },
+        "hair_texture": {
+          "id": "straight",
+          "zh": "直髮",
+          "en": "straight",
+          "weight": 14
+        },
+        "hair_color": {
+          "id": "blue_black",
+          "zh": "藍黑",
+          "en": "blue-black",
+          "weight": 5
+        },
+        "hair_style": {
+          "id": "low_pony",
+          "zh": "低馬尾",
+          "en": "tied in a low ponytail",
+          "min_rank": 3,
+          "weight": 8
+        },
+        "mole": {
+          "id": "none",
+          "position": null,
+          "zh": "無",
+          "en": "",
+          "weight": 30
+        },
+        "features": {
+          "id": "dimples",
+          "zh": "酒窩",
+          "en": "dimples when smiling",
+          "weight": 6
+        },
+        "accessories": {
+          "id": "glasses_round",
+          "zh": "圓框眼鏡",
+          "en": "round tortoiseshell glasses",
+          "weight": 4
+        },
+        "signature_color": {
+          "id": "amber",
+          "zh": "橘黃",
+          "hex": "#F2A33A",
+          "en": "orange-yellow hair ribbon",
+          "weight": 10
+        }
+      },
+      "rare": [
+        "eye_color:紅寶石色"
+      ]
+    }
+  ]
+}

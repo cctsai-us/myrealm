@@ -1,0 +1,27 @@
+{
+  "_comment": "新模組用的設定（game.setting），由 script/seed_modules.py 透過管理 API 匯入；要改內容就改這個檔再匯入一次。",
+  "settings": {
+    "chat_no_maid_reply": {
+      "value": "主人，霧之館的大廳裡，四位候選女僕正在等您面試。請先打開《我的女僕》，選出服侍您的女僕吧。",
+      "note": "玩家還沒選女僕時，LINE 聊天室的固定回覆（不呼叫 AI）"
+    },
+    "maid_chat_about": {
+      "value": "關於你自己（主人問起時才自然地提到，不要一次全部說出來）：生日 {birthday}；喜歡 {likes}；不喜歡 {dislikes}；興趣 {hobby}；愛吃 {favorite_food}；不擅長 {weak_point}。",
+      "note": "接在 maid_chat_system 後面的「關於她」；欄位由程式從玩家選的女僕填入：{maid_name} {birthday} {likes} {dislikes} {hobby} {favorite_food} {weak_point} {line}"
+    },
+    "maid_name_max_len": {
+      "value": 10,
+      "note": "主人替女僕取名的字數上限（資料庫另有 20 字的硬上限）"
+    },
+    "mansion_initial_rooms": {
+      "value": [
+        "hall"
+      ],
+      "note": "新抽的館一開始就解鎖的房間（mansion_traits.json 的房間 id）；大廳是一開始唯一可用的房間"
+    },
+    "maid_reroll_max": {
+      "value": 3,
+      "note": "候選女僕最多可以重抽幾次（老闆 2026-11-22：3 次，加上第一次共 4 組）"
+    }
+  }
+}

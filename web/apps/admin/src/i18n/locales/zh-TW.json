@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "title": "我的女僕 後台"
+  },
+  "menu": {
+    "brand": "我的女僕 後台",
+    "assets": "女僕素材",
+    "maids": "女僕池",
+    "outfits": "服裝",
+    "players": "玩家",
+    "mansions": "館",
+    "pbl": "積分・徽章・排行榜",
+    "words": "禁用詞",
+    "settings": "系統設定",
+    "coming": "即將推出"
+  },
+  "assets": {
+    "title": "女僕素材核准",
+    "status": {
+      "pending": "待審",
+      "approved": "已核准",
+      "rejected": "已退回"
+    },
+    "count": "共 {n} 張",
+    "empty": "沒有素材",
+    "note": "審核說明（退回時必填）",
+    "noteRequired": "退回請填寫原因",
+    "approve": "核准",
+    "reject": "退回",
+    "approveForever": "核准後永久保存，不能修改或刪除。",
+    "close": "關閉",
+    "kind": {
+      "full_body": "全身立繪",
+      "face": "臉部",
+      "outfit": "服裝",
+      "exterior": "館外觀",
+      "floor_plan": "平面圖",
+      "room": "房間"
+    }
+  },
+  "maids": {
+    "title": "女僕池",
+    "state": {
+      "all": "全部",
+      "available": "可抽",
+      "offered": "候選中",
+      "taken": "已被選走"
+    },
+    "count": "共 {n} 位",
+    "empty": "沒有女僕",
+    "registry": "登錄編號",
+    "archetype": "原型",
+    "name": "預設名",
+    "stateCol": "狀態",
+    "created": "建立時間"
+  }
+}

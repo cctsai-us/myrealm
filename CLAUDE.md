@@ -50,7 +50,8 @@ are not optional. Read doc/handoff.md first for where things stand.
   directly. Local LLM = Gemma only (gemma3_12b); never offer qwen/llama LLMs.
 - How to call ComfyUI (keys, workflows, send_to=ms, outputs, external access): doc/comfyui_howto.md.
 - Client key for ComfyUI jobs: ~/dev/gpu_mgmt/var/comfyui_client.key (0600; never print it).
-- Commercial use: only Qwen-Image-2512 and Z-Image-Turbo for images; Qwen-Image-2.1 undecided.
+- Commercial use: only Qwen-Image-2512, Z-Image-Turbo and Qwen-Image-Edit-2511 (incl. lightx2v 4-step Lightning,
+  both Apache-2.0; owner 2026-11-22) for images; Qwen-Image-2.1 undecided.
 
 ## Product rules (from doc/story)
 - General-audience rating (LINE MINI App review): no sexual hints, revealing outfits or gore; all maids are adults.

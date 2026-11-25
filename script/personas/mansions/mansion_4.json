@@ -1,0 +1,333 @@
+{
+  "seed": 4,
+  "full_name": "笛湖館・068",
+  "name": "笛湖館",
+  "number": "068",
+  "first": "笛",
+  "first_group": "器物",
+  "second": "湖",
+  "second_group": "地景",
+  "destination": {
+    "id": "vienna_1900",
+    "zh": "1900 年代的維也納",
+    "en": "Vienna around 1900",
+    "coastal": false
+  },
+  "style": {
+    "id": "art_nouveau",
+    "zh": "新藝術風格宅邸",
+    "en": "Art Nouveau mansion with curving wrought ironwork and stained glass"
+  },
+  "size": {
+    "id": "cottage",
+    "zh": "小巧的兩層館",
+    "en": "an elegant two-story mansion, large and stately, clearly a wealthy family's mansion",
+    "weight": 8
+  },
+  "accent_color": {
+    "id": "forest",
+    "zh": "墨綠",
+    "en": "deep forest green trim",
+    "weight": 8
+  },
+  "landmark": {
+    "id": "greenhouse",
+    "zh": "玻璃溫室",
+    "en": "a glass greenhouse",
+    "effect": "可以種花草與藥草；飲食與休息類家務加成",
+    "weight": 9
+  },
+  "garden": {
+    "id": "grape_arbor",
+    "zh": "葡萄藤架",
+    "en": "a grapevine arbor",
+    "weight": 5
+  },
+  "lamp_color": {
+    "id": "warm",
+    "zh": "暖黃",
+    "hex": "#F5C26B",
+    "en": "warm golden",
+    "weight": 12
+  },
+  "ambience": {
+    "id": "rain",
+    "zh": "總像是剛下過雨",
+    "weight": 6
+  },
+  "rooms": [
+    {
+      "id": "hall",
+      "zh": "大廳",
+      "effect": "一開始唯一可用的房間；面試與見面劇情的舞台",
+      "floor": 1,
+      "en": "grand hall"
+    },
+    {
+      "id": "east_wing",
+      "zh": "東廂",
+      "effect": "第 9 章的舞台：前任館主的書房",
+      "floor": 1,
+      "en": "east wing parlor"
+    },
+    {
+      "id": "attic",
+      "zh": "閣樓",
+      "effect": "前任館主的舊物與日記碎片",
+      "floor": 2,
+      "en": "attic with sloped ceiling"
+    },
+    {
+      "id": "music_room",
+      "zh": "音樂室",
+      "effect": "女僕才藝表演；可更換背景音樂",
+      "floor": 0,
+      "en": "music room"
+    },
+    {
+      "id": "pantry",
+      "zh": "食材儲藏室",
+      "effect": "家門資源上限提高",
+      "floor": 1,
+      "en": "pantry with shelves"
+    },
+    {
+      "id": "study",
+      "zh": "書房",
+      "effect": "解鎖暗號解讀類密令",
+      "floor": 0,
+      "en": "study"
+    },
+    {
+      "id": "tea_room",
+      "zh": "茶室",
+      "effect": "每週茶會的場景升級",
+      "floor": 0,
+      "en": "tea room"
+    },
+    {
+      "id": "wardrobe",
+      "zh": "衣帽間",
+      "effect": "保管與更換女僕的服裝",
+      "floor": 0,
+      "en": "walk-in wardrobe"
+    },
+    {
+      "id": "library",
+      "zh": "圖書室",
+      "effect": "閱讀與學習類家務加成",
+      "floor": 0,
+      "en": "library"
+    },
+    {
+      "id": "kitchen",
+      "zh": "廚房",
+      "effect": "解鎖女僕料理；飲食類家務加成",
+      "floor": 1,
+      "en": "kitchen"
+    },
+    {
+      "id": "basement",
+      "zh": "地下室",
+      "effect": "隱藏線索；夜間密令",
+      "floor": 1,
+      "en": "stairway down to the basement"
+    },
+    {
+      "id": "maid_quarters",
+      "zh": "女僕房",
+      "effect": "可以招募第二位女僕",
+      "floor": 1,
+      "en": "maid's quarters"
+    }
+  ],
+  "floor_plan": [
+    {
+      "floor": "1F",
+      "zh": "一樓",
+      "cells": [
+        {
+          "slot": "1F_center",
+          "room": "hall",
+          "zh": "大廳",
+          "en": "grand hall",
+          "rect": [
+            0.32,
+            0,
+            0.36,
+            1
+          ],
+          "marks": [
+            {
+              "id": "door",
+              "zh": "館的門",
+              "at": [
+                0.5,
+                0.03
+              ]
+            },
+            {
+              "id": "entrance",
+              "zh": "正門",
+              "at": [
+                0.5,
+                0.97
+              ]
+            }
+          ]
+        },
+        {
+          "slot": "1F_right_top",
+          "room": "east_wing",
+          "zh": "東廂",
+          "en": "east wing parlor",
+          "rect": [
+            0.68,
+            0,
+            0.32,
+            0.42
+          ]
+        },
+        {
+          "slot": "1F_left_top",
+          "room": "study",
+          "zh": "書房",
+          "en": "study",
+          "rect": [
+            0,
+            0,
+            0.32,
+            0.38
+          ]
+        },
+        {
+          "slot": "1F_left_mid",
+          "room": "pantry",
+          "zh": "食材儲藏室",
+          "en": "pantry with shelves",
+          "rect": [
+            0,
+            0.38,
+            0.32,
+            0.29
+          ]
+        },
+        {
+          "slot": "1F_left_bottom",
+          "room": "kitchen",
+          "zh": "廚房",
+          "en": "kitchen",
+          "rect": [
+            0,
+            0.67,
+            0.32,
+            0.33
+          ]
+        },
+        {
+          "slot": "1F_right_mid",
+          "room": "basement",
+          "zh": "地下室",
+          "en": "stairway down to the basement",
+          "rect": [
+            0.68,
+            0.42,
+            0.32,
+            0.3
+          ]
+        },
+        {
+          "slot": "1F_right_bottom",
+          "room": "maid_quarters",
+          "zh": "女僕房",
+          "en": "maid's quarters",
+          "rect": [
+            0.68,
+            0.72,
+            0.32,
+            0.28
+          ]
+        }
+      ]
+    },
+    {
+      "floor": "2F",
+      "zh": "二樓",
+      "cells": [
+        {
+          "slot": "2F_center_top",
+          "room": "stairs",
+          "zh": "走廊・樓梯",
+          "en": "central corridor with a staircase",
+          "rect": [
+            0.32,
+            0,
+            0.36,
+            0.63
+          ]
+        },
+        {
+          "slot": "2F_left_top",
+          "room": "library",
+          "zh": "圖書室",
+          "en": "library",
+          "rect": [
+            0,
+            0,
+            0.32,
+            0.5
+          ]
+        },
+        {
+          "slot": "2F_left_bottom",
+          "room": "music_room",
+          "zh": "音樂室",
+          "en": "music room",
+          "rect": [
+            0,
+            0.5,
+            0.32,
+            0.5
+          ]
+        },
+        {
+          "slot": "2F_center_bottom",
+          "room": "attic",
+          "zh": "閣樓",
+          "en": "attic with sloped ceiling",
+          "rect": [
+            0.32,
+            0.63,
+            0.36,
+            0.37
+          ]
+        },
+        {
+          "slot": "2F_right_top",
+          "room": "wardrobe",
+          "zh": "衣帽間",
+          "en": "walk-in wardrobe",
+          "rect": [
+            0.68,
+            0,
+            0.32,
+            0.63
+          ]
+        },
+        {
+          "slot": "2F_right_bottom",
+          "room": "tea_room",
+          "zh": "茶室",
+          "en": "tea room",
+          "rect": [
+            0.68,
+            0.63,
+            0.32,
+            0.37
+          ]
+        }
+      ]
+    }
+  ],
+  "rare": []
+}

@@ -1,6 +1,6 @@
 {
   "_comment": "外觀屬性池。每個屬性是一組選項，程式依 weight 抽一個（weight 越小越稀有，<= 3 算稀有）。每個屬性只抽一個值。requires 是限制條件。四位候選人一組時，unique_in_set 列出的屬性四人不能重複。",
-  "version": 2,
+  "version": 3,
   "rare_weight_max": 3,
   "unique_in_set": [
     "height",
@@ -292,12 +292,6 @@
         "zh": "小麥色",
         "en": "healthy sun-tanned skin",
         "weight": 8
-      },
-      {
-        "id": "deep_tan",
-        "zh": "深小麥色",
-        "en": "deep golden-brown skin",
-        "weight": 5
       }
     ],
     "hair_length": [

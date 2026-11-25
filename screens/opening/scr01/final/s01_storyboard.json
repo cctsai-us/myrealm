@@ -1,0 +1,68 @@
+{
+  "screen": "scr01",
+  "title": "序章",
+  "size": { "width": 860, "height": 1860 },
+  "camera": "fixed",
+  "frames": [
+    {
+      "id": "kf1",
+      "image": "s01_kf1.webp",
+      "duration_ms": 3000,
+      "caption": {
+        "text": "有一座小鎮不在任何地圖上，叫做「交界之町」。鎮上每一座館，都有一扇門通往過去的某個時代。",
+        "style": "narration",
+        "position": "bottom",
+        "page": "1/3",
+        "fade_in_ms": 300,
+        "fade_out_ms": 300
+      },
+      "transition_out": { "type": "fog", "duration_ms": 800, "fog": ["s01_fog_back.png", "s01_fog_mid.png", "s01_fog_front.png"] }
+    },
+    {
+      "id": "kf2",
+      "image": "s01_kf2.webp",
+      "duration_ms": 3000,
+      "caption": null,
+      "transition_out": { "type": "fog", "duration_ms": 800, "fog": ["s01_fog_back.png", "s01_fog_mid.png", "s01_fog_front.png"] }
+    },
+    {
+      "id": "kf3",
+      "image": "s01_kf3.webp",
+      "duration_ms": 3000,
+      "caption": {
+        "text": "十年前的某一夜，許多館主一起消失，館的燈一盞一盞熄滅。霧，開始吞沒小鎮。",
+        "style": "narration",
+        "position": "bottom",
+        "page": "2/3",
+        "fade_in_ms": 300,
+        "fade_out_ms": 300
+      },
+      "transition_out": { "type": "fog", "duration_ms": 800, "fog": ["s01_fog_back.png", "s01_fog_mid.png", "s01_fog_front.png"] }
+    },
+    {
+      "id": "kf4",
+      "image": "s01_kf4.webp",
+      "duration_ms": 3000,
+      "caption": null,
+      "transition_out": { "type": "fog", "duration_ms": 800, "fog": ["s01_fog_back.png", "s01_fog_mid.png", "s01_fog_front.png"] }
+    },
+    {
+      "id": "kf5",
+      "image": "s01_kf5.webp",
+      "duration_ms": 3000,
+      "caption": {
+        "text": "熄燈的館，會自己挑選下一位館主。今天，有一座館挑中了你。沒有人知道為什麼。",
+        "style": "narration",
+        "position": "bottom",
+        "page": "3/3",
+        "fade_in_ms": 300,
+        "fade_out_ms": 300
+      },
+      "overlays": [
+        { "image": "s01_last_lamp.png", "effect": "breathe", "min": 0.6, "max": 1.0, "period_ms": 2500 }
+      ],
+      "end": { "button": "繼續", "next": "scr02" }
+    }
+  ],
+  "skip": { "label": "略過序章", "next": "scr03-1" }
+}

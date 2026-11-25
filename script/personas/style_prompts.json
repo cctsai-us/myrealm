@@ -1,0 +1,29 @@
+{
+  "_comment": "21 種館樣式的試產提示詞：寫實建築照片為主，疊一點動畫背景的色調。prompt = subject + common；每種樣式的 subject 依試算表裡的實景參考建築描述外觀特徵。",
+  "version": 1,
+  "size": [1536, 1024],
+  "common": "realistic architectural photograph with a subtle anime background-art touch, clean crisp outlines, slightly heightened saturated colors, luminous blue sky with soft cumulus clouds, warm late-afternoon sunlight, well-kept garden in the foreground, eye-level three-quarter view of the whole building, highly detailed, sharp focus, no people, no text, no watermark",
+  "styles": {
+    "victorian_gothic": "a Victorian Gothic Revival country manor of grey stone with steep slate roofs, pointed-arch windows with stone tracery, tall clustered chimneys, ornate gables with carved bargeboards and a small spire",
+    "georgian": "a late-17th-century Georgian merchant's mansion of warm red brick, perfectly symmetrical facade, white sash windows in neat rows, hipped tile roof with dormers, white-painted front door with a simple porch, walled garden",
+    "country_manor": "an English Cotswold manor house of honey-coloured limestone, steep stone-tiled roof, mullioned windows, several gables, tall stone chimneys, ivy on the walls",
+    "tudor": "a Tudor half-timbered moated manor house, black oak timber framing on white plaster with curved braces and quatrefoil panels, jettied upper storeys, rows of leaded windows, heavy stone-slate roof",
+    "art_nouveau": "a French Art Nouveau villa from 1901, asymmetrical facade of pale stone and brick, flowing organic curves, curved wrought-iron balconies with plant motifs, colourful stained-glass windows, steep tiled roof with a decorated gable",
+    "haussmann": "a Parisian Second Empire hôtel particulier of cream limestone, symmetrical classical facade with columns and a grand entrance court, tall French windows with wrought-iron balconies, grey zinc mansard roof with dormers",
+    "venetian_palazzo": "a 15th-century Venetian Gothic palazzo rising from the Grand Canal, pale pink and white marble facade with lacy pointed-arch loggias and quatrefoil tracery, crenellated roofline, gondola mooring poles in the water",
+    "nordic_timber": "a 19th-century Swedish country house of red-painted wooden boards with white window frames and trim, steep roof, small porch, birch trees and a picket fence, bright Nordic summer light",
+    "taisho_western": "a 1924 Japanese Taisho-era Western-style residence: three-bay centre of beige stone tile cladding with three large semicircular fanlight French windows on the ground floor and a glazed sunroom with white balustrade above, flanked by red-brown brick wings with steep gables, verdigris green copper roof with three white dormers and small white owl statues on the cornice, terraced lawn with stone steps",
+    "wayo": "a Meiji-era Japanese mansion combining a Jacobean-style Western wing of wood with deep two-storey colonnaded verandas painted pale cream, and an attached traditional Japanese wing with dark tiled roofs and shoji, large ginkgo tree in front",
+    "kyoto_estate": "a large traditional Kyoto machiya merchant estate, long street facade of fine dark wooden lattices, white plaster walls, layered grey kawara tile roofs, noren curtain at the entrance, inner tsuboniwa garden glimpsed",
+    "red_brick_western": "a Japanese colonial-era Tatsuno-style public building in red brick with bold white stone bands, arched windows, corner towers with domes, symmetrical grand facade",
+    "harbor_western": "a two-storey British colonial consular residence of red brick with deep arched verandas on both floors, white balustrades, four-slope hipped tile roof, set on a hill overlooking a river mouth and harbour",
+    "peranakan": "a Straits Chinese Peranakan mansion painted bright mint green, ornate cast-iron balconies and columns, louvred shutters, carved timber doors, Chinese roof ridges mixed with European classical details, tropical palms",
+    "queen_anne": "a painted San Francisco Queen Anne Victorian house, multicolored ornate wooden trim, round corner turret with a conical roof, bay windows, decorative shingles and spindlework, wraparound porch, steep street",
+    "beaux_arts": "a Beaux-Arts limestone mansion on Fifth Avenue, grand classical facade with Ionic columns, balustraded roofline, tall arched windows, formal garden terrace in front",
+    "haveli": "a Rajasthani haveli of rose-pink sandstone, many carved jharokha overhanging balconies with latticed jali screens, cusped arches, small domed chhatris on the roof, ornate gateway",
+    "persian_pavilion": "a 17th-century Safavid Persian garden pavilion with a tall columned wooden talar porch, painted ceiling, mirrored iwan, turquoise tilework, and a long rectangular reflecting pool in front that mirrors the building",
+    "ottoman_yali": "an Ottoman wooden waterfront yali mansion on the Bosphorus, painted oxblood red, overhanging upper-floor bay windows on carved brackets, wide eaves, boat landing at the water's edge",
+    "riad": "a Moroccan riad palace courtyard, zellige mosaic tilework, horseshoe and lambrequin arches, carved stucco and painted cedar ceilings, central fountain, orange trees",
+    "swahili_stone": "a Swahili coral-stone townhouse in Zanzibar's Stone Town, whitewashed walls, a massive ornately carved wooden door with brass studs, enclosed carved wooden balcony, rooftop terrace, narrow alley"
+  }
+}

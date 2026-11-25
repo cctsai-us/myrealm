@@ -1,0 +1,475 @@
+{
+  "set_id": "set_504674385",
+  "seed": 504674385,
+  "traits_version": 2,
+  "personas_version": 2,
+  "maids": [
+    {
+      "archetype": "cand1",
+      "default_name": "紗月",
+      "registry_no": "No.914163",
+      "image_seed": 16116078515575,
+      "age": {
+        "zh": "20 代中段",
+        "en": "an adult woman in her mid 20s"
+      },
+      "expression": {
+        "zh": "沉著",
+        "en": "calm composed expression"
+      },
+      "look": {
+        "height": {
+          "id": "average",
+          "zh": "中等",
+          "cm": [
+            160,
+            164
+          ],
+          "en": "average height",
+          "weight": 14,
+          "cm_value": 163
+        },
+        "body_type": {
+          "id": "slender",
+          "zh": "纖瘦修長",
+          "en": "slender long-limbed figure",
+          "weight": 12
+        },
+        "face": {
+          "id": "round",
+          "zh": "圓臉",
+          "en": "round soft apple-cheeked face",
+          "weight": 12
+        },
+        "eye_shape": {
+          "id": "almond",
+          "zh": "杏眼",
+          "en": "large almond-shaped eyes",
+          "weight": 12
+        },
+        "eye_color": {
+          "id": "dark_gray",
+          "zh": "深灰色",
+          "en": "dark gray irises",
+          "weight": 10
+        },
+        "brows": {
+          "id": "short_thick",
+          "zh": "短粗眉",
+          "en": "short thick eyebrows",
+          "weight": 8
+        },
+        "skin": {
+          "id": "deep_tan",
+          "zh": "深小麥色",
+          "en": "deep golden-brown skin",
+          "weight": 5
+        },
+        "hair_length": {
+          "id": "shoulder",
+          "zh": "及肩",
+          "en": "shoulder-length",
+          "rank": 3,
+          "weight": 12
+        },
+        "hair_texture": {
+          "id": "straight",
+          "zh": "直髮",
+          "en": "straight",
+          "weight": 14
+        },
+        "hair_color": {
+          "id": "platinum",
+          "zh": "鉑金",
+          "en": "platinum blonde",
+          "weight": 5
+        },
+        "hair_style": {
+          "id": "down",
+          "zh": "放下",
+          "en": "worn down",
+          "min_rank": 1,
+          "weight": 10
+        },
+        "mole": {
+          "id": "left_mouth",
+          "position": "left_mouth",
+          "zh": "左嘴角",
+          "en": "a small beauty mark near the left corner of her mouth",
+          "weight": 4
+        },
+        "features": {
+          "id": "none",
+          "zh": "無",
+          "en": "",
+          "weight": 24
+        },
+        "accessories": {
+          "id": "none",
+          "zh": "無",
+          "en": "",
+          "weight": 24
+        },
+        "signature_color": {
+          "id": "crimson",
+          "zh": "緋紅",
+          "hex": "#B3263A",
+          "en": "crimson red hair ribbon",
+          "weight": 8
+        }
+      },
+      "rare": []
+    },
+    {
+      "archetype": "cand2",
+      "default_name": "艾琳",
+      "registry_no": "No.684615",
+      "image_seed": 232103368098464,
+      "age": {
+        "zh": "20 代中段",
+        "en": "an adult woman in her mid 20s"
+      },
+      "expression": {
+        "zh": "溫柔微笑",
+        "en": "kind warm smile"
+      },
+      "look": {
+        "height": {
+          "id": "petite",
+          "zh": "嬌小",
+          "cm": [
+            148,
+            154
+          ],
+          "en": "petite and short",
+          "weight": 10,
+          "cm_value": 152
+        },
+        "body_type": {
+          "id": "curvy",
+          "zh": "豐腴",
+          "en": "full, curvy, well-proportioned figure",
+          "weight": 10
+        },
+        "face": {
+          "id": "v_shape",
+          "zh": "瓜子臉",
+          "en": "V-shaped face with high cheekbones",
+          "weight": 12
+        },
+        "eye_shape": {
+          "id": "hooded",
+          "zh": "慵懶半月眼",
+          "en": "sleepy half-lidded eyes",
+          "weight": 8
+        },
+        "eye_color": {
+          "id": "violet",
+          "zh": "紫羅蘭色",
+          "en": "violet irises",
+          "weight": 3
+        },
+        "brows": {
+          "id": "soft_arch",
+          "zh": "柔和弧眉",
+          "en": "soft arched eyebrows",
+          "weight": 12
+        },
+        "skin": {
+          "id": "cool_fair",
+          "zh": "冷白",
+          "en": "cool fair skin",
+          "weight": 12
+        },
+        "hair_length": {
+          "id": "waist",
+          "zh": "及腰",
+          "en": "waist-length",
+          "rank": 5,
+          "weight": 8
+        },
+        "hair_texture": {
+          "id": "slight_wave",
+          "zh": "微捲",
+          "en": "slightly wavy",
+          "weight": 10
+        },
+        "hair_color": {
+          "id": "silver",
+          "zh": "銀白",
+          "en": "silver-white",
+          "weight": 4
+        },
+        "hair_style": {
+          "id": "high_pony",
+          "zh": "高馬尾",
+          "en": "tied in a high ponytail",
+          "min_rank": 3,
+          "weight": 8
+        },
+        "mole": {
+          "id": "none",
+          "position": null,
+          "zh": "無",
+          "en": "",
+          "weight": 30
+        },
+        "features": {
+          "id": "none",
+          "zh": "無",
+          "en": "",
+          "weight": 24
+        },
+        "accessories": {
+          "id": "none",
+          "zh": "無",
+          "en": "",
+          "weight": 24
+        },
+        "signature_color": {
+          "id": "mint",
+          "zh": "薄荷綠",
+          "hex": "#5BB89A",
+          "en": "mint green hair ribbon",
+          "weight": 8
+        }
+      },
+      "rare": [
+        "eye_color:紫羅蘭色"
+      ]
+    },
+    {
+      "archetype": "cand3",
+      "default_name": "小鈴",
+      "registry_no": "No.682293",
+      "image_seed": 28503026832676,
+      "age": {
+        "zh": "20 歲",
+        "en": "an adult woman aged 20"
+      },
+      "expression": {
+        "zh": "大大的笑容",
+        "en": "wide cheerful grin"
+      },
+      "look": {
+        "height": {
+          "id": "short",
+          "zh": "偏矮",
+          "cm": [
+            155,
+            159
+          ],
+          "en": "slightly short",
+          "weight": 12,
+          "cm_value": 155
+        },
+        "body_type": {
+          "id": "slim",
+          "zh": "纖細",
+          "en": "slim small frame",
+          "weight": 12
+        },
+        "face": {
+          "id": "oval",
+          "zh": "鵝蛋臉",
+          "en": "oval face with a clean jawline",
+          "weight": 12
+        },
+        "eye_shape": {
+          "id": "phoenix",
+          "zh": "鳳眼",
+          "en": "narrow upswept almond-shaped eyes",
+          "weight": 10
+        },
+        "eye_color": {
+          "id": "black",
+          "zh": "黑色",
+          "en": "deep black irises",
+          "weight": 12
+        },
+        "brows": {
+          "id": "short_thick",
+          "zh": "短粗眉",
+          "en": "short thick eyebrows",
+          "weight": 8
+        },
+        "skin": {
+          "id": "natural",
+          "zh": "自然膚色",
+          "en": "natural light beige skin",
+          "weight": 12
+        },
+        "hair_length": {
+          "id": "short",
+          "zh": "短髮",
+          "en": "short",
+          "rank": 1,
+          "weight": 10
+        },
+        "hair_texture": {
+          "id": "straight",
+          "zh": "直髮",
+          "en": "straight",
+          "weight": 14
+        },
+        "hair_color": {
+          "id": "chestnut",
+          "zh": "栗棕",
+          "en": "chestnut brown",
+          "weight": 10
+        },
+        "hair_style": {
+          "id": "twin_tails",
+          "zh": "雙馬尾",
+          "en": "tied in twin tails",
+          "min_rank": 1,
+          "weight": 8
+        },
+        "mole": {
+          "id": "right_mouth",
+          "position": "right_mouth",
+          "zh": "右嘴角",
+          "en": "a small beauty mark near the right corner of her mouth",
+          "weight": 4
+        },
+        "features": {
+          "id": "none",
+          "zh": "無",
+          "en": "",
+          "weight": 24
+        },
+        "accessories": {
+          "id": "none",
+          "zh": "無",
+          "en": "",
+          "weight": 24
+        },
+        "signature_color": {
+          "id": "rose",
+          "zh": "玫瑰粉",
+          "hex": "#D9718C",
+          "en": "rose pink hair ribbon",
+          "weight": 10
+        }
+      },
+      "rare": []
+    },
+    {
+      "archetype": "cand4",
+      "default_name": "詩織",
+      "registry_no": "No.077160",
+      "image_seed": 210968077518770,
+      "age": {
+        "zh": "20 代中段",
+        "en": "an adult woman in her mid 20s"
+      },
+      "expression": {
+        "zh": "冷靜知性",
+        "en": "cool intelligent expression"
+      },
+      "look": {
+        "height": {
+          "id": "tallish",
+          "zh": "偏高",
+          "cm": [
+            165,
+            169
+          ],
+          "en": "slightly tall",
+          "weight": 12,
+          "cm_value": 165
+        },
+        "body_type": {
+          "id": "athletic",
+          "zh": "健美",
+          "en": "toned athletic figure",
+          "weight": 8
+        },
+        "face": {
+          "id": "long",
+          "zh": "長臉",
+          "en": "long elegant face",
+          "weight": 8
+        },
+        "eye_shape": {
+          "id": "droopy",
+          "zh": "下垂眼",
+          "en": "gentle drooping eyes",
+          "weight": 10
+        },
+        "eye_color": {
+          "id": "ice_blue",
+          "zh": "冰藍色",
+          "en": "icy pale blue irises",
+          "weight": 7
+        },
+        "brows": {
+          "id": "straight_thick",
+          "zh": "平直濃眉",
+          "en": "straight thick eyebrows",
+          "weight": 10
+        },
+        "skin": {
+          "id": "warm_fair",
+          "zh": "白裡透紅",
+          "en": "warm rosy fair skin",
+          "weight": 12
+        },
+        "hair_length": {
+          "id": "bob",
+          "zh": "及下巴",
+          "en": "chin-length",
+          "rank": 2,
+          "weight": 10
+        },
+        "hair_texture": {
+          "id": "straight",
+          "zh": "直髮",
+          "en": "straight",
+          "weight": 14
+        },
+        "hair_color": {
+          "id": "jet_black",
+          "zh": "烏黑",
+          "en": "jet-black",
+          "weight": 12
+        },
+        "hair_style": {
+          "id": "asym_bob",
+          "zh": "不對稱鮑伯頭",
+          "en": "cut in an asymmetric bob, longer on one side",
+          "min_rank": 2,
+          "max_rank": 2,
+          "weight": 5
+        },
+        "mole": {
+          "id": "left_mouth",
+          "position": "left_mouth",
+          "zh": "左嘴角",
+          "en": "a small beauty mark near the left corner of her mouth",
+          "weight": 4
+        },
+        "features": {
+          "id": "none",
+          "zh": "無",
+          "en": "",
+          "weight": 24
+        },
+        "accessories": {
+          "id": "hairpins",
+          "zh": "交叉髮夾",
+          "en": "two crossed hairpins",
+          "weight": 5
+        },
+        "signature_color": {
+          "id": "lilac",
+          "zh": "銀紫",
+          "hex": "#9A8FB8",
+          "en": "lavender silver hair ribbon",
+          "weight": 10
+        }
+      },
+      "rare": []
+    }
+  ]
+}

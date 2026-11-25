@@ -1,0 +1,25 @@
+{
+  "_comment": "PBL 目錄資料（範例，待老闆確認）：點數種類＝故事設定裡的家門資源；徽章；排行榜。由 script/seed_modules.py 透過管理 API 匯入。",
+  "point_kinds": {
+    "patrol_time": {"name": "巡邏時間", "note": "起居類家務；解鎖清晨、深夜的密令", "sort": 10},
+    "ingredients": {"name": "廚房的食材", "note": "飲食類家務；解鎖女僕的新料理", "sort": 20},
+    "stamina":     {"name": "體力", "note": "運動類家務；解鎖需要體力的危險密令", "sort": 30},
+    "funds":       {"name": "家門資金", "note": "記帳類家務；採購家具與修復房間", "sort": 40},
+    "knowledge":   {"name": "知識", "note": "閱讀與學習類家務；解鎖暗號解讀、情報分析的密令", "sort": 50},
+    "renown":      {"name": "家門的聲望", "note": "人際類家務；結盟與 NPC 委託", "sort": 60},
+    "intel":       {"name": "情報", "note": "外出類家務；天空的照片映在小鎮的天幕上", "sort": 70}
+  },
+  "badges": {
+    "contract":      {"name": "主從契約", "description": "選出自己的女僕，並為她取了名字。", "sort": 10},
+    "first_chore":   {"name": "第一件家務", "description": "完成了第一件家務。", "sort": 20},
+    "first_order":   {"name": "第一道密令", "description": "第一次對女僕下達密令。", "sort": 30},
+    "early_riser_7": {"name": "清晨的巡邏", "description": "連續 7 天早起。", "sort": 40},
+    "east_wing":     {"name": "東廂的燈", "description": "和女僕一起打開了東廂。", "sort": 50}
+  },
+  "leaderboards": {
+    "renown": {"name": "家門聲望榜", "description": "這段期間賺到的家門聲望（花掉的不扣）", "point_kind": "renown",
+               "periods": ["weekly", "monthly", "all_time"], "tz": "Asia/Taipei", "size": 100, "sort": 10},
+    "knowledge": {"name": "書房之星", "description": "這段期間累積的知識", "point_kind": "knowledge",
+                  "periods": ["weekly", "monthly"], "tz": "Asia/Taipei", "size": 100, "sort": 20}
+  }
+}
