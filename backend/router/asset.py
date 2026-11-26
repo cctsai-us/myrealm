@@ -3,7 +3,7 @@ import uuid
 
 from fastapi import APIRouter, Depends, Query
 from fastapi.responses import FileResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from controller import asset
@@ -41,6 +41,17 @@ class ReviewIn(BaseModel):
     note: str | None = None
 
 
+class UploadIn(BaseModel):
+    kind: str                                                        # scene / figure
+    filename: str = Field("", max_length=200)                        # original name, kept in origin
+    data_b64: str = Field(..., max_length=21 * 1024 * 1024)          # ≈15 MB file as base64
+
+
+@admin_router.post("/assets/upload")                                 # before /assets/{asset_id}
+def upload(body: UploadIn, db: Session = Depends(get_db)) -> dict:
+    return asset.admin_view(asset.upload(db, body.kind, body.filename, body.data_b64))
+
+
 @admin_router.post("/assets")
 def register(body: AssetIn, db: Session = Depends(get_db)) -> dict:
     return asset.admin_view(asset.register(db, body.model_dump()))
@@ -49,8 +60,8 @@ def register(body: AssetIn, db: Session = Depends(get_db)) -> dict:
 @admin_router.get("/assets")
 def search(status: str | None = Query(None), maid_id: uuid.UUID | None = Query(None),
            mansion_id: uuid.UUID | None = Query(None), outfit_id: uuid.UUID | None = Query(None),
-           limit: int = Query(100), db: Session = Depends(get_db)) -> list[dict]:
-    return [asset.admin_view(a) for a in asset.search(db, status, maid_id, mansion_id, outfit_id, limit)]
+           kind: str | None = Query(None), limit: int = Query(100), db: Session = Depends(get_db)) -> list[dict]:
+    return [asset.admin_view(a) for a in asset.search(db, status, maid_id, mansion_id, outfit_id, limit, kind)]
 
 
 @admin_router.get("/assets/{asset_id}")

@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 from uuid_utils.compat import uuid7
 
 from controller import asset, setting
+from helper import maid_files
 from helper.errors import AppError
 from helper.time import now_ms
 from model.maid import (Maid, MaidCandidate, MaidCandidateSet, MaidOutfit, MaidTrustEvent, Outfit, PlayerMaid,
@@ -45,20 +46,47 @@ def _store_roll(db: Session) -> dict[str, Maid]:
             break
     r = personas.roll_set(seed)
     lines = personas.interviews()
-    out = {}
-    for m in r["maids"]:
-        look = m["look"]
-        out[m["archetype"]] = Maid(
-            id=uuid7(), archetype=m["archetype"], default_name=m["default_name"], registry_no=m["registry_no"],
-            image_seed=m["image_seed"], source_seed=seed, traits_version=int(r["traits_version"]),
-            personas_version=int(r["personas_version"]), height_cm=(look.get("height") or {}).get("cm_value"),
-            signature_hex=(look.get("signature_color") or {}).get("hex"), rare=m["rare"], look=look, about=m["about"],
-            personality=m["personality"],
-            profile={"role": m["role"], "age": m["age"], "expression": m["expression"],
-                     "profile_card": m["profile_card"], "backstory": m["backstory"],
-                     "interview": lines.get(m["archetype"], {})})
+    out = {m["archetype"]: _maid_from_roll(m, r, seed, lines) for m in r["maids"]}   # same fields as add_roll
     db.add_all(out.values())
     db.flush()
+    return out
+
+
+def _maid_from_roll(m: dict, r: dict, seed: int, lines: dict) -> Maid:
+    """One rolled maid (gen_personas.roll_set) as a pool row."""
+    look = m["look"]                                                 # her traits, each an option dict
+    return Maid(
+        id=uuid7(), archetype=m["archetype"], default_name=m["default_name"], registry_no=m["registry_no"],
+        image_seed=m["image_seed"], source_seed=seed, traits_version=int(r["traits_version"]),
+        personas_version=int(r["personas_version"]), height_cm=(look.get("height") or {}).get("cm_value"),
+        signature_hex=(look.get("signature_color") or {}).get("hex"), rare=m["rare"], look=look, about=m["about"],
+        personality=m["personality"],
+        profile={"role": m["role"], "age": m["age"], "expression": m["expression"],
+                 "profile_card": m["profile_card"], "backstory": m["backstory"],
+                 "interview": lines.get(m["archetype"], {})})          # interview lines by persona
+
+
+def add_roll(db: Session, seed: int, overrides: dict[str, dict[str, str]] | None = None) -> list[Maid]:
+    """Roll one set with this seed and put its four maids into the pool right away: DB rows, then a JSON copy of each
+    in data/maids/<id>/maid.json. overrides: archetype -> {trait key: option id of traits.json}."""
+    if db.scalars(select(Maid.id).where(Maid.source_seed == seed)).first():   # this seed is already in the pool
+        raise AppError(409, "seed_used", "這個種子已經在女僕池裡")
+    r = personas.roll_set(seed)                                      # the planning team's generator
+    attrs = personas.gen().load("traits.json")["attributes"]         # options by trait key
+    lines = personas.interviews()                                    # archetype -> interview lines
+    out = []
+    for m in r["maids"]:
+        for key, oid in ((overrides or {}).get(m["archetype"]) or {}).items():
+            opt = next((o for o in attrs.get(key, []) if o["id"] == oid), None)   # must be a real option
+            if opt is None:
+                raise AppError(422, "bad_override", f"{m['archetype']}.{key}={oid} 不是 traits.json 的選項")
+            m["look"][key] = dict(opt)                               # replace the rolled one
+        out.append(_maid_from_roll(m, r, seed, lines))
+    db.add_all(out)                                                  # four new pool rows
+    db.commit()                                                      # one set: all or nothing
+    for row in out:
+        db.refresh(row)                                              # timestamps from the DB
+        maid_files.write_maid(row)                                   # the JSON copy next to her chat and notes
     return out
 
 

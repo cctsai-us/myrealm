@@ -2,54 +2,36 @@
 Data is seeded here, not in code. Module-specific admin routes live in router/{maid,mansion,member,pbl,asset}.py."""
 from typing import Any
 
-from fastapi import APIRouter, Body, Depends, HTTPException
+from fastapi import APIRouter, Body, Depends
 from pydantic import BaseModel, Field
-from sqlalchemy import select
-from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
-from controller import maid
+from controller import maid, setting
 from core.database import get_db
 from dependency.admin import admin
-from helper.time import now_ms
-from model.chat import Setting
 
 router = APIRouter(prefix="/admin", tags=["admin"], dependencies=[Depends(admin)])
 
 
-def _view(s: Setting) -> dict:
-    return {"key": s.key, "value": s.value, "note": s.note, "updated_at": s.updated_at}
-
-
 @router.get("/settings")
 def list_settings(db: Session = Depends(get_db)) -> list[dict]:
-    return [_view(s) for s in db.scalars(select(Setting).order_by(Setting.key))]
+    return setting.all_views(db)
 
 
 @router.get("/settings/{key}")
 def get_setting(key: str, db: Session = Depends(get_db)) -> dict:
-    s = db.get(Setting, key)
-    if s is None:
-        raise HTTPException(404, detail={"code": "setting.not_found", "message": f"沒有 {key}"})
-    return _view(s)
+    return setting.one_view(db, key)
 
 
 @router.put("/settings/{key}")
 def put_setting(key: str, value: Any = Body(..., embed=True), note: str | None = Body(None, embed=True),
                 db: Session = Depends(get_db)) -> dict:
-    stmt = insert(Setting).values(key=key, value=value, note=note, updated_at=now_ms())
-    db.execute(stmt.on_conflict_do_update(index_elements=[Setting.key], set_={"value": value, "note": note, "updated_at": now_ms()}))
-    db.commit()
-    return get_setting(key, db)
+    return setting.put(db, key, value, note)
 
 
 @router.delete("/settings/{key}")
 def delete_setting(key: str, db: Session = Depends(get_db)) -> dict:
-    s = db.get(Setting, key)
-    if s is None:
-        raise HTTPException(404, detail={"code": "setting.not_found", "message": f"沒有 {key}"})
-    db.delete(s)
-    db.commit()
+    setting.delete(db, key)
     return {"ok": True}
 
 

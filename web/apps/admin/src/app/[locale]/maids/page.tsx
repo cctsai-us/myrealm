@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/lib/api';
+import Breadcrumbs from '@/components/Breadcrumbs';                  // 後台 › section › page
 
 type Maid = { id: string; archetype: string; registry_no: string; default_name?: string | null; image_seed: number;
               source_seed?: string | null; state: 'available' | 'offered' | 'taken'; created_at: number };
@@ -22,6 +23,7 @@ export default function MaidsPage() {
 
   return (
     <div>
+      <Breadcrumbs items={[{ label: t('title') }]} />
       <h1 className="mb-3 text-lg font-bold">{t('title')}</h1>
       <div className="mb-3 flex gap-2">
         {STATES.map((s) => (
@@ -41,7 +43,7 @@ export default function MaidsPage() {
             <tr key={m.id} className="border-b">
               <td className="p-2 font-mono">No.{m.registry_no}</td>
               <td className="p-2">{m.archetype}</td>
-              <td className="p-2">{m.default_name ?? '—'}</td>
+              <td className="p-2">{m.default_name || '—'}</td>
               <td className="p-2">{t(`state.${m.state}`)}</td>
               <td className="p-2">{new Date(m.created_at).toLocaleString()}</td>
             </tr>))}

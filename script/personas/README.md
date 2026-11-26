@@ -6,10 +6,11 @@
 
 | 檔案 | 用途 |
 |---|---|
-| `traits.json` | 外觀屬性池：每個屬性一組選項，各有權重（越小越稀有） |
-| `personas.json` | 四種原型（cand1 至 cand4）：個性、過去、面試台詞、年齡、預設表情；以及共用的制服、姿勢、畫風 |
-| `mansion_names.json` | 館名字庫：10 個字組；先選兩組、各抽一字，再加 000–999 編號 |
-| `mansion_traits.json` | 館的特徵：通往的地方與時代、建築樣式、規模、色調、特徵建築、庭園、燈色、氣息、房間 |
+| `backend/data/templates/maid/traits.json` | 外觀屬性池：每個屬性一組選項，各有權重（越小越稀有） |
+| `backend/data/templates/maid/personas.json` | 四種原型（cand1 至 cand4）：個性、過去、面試台詞、年齡、預設表情；以及共用的制服、姿勢、畫風 |
+| `backend/data/templates/mansion/mansion_names.json` | 館名字庫：10 個字組；先選兩組、各抽一字，再加 000–999 編號 |
+| `backend/data/templates/mansion/mansion_traits.json` | 館的特徵：通往的地方與時代、建築樣式、規模、色調、特徵建築、庭園、燈色、氣息、房間 |
+| `backend/data/templates/mansion/style_prompts.json` | 21 種館樣式的試產提示詞（寫實建築照片＋一點動畫背景色調） |
 | `gen_personas.py` | 抽女僕外觀與館、組提示詞、透過 gpu_mgmt 呼叫 ComfyUI（Z-Image-Turbo）產圖 |
 | `mansions/` | 每抽一座館存一個檔（`mansion_<種子>.json`） |
 | `sets/` | 每抽一組候選人存一個檔（`set_<種子>.json`） |

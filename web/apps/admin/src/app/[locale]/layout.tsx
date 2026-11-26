@@ -6,10 +6,12 @@ import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server
 import { routing } from '@/i18n/routing';
 import '../globals.css';
 
-// Menu: the first two pages are built; the rest are listed (owner-approved menu) and marked "coming".
+// Menu: the ready pages are built; the rest are listed (owner-approved menu) and marked "coming".
 const MENU = [
   { key: 'assets', href: '/assets', ready: true },
   { key: 'maids', href: '/maids', ready: true },
+  { key: 'sites', href: '/sites', ready: true },                     // 地點與史實 (era -> site -> event)
+  { key: 'figures', href: '/figures', ready: true },                 // 主要人物 (spec 1-3)
   { key: 'outfits', href: null, ready: false },
   { key: 'players', href: null, ready: false },
   { key: 'mansions', href: null, ready: false },

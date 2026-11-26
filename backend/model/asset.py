@@ -1,12 +1,14 @@
-"""Generated files of maids, outfits and mansions. Immutable once approved and never deleted; only owner links may be
-cut by ON DELETE SET NULL (DB trigger game.asset_guard, 0006 + 0009)."""
+"""Generated files of maids, outfits and mansions, and AssetRepo: every DB read/write of game.asset. Approved rows are
+never deleted; a review may switch approved <-> rejected; owner links may be cut by ON DELETE SET NULL
+(DB trigger game.asset_guard, 0006 + 0009 + 0010)."""
 import uuid
 from typing import Any, Optional
 
-from sqlalchemy import BigInteger, ForeignKey, Index, Integer, Text
+from sqlalchemy import BigInteger, ForeignKey, Index, Integer, Text, select
 from sqlalchemy import text as sql_text
 from sqlalchemy.dialects.postgresql import JSONB, UUID
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.exc import DBAPIError, IntegrityError
+from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from model.core.base import AuditMixin, Base, IdMixin
 
@@ -37,3 +39,70 @@ class Asset(IdMixin, AuditMixin, Base):
     status: Mapped[str] = mapped_column(Text, nullable=False, server_default=sql_text("'pending'"))
     review_note: Mapped[Optional[str]] = mapped_column(Text)
     reviewed_at: Mapped[Optional[int]] = mapped_column(BigInteger)
+
+
+class Refused(Exception):
+    """The DB said no (constraint or the asset_guard trigger); .kind tells which, for the controller's message."""
+    def __init__(self, kind: str):
+        super().__init__(kind)                                       # message = kind, never row values
+        self.kind = kind                                             # "integrity" or "guard"
+
+
+class AssetRepo:
+    """Every read and write of game.asset (and the owner lookups its origin needs)."""
+
+    def __init__(self, db: Session):
+        self.db = db                                                 # the request's session
+
+    def get(self, asset_id: uuid.UUID) -> Optional[Asset]:
+        return self.db.get(Asset, asset_id)                          # None when missing
+
+    def add(self, a: Asset) -> Asset:
+        """Insert and commit; Refused("integrity") on duplicate path, bad kind/owner, unknown owner id."""
+        self.db.add(a)                                               # new row
+        try:
+            self.db.commit()                                         # one asset per call
+        except IntegrityError as e:
+            self.db.rollback()                                       # session usable again
+            raise Refused("integrity") from e
+        self.db.refresh(a)                                           # server defaults (created_at ...)
+        return a
+
+    def set_review(self, a: Asset, status: str, note: Optional[str], at: int) -> Asset:
+        """New review on the row; Refused("guard") when the trigger refuses (e.g. changed meanwhile)."""
+        a.status, a.review_note, a.reviewed_at = status, note, at    # only the review columns
+        try:
+            self.db.commit()
+        except DBAPIError as e:
+            self.db.rollback()
+            raise Refused("guard") from e
+        self.db.refresh(a)                                           # what the DB holds now
+        return a
+
+    def delete(self, a: Asset) -> None:
+        self.db.delete(a)                                            # pending / rejected only (trigger)
+        self.db.commit()
+
+    def search(self, status=None, maid_id=None, mansion_id=None, outfit_id=None, limit: int = 100,
+               kind=None) -> list[Asset]:
+        q = select(Asset).order_by(Asset.created_at.desc()).limit(min(max(limit, 1), 500))   # newest first, capped
+        for col, v in ((Asset.status, status), (Asset.maid_id, maid_id), (Asset.mansion_id, mansion_id),
+                       (Asset.outfit_id, outfit_id), (Asset.kind, kind)):   # + kind
+            if v is not None:                                        # only the filters given
+                q = q.where(col == v)
+        return list(self.db.scalars(q))
+
+    def by_path(self, path: str) -> Optional[Asset]:
+        return self.db.scalars(select(Asset).where(Asset.path == path)).first()   # path is unique
+
+    def approved(self, col: str, value) -> list[Asset]:
+        """Approved assets of one owner column, oldest first."""
+        return list(self.db.scalars(select(Asset).where(getattr(Asset, col) == value, Asset.status == "approved")
+                                    .order_by(Asset.created_at)))
+
+    def owners(self, maid_id=None, outfit_id=None, mansion_id=None) -> tuple:
+        """The owner rows for origin (each None when not given or missing)."""
+        from model.maid import Maid, Outfit                          # local: avoid import cycles
+        from model.mansion import Mansion
+        get = lambda cls, i: self.db.get(cls, i) if i else None      # noqa: E731
+        return get(Maid, maid_id), get(Outfit, outfit_id), get(Mansion, mansion_id)

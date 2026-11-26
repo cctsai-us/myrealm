@@ -221,14 +221,14 @@ def delete_leaderboard(db: Session, key: str) -> None:
 
 
 RANK_SQL = text("""
-WITH s AS (
-  SELECT t.player_id, sum(t.delta)::bigint AS score, max(t.at) AS last_at
-  FROM game.point_txn t LEFT JOIN game.member m ON m.player_id = t.player_id
-  WHERE t.kind = :kind AND t.delta > 0 AND t.at >= :s AND t.at < :e AND coalesce(m.status, 'active') = 'active'
-  GROUP BY t.player_id),
-r AS (SELECT player_id, score, last_at, row_number() OVER (ORDER BY score DESC, last_at ASC, player_id) AS rank FROM s)
-SELECT player_id, score, rank FROM r WHERE rank <= :size OR player_id = CAST(:me AS uuid) ORDER BY rank
-""")
+WITH s AS (                                                          -- each active player's score in the window
+  SELECT t.player_id, sum(t.delta)::bigint AS score, max(t.at) AS last_at     -- points earned, last earned
+  FROM game.point_txn t JOIN game.player m ON m.id = t.player_id     -- was LEFT JOIN game.member (0012 merged it)
+  WHERE t.kind = :kind AND t.delta > 0 AND t.at >= :s AND t.at < :e AND m.status = 'active'   -- suspended/left off
+  GROUP BY t.player_id),                                             -- one row per player
+r AS (SELECT player_id, score, last_at, row_number() OVER (ORDER BY score DESC, last_at ASC, player_id) AS rank FROM s)   -- ties: earlier first
+SELECT player_id, score, rank FROM r WHERE rank <= :size OR player_id = CAST(:me AS uuid) ORDER BY rank   -- top N + me
+""")                                                                 # read-only ranking query
 
 
 def _window(lb: Leaderboard, period: str, period_key: str | None) -> tuple[str, int, int]:

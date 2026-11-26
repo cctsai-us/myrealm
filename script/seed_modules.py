@@ -1,5 +1,5 @@
-"""Seed the game-module data from script/seed/*.json through the admin API (never in code or migrations):
-settings, maid-name word list, point kinds, badges, leaderboards. Safe to run again (every call is an upsert).
+"""Seed the game-module data from script/seed/*.json and backend/data/eras/ through the admin API (never in code or
+migrations): settings, maid-name word list, point kinds, badges, leaderboards, eras -> sites -> events. Safe to run again (every call is an upsert).
 python script/env_run.py envs/.env.dev python script/seed_modules.py [base_url]   (default http://localhost:4800)"""
 import json
 import os
@@ -36,3 +36,18 @@ for key, body in pbl["badges"].items():
     call("PUT", f"/badges/{key}", body)
 for key, body in pbl["leaderboards"].items():
     call("PUT", f"/leaderboards/{key}", body)
+
+ERAS = Path(__file__).resolve().parents[1] / "backend" / "data" / "eras"   # era -> site -> event data
+
+
+def jload(p: Path) -> dict:
+    return json.loads(p.read_text(encoding="utf-8"))                 # one json file
+
+
+for e in jload(ERAS / "eras.json")["eras"]:                          # 27 eras, appendix order
+    call("PUT", f"/eras/{e['id']}", {k: e[k] for k in ("no", "region", "region_zh", "name", "years", "summary",
+                                                         "women")})   # upsert by code
+for era_json in sorted(ERAS.glob("*/era.json")):                     # eras that have sites
+    for site_json in sorted((era_json.parent / "sites").glob("*/site.json")):   # 01_azuchi ... 10_yamazaki
+        s = jload(site_json)                                         # one site with its events
+        call("PUT", f"/sites/{s['id']}", {k: v for k, v in s.items() if k not in ("_comment", "id")})   # upsert

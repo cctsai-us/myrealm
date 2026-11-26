@@ -9,6 +9,7 @@ import os
 
 from controller import maid_chat, player
 from core.database import SessionLocal
+from model.chat import ChatRepo                                      # rollback after an error
 
 log = logging.getLogger("line_webhook")
 
@@ -36,6 +37,6 @@ def handle(events: list[dict]) -> None:
                     maid_chat.reply(db, p, ev["replyToken"])
     except Exception:  # noqa: BLE001 - LINE already got its 200; keep the error in the log
         log.exception("webhook events")
-        db.rollback()
+        ChatRepo(db).rollback()
     finally:
         db.close()

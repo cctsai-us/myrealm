@@ -49,7 +49,7 @@
   },
   "personas": [
     {
-      "default_name": "紗月",
+      "default_name": "",
       "role": {
         "zh": "沉著的護衛",
         "en": "composed guardian"
@@ -218,7 +218,7 @@
       }
     },
     {
-      "default_name": "艾琳",
+      "default_name": "",
       "role": {
         "zh": "溫柔的管家",
         "en": "gentle housekeeper"
@@ -388,7 +388,7 @@
       }
     },
     {
-      "default_name": "小鈴",
+      "default_name": "",
       "role": {
         "zh": "元氣的跑腿",
         "en": "energetic runner"
@@ -557,7 +557,7 @@
       }
     },
     {
-      "default_name": "詩織",
+      "default_name": "",
       "role": {
         "zh": "理性的參謀",
         "en": "analytical strategist"

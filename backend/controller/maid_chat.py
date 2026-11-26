@@ -8,11 +8,10 @@ from __future__ import annotations
 import logging
 import os
 
-from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from controller import maid, setting
-from model.chat import ChatMessage
+from model.chat import ChatMessage, ChatRepo                         # Repo only
 from model.player import Player
 from provider import gpu_mgmt, line_messaging
 
@@ -41,18 +40,15 @@ def system_prompt(db: Session, player: Player, persona: dict) -> str:
 
 def store_in(db: Session, player: Player, text: str, line_message_id: str | None) -> ChatMessage | None:
     """The player's message, stored once (LINE may deliver the same event twice)."""
-    if line_message_id and db.scalars(select(ChatMessage).where(ChatMessage.line_message_id == line_message_id)).first():
+    if line_message_id and ChatRepo(db).seen(line_message_id):
         return None                                                  # redelivery: already handled
     m = ChatMessage(player_id=player.id, direction="in", text=text, line_message_id=line_message_id, status="stored")
-    db.add(m)
-    db.commit()
-    return m
+    return ChatRepo(db).add(m)
 
 
 def answer(db: Session, player: Player, persona: dict, nudge: str | None = None) -> str:
     """The maid's next line, from the recent conversation (nudge: a stage direction instead of a player message)."""
-    recent = db.scalars(select(ChatMessage).where(ChatMessage.player_id == player.id)
-                        .order_by(ChatMessage.at.desc()).limit(HISTORY)).all()[::-1]
+    recent = ChatRepo(db).recent(player.id, HISTORY)
     msgs = [{"role": "system", "content": system_prompt(db, player, persona)}]
     msgs += [{"role": "user" if m.direction == "in" else "assistant", "content": m.text} for m in recent]
     if nudge:
@@ -73,8 +69,7 @@ def reply(db: Session, player: Player, reply_token: str, nudge: str | None = Non
         except (line_messaging.LineError, KeyError) as e:
             out.status, out.error = "failed", str(e)[:500]
             log.warning("no-maid reply for %s failed: %s", player.id, e)
-        db.add(out)
-        db.commit()
+        ChatRepo(db).add(out)
         return
     try:
         line_messaging.typing(player.line_user_id, 30)
@@ -88,5 +83,4 @@ def reply(db: Session, player: Player, reply_token: str, nudge: str | None = Non
     except (gpu_mgmt.GpuUnavailable, line_messaging.LineError, KeyError) as e:
         out.status, out.error = "failed", str(e)[:500]
         log.warning("reply for %s failed: %s", player.id, e)
-    db.add(out)
-    db.commit()
+    ChatRepo(db).add(out)

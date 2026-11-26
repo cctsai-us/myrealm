@@ -1,0 +1,21 @@
+{
+  "_comment": "New maid full-body picture: Anima merge + our LoRA mymaid25d_anima_c_e3 (0.5), txt2img 832x1216, er_sde 30 steps cfg 4 (the probe of 2026-11-24). worker/render.py fills __PROMPT__, __NEG__, __SEED__, __PREFIX__.",
+  "version": 1,
+  "graph": {
+    "1":  {"_note": "Anima merge base", "class_type": "UNETLoader",
+           "inputs": {"unet_name": "FnMoChIrMrgBl5_int8ConvRot.safetensors", "weight_dtype": "default"}},
+    "4":  {"_note": "our 2.5D maid LoRA (trained on the 100 maids)", "class_type": "LoraLoaderModelOnly",
+           "inputs": {"model": ["1", 0], "lora_name": "mymaid25d_anima_c_e3.safetensors", "strength_model": 0.5}},
+    "2":  {"_note": "Anima text encoder", "class_type": "CLIPLoader",
+           "inputs": {"clip_name": "qwen_3_06b_base.safetensors", "type": "stable_diffusion", "device": "default"}},
+    "3":  {"_note": "image VAE", "class_type": "VAELoader", "inputs": {"vae_name": "qwen_image_vae.safetensors"}},
+    "5":  {"_note": "positive: trigger word + her looks", "class_type": "CLIPTextEncode", "inputs": {"clip": ["2", 0], "text": "__PROMPT__"}},
+    "6":  {"_note": "negative", "class_type": "CLIPTextEncode", "inputs": {"clip": ["2", 0], "text": "__NEG__"}},
+    "7":  {"_note": "portrait size", "class_type": "EmptySD3LatentImage", "inputs": {"width": 832, "height": 1216, "batch_size": 1}},
+    "8":  {"_note": "30 steps, cfg 4", "class_type": "KSampler",
+           "inputs": {"model": ["4", 0], "positive": ["5", 0], "negative": ["6", 0], "latent_image": ["7", 0],
+                      "seed": "__SEED__", "steps": 30, "cfg": 4.0, "sampler_name": "er_sde", "scheduler": "simple", "denoise": 1.0}},
+    "9":  {"_note": "decode", "class_type": "VAEDecode", "inputs": {"samples": ["8", 0], "vae": ["3", 0]}},
+    "10": {"_note": "save (gpu_mgmt returns it as base64)", "class_type": "SaveImage", "inputs": {"images": ["9", 0], "filename_prefix": "__PREFIX__"}}
+  }
+}

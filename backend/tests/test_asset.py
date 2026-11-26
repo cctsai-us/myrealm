@@ -55,8 +55,13 @@ def test_register_review_serve(players, admin_h, root):
 
     r = client.post(f"/api/v1/admin/assets/{a['id']}/approve", json={"note": "好"}, headers=admin_h)
     assert r.status_code == 200 and r.json()["status"] == "approved" and r.json()["reviewed_at"]
-    r = client.post(f"/api/v1/admin/assets/{a['id']}/reject", json={}, headers=admin_h)
-    assert r.status_code == 409 and r.json()["detail"]["code"] == "asset.not_pending"
+    r = client.post(f"/api/v1/admin/assets/{a['id']}/approve", json={}, headers=admin_h)
+    assert r.status_code == 409 and r.json()["detail"]["code"] == "asset.bad_move"   # approved -> approved
+    r = client.post(f"/api/v1/admin/assets/{a['id']}/reject", json={"note": "改主意"}, headers=admin_h)
+    assert r.status_code == 200 and r.json()["status"] == "rejected"  # owner 2026-11-24: approved -> rejected
+    assert client.get(f"/api/v1/assets/{a['id']}").status_code == 404          # rejected: not served
+    r = client.post(f"/api/v1/admin/assets/{a['id']}/approve", json={"note": "好"}, headers=admin_h)
+    assert r.status_code == 200 and r.json()["status"] == "approved"  # and back
     r = client.delete(f"/api/v1/admin/assets/{a['id']}", headers=admin_h)
     assert r.status_code == 409
     r = client.get(f"/api/v1/assets/{a['id']}")
@@ -66,11 +71,10 @@ def test_register_review_serve(players, admin_h, root):
     assert a["id"] in [x["id"] for x in client.get("/api/v1/admin/assets", params={"maid_id": cid}, headers=admin_h).json()]
 
     aid = uuid.UUID(a["id"])                                          # the DB itself refuses, not only the API
-    for sql in ("UPDATE game.asset SET review_note = 'x' WHERE id = :i",
-                "UPDATE game.asset SET status = 'rejected' WHERE id = :i",
+    for sql in ("UPDATE game.asset SET status = 'pending' WHERE id = :i",       # never back to pending
                 "UPDATE game.asset SET prompt = 'x' WHERE id = :i",
                 "DELETE FROM game.asset WHERE id = :i"):
-        with SessionLocal() as db, pytest.raises(DBAPIError, match="approved|content"):
+        with SessionLocal() as db, pytest.raises(DBAPIError, match="approved|content|rejected"):
             db.execute(text(sql), {"i": aid})
     with SessionLocal() as db, pytest.raises(DBAPIError, match="owner"):
         db.execute(text("UPDATE game.asset SET maid_id = gen_random_uuid() WHERE id = :i"), {"i": aid})
@@ -89,7 +93,7 @@ def test_pending_content_frozen_rejected_deletable(players, admin_h, root):
         db.execute(text("UPDATE game.asset SET prompt = 'changed' WHERE id = :i"), {"i": aid})
     assert client.post(f"/api/v1/admin/assets/{a['id']}/reject", json={"note": "臉歪了"}, headers=admin_h).status_code == 200
     with SessionLocal() as db, pytest.raises(DBAPIError, match="rejected"):
-        db.execute(text("UPDATE game.asset SET status = 'approved' WHERE id = :i"), {"i": aid})
+        db.execute(text("UPDATE game.asset SET status = 'pending' WHERE id = :i"), {"i": aid})   # never back to pending
     assert client.delete(f"/api/v1/admin/assets/{a['id']}", headers=admin_h).status_code == 200
     with SessionLocal() as db:
         assert db.get(Asset, aid) is None
@@ -97,7 +101,7 @@ def test_pending_content_frozen_rejected_deletable(players, admin_h, root):
 
 def test_truncate_refused():
     with SessionLocal() as db, pytest.raises(DBAPIError, match="truncated"):
-        db.execute(text("TRUNCATE game.asset"))                       # inside a transaction, rolled back anyway
+        db.execute(text("TRUNCATE game.asset CASCADE"))               # CASCADE: past the era tables' FKs to the guard
 
 
 def test_mansion_image(players, admin_h, root):

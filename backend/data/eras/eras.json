@@ -1,0 +1,464 @@
+{
+  "_comment": "時代（era）清單，取自企劃書「附錄：時代提案」。時代只用來規劃，玩家看不到。已有地點資料的時代，sites_dir 指向它的地點資料夾。欄位說明見 README.md。",
+  "eras": [
+    {
+      "no": 1,
+      "id": "han_zhaojun",
+      "region": "china",
+      "region_zh": "中國",
+      "name": {
+        "zh": "西漢・昭君出塞與成帝後宮"
+      },
+      "years": "西元前 33–7",
+      "summary": {
+        "zh": "王昭君嫁入匈奴；趙飛燕姊妹得寵，後宮爭鬥"
+      },
+      "women": {
+        "zh": "王昭君、趙飛燕、趙合德、班婕妤"
+      },
+      "sites_dir": null
+    },
+    {
+      "no": 2,
+      "id": "cleopatra",
+      "region": "egypt",
+      "region_zh": "埃及",
+      "name": {
+        "zh": "埃及豔后"
+      },
+      "years": "西元前 31–30",
+      "summary": {
+        "zh": "亞克興海戰戰敗，埃及被羅馬吞併"
+      },
+      "women": {
+        "zh": "克麗奧佩特拉七世、屋大薇、侍女夏爾米昂和伊拉斯"
+      },
+      "sites_dir": null
+    },
+    {
+      "no": 3,
+      "id": "pompeii_79",
+      "region": "rome",
+      "region_zh": "羅馬",
+      "name": {
+        "zh": "龐貝城"
+      },
+      "years": "79",
+      "summary": {
+        "zh": "維蘇威火山爆發，龐貝被火山灰掩埋"
+      },
+      "women": {
+        "zh": "雷克提娜（向老普林尼求救的人）、茱莉亞・費利克斯（經營出租房產的女商人）、茱莉亞・德魯西拉（死於龐貝的猶太公主）、法比亞・塞庫迪娜（逃出的倖存者）"
+      },
+      "sites_dir": null
+    },
+    {
+      "no": 4,
+      "id": "red_cliffs_208",
+      "region": "china",
+      "region_zh": "中國",
+      "name": {
+        "zh": "赤壁之戰"
+      },
+      "years": "208",
+      "summary": {
+        "zh": "孫權和劉備聯軍火燒曹操大軍"
+      },
+      "women": {
+        "zh": "孫夫人（孫尚香）、大喬、小喬、甄宓"
+      },
+      "sites_dir": null
+    },
+    {
+      "no": 5,
+      "id": "wu_zhou",
+      "region": "china",
+      "region_zh": "中國",
+      "name": {
+        "zh": "武周"
+      },
+      "years": "690–705",
+      "summary": {
+        "zh": "武則天稱帝，晚年在神龍政變中退位"
+      },
+      "women": {
+        "zh": "武則天、上官婉兒、太平公主、韋皇后"
+      },
+      "sites_dir": null
+    },
+    {
+      "no": 6,
+      "id": "an_shi_755",
+      "region": "china",
+      "region_zh": "中國",
+      "name": {
+        "zh": "安史之亂"
+      },
+      "years": "755–757",
+      "summary": {
+        "zh": "安祿山起兵，玄宗出逃，楊貴妃死於馬嵬坡"
+      },
+      "women": {
+        "zh": "楊貴妃、虢國夫人、公孫大娘（劍舞名家）"
+      },
+      "sites_dir": null
+    },
+    {
+      "no": 7,
+      "id": "heian_court",
+      "region": "japan",
+      "region_zh": "日本",
+      "name": {
+        "zh": "平安宮廷"
+      },
+      "years": "1000 前後",
+      "summary": {
+        "zh": "藤原道長全盛，宮廷女官寫下《源氏物語》《枕草子》"
+      },
+      "women": {
+        "zh": "紫式部、清少納言、和泉式部、中宮彰子、中宮定子"
+      },
+      "sites_dir": null
+    },
+    {
+      "no": 8,
+      "id": "genpei_1180",
+      "region": "japan",
+      "region_zh": "日本",
+      "name": {
+        "zh": "源平合戰"
+      },
+      "years": "1180–1185",
+      "summary": {
+        "zh": "源氏打敗平家，平家在壇之浦滅亡"
+      },
+      "women": {
+        "zh": "巴御前、靜御前、北條政子、建禮門院德子"
+      },
+      "sites_dir": null
+    },
+    {
+      "no": 9,
+      "id": "orleans_1429",
+      "region": "france",
+      "region_zh": "法國",
+      "name": {
+        "zh": "奧爾良圍城"
+      },
+      "years": "1429–1431",
+      "summary": {
+        "zh": "貞德解救奧爾良，之後被俘、受審"
+      },
+      "women": {
+        "zh": "貞德、約蘭德・德・阿拉貢、克莉絲汀・德・皮桑"
+      },
+      "sites_dir": null
+    },
+    {
+      "no": 10,
+      "id": "henry_viii",
+      "region": "england",
+      "region_zh": "英國",
+      "name": {
+        "zh": "亨利八世的宮廷"
+      },
+      "years": "1533–1536",
+      "summary": {
+        "zh": "亨利八世為了另娶，跟羅馬教會決裂；安妮・博林被處死"
+      },
+      "women": {
+        "zh": "安妮・博林、阿拉貢的凱瑟琳、珍・西摩、瑪麗公主"
+      },
+      "sites_dir": null
+    },
+    {
+      "no": 11,
+      "id": "honnoji_1582",
+      "region": "japan",
+      "region_zh": "日本",
+      "name": {
+        "zh": "本能寺之變"
+      },
+      "years": "1582",
+      "summary": {
+        "zh": "信長在本能寺被光秀所殺，秀吉回師打敗光秀"
+      },
+      "women": {
+        "zh": "濃姬、阿市、細川玉、阿松"
+      },
+      "sites_dir": "honnoji_1582/sites"
+    },
+    {
+      "no": 12,
+      "id": "armada_1588",
+      "region": "england",
+      "region_zh": "英國",
+      "name": {
+        "zh": "無敵艦隊"
+      },
+      "years": "1587–1588",
+      "summary": {
+        "zh": "蘇格蘭女王瑪麗被處死，英國擊退西班牙無敵艦隊"
+      },
+      "women": {
+        "zh": "伊莉莎白一世、蘇格蘭女王瑪麗、貝絲・斯洛克莫頓"
+      },
+      "sites_dir": null
+    },
+    {
+      "no": 13,
+      "id": "sekigahara_1600",
+      "region": "japan",
+      "region_zh": "日本",
+      "name": {
+        "zh": "關原之戰"
+      },
+      "years": "1600",
+      "summary": {
+        "zh": "家康和石田三成決戰"
+      },
+      "women": {
+        "zh": "寧寧（北政所）、小松姬、立花誾千代"
+      },
+      "sites_dir": null
+    },
+    {
+      "no": 14,
+      "id": "osaka_1614",
+      "region": "japan",
+      "region_zh": "日本",
+      "name": {
+        "zh": "大坂之陣"
+      },
+      "years": "1614–1615",
+      "summary": {
+        "zh": "德川攻下大坂城，豐臣家滅亡"
+      },
+      "women": {
+        "zh": "淀殿、千姬、阿初（常高院）、大藏卿局"
+      },
+      "sites_dir": null
+    },
+    {
+      "no": 15,
+      "id": "ooku_ejima_1714",
+      "region": "japan",
+      "region_zh": "日本",
+      "name": {
+        "zh": "大奧・繪島生島事件"
+      },
+      "years": "1714",
+      "summary": {
+        "zh": "大奧御年寄繪島與歌舞伎演員生島新五郎的醜聞"
+      },
+      "women": {
+        "zh": "繪島、月光院、天英院"
+      },
+      "sites_dir": null
+    },
+    {
+      "no": 16,
+      "id": "qianlong_harem",
+      "region": "china",
+      "region_zh": "中國",
+      "name": {
+        "zh": "清・乾隆後宮"
+      },
+      "years": "1737–1765",
+      "summary": {
+        "zh": "富察氏立后、東巡途中病逝、繼后南巡斷髮"
+      },
+      "women": {
+        "zh": "孝賢皇后（富察氏）、繼后烏拉那拉氏、令妃（魏佳氏）、純妃"
+      },
+      "sites_dir": null
+    },
+    {
+      "no": 17,
+      "id": "us_revolution",
+      "region": "usa",
+      "region_zh": "美國",
+      "name": {
+        "zh": "獨立戰爭"
+      },
+      "years": "1775–1783",
+      "summary": {
+        "zh": "北美殖民地脫離英國獨立"
+      },
+      "women": {
+        "zh": "阿比蓋爾・亞當斯、瑪莎・華盛頓、黛博拉・桑普森（女扮男裝從軍）"
+      },
+      "sites_dir": null
+    },
+    {
+      "no": 18,
+      "id": "french_revolution",
+      "region": "france",
+      "region_zh": "法國",
+      "name": {
+        "zh": "法國大革命"
+      },
+      "years": "1789–1793",
+      "summary": {
+        "zh": "攻佔巴士底、王室被捕、恐怖統治"
+      },
+      "women": {
+        "zh": "瑪麗・安東尼、朗巴勒親王妃、羅蘭夫人、夏綠蒂・科黛、伊莉莎白夫人"
+      },
+      "sites_dir": null
+    },
+    {
+      "no": 19,
+      "id": "napoleon",
+      "region": "france",
+      "region_zh": "法國",
+      "name": {
+        "zh": "拿破崙"
+      },
+      "years": "1804–1815",
+      "summary": {
+        "zh": "拿破崙稱帝、遠征、滑鐵盧戰敗"
+      },
+      "women": {
+        "zh": "約瑟芬、瑪麗・路易莎、斯塔爾夫人、寶琳・波拿巴"
+      },
+      "sites_dir": null
+    },
+    {
+      "no": 20,
+      "id": "sisi",
+      "region": "austria",
+      "region_zh": "奧地利",
+      "name": {
+        "zh": "茜茜公主"
+      },
+      "years": "1853–1898",
+      "summary": {
+        "zh": "訂婚、入宮、加冕匈牙利王后、梅耶林事件、在日內瓦遇刺"
+      },
+      "women": {
+        "zh": "伊莉莎白皇后（茜茜）、蘇菲大公夫人、斯蒂芬妮太子妃"
+      },
+      "sites_dir": null
+    },
+    {
+      "no": 21,
+      "id": "crimean_war",
+      "region": "england",
+      "region_zh": "英國",
+      "name": {
+        "zh": "克里米亞戰爭"
+      },
+      "years": "1854–1856",
+      "summary": {
+        "zh": "英法聯軍對俄作戰，戰地醫護改變了現代護理"
+      },
+      "women": {
+        "zh": "南丁格爾、瑪麗・西科爾、維多利亞女王"
+      },
+      "sites_dir": null
+    },
+    {
+      "no": 22,
+      "id": "us_civil_war",
+      "region": "usa",
+      "region_zh": "美國",
+      "name": {
+        "zh": "南北戰爭"
+      },
+      "years": "1861–1865",
+      "summary": {
+        "zh": "南北分裂內戰，廢除奴隸制"
+      },
+      "women": {
+        "zh": "哈莉特・塔布曼、克拉拉・巴頓、瑪麗・林肯"
+      },
+      "sites_dir": null
+    },
+    {
+      "no": 23,
+      "id": "bakumatsu",
+      "region": "japan",
+      "region_zh": "日本",
+      "name": {
+        "zh": "幕末"
+      },
+      "years": "1863–1868",
+      "summary": {
+        "zh": "新選組、坂本龍馬、大政奉還、戊辰戰爭"
+      },
+      "women": {
+        "zh": "篤姬、和宮、楢崎龍（阿龍）、新島八重、中野竹子"
+      },
+      "sites_dir": null
+    },
+    {
+      "no": 24,
+      "id": "late_qing",
+      "region": "china",
+      "region_zh": "中國",
+      "name": {
+        "zh": "清宮末年"
+      },
+      "years": "1898–1908",
+      "summary": {
+        "zh": "戊戌變法失敗、八國聯軍、慈禧西逃"
+      },
+      "women": {
+        "zh": "慈禧、珍妃、隆裕皇后、德齡（慈禧的女官）"
+      },
+      "sites_dir": null
+    },
+    {
+      "no": 25,
+      "id": "titanic_1912",
+      "region": "england",
+      "region_zh": "英國",
+      "name": {
+        "zh": "鐵達尼號"
+      },
+      "years": "1912",
+      "summary": {
+        "zh": "首航撞上冰山沉沒"
+      },
+      "women": {
+        "zh": "薇奧莉特・傑索普（船上的女侍者）、瑪格麗特・布朗、伊達・施特勞斯、羅斯伯爵夫人"
+      },
+      "sites_dir": null
+    },
+    {
+      "no": 26,
+      "id": "romanov_end",
+      "region": "russia",
+      "region_zh": "俄國",
+      "name": {
+        "zh": "羅曼諾夫王朝的終結"
+      },
+      "years": "1917–1918",
+      "summary": {
+        "zh": "革命推翻沙皇，皇室一家被處決"
+      },
+      "women": {
+        "zh": "亞歷山德拉皇后、奧爾加、塔蒂亞娜、瑪麗亞、安娜塔西亞四位女大公"
+      },
+      "sites_dir": null
+    },
+    {
+      "no": 27,
+      "id": "dadaocheng_1930s",
+      "region": "taiwan",
+      "region_zh": "台灣",
+      "name": {
+        "zh": "大稻埕的摩登年代"
+      },
+      "years": "1930 年代",
+      "summary": {
+        "zh": "茶葉外銷、唱片與台語流行歌、咖啡店"
+      },
+      "women": {
+        "zh": "林氏好、純純、愛愛（當時的偶像歌手），及揀茶女、咖啡店女給、電話接線生"
+      },
+      "sites_dir": null
+    }
+  ]
+}

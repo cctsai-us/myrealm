@@ -1,0 +1,283 @@
+{
+  "_comment": "時代（era）：本能寺之變。內容只取自企劃書；未定的值是 null。欄位說明見 ../README.md。",
+  "id": "honnoji_1582",
+  "no": 11,
+  "region": "japan",
+  "name": {
+    "zh": "本能寺之變"
+  },
+  "year": 1582,
+  "summary": {
+    "zh": "日本，1582 年本能寺之變前後約一個月，10 個地點"
+  },
+  "women": {
+    "zh": "濃姬、阿市、細川玉、阿松"
+  },
+  "sites": [
+    "01_azuchi",
+    "02_sakamoto",
+    "03_kameyama",
+    "04_atago",
+    "05_shimogyo",
+    "06_honnoji",
+    "07_nijo",
+    "08_iga",
+    "09_takamatsu",
+    "10_yamazaki"
+  ],
+  "race": {
+    "_comment": "這個時代的人種（竊賊、路人都照這裡）。顏色 id 對應 rift/templates/thief_traits.json 的 person.skin / hair_color / eye_color。",
+    "region": "japan",
+    "allow": {
+      "skin": [
+        "porcelain",
+        "warm_fair",
+        "natural",
+        "tan"
+      ],
+      "hair_color": [
+        "jet_black",
+        "blue_black"
+      ],
+      "eye_color": [
+        "black",
+        "brown",
+        "dark_gray"
+      ]
+    },
+    "negative": "blonde hair, light brown hair, brown hair, dyed hair, colored hair, blue eyes, green eyes"
+  },
+  "dress_code": {
+    "_comment": "1582 年日本的穿著規範（女僕戰鬥服、竊賊、所有人物都照這裡）；prompt 會自動加上 rule 與 negative。",
+    "men": [
+      "kosode",
+      "hakama",
+      "momohiki (loose cotton work trousers)",
+      "kyahan / habaki (shin wraps)",
+      "waraji / zori",
+      "haori",
+      "suō",
+      "kataginu",
+      "eboshi",
+      "tenugui headcloth",
+      "hachimaki"
+    ],
+    "women": [
+      "kosode (ankle length, or tucked up with hashori for work and travel)",
+      "uchikake",
+      "koshimaki",
+      "tasuki (sleeve cord)",
+      "hachimaki",
+      "katsura-zutsumi",
+      "ichime-gasa",
+      "kyahan (shin wraps)",
+      "waraji / zori"
+    ],
+    "rule": "authentic Sengoku-period Japanese clothing of 1582, natural woven cotton, hemp or silk, kimono-style garments only, kimono collar closed and overlapped up to the neck",
+    "forbidden": [
+      "tights",
+      "leggings",
+      "skinny trousers",
+      "modern trousers",
+      "jeans",
+      "zippers",
+      "buttons",
+      "western shoes",
+      "boots",
+      "short skirt",
+      "sleeveless top",
+      "modern fabrics",
+      "latex",
+      "spandex",
+      "open chest",
+      "bare chest",
+      "exposed chest",
+      "open kimono"
+    ],
+    "negative": "tights, leggings, skinny pants, spandex, modern clothes, western clothes, zipper, buttons, boots, sneakers, short skirt, miniskirt, bare thighs, bare chest, open chest, exposed chest, pectorals, abs, open kimono"
+  },
+  "battle_suits": [
+    {
+      "id": "onna_musha_light",
+      "zh": "戰國女武者輕裝",
+      "for": "maid",
+      "weight": 10,
+      "en": "Sengoku-period woman warrior light outfit: ankle-length kosode tucked up at the hem for movement, sleeves tied back with a tasuki cord, white hachimaki headband, kyahan shin wraps, waraji sandals"
+    },
+    {
+      "id": "onna_musha_armored",
+      "zh": "戰國女武者具足",
+      "for": "maid",
+      "weight": 5,
+      "en": "Sengoku-period woman warrior outfit: kosode with tasuki cord, hachimaki headband, a light lacquered dō chest armor and kote arm guards over the kosode, kyahan shin wraps, waraji sandals"
+    }
+  ],
+  "weapon_pool": [
+    {
+      "id": "yari",
+      "zh": "槍",
+      "en": "a Japanese yari spear",
+      "stat": "strength",
+      "users": [
+        "maid",
+        "bandit"
+      ],
+      "weight": 10,
+      "bonus": null
+    },
+    {
+      "id": "naginata",
+      "zh": "薙刀",
+      "en": "a naginata polearm with a curved blade",
+      "stat": "strength",
+      "users": [
+        "maid",
+        "bandit"
+      ],
+      "weight": 10,
+      "bonus": null
+    },
+    {
+      "id": "tessen",
+      "zh": "鐵扇",
+      "en": "an iron war fan (tessen)",
+      "stat": "intelligence",
+      "users": [
+        "maid",
+        "bandit"
+      ],
+      "weight": 10,
+      "bonus": null
+    },
+    {
+      "id": "bo",
+      "zh": "棍",
+      "en": "a long wooden bo staff",
+      "stat": "endurance",
+      "users": [
+        "maid",
+        "bandit"
+      ],
+      "weight": 10,
+      "bonus": null
+    },
+    {
+      "id": "jitte",
+      "zh": "十手",
+      "en": "a jitte truncheon with a side hook",
+      "stat": "endurance",
+      "users": [
+        "maid",
+        "bandit"
+      ],
+      "weight": 10,
+      "bonus": null
+    },
+    {
+      "id": "tanto",
+      "zh": "短刀",
+      "en": "a tanto short sword",
+      "stat": "strength",
+      "users": [
+        "maid",
+        "bandit"
+      ],
+      "weight": 10,
+      "bonus": null
+    },
+    {
+      "id": "kusarigama",
+      "zh": "鎖鎌",
+      "en": "a kusarigama sickle and chain",
+      "stat": "strength",
+      "users": [
+        "bandit"
+      ],
+      "weight": 10,
+      "bonus": null
+    },
+    {
+      "id": "kanabo",
+      "zh": "金碎棒",
+      "en": "an iron-studded kanabo club",
+      "stat": "strength",
+      "users": [
+        "bandit"
+      ],
+      "weight": 10,
+      "bonus": null
+    },
+    {
+      "id": "tanegashima",
+      "zh": "火繩槍",
+      "en": "a tanegashima matchlock gun",
+      "stat": "intelligence",
+      "users": [
+        "maid",
+        "bandit"
+      ],
+      "weight": 10,
+      "bonus": null
+    },
+    {
+      "id": "katana",
+      "zh": "打刀",
+      "en": "a katana in a black lacquered sheath",
+      "stat": "strength",
+      "users": [
+        "maid",
+        "bandit"
+      ],
+      "weight": 10,
+      "bonus": null
+    },
+    {
+      "id": "yumi",
+      "zh": "和弓",
+      "en": "a tall Japanese yumi longbow with arrows",
+      "stat": "intelligence",
+      "users": [
+        "maid",
+        "bandit"
+      ],
+      "weight": 10,
+      "bonus": null
+    },
+    {
+      "id": "shakujo",
+      "zh": "錫杖",
+      "en": "a ringed shakujo staff",
+      "stat": "endurance",
+      "users": [
+        "maid",
+        "bandit"
+      ],
+      "weight": 10,
+      "bonus": null
+    },
+    {
+      "id": "kunai",
+      "zh": "苦無",
+      "en": "a kunai throwing knife",
+      "stat": "intelligence",
+      "users": [
+        "maid",
+        "bandit"
+      ],
+      "weight": 10,
+      "bonus": null
+    },
+    {
+      "id": "shuriken",
+      "zh": "手裏劍",
+      "en": "shuriken throwing stars",
+      "stat": "intelligence",
+      "users": [
+        "bandit"
+      ],
+      "weight": 10,
+      "bonus": null
+    }
+  ],
+  "special_move_pool": []
+}

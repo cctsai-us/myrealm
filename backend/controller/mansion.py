@@ -1,100 +1,79 @@
 """The player's mansion (霧之館): rolled once with gen_personas.roll_mansion, its floor-plan cells with lock state.
-Which rooms start unlocked: setting `mansion_initial_rooms` (list of room ids)."""
-from __future__ import annotations
+Which rooms start unlocked: setting `mansion_initial_rooms`. All DB access through model.mansion.MansionRepo."""
+from __future__ import annotations                                   # type hints as text
 
-import uuid
+import uuid                                                          # ids
 
-from sqlalchemy import select
-from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session
-from uuid_utils.compat import uuid7
+from uuid_utils.compat import uuid7                                  # time-ordered ids, as yoii
 
-from controller import asset, setting
-from helper.errors import AppError
-from helper.time import now_ms
-from model.mansion import Mansion, MansionRoom
-from model.player import Player
-from provider import personas
+from controller import asset, setting                                # approved images, settings
+from helper.errors import AppError                                   # {"code","message"} errors
+from helper.time import now_ms                                       # unix ms
+from model.mansion import Mansion, MansionRepo, MansionRoom          # Repo only; no sqlalchemy here
+from model.player import Player                                      # the caller
+from provider import personas                                        # the planning team's generator
 
 ROLL_TRIES = 20                                                      # full names collide rarely: roll again
 
 
-def _of(db: Session, player_id: uuid.UUID) -> Mansion | None:
-    return db.scalars(select(Mansion).where(Mansion.player_id == player_id)).first()
-
-
-def _roll(db: Session, player_id: uuid.UUID) -> None:
-    initial = set(setting.get(db, "mansion_initial_rooms", []))
-    version = personas.mansion_traits_version()
-    for _ in range(ROLL_TRIES):
-        seed = personas.new_seed()
-        m = personas.roll_mansion(seed)
-        if db.scalars(select(Mansion.id).where(Mansion.full_name == m["full_name"])).first():
-            continue                                                 # name taken: next seed
-        detail = {k: v for k, v in m.items() if k not in ("rooms", "floor_plan")}
+def _roll(db, player_id: uuid.UUID) -> None:
+    """Roll and store the player's mansion; a concurrent first call that stored one first also counts."""
+    repo = MansionRepo(db)                                           # DB access
+    initial = set(setting.get(db, "mansion_initial_rooms", []))     # rooms open from the start
+    version = personas.mansion_traits_version()                      # recorded on the row
+    for _ in range(ROLL_TRIES):                                      # a few names may be taken
+        seed = personas.new_seed()                                   # fresh seed
+        m = personas.roll_mansion(seed)                              # name, traits, floor plan
+        if repo.name_taken(m["full_name"]):                          # name in use
+            continue                                                 # next seed
+        detail = {k: v for k, v in m.items() if k not in ("rooms", "floor_plan")}   # traits only
         row = Mansion(id=uuid7(), player_id=player_id, seed=seed, full_name=m["full_name"], name=m["name"],
                       number=m["number"], destination_id=m["destination"]["id"], style_id=m["style"]["id"],
                       coastal=bool(m["destination"]["coastal"]), traits_version=version, detail=detail,
-                      rooms=m["rooms"], floor_plan=m["floor_plan"])
-        db.add(row)
-        try:
-            db.flush()                                               # the mansion before its rooms
-        except IntegrityError:
-            db.rollback()
-            if _of(db, player_id):
-                return
-            continue
-        now = now_ms()
-        for f in m["floor_plan"]:
-            for cell in f["cells"]:
-                open_ = cell["room"] in initial
-                db.add(MansionRoom(mansion_id=row.id, room=cell["room"], floor=f["floor"], slot=cell["slot"],
-                                   zh=cell["zh"], state="unlocked" if open_ else "locked",
-                                   unlocked_at=now if open_ else None))
-        try:
-            db.commit()
-            return
-        except IntegrityError:                                       # concurrent first call, or the name just got taken
-            db.rollback()
-            if _of(db, player_id):
-                return
-    raise AppError(503, "mansion.roll_failed", "暫時無法產生宅邸，請稍後再試")
+                      rooms=m["rooms"], floor_plan=m["floor_plan"])  # the mansion row
+        now = now_ms()                                               # one time for the open rooms
+        rooms = [MansionRoom(mansion_id=row.id, room=c["room"], floor=f["floor"], slot=c["slot"], zh=c["zh"],
+                             state="unlocked" if c["room"] in initial else "locked",
+                             unlocked_at=now if c["room"] in initial else None)
+                 for f in m["floor_plan"] for c in f["cells"]]      # one per cell
+        if repo.add_with_rooms(row, rooms) or repo.of_player(player_id):   # stored, or a concurrent call did
+            return                                                   # done
+    raise AppError(503, "mansion.roll_failed", "暫時無法產生宅邸，請稍後再試")   # all tries clashed
 
 
-def mine(db: Session, p: Player) -> dict:
+def mine(db, p: Player) -> dict:
     """The player's mansion; rolled on the first call."""
-    m = _of(db, p.id)
-    if m is None:
-        _roll(db, p.id)
-        m = _of(db, p.id)
-    return view(db, m)
+    repo = MansionRepo(db)                                           # DB access
+    m = repo.of_player(p.id)                                         # already rolled?
+    if m is None:                                                    # first call
+        _roll(db, p.id)                                              # make it
+        m = repo.of_player(p.id)                                     # read it back
+    return view(db, m)                                               # what the app shows
 
 
-def view(db: Session, m: Mansion) -> dict:
-    rooms = db.scalars(select(MansionRoom).where(MansionRoom.mansion_id == m.id)).all()
-    state = {r.room: {"state": r.state, "unlocked_at": r.unlocked_at} for r in rooms}
-    plan = [{**f, "cells": [{**c, **state.get(c["room"], {})} for c in f["cells"]]} for f in m.floor_plan]
-    d = m.detail
+def view(db, m: Mansion) -> dict:
+    """The mansion with each cell's lock state and its approved images."""
+    state = {r.room: {"state": r.state, "unlocked_at": r.unlocked_at} for r in MansionRepo(db).rooms(m.id)}   # by room
+    plan = [{**f, "cells": [{**c, **state.get(c["room"], {})} for c in f["cells"]]} for f in m.floor_plan]   # plan + state
+    d = m.detail                                                     # the rolled traits
     return {"id": str(m.id), "full_name": m.full_name, "name": m.name, "number": m.number,
             "destination": d["destination"], "style": d["style"],
             "attributes": {k: v for k, v in d.items() if isinstance(v, dict) and k not in ("destination", "style")},
             "rare": d.get("rare", []), "rooms": m.rooms, "floor_plan": plan,
-            "images": [asset.public(a) for a in asset.approved(db, mansion_id=m.id)]}
+            "images": [asset.public(a) for a in asset.approved(db, mansion_id=m.id)]}   # approved pictures only
 
 
-def unlock(db: Session, mansion_id: uuid.UUID, room: str) -> dict:
+def unlock(db, mansion_id: uuid.UUID, room: str) -> dict:
     """Unlock one room (idempotent)."""
-    r = db.get(MansionRoom, (mansion_id, room))
-    if r is None:
+    repo = MansionRepo(db)                                           # DB access
+    r = repo.room(mansion_id, room)                                  # the cell
+    if r is None:                                                    # no such room
         raise AppError(404, "mansion.no_room", "沒有這個房間")
-    if r.state != "unlocked":
-        r.state, r.unlocked_at = "unlocked", now_ms()
-        db.commit()
-    return {"room": r.room, "state": r.state, "unlocked_at": r.unlocked_at}
+    if r.state != "unlocked":                                        # already open: nothing to do
+        repo.unlock(r, now_ms())                                     # open it
+    return {"room": r.room, "state": r.state, "unlocked_at": r.unlocked_at}   # its state now
 
 
-def full_names(db: Session, player_ids: list) -> dict:
+def full_names(db, player_ids: list) -> dict:
     """player_id -> mansion full name (the public name on leaderboards)."""
-    if not player_ids:
-        return {}
-    return dict(db.execute(select(Mansion.player_id, Mansion.full_name).where(Mansion.player_id.in_(player_ids))).all())
+    return MansionRepo(db).full_names(player_ids) if player_ids else {}   # nothing asked: nothing

@@ -3,121 +3,121 @@ import os                                                            # settings 
 import sys                                                           # import path
 from pathlib import Path                                             # backend/ dir
 
-import pytest
+import pytest                                                        # fixtures
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))         # import main, controller, ... from backend/
 
 if not os.getenv("DATABASE_URL"):                                    # core.database refuses to import without it
-    pytest.skip("DATABASE_URL not set (throwaway DB only)", allow_module_level=True)
+    pytest.skip("DATABASE_URL not set (throwaway DB only)", allow_module_level=True)   # never the dev DB by accident
 
 
-class FakeResponse:
+class FakeResponse:                                                  # stands in for httpx.Response
     """The parts of httpx.Response that line_auth reads."""
 
-    def __init__(self, status_code: int, body: dict):
-        self.status_code = status_code
-        self._body = body
+    def __init__(self, status_code: int, body: dict):                # what LINE would answer
+        self.status_code = status_code                               # HTTP status
+        self._body = body                                            # JSON body
 
-    def json(self) -> dict:
-        return self._body
+    def json(self) -> dict:                                          # line_auth calls .json()
+        return self._body                                            # as given
 
 
 @pytest.fixture
-def fake_line(monkeypatch):
+def fake_line(monkeypatch):                                          # no real LINE calls in tests
     """Replace LINE's verify endpoint: tokens in `users` are valid, every other token is refused."""
-    from controller import line_auth
+    from controller import line_auth                                 # the module that calls LINE
 
     users: dict[str, dict] = {}                                      # id token -> {"sub", "name"}
     calls: list[str] = []                                            # tokens LINE was asked about
 
-    def post(url, data=None, timeout=None):
+    def post(url, data=None, timeout=None):                          # replaces httpx.post
         assert url == line_auth.VERIFY                               # only the verify endpoint is ever called
-        assert data["client_id"] == os.environ["LINE_CHANNEL_ID"]
-        calls.append(data["id_token"])
-        u = users.get(data["id_token"])
-        if not u:
+        assert data["client_id"] == os.environ["LINE_CHANNEL_ID"]    # our channel
+        calls.append(data["id_token"])                               # remember the question
+        u = users.get(data["id_token"])                              # known token?
+        if not u:                                                    # unknown: refused like LINE does
             return FakeResponse(400, {"error": "invalid_request", "error_description": "Invalid IdToken."})
         return FakeResponse(200, {**u, "exp": 4102444800})           # exp far in the future
 
-    monkeypatch.setenv("LINE_CHANNEL_ID", "test-channel")
-    monkeypatch.setattr(line_auth.httpx, "post", post)
-    yield users, calls
+    monkeypatch.setenv("LINE_CHANNEL_ID", "test-channel")            # a test channel id
+    monkeypatch.setattr(line_auth.httpx, "post", post)               # swap in the fake
+    yield users, calls                                               # the test adds tokens to users
 
 
 # ---------- shared helpers for the game-module tests ----------
 
-import uuid as _uuid                                                 # noqa: E402
+import uuid as _uuid                                                 # noqa: E402 - random ids
 
 
 @pytest.fixture
-def admin_h(monkeypatch):
+def admin_h(monkeypatch):                                            # admin API headers
     """Headers for the admin API (a test key, never the real one)."""
-    key = f"test-admin-{_uuid.uuid4()}"
-    monkeypatch.setenv("ADMIN_KEY", key)
-    return {"X-Admin-Key": key}
+    key = f"test-admin-{_uuid.uuid4()}"                              # random test key
+    monkeypatch.setenv("ADMIN_KEY", key)                             # the API reads it from env
+    return {"X-Admin-Key": key}                                      # send it
 
 
 @pytest.fixture
-def players(fake_line):
+def players(fake_line):                                              # make signed-in players, delete them after
     """new(name) -> (headers, player_id): a fresh signed-in player. Deleted afterwards (with everything that cascades;
     approved assets stay, only detached)."""
-    from fastapi.testclient import TestClient
-    from sqlalchemy import delete, select
+    from fastapi.testclient import TestClient                        # call the API in-process
+    from sqlalchemy import delete                                    # cleanup statement
 
-    from core.database import SessionLocal
-    from main import api
-    from model.player import Player
+    from core.database import SessionLocal                           # DB session for cleanup
+    from main import api                                             # the app
+    from model.player import Player                                  # rows to delete
 
-    users, _ = fake_line
-    client = TestClient(api)
-    subs: list[str] = []
+    users, _ = fake_line                                             # the fake LINE's token table
+    client = TestClient(api)                                         # one client
+    subs: list[str] = []                                             # LINE subs made here (cleanup by these only)
 
-    def new(name: str = "測試玩家"):
-        sub, tok = f"test-{_uuid.uuid4()}", f"tok-{_uuid.uuid4()}"
-        users[tok] = {"sub": sub, "name": name}
-        subs.append(sub)
-        h = {"Authorization": f"Bearer {tok}"}
-        r = client.get("/api/v1/me", headers=h)
-        assert r.status_code == 200
-        return h, _uuid.UUID(r.json()["id"])
+    def new(name: str = "測試玩家"):                                  # one new player
+        sub, tok = f"test-{_uuid.uuid4()}", f"tok-{_uuid.uuid4()}"   # unique LINE sub and token
+        users[tok] = {"sub": sub, "name": name}                      # LINE knows this token
+        subs.append(sub)                                             # for cleanup
+        h = {"Authorization": f"Bearer {tok}"}                       # how the MINI App sends it
+        r = client.get("/api/v1/player", headers=h)                  # was /api/v1/me: signs in, creates the player
+        assert r.status_code == 200                                  # signed in
+        return h, _uuid.UUID(r.json()["id"])                         # headers + player id
 
-    yield new
-    with SessionLocal() as db:
-        for sub in subs:
+    yield new                                                        # the test makes players
+    with SessionLocal() as db:                                       # cleanup
+        for sub in subs:                                             # only players this test made
             try:
-                db.execute(delete(Player).where(Player.line_user_id == sub))
-                db.commit()
+                db.execute(delete(Player).where(Player.line_user_id == sub))   # cascades to their rows
+                db.commit()                                          # one at a time
             except Exception:  # noqa: BLE001 - keep cleaning the others; the failure shows up in the test DB
-                db.rollback()
-                raise
-        db.close()
+                db.rollback()                                        # session usable again
+                raise                                                # and fail loudly
+        db.close()                                                   # done
 
 
 @pytest.fixture
-def put_setting(admin_h):
+def put_setting(admin_h):                                            # set a setting, restore it after
     """put_setting(key, value): set through the admin API; the old value (or nothing) is restored afterwards."""
-    from fastapi.testclient import TestClient
+    from fastapi.testclient import TestClient                        # call the API in-process
 
-    from main import api
+    from main import api                                             # the app
 
-    client = TestClient(api)
-    old: dict = {}
+    client = TestClient(api)                                         # one client
+    old: dict = {}                                                   # key -> previous value (None = did not exist)
 
-    def put(key, value):
-        if key not in old:
-            r = client.get(f"/api/v1/admin/settings/{key}", headers=admin_h)
-            old[key] = r.json() if r.status_code == 200 else None
-        r = client.put(f"/api/v1/admin/settings/{key}", json={"value": value, "note": "test"}, headers=admin_h)
-        assert r.status_code == 200
+    def put(key, value):                                             # set one setting
+        if key not in old:                                           # first time: remember the old value
+            r = client.get(f"/api/v1/admin/settings/{key}", headers=admin_h)   # current
+            old[key] = r.json() if r.status_code == 200 else None    # or none
+        r = client.put(f"/api/v1/admin/settings/{key}", json={"value": value, "note": "test"}, headers=admin_h)   # new
+        assert r.status_code == 200                                  # saved
 
-    yield put
-    for key, prev in old.items():
-        if prev is None:
-            client.delete(f"/api/v1/admin/settings/{key}", headers=admin_h)
-        else:
-            client.put(f"/api/v1/admin/settings/{key}", json={"value": prev["value"], "note": prev["note"]}, headers=admin_h)
+    yield put                                                        # the test sets settings
+    for key, prev in old.items():                                    # restore each
+        if prev is None:                                             # did not exist before
+            client.delete(f"/api/v1/admin/settings/{key}", headers=admin_h)   # remove
+        else:                                                        # existed before
+            client.put(f"/api/v1/admin/settings/{key}", json={"value": prev["value"], "note": prev["note"]}, headers=admin_h)   # put back
 
 
-def tkey(prefix: str = "t") -> str:
+def tkey(prefix: str = "t") -> str:                                  # unique catalog key
     """A unique catalog key for a test (matches ^[a-z][a-z0-9_]{0,63}$)."""
-    return f"{prefix}_{_uuid.uuid4().hex[:12]}"
+    return f"{prefix}_{_uuid.uuid4().hex[:12]}"                      # e.g. t_3f2a9c1b7d4e

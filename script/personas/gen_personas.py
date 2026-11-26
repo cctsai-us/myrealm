@@ -16,10 +16,11 @@
     python gen_personas.py mansion --plans --dry-run         # 抽館並印出一樓、二樓平面圖的提示詞
     python gen_personas.py names --count 10              # 從 mansion_names.json 任選兩組、各抽一字組成館名
 """
-import argparse, json, random, time, datetime, hashlib
+import argparse, json, os, random, time, datetime, hashlib
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent                               # this script's folder: sets/, manifests/, mansions/ stay here
+TEMPLATES = Path(os.getenv("TEMPLATES_DIR") or ROOT.parents[1] / "backend" / "data" / "templates")   # maid/, mansion/
 API = "http://127.0.0.1:8620"
 KEY_FILE = Path("~/dev/gpu_mgmt/var/comfyui_client.key").expanduser()
 SETS_DIR = ROOT / "sets"
@@ -34,7 +35,11 @@ TRAIT_KEYS = ["height", "body_type", "face", "eye_shape", "eye_color", "brows", 
 
 
 def load(name: str) -> dict:
-    return json.loads((ROOT / name).read_text(encoding="utf-8"))
+    """A template file by name, from whichever templates/ subfolder holds it (maid/ or mansion/)."""
+    hits = list(TEMPLATES.glob(f"*/{name}"))                         # e.g. templates/maid/personas.json
+    if len(hits) != 1:                                               # missing, or the same name in two folders
+        raise SystemExit(f"templates/*/{name}: found {len(hits)}, need exactly 1")   # stop: never guess which one
+    return json.loads(hits[0].read_text(encoding="utf-8"))           # same as before, new place
 
 
 # ---------- 抽外觀 ----------

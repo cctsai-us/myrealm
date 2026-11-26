@@ -1,0 +1,158 @@
+"""Eras -> sites -> events (pages and repair costs live on the event row), figures; EraRepo: every DB read and write
+of them (0013)."""
+import uuid                                                          # ids
+from typing import Any, Optional                                     # JSONB columns, nullable columns
+
+from sqlalchemy import Boolean, ForeignKey, Integer, Text, delete, func, select   # column types, queries
+from sqlalchemy import text as sql_text                              # server defaults
+from sqlalchemy.dialects.postgresql import JSONB, UUID               # Postgres types
+from sqlalchemy.exc import IntegrityError                            # unique / FK clashes
+from sqlalchemy.orm import Mapped, Session, mapped_column            # typed columns, session
+
+from model.core.base import AuditMixin, Base, IdMixin                # uuid7 id + created_at/updated_at
+
+SCHEMA = "game"                                                      # every game table lives here
+J = lambda d: sql_text(f"'{d}'::jsonb")                              # noqa: E731 - JSONB server default
+FALSE = sql_text("false")                                            # boolean server default
+
+
+class Era(IdMixin, AuditMixin, Base):
+    __tablename__ = "era"                                            # 時代 (planning only)
+    __table_args__ = {"schema": SCHEMA}                              # game.era
+    code: Mapped[str] = mapped_column(Text, nullable=False, unique=True)   # honnoji_1582
+    no: Mapped[int] = mapped_column(Integer, nullable=False)         # appendix order
+    region: Mapped[str] = mapped_column(Text, nullable=False)        # japan
+    region_zh: Mapped[str] = mapped_column(Text, nullable=False, server_default="")   # 日本
+    name: Mapped[Any] = mapped_column(JSONB, nullable=False)         # {zh, en}
+    years: Mapped[str] = mapped_column(Text, nullable=False, server_default="")   # as written
+    summary: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("{}"))   # {zh}
+    women: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("{}"))   # {zh}
+
+
+class Site(IdMixin, AuditMixin, Base):
+    __tablename__ = "site"                                           # 地點
+    __table_args__ = {"schema": SCHEMA}                              # game.site
+    code: Mapped[str] = mapped_column(Text, nullable=False, unique=True)   # 04_atago
+    era_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("game.era.id", ondelete="RESTRICT"), nullable=False)   # parent
+    no: Mapped[int] = mapped_column(Integer, nullable=False)         # 1..10
+    name: Mapped[Any] = mapped_column(JSONB, nullable=False)         # {zh, en}
+    date: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("{}"))   # {calendar, from, to}
+    region: Mapped[str] = mapped_column(Text, nullable=False, server_default="")   # thief ethnicity
+    summary: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("{}"))   # {zh}
+    letter: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("{}"))   # {zh}
+    clue: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("{}"))   # {zh}
+    boss: Mapped[Optional[Any]] = mapped_column(JSONB)               # as in site.json
+    maids: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("{}"))   # star5 / star3_4 / star1_2
+    thieves: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("{}"))   # archetypes / outfit_pool
+    battle_suits: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("[]"))   # maid battle suits
+    weapon_pool: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("[]"))   # weapons
+    special_move_pool: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("[]"))   # special moves
+    scene_asset_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("game.asset.id", ondelete="SET NULL"))   # 場景插圖
+    scene_crop: Mapped[Optional[Any]] = mapped_column(JSONB)         # {x, y, w, h}
+    live: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=FALSE)   # drawable
+
+
+class Event(IdMixin, AuditMixin, Base):
+    __tablename__ = "event"                                          # 史實
+    __table_args__ = {"schema": SCHEMA}                              # game.event
+    site_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("game.site.id", ondelete="CASCADE"), nullable=False)   # parent
+    no: Mapped[int] = mapped_column(Integer, nullable=False)         # 1..5
+    title: Mapped[Any] = mapped_column(JSONB, nullable=False)        # {zh}
+    date: Mapped[Optional[str]] = mapped_column(Text)                # 5/27
+    altered: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("{}"))   # {zh}
+    prefer: Mapped[Optional[str]] = mapped_column(Text)              # strength / intelligence / endurance
+    repair_lines: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("[]"))   # 5 x {zh}
+    repair_costs: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("[]"))   # coins per level
+    pages: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("[]"))   # swipe pages
+    mission_cost: Mapped[Optional[int]] = mapped_column(Integer)     # 任務經費
+    sources: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("[]"))   # [{title, url}]
+    verified: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=FALSE)   # 已查證
+    victims: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("[]"))   # [{name, note}]
+    live: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=FALSE)   # playable
+
+
+class Figure(IdMixin, AuditMixin, Base):
+    __tablename__ = "figure"                                         # 主要人物 (real historical people)
+    __table_args__ = {"schema": SCHEMA}                              # game.figure
+    name: Mapped[Any] = mapped_column(JSONB, nullable=False)         # {zh, en, ja}; id (uuid7) is the identity
+    title: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("{}"))   # 身分 {zh}
+    historical: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("{}"))   # facts + sources
+    design: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("{}"))   # look + prompt
+    reference_images: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("[]"))   # [{desc, url}]
+    full_asset_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("game.asset.id", ondelete="SET NULL"))   # full body
+    bust_crop: Mapped[Optional[Any]] = mapped_column(JSONB)          # {x, y, w, h}
+
+
+class Clash(Exception):
+    """A unique code or foreign key refused the write; .what is "duplicate" or "in_use"."""
+    def __init__(self, what: str):
+        super().__init__(what)                                       # reason only, never row values
+        self.what = what                                             # for the controller's message
+
+
+class EraRepo:
+    """Every read and write of game.era, site, event, figure."""
+
+    def __init__(self, db: Session):
+        self.db = db                                                 # the request's session
+
+    def get(self, cls, row_id: uuid.UUID):
+        return self.db.get(cls, row_id)                              # None when missing
+
+    def by_code(self, cls, code: str):
+        return self.db.scalars(select(cls).where(cls.code == code)).first()   # None when missing
+
+    def save(self, row) -> Any:
+        """Insert or update one row and commit; Clash("duplicate") on a taken code / number."""
+        self.db.add(row)                                             # new or changed
+        try:
+            self.db.commit()                                         # one row per call
+        except IntegrityError as e:
+            self.db.rollback()                                       # session usable again
+            raise Clash("duplicate") from e                          # code / (parent, no) taken
+        self.db.refresh(row)                                         # server defaults
+        return row                                                   # what the DB holds
+
+    def remove(self, row) -> None:
+        """Delete one row (children cascade); Clash("in_use") when a RESTRICT FK refuses."""
+        self.db.delete(row)                                          # mark
+        try:
+            self.db.commit()                                         # gone
+        except IntegrityError as e:
+            self.db.rollback()                                       # session usable again
+            raise Clash("in_use") from e                             # e.g. an era that still has sites
+
+    def eras(self) -> list[Era]:
+        return list(self.db.scalars(select(Era).order_by(Era.no)))   # appendix order
+
+    def sites(self, era_id: Optional[uuid.UUID] = None) -> list[Site]:
+        q = select(Site).order_by(Site.no)                           # in era order
+        if era_id is not None:                                       # one era only
+            q = q.where(Site.era_id == era_id)
+        return list(self.db.scalars(q))                              # rows
+
+    def events(self, site_id: uuid.UUID) -> list[Event]:
+        return list(self.db.scalars(select(Event).where(Event.site_id == site_id).order_by(Event.no)))   # 1..5
+
+    def event_by_no(self, site_id: uuid.UUID, no: int) -> Optional[Event]:
+        return self.db.scalars(select(Event).where(Event.site_id == site_id, Event.no == no)).first()   # one event
+
+    def event_counts(self) -> dict:
+        """site_id -> (all, live) event counts, for the site list."""
+        rows = self.db.execute(select(Event.site_id, func.count(), func.count().filter(Event.live))
+                               .group_by(Event.site_id)).all()       # one row per site
+        return {r[0]: (r[1], r[2]) for r in rows}                    # id -> (n, live)
+
+    def figures(self) -> list[Figure]:
+        return list(self.db.scalars(select(Figure).order_by(Figure.created_at)))   # oldest first
+
+    def events_with_figure(self, figure_id: uuid.UUID) -> list[tuple[Site, Event]]:
+        """(site, event) pairs whose pages show this figure (出場的史實)."""
+        q = (select(Site, Event).join(Event, Event.site_id == Site.id)
+             .where(Event.pages.contains([{"figure_ids": [str(figure_id)]}])))   # JSONB @> [{"figure_ids": ["<uuid>"]}]
+        return list(self.db.execute(q).all())                        # unordered
+
+    def drop_events_after(self, site_id: uuid.UUID, keep: int) -> None:
+        """Delete events numbered above `keep` (an import with fewer events)."""
+        self.db.execute(delete(Event).where(Event.site_id == site_id, Event.no > keep))   # pages cascade
+        self.db.commit()                                             # done
