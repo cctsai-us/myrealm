@@ -35,8 +35,10 @@ def access(monkeypatch):
     monkeypatch.setattr(admin_dep.jwt, "PyJWKClient", FakeJWKS)
     monkeypatch.setattr(admin_dep, "_jwks", {})
 
-    def sign(aud=AUD, iss=f"https://{TEAM}", exp=60, signer=key, email="owner@example.com"):
-        claims = {"aud": [aud], "iss": iss, "exp": int(time.time()) + exp, "email": email}
+    def sign(aud=AUD, iss=f"https://{TEAM}", exp=60, signer=key, email="owner@example.com", common_name=None):
+        claims = {"aud": [aud], "iss": iss, "exp": int(time.time()) + exp}   # what every Access token carries
+        if email: claims["email"] = email                             # a person's login
+        if common_name: claims["common_name"] = common_name           # a service token's login: its client id
         return jwt.encode(claims, signer, algorithm="RS256")
     sign.other = other
     return sign
@@ -68,6 +70,20 @@ def test_admin_key_still_works_for_scripts(access, monkeypatch):
     import os
     assert _get(key=os.environ["ADMIN_KEY"]).status_code == 200
     assert _get(key="wrong").status_code == 401
+
+
+def test_e2e_service_token_signs_in(access, monkeypatch):            # the allowed service token (no email)
+    monkeypatch.setenv("CF_ACCESS_E2E_ID", "e2e-" + uuid.uuid4().hex)
+    import os
+    assert _get(access(email=None, common_name=os.environ["CF_ACCESS_E2E_ID"])).status_code == 200
+
+
+def test_other_service_tokens_are_refused(access, monkeypatch):      # any other service token, or none configured
+    monkeypatch.setenv("CF_ACCESS_E2E_ID", "e2e-" + uuid.uuid4().hex)
+    assert _get(access(email=None, common_name="someone-else")).status_code == 401
+    assert _get(access(email=None)).status_code == 401                # neither email nor common_name
+    monkeypatch.delenv("CF_ACCESS_E2E_ID")
+    assert _get(access(email=None, common_name="")).status_code == 401   # not configured: empty never matches
 
 
 def test_access_off_when_not_configured(access, monkeypatch):

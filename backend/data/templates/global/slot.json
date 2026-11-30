@@ -1,0 +1,46 @@
+{
+ "mode": "str（paytable＝照賠率表；random＝每轉給 random_coin 範圍的隨機金幣×倍率，定好賠率表前先用）",
+ "random_coin": [
+  "int（最少）",
+  "int（最多）"
+ ],
+ "symbols": [
+  {
+   "id": "str（coin、sword…；圖片在主題的 home.symbol_<id>）",
+   "name": {
+    "en": "str",
+    "ja": "str",
+    "zh_tw": "str",
+    "zh_cn": "str"
+   },
+   "weights": [
+    "int（第 1 輪權重）",
+    "int（第 2 輪）",
+    "int（第 3 輪）"
+   ],
+   "active": "bool"
+  }
+ ],
+ "paytable": [
+  {
+   "id": "str",
+   "match": "str（three＝三個一樣；two＝剛好兩個；each＝每有一格）",
+   "symbol": "str（符號 id）",
+   "reward": "str（coin、spin、sortie、raid、talisman、capsule、scroll）",
+   "amount": "int",
+   "times_bet": "bool（乘倍率）",
+   "active": "bool"
+  }
+ ],
+ "spins": {
+  "initial": "int（新玩家）",
+  "per_hour": "int（每小時補）",
+  "max": "int（上限）"
+ },
+ "bets": [
+  {
+   "x": "int（倍率）",
+   "min_spins": "int（轉數至少多少才開放）"
+  }
+ ]
+}

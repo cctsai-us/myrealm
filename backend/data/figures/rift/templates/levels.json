@@ -1,0 +1,163 @@
+{
+  "_comment": "斷紋成員的五個等級（企劃書：以面具區分）與狀態定義。11-26 從 traits.json 的 level 搬來。企劃書：五個等級以面具區分。stats 與 weight 是草稿隨機值：每項屬性在範圍內抽整數；weight 是出現機率（%），之後要改成依玩家已完成的地點數調整。 所有等級的面具都有金色裂紋（額頭到右眼）。 mask_image：figures/rift/masks/ 底下的面具原稿檔名，還沒有的寫 null。",
+  "version": 1,
+  "levels": [
+    {
+      "id": "blank",
+      "rank": 1,
+      "zh": "白面",
+      "en_name": "Blank Mask",
+      "en": "angular white full-face mask with sharp faceted cheek and nose planes, upward-slanted narrow eye slits with a faint blue glow inside, a thin gold crack running from the forehead down through the right eye, a thin straight mouth line",
+      "stats": {
+        "strength": [
+          10,
+          30
+        ],
+        "wisdom": [
+          10,
+          30
+        ],
+        "endurance": [
+          10,
+          30
+        ],
+        "stamina": [
+          10,
+          30
+        ]
+      },
+      "weight": 70,
+      "mask_image": "old_mask_ref.png"
+    },
+    {
+      "id": "black",
+      "rank": 2,
+      "zh": "黑面",
+      "en_name": "Black Mask",
+      "en": "plain medium gray full-face mask with narrow eye slits, with a thin gold crack running from the forehead down through the right eye",
+      "stats": {
+        "strength": [
+          25,
+          45
+        ],
+        "wisdom": [
+          25,
+          45
+        ],
+        "endurance": [
+          25,
+          45
+        ],
+        "stamina": [
+          25,
+          45
+        ]
+      },
+      "weight": 20,
+      "mask_image": null
+    },
+    {
+      "id": "crimson",
+      "rank": 3,
+      "zh": "紅面",
+      "en_name": "Crimson Mask",
+      "en": "plain crimson red full-face mask with narrow eye slits, with a thin gold crack running from the forehead down through the right eye",
+      "stats": {
+        "strength": [
+          40,
+          60
+        ],
+        "wisdom": [
+          40,
+          60
+        ],
+        "endurance": [
+          40,
+          60
+        ],
+        "stamina": [
+          40,
+          60
+        ]
+      },
+      "weight": 7,
+      "mask_image": null
+    },
+    {
+      "id": "fox",
+      "rank": 4,
+      "zh": "狐面",
+      "en_name": "Fox Mask",
+      "en": "Japanese fox (kitsune) full-face mask, with a thin gold crack running from the forehead down through the right eye",
+      "stats": {
+        "strength": [
+          55,
+          80
+        ],
+        "wisdom": [
+          55,
+          80
+        ],
+        "endurance": [
+          55,
+          80
+        ],
+        "stamina": [
+          55,
+          80
+        ]
+      },
+      "weight": 2.5,
+      "mask_image": null
+    },
+    {
+      "id": "oni",
+      "rank": 5,
+      "zh": "鬼面",
+      "en_name": "Oni Mask",
+      "en": "Japanese oni demon full-face mask with horns, with a thin gold crack running from the forehead down through the right eye",
+      "stats": {
+        "strength": [
+          75,
+          100
+        ],
+        "wisdom": [
+          75,
+          100
+        ],
+        "endurance": [
+          75,
+          100
+        ],
+        "stamina": [
+          75,
+          100
+        ]
+      },
+      "weight": 0.5,
+      "mask_image": null
+    }
+  ],
+  "statuses": [
+    {
+      "id": "pending",
+      "zh": "待產圖"
+    },
+    {
+      "id": "generated",
+      "zh": "已產圖"
+    },
+    {
+      "id": "approved",
+      "zh": "已核准"
+    },
+    {
+      "id": "rejected",
+      "zh": "退回"
+    },
+    {
+      "id": "disabled",
+      "zh": "停用"
+    }
+  ]
+}

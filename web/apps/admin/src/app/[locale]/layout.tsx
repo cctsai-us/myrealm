@@ -4,20 +4,21 @@ import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
+import Header from '@/components/Header';                           // language + user, top right
 import '../globals.css';
 
 // Menu: the ready pages are built; the rest are listed (owner-approved menu) and marked "coming".
 const MENU = [
   { key: 'assets', href: '/assets', ready: true },
-  { key: 'maids', href: '/maids', ready: true },
-  { key: 'sites', href: '/sites', ready: true },                     // 地點與史實 (era -> site -> event)
-  { key: 'figures', href: '/figures', ready: true },                 // 主要人物 (spec 1-3)
-  { key: 'outfits', href: null, ready: false },
-  { key: 'players', href: null, ready: false },
+  { key: 'eras', href: '/eras', ready: true },
+  { key: 'screens', href: '/screens', ready: true },
+  { key: 'slot', href: '/slot', ready: true },                       // 拉霸機: symbols, paytable, spins, odds (11-29)
+  { key: 'media', href: '/media', ready: true },                     // 素材庫: media pool (11-29)                 // 遊戲畫面: every game screen (11-29)                       // 時代: the only era menu (list, import, edit)
+  { key: 'players', href: '/players', ready: true },                 // 玩家: list, then details (11-29)
   { key: 'mansions', href: null, ready: false },
   { key: 'pbl', href: null, ready: false },
   { key: 'words', href: null, ready: false },
-  { key: 'settings', href: null, ready: false },
+  { key: 'settings', href: '/settings', ready: true },               // 系統設定: game.setting editor
 ];
 
 export function generateStaticParams() {                             // one shell per locale
@@ -46,11 +47,11 @@ export default async function AdminLayout({ children, params }: { children: Reac
               {MENU.map((m) => m.ready && m.href
                 ? <Link key={m.key} href={`/${locale}${m.href}`} className="block rounded px-2 py-1.5 hover:bg-slate-100">{t(m.key)}</Link>
                 : <div key={m.key} className="px-2 py-1.5 text-slate-400">{t(m.key)}（{t('coming')}）</div>)}
-              <div className="mt-6 space-x-2 text-xs text-slate-500">
-                {routing.locales.map((l) => <Link key={l} href={`/${l}`}>{l}</Link>)}
-              </div>
             </nav>
-            <main className="flex-1 p-4">{children}</main>
+            <div className="flex-1">
+              <Header />
+              <main className="p-4">{children}</main>
+            </div>
           </div>
         </NextIntlClientProvider>
       </body>

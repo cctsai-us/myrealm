@@ -1,0 +1,50 @@
+{
+  "_comment": "時代（era）。內容只取自企劃書附錄；穿著規範、武器、竊賊典型人物尚未定（null／空），之後補。欄位說明見 ../README.md。",
+  "id": "an_shi_755",
+  "no": 6,
+  "region": "china",
+  "name": {
+    "zh": "安史之亂"
+  },
+  "year": "755–757",
+  "summary": {
+    "zh": "安祿山起兵，玄宗出逃，楊貴妃死於馬嵬坡"
+  },
+  "women": {
+    "zh": "楊貴妃、虢國夫人、公孫大娘（劍舞名家）"
+  },
+  "sites": [],
+  "race": {
+    "region": "china",
+    "allow": {
+      "skin": [
+        "porcelain",
+        "warm_fair",
+        "natural",
+        "tan"
+      ],
+      "hair_color": [
+        "jet_black",
+        "blue_black",
+        "dark_brown"
+      ],
+      "eye_color": [
+        "black",
+        "brown",
+        "dark_gray"
+      ]
+    },
+    "negative": "dyed hair, colored hair"
+  },
+  "outfit": {
+    "normal": [],
+    "battle_suits": [],
+    "dress_code": null
+  },
+  "weapon_pool": [],
+  "special_move_pool": [],
+  "thieves": {
+    "archetypes": null,
+    "outfit_pool": null
+  }
+}

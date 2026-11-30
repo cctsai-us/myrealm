@@ -1,9 +1,9 @@
-"""Editable settings (game.setting, seeded through the admin API). All DB access through model.chat.SettingRepo."""
+"""Editable settings (game.setting, seeded through the admin API). All DB access through model.setting.SettingRepo."""
 from typing import Any
 
 from helper.errors import AppError
 from helper.time import now_ms
-from model.chat import SettingRepo                                   # Repo only; no sqlalchemy here
+from model.setting import SettingRepo                                   # Repo only; no sqlalchemy here
 
 _MISSING = object()
 

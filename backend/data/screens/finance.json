@@ -1,0 +1,101 @@
+{
+ "name": {
+  "zh_tw": "財務部",
+  "zh_cn": "财务部",
+  "en": "Finance",
+  "ja": "財務部"
+ },
+ "tab": "agency",
+ "route": "/agency/finance",
+ "status": "planned",
+ "doc": "企劃書「畫面設計（2026/11/25 討論）」",
+ "elements": [
+  {
+   "id": "ledger",
+   "name": {
+    "zh_tw": "收支",
+    "zh_cn": "收支",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "list",
+   "source": "",
+   "note": ""
+  },
+  {
+   "id": "payroll",
+   "name": {
+    "zh_tw": "發薪",
+    "zh_cn": "發薪",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "list",
+   "source": "",
+   "note": ""
+  },
+  {
+   "id": "warn",
+   "name": {
+    "zh_tw": "金幣不足預警",
+    "zh_cn": "金幣不足預警",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "text",
+   "source": "",
+   "note": ""
+  }
+ ],
+ "texts": [],
+ "assets": [
+  {
+   "slot": "background",
+   "name": {
+    "zh_tw": "背景",
+    "zh_cn": "背景",
+    "en": "",
+    "ja": ""
+   },
+   "scope": "game",
+   "size": "",
+   "asset_id": ""
+  }
+ ],
+ "settings": [],
+ "layout": [
+  {
+   "id": "background",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "z": 0
+  },
+  {
+   "id": "ledger",
+   "x": 5,
+   "y": 6,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  },
+  {
+   "id": "payroll",
+   "x": 5,
+   "y": 21,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  },
+  {
+   "id": "warn",
+   "x": 5,
+   "y": 36,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  }
+ ],
+ "references": []
+}

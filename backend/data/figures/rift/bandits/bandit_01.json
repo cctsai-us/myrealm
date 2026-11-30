@@ -1,0 +1,191 @@
+{
+  "id": "bandit_01",
+  "region": {
+    "id": "japan",
+    "zh": "日本",
+    "en": "Japanese"
+  },
+  "archetype": {
+    "id": "farmer",
+    "zh": "農民"
+  },
+  "person": {
+    "gender": {
+      "id": "male",
+      "zh": "男",
+      "en": "man",
+      "weight": 12
+    },
+    "age": {
+      "id": "36_45",
+      "zh": "36–45 歲",
+      "years": [
+        36,
+        45
+      ],
+      "en": "44-year-old middle-aged, visible nasolabial folds, crow's feet",
+      "weight": 12,
+      "value": 44
+    },
+    "figure": {
+      "id": "skinny",
+      "zh": "骨瘦如柴",
+      "en": "very skinny, bony",
+      "weight": 5
+    },
+    "height": {
+      "id": "tall",
+      "zh": "高",
+      "cm": [
+        173,
+        182
+      ],
+      "en": "tall",
+      "weight": 10,
+      "value": 178
+    },
+    "face": {
+      "id": "long",
+      "zh": "長臉",
+      "en": "long elegant face",
+      "weight": 8
+    },
+    "eye_shape": {
+      "id": "almond",
+      "zh": "杏眼",
+      "en": "large almond-shaped eyes",
+      "weight": 12
+    },
+    "eye_color": {
+      "id": "brown",
+      "zh": "深棕色",
+      "en": "warm dark brown irises",
+      "weight": 12
+    },
+    "brows": {
+      "id": "straight_thick",
+      "zh": "平直濃眉",
+      "en": "straight thick eyebrows",
+      "weight": 10
+    },
+    "skin": {
+      "id": "tan",
+      "zh": "小麥色",
+      "en": "healthy sun-tanned skin",
+      "weight": 8
+    },
+    "hair_length": {
+      "id": "waist",
+      "zh": "及腰",
+      "en": "waist-length",
+      "rank": 5,
+      "weight": 8
+    },
+    "hair_texture": {
+      "id": "wavy",
+      "zh": "大波浪",
+      "en": "wavy",
+      "weight": 8
+    },
+    "hair_color": {
+      "id": "jet_black",
+      "zh": "烏黑",
+      "en": "jet-black",
+      "weight": 12
+    },
+    "mole": {
+      "id": "none",
+      "position": null,
+      "zh": "無",
+      "en": "",
+      "weight": 30
+    },
+    "features": {
+      "id": "dimples",
+      "zh": "酒窩",
+      "en": "dimples when smiling",
+      "weight": 6
+    },
+    "expression": {
+      "id": "cold_stare",
+      "zh": "冷眼",
+      "en": "cold expressionless stare, menacing",
+      "weight": 10
+    }
+  },
+  "outfit": {
+    "clothes": {
+      "id": "farmer",
+      "zh": "農民",
+      "en": "patched farmer's kosode tucked up at the knees, leggings"
+    },
+    "color": {
+      "id": "moss_green",
+      "zh": "苔綠",
+      "en": "moss green",
+      "weight": 8
+    },
+    "hairstyle": {
+      "id": "unkempt_m",
+      "zh": "亂髮",
+      "gender": "male",
+      "en": "unkempt hair loosely tied",
+      "weight": 6
+    },
+    "headwear": {
+      "id": "headband",
+      "zh": "頭巾",
+      "en": "cloth tied around the head",
+      "weight": 8
+    },
+    "carry": {
+      "id": "bundle",
+      "zh": "包袱",
+      "en": "a cloth-wrapped bundle",
+      "weight": 8
+    },
+    "footwear": {
+      "id": "waraji",
+      "zh": "草鞋",
+      "en": "straw waraji sandals with leg wraps",
+      "weight": 10
+    }
+  },
+  "level": {
+    "id": "blank",
+    "rank": 1,
+    "zh": "白面",
+    "en_name": "Blank Mask",
+    "en": "angular white full-face mask with sharp faceted cheek and nose planes, upward-slanted narrow eye slits with a faint blue glow inside, a thin gold crack running from the forehead down through the right eye, a thin straight mouth line"
+  },
+  "stats": {
+    "strength": 14,
+    "wisdom": 13,
+    "endurance": 28,
+    "stamina": 11
+  },
+  "prompt_person": "mymaid25d, 1man, solo, Japanese man, 44-year-old middle-aged, visible nasolabial folds, crow's feet, very skinny, bony body, clearly male body, tall, cold expressionless stare, menacing, slightly evil villain vibe, long elegant face, large almond-shaped eyes, warm dark brown irises, straight thick eyebrows, healthy sun-tanned skin, waist-length, wavy, jet-black, dimples when smiling, unkempt hair loosely tied, moss green patched farmer's kosode tucked up at the knees, leggings, cloth tied around the head, holding a cloth-wrapped bundle, straw waraji sandals with leg wraps, modest fully covered clothing, kimono collar fully closed up to the neck, the main kimono reaches the ankles and covers the legs completely, Japan 1582, full body, standing, front view, eye-level shot, whole body from head to feet, both feet visible, white background, 2.5D semi-realistic anime illustration",
+  "prompt_mask": "Take only the mask object from image 2 and put it on the face of the person in image 1: exactly the same white mask as image 2. Copy nothing else from image 2. Keep the person's own hair exactly as in image 1 (same colour, length and style) and keep any headband, hood, hat or cloth on the head exactly as in image 1. The mask is shaped to fit this person's own long elegant face exactly: same width as the face, outline follows the jaw and cheeks, perfectly straight and centred, level with the eyes, not tilted. Any hair in front of the face (bangs, side locks) and any headwear stay in front of the mask. No facial features visible. Output the whole image 1 at the same size and framing: full body from head to feet, same position, do not zoom in or crop. Keep everything else exactly the same: body, hair, clothes, items, pose, colours, white background, art style.",
+  "seed": 1582200,
+  "special_moves": [],
+  "weapons": [
+    {
+      "weapon_id": "honnoji_1582.naginata",
+      "zh": "薙刀",
+      "era": "honnoji_1582",
+      "site": "04_atago",
+      "level": 1,
+      "equipped": true,
+      "obtained_at": 1795721457378,
+      "obtained_reason": "site_assigned"
+    }
+  ],
+  "identity_lock": {
+    "hair": "short messy jet-black hair",
+    "headwear": "dark indigo cloth headband tied above the mask, knot at the side",
+    "mask": "smooth flat white full-face mask (mask_cut_ref): narrow slanted blue-glowing eye slits, thin straight mouth line, thin gold crack from the top through the right eye",
+    "outfit": "blue-green kosode with collar closed, loose white momohiki trousers with green knee patches, white shin wraps, straw waraji sandals",
+    "weapon": "honnoji_1582.naginata: long wooden pole, one gently curved blade at the far end, held with both hands apart",
+    "approved_sprite": "/media/cctsai/ai-data-02/cctsai/myrealm/era_redo/b01_naginata_25d_0.55.png"
+  }
+}

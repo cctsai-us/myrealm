@@ -8,3 +8,5 @@ httpx==0.26.0
 uuid-utils==1.0.0
 PyJWT[crypto]==2.10.1
 redis==5.0.1
+boto3==1.34.0
+pillow==13.0.0

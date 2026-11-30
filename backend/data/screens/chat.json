@@ -1,0 +1,42 @@
+{
+ "name": {
+  "zh_tw": "LINE 聊天",
+  "zh_cn": "LINE 聊天",
+  "en": "LINE chat",
+  "ja": "LINE チャット"
+ },
+ "tab": "other",
+ "route": "LINE",
+ "status": "planned",
+ "doc": "企劃書「畫面設計（2026/11/25 討論）」",
+ "elements": [
+  {
+   "id": "chat",
+   "name": {
+    "zh_tw": "女僕聊天（★3 以上）",
+    "zh_cn": "女僕聊天（★3 以上）",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "chat",
+   "source": "",
+   "note": ""
+  }
+ ],
+ "texts": [],
+ "assets": [],
+ "settings": [
+  "maid_chat_system"
+ ],
+ "layout": [
+  {
+   "id": "chat",
+   "x": 5,
+   "y": 6,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  }
+ ],
+ "references": []
+}

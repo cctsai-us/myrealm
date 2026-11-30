@@ -64,3 +64,19 @@ def test_chosen_maid_prompt(players, put_setting, fake_out):
     assert asked[0][-1] == {"role": "user", "content": "早安"}
     assert sent == [("rt-2", ["主人，屬下在。"])]
     assert [(m.text, m.status) for m in _out(pid)] == [("主人，屬下在。", "sent")]
+
+
+def test_follow_nudge_comes_from_setting(players, put_setting, fake_out):
+    from controller import line_webhook                              # the webhook's background handler
+    sent, asked = fake_out                                           # fake LINE out, fake Gemma
+    put_setting("maid_chat_system", "你是{maid_name}，{role}。個性：{traits}。主人：{player_name}")   # this test's setting
+    put_setting("chat_follow_nudge", "測試用加好友提示")                 # this test's nudge text
+    h, pid = players()                                               # this test's player
+    c = client.get("/api/v1/maid/candidates", headers=h).json()["candidates"][0]   # any candidate
+    assert client.post("/api/v1/maid/choose", json={"candidate_id": c["id"], "name": "星"}, headers=h).status_code == 200
+    with SessionLocal() as db:
+        uid = db.get(Player, pid).line_user_id                      # her LINE user id
+    line_webhook.handle([{"type": "follow", "replyToken": "rt-f", "source": {"type": "user", "userId": uid}}])
+    assert asked[0][-1] == {"role": "user", "content": "測試用加好友提示"}   # Gemma got the setting's text
+    assert sent == [("rt-f", ["主人，屬下在。"])]                      # the reply went out
+    assert [(m.text, m.status) for m in _out(pid)] == [("主人，屬下在。", "sent")]   # and was stored

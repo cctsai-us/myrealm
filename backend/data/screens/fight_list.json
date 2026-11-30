@@ -1,0 +1,79 @@
+{
+ "name": {
+  "zh_tw": "戰鬥清單（右側滑出）",
+  "zh_cn": "战斗清单",
+  "en": "Battle list",
+  "ja": "戦闘リスト"
+ },
+ "tab": "battlefield",
+ "route": "/battlefield/fights",
+ "status": "planned",
+ "doc": "企劃書「畫面設計（2026/11/25 討論）」",
+ "elements": [
+  {
+   "id": "attacks",
+   "name": {
+    "zh_tw": "攻擊中",
+    "zh_cn": "攻擊中",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "list",
+   "source": "",
+   "note": ""
+  },
+  {
+   "id": "defenses",
+   "name": {
+    "zh_tw": "被攻擊中",
+    "zh_cn": "被攻擊中",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "list",
+   "source": "",
+   "note": ""
+  }
+ ],
+ "texts": [
+  {
+   "key": "attacks",
+   "value": {
+    "zh_tw": "攻擊",
+    "zh_cn": "",
+    "en": "",
+    "ja": ""
+   }
+  },
+  {
+   "key": "defenses",
+   "value": {
+    "zh_tw": "被攻擊",
+    "zh_cn": "",
+    "en": "",
+    "ja": ""
+   }
+  }
+ ],
+ "assets": [],
+ "settings": [],
+ "layout": [
+  {
+   "id": "attacks",
+   "x": 5,
+   "y": 6,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  },
+  {
+   "id": "defenses",
+   "x": 5,
+   "y": 21,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  }
+ ],
+ "references": []
+}

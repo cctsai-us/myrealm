@@ -1,0 +1,53 @@
+{
+  "pose_sets": [
+    {
+      "code": "stand",
+      "name": {
+        "en": "Standing",
+        "ja": "立ち",
+        "zh_tw": "站姿",
+        "zh_cn": "站姿"
+      },
+      "pose": {
+        "model": "base_{gender}",
+        "animation": "Walking_Armature",
+        "frame": "CLOSE"
+      },
+      "yaws": [
+        -45,
+        0,
+        45
+      ],
+      "remove": {
+        "_comment": "owner 11-29: team shot without accessories like bag or purse",
+        "pose_words": "Remove any bag, purse, handbag or tote bag she carries; her hands are empty.",
+        "negative": "bag, purse, handbag, tote bag, shoulder bag, backpack"
+      }
+    },
+    {
+      "code": "fight",
+      "name": {
+        "en": "Ready to fight",
+        "ja": "構え",
+        "zh_tw": "備戰",
+        "zh_cn": "备战"
+      },
+      "pose": {
+        "model": "base_{gender}_fightidle",
+        "animation": "FightIdle_Armature",
+        "frame": "1"
+      },
+      "yaws": [
+        -45,
+        0,
+        45
+      ],
+      "remove": {
+        "_comment": "owner 11-29: team shot without accessories like bag or purse",
+        "pose_words": "Remove any bag, purse, handbag or tote bag she carries; her hands are empty.",
+        "negative": "bag, purse, handbag, tote bag, shoulder bag, backpack"
+      }
+    }
+  ],
+  "_comment": "owner 11-29: every maid and rift gets these approved pose pictures (both sides); custom shots (team, fight scenes) only compose approved ones. Asset variant = <code>_<yaw>."
+}

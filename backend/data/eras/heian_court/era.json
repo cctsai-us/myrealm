@@ -1,0 +1,50 @@
+{
+  "_comment": "時代（era）。內容只取自企劃書附錄；穿著規範、武器、竊賊典型人物尚未定（null／空），之後補。欄位說明見 ../README.md。",
+  "id": "heian_court",
+  "no": 7,
+  "region": "japan",
+  "name": {
+    "zh": "平安宮廷"
+  },
+  "year": "1000 前後",
+  "summary": {
+    "zh": "藤原道長全盛，宮廷女官寫下《源氏物語》《枕草子》"
+  },
+  "women": {
+    "zh": "紫式部、清少納言、和泉式部、中宮彰子、中宮定子"
+  },
+  "sites": [],
+  "race": {
+    "region": "japan",
+    "allow": {
+      "skin": [
+        "porcelain",
+        "warm_fair",
+        "natural",
+        "tan"
+      ],
+      "hair_color": [
+        "jet_black",
+        "blue_black",
+        "dark_brown"
+      ],
+      "eye_color": [
+        "black",
+        "brown",
+        "dark_gray"
+      ]
+    },
+    "negative": "blonde hair, light brown hair, brown hair, dyed hair, colored hair, blue eyes, green eyes"
+  },
+  "outfit": {
+    "normal": [],
+    "battle_suits": [],
+    "dress_code": null
+  },
+  "weapon_pool": [],
+  "special_move_pool": [],
+  "thieves": {
+    "archetypes": null,
+    "outfit_pool": null
+  }
+}

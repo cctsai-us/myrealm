@@ -1,0 +1,38 @@
+{
+  "_comment": "產圖規則（owner 2026-11-26「YOU MUST SET THE RULE」）。每一張圖都照這裡做；每個人物的外觀鎖在自己的 json 的 identity_lock。",
+  "version": 1,
+  "rules": [
+    {
+      "id": "keep_original",
+      "zh": "原圖、背景、已定稿的立繪永不覆蓋；衍生圖一律存新檔、新檔名、分層保留"
+    },
+    {
+      "id": "style_25d",
+      "zh": "成品一律 2.5D：任何 Qwen-Image-Edit 結果都要再過 Anima + mymaid25d img2img（強度 0.5–0.65），並與已核准的 2.5D 女僕並排比對"
+    },
+    {
+      "id": "identity_from_approved",
+      "zh": "人物不准由模型從頭重畫：多人畫面先把已定稿的立繪放進同一張圖，模型只能調整動作；臉、髮、頭部、面具、衣服、武器照 identity_lock"
+    },
+    {
+      "id": "era_rules",
+      "zh": "人種、穿著、武器只能照該時代 era.json 的 race、dress_code、weapon_pool"
+    },
+    {
+      "id": "weapon_reference",
+      "zh": "模型不認得的武器，用真實照片當參考圖（image 2），不能只靠文字"
+    },
+    {
+      "id": "mask",
+      "zh": "竊賊面具用剪下來的真正舊面具（mask_cut_ref），臉部自動分割＋頭部放大重畫，戴在頭髮／頭巾底下"
+    },
+    {
+      "id": "general_audience",
+      "zh": "全年齡：不露胸、不露大腿、不見血"
+    },
+    {
+      "id": "qa",
+      "zh": "交件前：1) 用 identity_lock 的問題讓本地 Gemma 逐項檢查（任何 FAIL 就重畫，最多 3 次）；2) 我放大逐項比對定稿立繪；兩關都過才傳 Mac"
+    }
+  ]
+}

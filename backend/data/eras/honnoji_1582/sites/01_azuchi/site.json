@@ -27,277 +27,417 @@
     {
       "no": 1,
       "title": {
-        "zh": "家康一行抵達安土"
+        "zh": "家康一行抵達安土",
+        "status": "draft"
       },
       "date": "5/15",
       "altered": {
-        "zh": "家康在半路被攔下"
+        "zh": "家康在半路被攔下",
+        "status": "draft"
       },
       "prefer": "endurance",
       "pages": [
         {
           "no": 1,
           "kind": "time_place",
-          "scene": null,
+          "scene": {
+            "source": null,
+            "source_url": null,
+            "license": null,
+            "generated": null
+          },
           "narrative": {
-            "zh": null
+            "zh": null,
+            "status": null
           }
         },
         {
           "no": 2,
           "kind": "history",
           "characters": [],
-          "scene": null,
+          "scene": {
+            "source": null,
+            "source_url": null,
+            "license": null,
+            "generated": null
+          },
           "narrative": {
-            "zh": null
+            "zh": null,
+            "status": null
           }
         },
         {
           "no": 3,
-          "kind": "thief",
-          "scene": null,
+          "kind": "rift",
+          "scene": {
+            "source": null,
+            "source_url": null,
+            "license": null,
+            "generated": null
+          },
           "narrative": {
-            "zh": null
+            "zh": null,
+            "status": null
           }
         }
       ],
       "repair_lines": [
         {
-          "zh": null
+          "zh": null,
+          "status": null
         },
         {
-          "zh": null
+          "zh": null,
+          "status": null
         },
         {
-          "zh": null
+          "zh": null,
+          "status": null
         },
         {
-          "zh": null
+          "zh": null,
+          "status": null
         },
         {
-          "zh": null
+          "zh": null,
+          "status": null
         }
-      ]
+      ],
+      "mission_fee": null,
+      "sources": [],
+      "risks": []
     },
     {
       "no": 2,
       "title": {
-        "zh": "光秀準備豪華的饗應膳"
+        "zh": "光秀準備豪華的饗應膳",
+        "status": "draft"
       },
       "date": null,
       "altered": {
-        "zh": "宴席被破壞，家康和信長反目"
+        "zh": "宴席被破壞，家康和信長反目",
+        "status": "draft"
       },
       "prefer": "intelligence",
       "pages": [
         {
           "no": 1,
           "kind": "time_place",
-          "scene": null,
+          "scene": {
+            "source": null,
+            "source_url": null,
+            "license": null,
+            "generated": null
+          },
           "narrative": {
-            "zh": null
+            "zh": null,
+            "status": null
           }
         },
         {
           "no": 2,
           "kind": "history",
           "characters": [],
-          "scene": null,
+          "scene": {
+            "source": null,
+            "source_url": null,
+            "license": null,
+            "generated": null
+          },
           "narrative": {
-            "zh": null
+            "zh": null,
+            "status": null
           }
         },
         {
           "no": 3,
-          "kind": "thief",
-          "scene": null,
+          "kind": "rift",
+          "scene": {
+            "source": null,
+            "source_url": null,
+            "license": null,
+            "generated": null
+          },
           "narrative": {
-            "zh": null
+            "zh": null,
+            "status": null
           }
         }
       ],
       "repair_lines": [
         {
-          "zh": null
+          "zh": null,
+          "status": null
         },
         {
-          "zh": null
+          "zh": null,
+          "status": null
         },
         {
-          "zh": null
+          "zh": null,
+          "status": null
         },
         {
-          "zh": null
+          "zh": null,
+          "status": null
         },
         {
-          "zh": null
+          "zh": null,
+          "status": null
         }
-      ]
+      ],
+      "mission_fee": null,
+      "sources": [],
+      "risks": []
     },
     {
       "no": 3,
       "title": {
-        "zh": "秀吉的求援信送到"
+        "zh": "秀吉的求援信送到",
+        "status": "draft"
       },
       "date": "5/17",
       "altered": {
-        "zh": "求援信被忍者截走"
+        "zh": "求援信被忍者截走",
+        "status": "draft"
       },
       "prefer": "endurance",
       "pages": [
         {
           "no": 1,
           "kind": "time_place",
-          "scene": null,
+          "scene": {
+            "source": null,
+            "source_url": null,
+            "license": null,
+            "generated": null
+          },
           "narrative": {
-            "zh": null
+            "zh": null,
+            "status": null
           }
         },
         {
           "no": 2,
           "kind": "history",
           "characters": [],
-          "scene": null,
+          "scene": {
+            "source": null,
+            "source_url": null,
+            "license": null,
+            "generated": null
+          },
           "narrative": {
-            "zh": null
+            "zh": null,
+            "status": null
           }
         },
         {
           "no": 3,
-          "kind": "thief",
-          "scene": null,
+          "kind": "rift",
+          "scene": {
+            "source": null,
+            "source_url": null,
+            "license": null,
+            "generated": null
+          },
           "narrative": {
-            "zh": null
+            "zh": null,
+            "status": null
           }
         }
       ],
       "repair_lines": [
         {
-          "zh": null
+          "zh": null,
+          "status": null
         },
         {
-          "zh": null
+          "zh": null,
+          "status": null
         },
         {
-          "zh": null
+          "zh": null,
+          "status": null
         },
         {
-          "zh": null
+          "zh": null,
+          "status": null
         },
         {
-          "zh": null
+          "zh": null,
+          "status": null
         }
-      ]
+      ],
+      "mission_fee": null,
+      "sources": [],
+      "risks": []
     },
     {
       "no": 4,
       "title": {
-        "zh": "信長改派光秀出兵中國"
+        "zh": "信長改派光秀出兵中國",
+        "status": "draft"
       },
       "date": null,
       "altered": {
-        "zh": "光秀留在安土，和家康結盟"
+        "zh": "光秀留在安土，和家康結盟",
+        "status": "draft"
       },
       "prefer": "strength",
       "pages": [
         {
           "no": 1,
           "kind": "time_place",
-          "scene": null,
+          "scene": {
+            "source": null,
+            "source_url": null,
+            "license": null,
+            "generated": null
+          },
           "narrative": {
-            "zh": null
+            "zh": null,
+            "status": null
           }
         },
         {
           "no": 2,
           "kind": "history",
           "characters": [],
-          "scene": null,
+          "scene": {
+            "source": null,
+            "source_url": null,
+            "license": null,
+            "generated": null
+          },
           "narrative": {
-            "zh": null
+            "zh": null,
+            "status": null
           }
         },
         {
           "no": 3,
-          "kind": "thief",
-          "scene": null,
+          "kind": "rift",
+          "scene": {
+            "source": null,
+            "source_url": null,
+            "license": null,
+            "generated": null
+          },
           "narrative": {
-            "zh": null
+            "zh": null,
+            "status": null
           }
         }
       ],
       "repair_lines": [
         {
-          "zh": null
+          "zh": null,
+          "status": null
         },
         {
-          "zh": null
+          "zh": null,
+          "status": null
         },
         {
-          "zh": null
+          "zh": null,
+          "status": null
         },
         {
-          "zh": null
+          "zh": null,
+          "status": null
         },
         {
-          "zh": null
+          "zh": null,
+          "status": null
         }
-      ]
+      ],
+      "mission_fee": null,
+      "sources": [],
+      "risks": []
     },
     {
       "no": 5,
       "title": {
-        "zh": "摠見寺的幸若舞和能劇"
+        "zh": "摠見寺的幸若舞和能劇",
+        "status": "draft"
       },
       "date": "5/19",
       "altered": {
-        "zh": "舞台被燒掉"
+        "zh": "舞台被燒掉",
+        "status": "draft"
       },
       "prefer": "intelligence",
       "pages": [
         {
           "no": 1,
           "kind": "time_place",
-          "scene": null,
+          "scene": {
+            "source": null,
+            "source_url": null,
+            "license": null,
+            "generated": null
+          },
           "narrative": {
-            "zh": null
+            "zh": null,
+            "status": null
           }
         },
         {
           "no": 2,
           "kind": "history",
           "characters": [],
-          "scene": null,
+          "scene": {
+            "source": null,
+            "source_url": null,
+            "license": null,
+            "generated": null
+          },
           "narrative": {
-            "zh": null
+            "zh": null,
+            "status": null
           }
         },
         {
           "no": 3,
-          "kind": "thief",
-          "scene": null,
+          "kind": "rift",
+          "scene": {
+            "source": null,
+            "source_url": null,
+            "license": null,
+            "generated": null
+          },
           "narrative": {
-            "zh": null
+            "zh": null,
+            "status": null
           }
         }
       ],
       "repair_lines": [
         {
-          "zh": null
+          "zh": null,
+          "status": null
         },
         {
-          "zh": "主人，舞台的柱子立起來了。今晚幸若大夫要在這裡演出，家康大人也會來看。"
+          "zh": "主人，舞台的柱子立起來了。今晚幸若大夫要在這裡演出，家康大人也會來看。",
+          "status": "draft"
         },
         {
-          "zh": null
+          "zh": null,
+          "status": null
         },
         {
-          "zh": null
+          "zh": null,
+          "status": null
         },
         {
-          "zh": null
+          "zh": null,
+          "status": null
         }
-      ]
+      ],
+      "mission_fee": null,
+      "sources": [],
+      "risks": []
     }
   ],
   "boss": {
@@ -313,1085 +453,6 @@
     "star1_2": []
   },
   "thieves": {
-    "outfit_pool": {
-      "clothes": [
-        {
-          "id": "merchant",
-          "zh": "商人",
-          "en": "merchant's striped kosode with a short haori jacket",
-          "weight": 10
-        },
-        {
-          "id": "farmer",
-          "zh": "農民",
-          "en": "patched indigo farmer's kosode tucked up at the knees over loose momohiki cotton work trousers, shin wraps",
-          "weight": 10
-        },
-        {
-          "id": "craftsman",
-          "zh": "工匠",
-          "gender": "male",
-          "en": "craftsman's short happi coat over a kosode and loose momohiki trousers",
-          "weight": 8
-        },
-        {
-          "id": "ronin",
-          "zh": "浪人",
-          "gender": "male",
-          "en": "faded worn kosode and frayed hakama of a masterless samurai",
-          "weight": 8
-        },
-        {
-          "id": "monk",
-          "zh": "雲遊僧",
-          "gender": "male",
-          "en": "traveling monk's black robe with a plain grey kesa",
-          "weight": 6
-        },
-        {
-          "id": "noble",
-          "zh": "公家",
-          "gender": "male",
-          "en": "court noble's kariginu hunting robe with wide sleeves",
-          "weight": 4
-        },
-        {
-          "id": "guest",
-          "zh": "武家賓客",
-          "gender": "male",
-          "en": "suou robe and matching ankle-length hakama",
-          "weight": 8
-        },
-        {
-          "id": "tea_master",
-          "zh": "茶人",
-          "gender": "male",
-          "en": "tea master's plain jittoku robe",
-          "weight": 5
-        },
-        {
-          "id": "peddler",
-          "zh": "行商",
-          "en": "peddler's short kosode, leg wraps and a wooden backpack frame",
-          "weight": 8
-        },
-        {
-          "id": "townswoman",
-          "zh": "町人女子",
-          "gender": "female",
-          "en": "townswoman's patterned kosode with a wide obi",
-          "weight": 10
-        },
-        {
-          "id": "traveler_f",
-          "zh": "女旅人",
-          "gender": "female",
-          "en": "woman traveler's tucked-up kosode with a travel cloak",
-          "weight": 8
-        },
-        {
-          "id": "noblewoman",
-          "zh": "武家女眷",
-          "gender": "female",
-          "en": "noblewoman's layered uchikake robe over a kosode",
-          "weight": 5
-        },
-        {
-          "id": "entertainer",
-          "zh": "白拍子",
-          "gender": "female",
-          "en": "shirabyoshi dancer's white suikan robe and red hakama",
-          "weight": 4
-        },
-        {
-          "id": "nun",
-          "zh": "尼僧",
-          "gender": "female",
-          "en": "nun's grey robe and white hood",
-          "weight": 4
-        }
-      ],
-      "color": [
-        {
-          "id": "indigo",
-          "zh": "靛藍",
-          "en": "indigo",
-          "weight": 12
-        },
-        {
-          "id": "brown",
-          "zh": "茶色",
-          "en": "brown",
-          "weight": 12
-        },
-        {
-          "id": "dark_grey",
-          "zh": "深灰",
-          "en": "dark grey",
-          "weight": 10
-        },
-        {
-          "id": "black",
-          "zh": "黑",
-          "en": "black",
-          "weight": 8
-        },
-        {
-          "id": "moss_green",
-          "zh": "苔綠",
-          "en": "moss green",
-          "weight": 8
-        },
-        {
-          "id": "deep_red",
-          "zh": "暗紅",
-          "en": "deep red",
-          "weight": 6
-        },
-        {
-          "id": "mustard_yellow",
-          "zh": "芥黃",
-          "en": "mustard yellow",
-          "weight": 6
-        },
-        {
-          "id": "plum_purple",
-          "zh": "梅紫",
-          "en": "plum purple",
-          "weight": 5
-        },
-        {
-          "id": "sky_blue",
-          "zh": "淺藍",
-          "en": "sky blue",
-          "weight": 5
-        },
-        {
-          "id": "white",
-          "zh": "白",
-          "en": "white",
-          "weight": 4
-        },
-        {
-          "id": "rust_orange",
-          "zh": "柿色",
-          "en": "rust orange",
-          "weight": 5
-        }
-      ],
-      "headwear": [
-        {
-          "id": "none",
-          "zh": "無",
-          "en": "no headwear",
-          "weight": 14
-        },
-        {
-          "id": "eboshi",
-          "zh": "烏帽子",
-          "gender": "male",
-          "en": "black eboshi hat",
-          "weight": 6
-        },
-        {
-          "id": "sugegasa",
-          "zh": "斗笠",
-          "en": "conical straw sugegasa hat",
-          "weight": 8
-        },
-        {
-          "id": "headband",
-          "zh": "頭巾",
-          "en": "cloth tied around the head",
-          "weight": 8
-        },
-        {
-          "id": "hood",
-          "zh": "頭巾兜",
-          "en": "cloth hood over the head",
-          "weight": 6
-        },
-        {
-          "id": "ichimegasa",
-          "zh": "市女笠",
-          "gender": "female",
-          "en": "wide ichimegasa hat with a sheer veil pushed back",
-          "weight": 5
-        },
-        {
-          "id": "hair_cloth",
-          "zh": "包髮布",
-          "gender": "female",
-          "en": "hair wrapped in a cloth",
-          "weight": 6
-        },
-        {
-          "id": "jingasa",
-          "zh": "陣笠",
-          "gender": "male",
-          "en": "flat conical jingasa hat",
-          "weight": 0.0001
-        }
-      ],
-      "carry": [
-        {
-          "id": "none",
-          "zh": "空手",
-          "en": "empty hands",
-          "weight": 10
-        },
-        {
-          "id": "fan",
-          "zh": "摺扇",
-          "en": "a folding fan",
-          "weight": 8
-        },
-        {
-          "id": "bundle",
-          "zh": "包袱",
-          "en": "a cloth-wrapped bundle",
-          "weight": 8
-        },
-        {
-          "id": "staff",
-          "zh": "手杖",
-          "en": "a wooden walking staff",
-          "weight": 6
-        },
-        {
-          "id": "basket",
-          "zh": "竹籠",
-          "en": "a bamboo basket",
-          "weight": 6
-        },
-        {
-          "id": "scroll",
-          "zh": "卷軸",
-          "en": "a rolled scroll",
-          "weight": 6
-        },
-        {
-          "id": "umbrella",
-          "zh": "紙傘",
-          "en": "a closed paper umbrella",
-          "weight": 6
-        },
-        {
-          "id": "lantern",
-          "zh": "燈籠",
-          "en": "a small paper lantern",
-          "weight": 5
-        },
-        {
-          "id": "pipe",
-          "zh": "煙管",
-          "en": "a long thin pipe",
-          "weight": 3
-        },
-        {
-          "id": "shakujo",
-          "zh": "錫杖",
-          "en": "a ringed monk's shakujo staff",
-          "weight": 0.0001
-        },
-        {
-          "id": "money_pouch",
-          "zh": "錢袋",
-          "en": "a cloth money pouch",
-          "weight": 0.0001
-        },
-        {
-          "id": "net",
-          "zh": "魚網",
-          "en": "a rolled fishing net",
-          "weight": 0.0001
-        },
-        {
-          "id": "tools",
-          "zh": "工具箱",
-          "en": "a wooden tool box",
-          "weight": 0.0001
-        },
-        {
-          "id": "tea_bowl",
-          "zh": "茶碗",
-          "en": "a tea bowl in a cloth wrap",
-          "weight": 0.0001
-        },
-        {
-          "id": "hoe",
-          "zh": "鋤頭",
-          "en": "a wooden hoe",
-          "weight": 0.0001
-        },
-        {
-          "id": "prayer_beads",
-          "zh": "念珠",
-          "en": "prayer beads",
-          "weight": 0.0001
-        }
-      ],
-      "footwear": [
-        {
-          "id": "zori",
-          "zh": "草履",
-          "en": "white tabi and straw zori",
-          "weight": 12
-        },
-        {
-          "id": "waraji",
-          "zh": "草鞋",
-          "en": "straw waraji sandals with leg wraps",
-          "weight": 10
-        },
-        {
-          "id": "geta",
-          "zh": "木屐",
-          "en": "wooden geta clogs",
-          "weight": 8
-        },
-        {
-          "id": "barefoot_tabi",
-          "zh": "足袋",
-          "en": "tabi socks only",
-          "weight": 3
-        }
-      ],
-      "hairstyle": [
-        {
-          "id": "chasen",
-          "zh": "茶筅髷",
-          "gender": "male",
-          "en": "chasen-mage topknot, hair tied up at the crown",
-          "weight": 10
-        },
-        {
-          "id": "sakayaki",
-          "zh": "月代髷",
-          "gender": "male",
-          "en": "shaved pate with a small topknot (sakayaki)",
-          "weight": 8
-        },
-        {
-          "id": "tied_back_m",
-          "zh": "束髮",
-          "gender": "male",
-          "en": "long hair tied back at the nape",
-          "weight": 8
-        },
-        {
-          "id": "shaved",
-          "zh": "光頭",
-          "gender": "male",
-          "en": "shaved head",
-          "weight": 4
-        },
-        {
-          "id": "unkempt_m",
-          "zh": "亂髮",
-          "gender": "male",
-          "en": "unkempt hair loosely tied",
-          "weight": 6
-        },
-        {
-          "id": "suberakashi",
-          "zh": "垂髮",
-          "gender": "female",
-          "en": "very long straight hair worn down the back, tied low with a paper cord",
-          "weight": 12
-        },
-        {
-          "id": "tied_low_f",
-          "zh": "低束髮",
-          "gender": "female",
-          "en": "long hair tied low at the nape with a cloth ribbon",
-          "weight": 10
-        },
-        {
-          "id": "katsurazutsumi",
-          "zh": "桂包",
-          "gender": "female",
-          "en": "hair wrapped in a white katsura cloth band",
-          "weight": 5
-        },
-        {
-          "id": "short_nun",
-          "zh": "尼削",
-          "gender": "female",
-          "en": "shoulder-length cut hair (amasogi)",
-          "weight": 4
-        },
-        {
-          "id": "unkempt_f",
-          "zh": "亂髮",
-          "gender": "female",
-          "en": "loose messy long hair",
-          "weight": 5
-        }
-      ]
-    },
-    "archetypes": [
-      {
-        "id": "merchant",
-        "zh": "商人",
-        "weight": 10,
-        "gender": [
-          "male",
-          "female"
-        ],
-        "age": [
-          25,
-          60
-        ],
-        "figure": [
-          "average",
-          "chubby",
-          "fat",
-          "slim",
-          "stocky"
-        ],
-        "clothes": "merchant's striped kosode with a short haori jacket",
-        "color": [
-          "brown",
-          "indigo",
-          "dark_grey",
-          "mustard_yellow"
-        ],
-        "hairstyle": [
-          "chasen",
-          "tied_back_m",
-          "tied_low_f",
-          "katsurazutsumi"
-        ],
-        "headwear": [
-          "none",
-          "headband",
-          "hood"
-        ],
-        "carry": [
-          "money_pouch",
-          "fan",
-          "bundle",
-          "pipe"
-        ],
-        "footwear": [
-          "zori",
-          "geta"
-        ]
-      },
-      {
-        "id": "peddler",
-        "zh": "行商",
-        "weight": 8,
-        "gender": [
-          "male",
-          "female"
-        ],
-        "age": [
-          18,
-          55
-        ],
-        "figure": [
-          "slim",
-          "lanky",
-          "average",
-          "skinny",
-          "stocky"
-        ],
-        "clothes": "peddler's kosode tucked up at the hem, loose momohiki trousers, shin wraps and a wooden backpack frame",
-        "color": [
-          "brown",
-          "indigo",
-          "moss_green",
-          "rust_orange"
-        ],
-        "hairstyle": [
-          "tied_back_m",
-          "unkempt_m",
-          "tied_low_f",
-          "katsurazutsumi"
-        ],
-        "headwear": [
-          "sugegasa",
-          "headband",
-          "hood"
-        ],
-        "carry": [
-          "bundle",
-          "staff",
-          "basket"
-        ],
-        "footwear": [
-          "waraji"
-        ],
-        "skin_bias": {
-          "tan": 2
-        }
-      },
-      {
-        "id": "farmer",
-        "zh": "農民",
-        "weight": 10,
-        "gender": [
-          "male"
-        ],
-        "age": [
-          18,
-          65
-        ],
-        "figure": [
-          "skinny",
-          "slim",
-          "stocky",
-          "muscular",
-          "hunched"
-        ],
-        "clothes": "patched farmer's kosode tucked up at the knees, leggings",
-        "color": [
-          "indigo",
-          "brown",
-          "moss_green"
-        ],
-        "hairstyle": [
-          "unkempt_m",
-          "tied_back_m",
-          "chasen"
-        ],
-        "headwear": [
-          "sugegasa",
-          "headband",
-          "none"
-        ],
-        "carry": [
-          "hoe",
-          "basket",
-          "bundle"
-        ],
-        "footwear": [
-          "waraji"
-        ],
-        "skin_bias": {
-          "tan": 3,
-          "brown": 2
-        }
-      },
-      {
-        "id": "farm_woman",
-        "zh": "農婦",
-        "weight": 10,
-        "gender": [
-          "female"
-        ],
-        "age": [
-          18,
-          65
-        ],
-        "figure": [
-          "skinny",
-          "slim",
-          "stocky",
-          "chubby",
-          "hunched"
-        ],
-        "clothes": "patched farm woman's kosode with tied-up sleeves and an apron-less work sash",
-        "color": [
-          "indigo",
-          "brown",
-          "moss_green"
-        ],
-        "hairstyle": [
-          "tied_low_f",
-          "katsurazutsumi",
-          "unkempt_f"
-        ],
-        "headwear": [
-          "sugegasa",
-          "hair_cloth",
-          "none"
-        ],
-        "carry": [
-          "basket",
-          "hoe",
-          "bundle"
-        ],
-        "footwear": [
-          "waraji"
-        ],
-        "skin_bias": {
-          "tan": 3,
-          "brown": 2
-        }
-      },
-      {
-        "id": "fisherman",
-        "zh": "漁夫",
-        "weight": 6,
-        "gender": [
-          "male"
-        ],
-        "age": [
-          18,
-          60
-        ],
-        "figure": [
-          "muscular",
-          "stocky",
-          "lanky",
-          "skinny"
-        ],
-        "clothes": "fisherman's short kosode tucked up and loose momohiki trousers rolled to the knee",
-        "color": [
-          "indigo",
-          "sky_blue",
-          "brown"
-        ],
-        "hairstyle": [
-          "unkempt_m",
-          "tied_back_m"
-        ],
-        "headwear": [
-          "headband",
-          "none"
-        ],
-        "carry": [
-          "net",
-          "basket"
-        ],
-        "footwear": [
-          "waraji"
-        ],
-        "skin_bias": {
-          "tan": 3,
-          "brown": 3
-        }
-      },
-      {
-        "id": "craftsman",
-        "zh": "工匠",
-        "weight": 7,
-        "gender": [
-          "male"
-        ],
-        "age": [
-          20,
-          60
-        ],
-        "figure": [
-          "muscular",
-          "stocky",
-          "average",
-          "lanky"
-        ],
-        "clothes": "craftsman's happi coat over a tight shirt and momohiki trousers",
-        "color": [
-          "indigo",
-          "brown",
-          "dark_grey"
-        ],
-        "hairstyle": [
-          "chasen",
-          "sakayaki",
-          "tied_back_m"
-        ],
-        "headwear": [
-          "headband",
-          "none"
-        ],
-        "carry": [
-          "tools",
-          "bundle"
-        ],
-        "footwear": [
-          "waraji",
-          "zori"
-        ]
-      },
-      {
-        "id": "ronin",
-        "zh": "浪人",
-        "weight": 8,
-        "gender": [
-          "male"
-        ],
-        "age": [
-          22,
-          50
-        ],
-        "figure": [
-          "lanky",
-          "average",
-          "muscular",
-          "skinny"
-        ],
-        "clothes": "faded worn kosode and frayed hakama of a masterless samurai, no sword",
-        "color": [
-          "dark_grey",
-          "brown",
-          "indigo",
-          "black"
-        ],
-        "hairstyle": [
-          "unkempt_m",
-          "tied_back_m",
-          "chasen"
-        ],
-        "headwear": [
-          "none",
-          "sugegasa"
-        ],
-        "carry": [
-          "bundle",
-          "staff",
-          "pipe"
-        ],
-        "footwear": [
-          "waraji"
-        ]
-      },
-      {
-        "id": "ashigaru",
-        "zh": "足輕（退伍）",
-        "weight": 6,
-        "gender": [
-          "male"
-        ],
-        "age": [
-          18,
-          40
-        ],
-        "figure": [
-          "skinny",
-          "average",
-          "stocky",
-          "muscular"
-        ],
-        "clothes": "former foot soldier's plain short kosode with a simple cloth cuirass, no weapons",
-        "color": [
-          "dark_grey",
-          "brown",
-          "black"
-        ],
-        "hairstyle": [
-          "chasen",
-          "unkempt_m"
-        ],
-        "headwear": [
-          "jingasa",
-          "headband"
-        ],
-        "carry": [
-          "bundle",
-          "staff"
-        ],
-        "footwear": [
-          "waraji"
-        ]
-      },
-      {
-        "id": "monk",
-        "zh": "雲遊僧",
-        "weight": 5,
-        "gender": [
-          "male"
-        ],
-        "age": [
-          25,
-          65
-        ],
-        "figure": [
-          "skinny",
-          "slim",
-          "average",
-          "hunched",
-          "fat"
-        ],
-        "clothes": "traveling monk's black robe with a plain grey kesa",
-        "color": [
-          "black",
-          "dark_grey"
-        ],
-        "hairstyle": [
-          "shaved"
-        ],
-        "headwear": [
-          "sugegasa",
-          "none"
-        ],
-        "carry": [
-          "shakujo",
-          "prayer_beads"
-        ],
-        "footwear": [
-          "waraji"
-        ]
-      },
-      {
-        "id": "tea_master",
-        "zh": "茶人",
-        "weight": 3,
-        "gender": [
-          "male"
-        ],
-        "age": [
-          35,
-          65
-        ],
-        "figure": [
-          "slim",
-          "average",
-          "chubby"
-        ],
-        "clothes": "tea master's plain jittoku robe",
-        "color": [
-          "black",
-          "dark_grey",
-          "brown",
-          "plum_purple"
-        ],
-        "hairstyle": [
-          "shaved",
-          "tied_back_m"
-        ],
-        "headwear": [
-          "none",
-          "hood"
-        ],
-        "carry": [
-          "fan",
-          "tea_bowl"
-        ],
-        "footwear": [
-          "zori"
-        ]
-      },
-      {
-        "id": "noble",
-        "zh": "公家",
-        "weight": 3,
-        "gender": [
-          "male"
-        ],
-        "age": [
-          25,
-          65
-        ],
-        "figure": [
-          "slim",
-          "average",
-          "chubby",
-          "fat"
-        ],
-        "clothes": "court noble's kariginu hunting robe with wide sleeves",
-        "color": [
-          "white",
-          "sky_blue",
-          "plum_purple",
-          "moss_green"
-        ],
-        "hairstyle": [
-          "tied_back_m"
-        ],
-        "headwear": [
-          "eboshi"
-        ],
-        "carry": [
-          "fan",
-          "scroll"
-        ],
-        "footwear": [
-          "zori"
-        ]
-      },
-      {
-        "id": "townswoman",
-        "zh": "町人女子",
-        "weight": 9,
-        "gender": [
-          "female"
-        ],
-        "age": [
-          18,
-          45
-        ],
-        "figure": [
-          "slim",
-          "average",
-          "chubby",
-          "pear"
-        ],
-        "clothes": "townswoman's patterned kosode with a wide obi",
-        "color": [
-          "indigo",
-          "deep_red",
-          "plum_purple",
-          "sky_blue",
-          "mustard_yellow"
-        ],
-        "hairstyle": [
-          "tied_low_f",
-          "suberakashi",
-          "katsurazutsumi"
-        ],
-        "headwear": [
-          "none",
-          "hair_cloth"
-        ],
-        "carry": [
-          "umbrella",
-          "basket",
-          "fan",
-          "lantern"
-        ],
-        "footwear": [
-          "zori",
-          "geta"
-        ]
-      },
-      {
-        "id": "traveler_f",
-        "zh": "女旅人",
-        "weight": 6,
-        "gender": [
-          "female"
-        ],
-        "age": [
-          18,
-          50
-        ],
-        "figure": [
-          "slim",
-          "average",
-          "pear"
-        ],
-        "clothes": "woman traveler's tsubo-shozoku: kosode tucked up at the hem, leg wraps, travel cloak",
-        "color": [
-          "deep_red",
-          "indigo",
-          "plum_purple",
-          "brown"
-        ],
-        "hairstyle": [
-          "suberakashi",
-          "tied_low_f"
-        ],
-        "headwear": [
-          "ichimegasa"
-        ],
-        "carry": [
-          "bundle",
-          "staff"
-        ],
-        "footwear": [
-          "waraji"
-        ]
-      },
-      {
-        "id": "noblewoman",
-        "zh": "武家女眷",
-        "weight": 4,
-        "gender": [
-          "female"
-        ],
-        "age": [
-          18,
-          55
-        ],
-        "figure": [
-          "slim",
-          "average",
-          "chubby"
-        ],
-        "clothes": "samurai-family woman's layered uchikake robe over a kosode",
-        "color": [
-          "deep_red",
-          "plum_purple",
-          "white",
-          "moss_green"
-        ],
-        "hairstyle": [
-          "suberakashi"
-        ],
-        "headwear": [
-          "none"
-        ],
-        "carry": [
-          "fan",
-          "scroll"
-        ],
-        "footwear": [
-          "zori"
-        ]
-      },
-      {
-        "id": "shirabyoshi",
-        "zh": "白拍子",
-        "weight": 3,
-        "gender": [
-          "female"
-        ],
-        "age": [
-          18,
-          30
-        ],
-        "figure": [
-          "slim",
-          "average"
-        ],
-        "clothes": "shirabyoshi dancer's suikan robe and long hakama",
-        "color": [
-          "white",
-          "deep_red",
-          "black"
-        ],
-        "hairstyle": [
-          "suberakashi"
-        ],
-        "headwear": [
-          "none"
-        ],
-        "carry": [
-          "fan"
-        ],
-        "footwear": [
-          "barefoot_tabi"
-        ]
-      },
-      {
-        "id": "nun",
-        "zh": "尼僧",
-        "weight": 3,
-        "gender": [
-          "female"
-        ],
-        "age": [
-          30,
-          65
-        ],
-        "figure": [
-          "skinny",
-          "slim",
-          "average",
-          "hunched"
-        ],
-        "clothes": "Buddhist nun's grey robe and white hood",
-        "color": [
-          "dark_grey",
-          "black"
-        ],
-        "hairstyle": [
-          "short_nun"
-        ],
-        "headwear": [
-          "hood"
-        ],
-        "carry": [
-          "prayer_beads",
-          "scroll"
-        ],
-        "footwear": [
-          "zori"
-        ]
-      }
-    ]
+    "archetypes_extra": []
   }
 }

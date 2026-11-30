@@ -1,0 +1,59 @@
+{
+ "name": {
+  "zh_tw": "敗北（淪陷名單）",
+  "zh_cn": "败北",
+  "en": "Defeat",
+  "ja": "敗北"
+ },
+ "tab": "battlefield",
+ "route": "/battle/:id/lose",
+ "status": "planned",
+ "doc": "企劃書「畫面設計（2026/11/25 討論）」",
+ "elements": [
+  {
+   "id": "fallen",
+   "name": {
+    "zh_tw": "淪陷名單",
+    "zh_cn": "淪陷名單",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "list",
+   "source": "",
+   "note": ""
+  }
+ ],
+ "texts": [
+  {
+   "key": "title",
+   "value": {
+    "zh_tw": "敗北",
+    "zh_cn": "",
+    "en": "",
+    "ja": ""
+   }
+  },
+  {
+   "key": "fallen",
+   "value": {
+    "zh_tw": "淪陷名單",
+    "zh_cn": "",
+    "en": "",
+    "ja": ""
+   }
+  }
+ ],
+ "assets": [],
+ "settings": [],
+ "layout": [
+  {
+   "id": "fallen",
+   "x": 5,
+   "y": 6,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  }
+ ],
+ "references": []
+}

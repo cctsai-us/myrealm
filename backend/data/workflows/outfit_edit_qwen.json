@@ -1,0 +1,192 @@
+{
+ "name": {
+  "en": "Outfit change (Qwen-Edit-2511 Lightning)",
+  "ja": "衣装変更（Qwen-Edit-2511 Lightning）",
+  "zh_cn": "换衣（Qwen-Edit-2511 Lightning）",
+  "zh_tw": "換衣（Qwen-Edit-2511 Lightning）"
+ },
+ "step": "outfit_edit",
+ "graph": {
+  "graph": {
+   "1": {
+    "_note": "the edit model (4-step lightning)",
+    "inputs": {
+     "unet_name": "qwen_image_edit_2511_fp8_e4m3fn_scaled_lightning_comfyui_4steps_v1.0.safetensors",
+     "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader"
+   },
+   "2": {
+    "_note": "text + vision encoder",
+    "inputs": {
+     "type": "qwen_image",
+     "device": "default",
+     "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors"
+    },
+    "class_type": "CLIPLoader"
+   },
+   "3": {
+    "_note": "image VAE",
+    "inputs": {
+     "vae_name": "qwen_image_vae.safetensors"
+    },
+    "class_type": "VAELoader"
+   },
+   "4": {
+    "_note": "sampling shift",
+    "inputs": {
+     "model": [
+      "1",
+      0
+     ],
+     "shift": 3.1
+    },
+    "class_type": "ModelSamplingAuraFlow"
+   },
+   "5": {
+    "_note": "the edit instruction",
+    "inputs": {
+     "vae": [
+      "3",
+      0
+     ],
+     "clip": [
+      "2",
+      0
+     ],
+     "image1": [
+      "21",
+      0
+     ],
+     "image2": [
+      "22",
+      0
+     ],
+     "prompt": "__PROMPT__"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+   },
+   "6": {
+    "_note": "empty negative",
+    "inputs": {
+     "vae": [
+      "3",
+      0
+     ],
+     "clip": [
+      "2",
+      0
+     ],
+     "image1": [
+      "21",
+      0
+     ],
+     "image2": [
+      "22",
+      0
+     ],
+     "prompt": ""
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+   },
+   "7": {
+    "_note": "output size (same as the source maids)",
+    "inputs": {
+     "width": 832,
+     "height": 1216,
+     "batch_size": 1
+    },
+    "class_type": "EmptySD3LatentImage"
+   },
+   "8": {
+    "_note": "4 steps, cfg 1",
+    "inputs": {
+     "cfg": 1.0,
+     "seed": "__SEED__",
+     "model": [
+      "13",
+      0
+     ],
+     "steps": 4,
+     "denoise": 1.0,
+     "negative": [
+      "6",
+      0
+     ],
+     "positive": [
+      "5",
+      0
+     ],
+     "scheduler": "simple",
+     "latent_image": [
+      "7",
+      0
+     ],
+     "sampler_name": "euler"
+    },
+    "class_type": "KSampler"
+   },
+   "9": {
+    "_note": "decode",
+    "inputs": {
+     "vae": [
+      "3",
+      0
+     ],
+     "samples": [
+      "8",
+      0
+     ]
+    },
+    "class_type": "VAEDecode"
+   },
+   "10": {
+    "_note": "save (gpu_mgmt returns it as base64)",
+    "inputs": {
+     "images": [
+      "9",
+      0
+     ],
+     "filename_prefix": "__PREFIX__"
+    },
+    "class_type": "SaveImage"
+   },
+   "13": {
+    "_note": "CFG norm",
+    "inputs": {
+     "model": [
+      "4",
+      0
+     ],
+     "strength": 1.0
+    },
+    "class_type": "CFGNorm"
+   },
+   "21": {
+    "_note": "image 1: the maid",
+    "inputs": {
+     "image": "__SRC__"
+    },
+    "class_type": "LoadImage"
+   },
+   "22": {
+    "_note": "image 2: uniform photo (dropped when none)",
+    "inputs": {
+     "image": "__REF__"
+    },
+    "class_type": "LoadImage"
+   }
+  },
+  "version": 1,
+  "_comment": "Qwen-Image-Edit-2511 lightning 4 steps: image1 = the maid's approved full-body picture, image2 = optional uniform photo. worker/render.py fills __SRC__, __REF__, __PROMPT__, __SEED__, __PREFIX__; without a photo it drops node 22 and image2. Same graph as the proven uniform swap (2026-11-23)."
+ },
+ "body3d": false,
+ "gpu_id": "ai-02/0",
+ "proven": {
+  "date": "2026-11-29",
+  "note": "制服 strict／loose、本能寺服裝；提示詞＝設定 outfit_render_prompt(_loose)"
+ },
+ "source": "backend/data/templates/render/outfit_edit.json",
+ "status": "approved",
+ "gpu_kind": "comfyui_edit"
+}

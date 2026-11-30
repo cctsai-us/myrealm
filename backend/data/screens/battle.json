@@ -1,0 +1,123 @@
+{
+ "name": {
+  "zh_tw": "裂痕戰鬥",
+  "zh_cn": "裂痕战斗",
+  "en": "Rift battle",
+  "ja": "裂け目バトル"
+ },
+ "tab": "battlefield",
+ "route": "/battle/:id",
+ "status": "planned",
+ "doc": "企劃書「畫面設計（2026/11/25 討論）」",
+ "elements": [
+  {
+   "id": "maid",
+   "name": {
+    "zh_tw": "女僕立繪＋戰鬥姿勢",
+    "zh_cn": "女僕立繪＋戰鬥姿勢",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "image",
+   "source": "maid.media.battle_suit",
+   "note": ""
+  },
+  {
+   "id": "rift",
+   "name": {
+    "zh_tw": "斷紋成員立繪＋戰鬥姿勢（面具等級）",
+    "zh_cn": "斷紋成員立繪＋戰鬥姿勢（面具等級）",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "image",
+   "source": "rift.media.battle_suit",
+   "note": ""
+  },
+  {
+   "id": "stats",
+   "name": {
+    "zh_tw": "雙方屬性與體力",
+    "zh_cn": "雙方屬性與體力",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "text",
+   "source": "",
+   "note": ""
+  },
+  {
+   "id": "scenes",
+   "name": {
+    "zh_tw": "打鬥場景",
+    "zh_cn": "打鬥場景",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "image",
+   "source": "",
+   "note": ""
+  }
+ ],
+ "texts": [],
+ "assets": [
+  {
+   "slot": "background",
+   "name": {
+    "zh_tw": "背景",
+    "zh_cn": "背景",
+    "en": "",
+    "ja": ""
+   },
+   "scope": "era",
+   "size": "810x1440",
+   "asset_id": ""
+  }
+ ],
+ "settings": [],
+ "layout": [
+  {
+   "id": "background",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "z": 0
+  },
+  {
+   "id": "maid",
+   "x": 5,
+   "y": 6,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  },
+  {
+   "id": "rift",
+   "x": 5,
+   "y": 21,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  },
+  {
+   "id": "stats",
+   "x": 5,
+   "y": 36,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  },
+  {
+   "id": "scenes",
+   "x": 5,
+   "y": 51,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  }
+ ],
+ "references": [
+  "01a22906-f3cd-76f0-b004-8c69642a1787"
+ ]
+}

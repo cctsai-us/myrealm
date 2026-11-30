@@ -1,0 +1,34 @@
+{
+  "_comment": "時代（era）。內容只取自企劃書附錄；穿著規範、武器、竊賊典型人物尚未定（null／空），之後補。欄位說明見 ../README.md。",
+  "id": "dadaocheng_1930s",
+  "no": 27,
+  "region": "taiwan",
+  "name": {
+    "zh": "大稻埕的摩登年代"
+  },
+  "year": "1930 年代",
+  "summary": {
+    "zh": "茶葉外銷、唱片與台語流行歌、咖啡店"
+  },
+  "women": {
+    "zh": "林氏好、純純、愛愛（當時的偶像歌手），及揀茶女、咖啡店女給、電話接線生"
+  },
+  "sites": [],
+  "race": {
+    "_comment": "人種待定（這個地區沒有對應的人種設定）",
+    "region": null,
+    "allow": null,
+    "negative": null
+  },
+  "outfit": {
+    "normal": [],
+    "battle_suits": [],
+    "dress_code": null
+  },
+  "weapon_pool": [],
+  "special_move_pool": [],
+  "thieves": {
+    "archetypes": null,
+    "outfit_pool": null
+  }
+}

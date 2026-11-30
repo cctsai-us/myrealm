@@ -1,0 +1,11 @@
+{
+ "name": {
+  "zh_tw": "東漢三國",
+  "zh_cn": "东汉三国",
+  "en": "Three Kingdoms",
+  "ja": "三国志"
+ },
+ "assets": {
+  "home.spin_button": "01a22986-8baa-72f1-8bac-2fc6c5cb6a78"
+ }
+}

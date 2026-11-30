@@ -1,0 +1,73 @@
+{
+ "name": {
+  "zh_tw": "介紹所",
+  "zh_cn": "介绍所",
+  "en": "Agency",
+  "ja": "紹介所"
+ },
+ "tab": "agency",
+ "route": "/agency",
+ "status": "planned",
+ "doc": "企劃書「畫面設計（2026/11/25 討論）」",
+ "elements": [
+  {
+   "id": "office",
+   "name": {
+    "zh_tw": "女僕辦公室插圖",
+    "zh_cn": "女僕辦公室插圖",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "image",
+   "source": "",
+   "note": ""
+  },
+  {
+   "id": "rooms",
+   "name": {
+    "zh_tw": "人事部、財務部、倉庫、戰鬥紀錄",
+    "zh_cn": "人事部、財務部、倉庫、戰鬥紀錄",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "nav",
+   "source": "",
+   "note": ""
+  }
+ ],
+ "texts": [],
+ "assets": [
+  {
+   "slot": "office",
+   "name": {
+    "zh_tw": "女僕辦公室插圖",
+    "zh_cn": "女僕辦公室插圖",
+    "en": "",
+    "ja": ""
+   },
+   "scope": "game",
+   "size": "810x1440",
+   "asset_id": ""
+  }
+ ],
+ "settings": [],
+ "layout": [
+  {
+   "id": "office",
+   "x": 5,
+   "y": 6,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  },
+  {
+   "id": "rooms",
+   "x": 5,
+   "y": 21,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  }
+ ],
+ "references": []
+}

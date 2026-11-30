@@ -1,0 +1,2144 @@
+{
+ "female": {
+  "look": {
+   "height": [
+    {
+     "id": "petite",
+     "name": {
+      "en": "Petite",
+      "ja": "小柄",
+      "zh_tw": "嬌小",
+      "zh_cn": "娇小"
+     },
+     "cm": [
+      148,
+      154
+     ],
+     "en": "petite and short"
+    },
+    {
+     "id": "short",
+     "name": {
+      "en": "Short",
+      "ja": "やや低め",
+      "zh_tw": "偏矮",
+      "zh_cn": "偏矮"
+     },
+     "cm": [
+      155,
+      159
+     ],
+     "en": "slightly short"
+    },
+    {
+     "id": "average",
+     "name": {
+      "en": "Average",
+      "ja": "普通",
+      "zh_tw": "中等",
+      "zh_cn": "中等"
+     },
+     "cm": [
+      160,
+      164
+     ],
+     "en": "average height"
+    },
+    {
+     "id": "tallish",
+     "name": {
+      "en": "Tallish",
+      "ja": "やや高め",
+      "zh_tw": "偏高",
+      "zh_cn": "偏高"
+     },
+     "cm": [
+      165,
+      169
+     ],
+     "en": "slightly tall"
+    },
+    {
+     "id": "tall",
+     "name": {
+      "en": "Tall",
+      "ja": "長身",
+      "zh_tw": "高挑",
+      "zh_cn": "高挑"
+     },
+     "cm": [
+      170,
+      176
+     ],
+     "en": "very tall"
+    }
+   ],
+   "body_type": [
+    {
+     "id": "slim",
+     "name": {
+      "en": "Slim",
+      "ja": "華奢",
+      "zh_tw": "纖細",
+      "zh_cn": "纤细"
+     },
+     "en": "slim small frame"
+    },
+    {
+     "id": "slender",
+     "name": {
+      "en": "Slender",
+      "ja": "すらりと細身",
+      "zh_tw": "纖瘦修長",
+      "zh_cn": "纤瘦修长"
+     },
+     "en": "slender long-limbed figure"
+    },
+    {
+     "id": "balanced",
+     "name": {
+      "en": "Balanced",
+      "ja": "均整",
+      "zh_tw": "勻稱",
+      "zh_cn": "匀称"
+     },
+     "en": "well-balanced figure"
+    },
+    {
+     "id": "curvy",
+     "name": {
+      "en": "Curvy",
+      "ja": "ふくよか",
+      "zh_tw": "豐腴",
+      "zh_cn": "丰腴"
+     },
+     "en": "full, curvy, well-proportioned figure"
+    },
+    {
+     "id": "athletic",
+     "name": {
+      "en": "Athletic",
+      "ja": "引き締まった体",
+      "zh_tw": "健美",
+      "zh_cn": "健美"
+     },
+     "en": "toned athletic figure"
+    }
+   ],
+   "face": [
+    {
+     "id": "oval",
+     "name": {
+      "en": "Oval",
+      "ja": "卵型",
+      "zh_tw": "鵝蛋臉",
+      "zh_cn": "鹅蛋脸"
+     },
+     "en": "oval face with a clean jawline"
+    },
+    {
+     "id": "round",
+     "name": {
+      "en": "Round",
+      "ja": "丸顔",
+      "zh_tw": "圓臉",
+      "zh_cn": "圆脸"
+     },
+     "en": "round soft apple-cheeked face"
+    },
+    {
+     "id": "baby",
+     "name": {
+      "en": "Baby Face",
+      "ja": "童顔",
+      "zh_tw": "娃娃臉",
+      "zh_cn": "娃娃脸"
+     },
+     "en": "youthful round face with a small rounded chin"
+    },
+    {
+     "id": "v_shape",
+     "name": {
+      "en": "V-shaped",
+      "ja": "瓜実顔",
+      "zh_tw": "瓜子臉",
+      "zh_cn": "瓜子脸"
+     },
+     "en": "V-shaped face with high cheekbones"
+    },
+    {
+     "id": "soft_square",
+     "name": {
+      "en": "Soft Square",
+      "ja": "角丸顔",
+      "zh_tw": "方圓臉",
+      "zh_cn": "方圆脸"
+     },
+     "en": "soft square face with a defined jaw"
+    },
+    {
+     "id": "long",
+     "name": {
+      "en": "Long",
+      "ja": "面長",
+      "zh_tw": "長臉",
+      "zh_cn": "长脸"
+     },
+     "en": "long elegant face"
+    }
+   ],
+   "eye_shape": [
+    {
+     "id": "phoenix",
+     "name": {
+      "en": "Phoenix Eyes",
+      "ja": "切れ長の目",
+      "zh_tw": "鳳眼",
+      "zh_cn": "凤眼"
+     },
+     "en": "narrow upswept almond-shaped eyes"
+    },
+    {
+     "id": "almond",
+     "name": {
+      "en": "Almond Eyes",
+      "ja": "アーモンド形の目",
+      "zh_tw": "杏眼",
+      "zh_cn": "杏眼"
+     },
+     "en": "large almond-shaped eyes"
+    },
+    {
+     "id": "round",
+     "name": {
+      "en": "Round Eyes",
+      "ja": "丸い目",
+      "zh_tw": "圓眼",
+      "zh_cn": "圆眼"
+     },
+     "en": "big round eyes"
+    },
+    {
+     "id": "droopy",
+     "name": {
+      "en": "Droopy Eyes",
+      "ja": "たれ目",
+      "zh_tw": "下垂眼",
+      "zh_cn": "下垂眼"
+     },
+     "en": "gentle drooping eyes"
+    },
+    {
+     "id": "cat",
+     "name": {
+      "en": "Cat Eyes",
+      "ja": "つり目",
+      "zh_tw": "上挑貓眼",
+      "zh_cn": "上挑猫眼"
+     },
+     "en": "upturned cat-like eyes"
+    },
+    {
+     "id": "hooded",
+     "name": {
+      "en": "Hooded Eyes",
+      "ja": "気だるげな半月目",
+      "zh_tw": "慵懶半月眼",
+      "zh_cn": "慵懒半月眼"
+     },
+     "en": "sleepy half-lidded eyes"
+    }
+   ],
+   "eye_color": [
+    {
+     "id": "black",
+     "name": {
+      "en": "Black",
+      "ja": "黒",
+      "zh_tw": "黑色",
+      "zh_cn": "黑色"
+     },
+     "en": "deep black irises"
+    },
+    {
+     "id": "dark_gray",
+     "name": {
+      "en": "Dark Gray",
+      "ja": "濃い灰色",
+      "zh_tw": "深灰色",
+      "zh_cn": "深灰色"
+     },
+     "en": "dark gray irises"
+    },
+    {
+     "id": "brown",
+     "name": {
+      "en": "Brown",
+      "ja": "焦げ茶",
+      "zh_tw": "深棕色",
+      "zh_cn": "深棕色"
+     },
+     "en": "warm dark brown irises"
+    },
+    {
+     "id": "amber",
+     "name": {
+      "en": "Amber",
+      "ja": "琥珀色",
+      "zh_tw": "琥珀色",
+      "zh_cn": "琥珀色"
+     },
+     "en": "warm amber irises"
+    },
+    {
+     "id": "emerald",
+     "name": {
+      "en": "Emerald",
+      "ja": "翡翠色",
+      "zh_tw": "翡翠綠",
+      "zh_cn": "翡翠绿"
+     },
+     "en": "bright emerald green irises"
+    },
+    {
+     "id": "ice_blue",
+     "name": {
+      "en": "Ice Blue",
+      "ja": "アイスブルー",
+      "zh_tw": "冰藍色",
+      "zh_cn": "冰蓝色"
+     },
+     "en": "icy pale blue irises"
+    },
+    {
+     "id": "violet",
+     "name": {
+      "en": "Violet",
+      "ja": "すみれ色",
+      "zh_tw": "紫羅蘭色",
+      "zh_cn": "紫罗兰色"
+     },
+     "en": "violet irises"
+    },
+    {
+     "id": "ruby",
+     "name": {
+      "en": "Ruby",
+      "ja": "ルビー色",
+      "zh_tw": "紅寶石色",
+      "zh_cn": "红宝石色"
+     },
+     "en": "ruby red irises"
+    },
+    {
+     "id": "heterochromia",
+     "name": {
+      "en": "Heterochromia (Blue & Gold)",
+      "ja": "オッドアイ（青と金）",
+      "zh_tw": "異色瞳（藍與金）",
+      "zh_cn": "异色瞳（蓝与金）"
+     },
+     "en": "heterochromia, one blue eye and one gold eye"
+    }
+   ],
+   "brows": [
+    {
+     "id": "straight_thick",
+     "name": {
+      "en": "Straight Thick",
+      "ja": "太い平行眉",
+      "zh_tw": "平直濃眉",
+      "zh_cn": "平直浓眉"
+     },
+     "en": "straight thick eyebrows"
+    },
+    {
+     "id": "soft_arch",
+     "name": {
+      "en": "Soft Arch",
+      "ja": "やわらかなアーチ眉",
+      "zh_tw": "柔和弧眉",
+      "zh_cn": "柔和弧眉"
+     },
+     "en": "soft arched eyebrows"
+    },
+    {
+     "id": "thin_angled",
+     "name": {
+      "en": "Thin Angled",
+      "ja": "細いつり眉",
+      "zh_tw": "細挑眉",
+      "zh_cn": "细挑眉"
+     },
+     "en": "thin sharply angled eyebrows"
+    },
+    {
+     "id": "short_thick",
+     "name": {
+      "en": "Short Thick",
+      "ja": "短く太い眉",
+      "zh_tw": "短粗眉",
+      "zh_cn": "短粗眉"
+     },
+     "en": "short thick eyebrows"
+    },
+    {
+     "id": "worried",
+     "name": {
+      "en": "Worried",
+      "ja": "困り眉",
+      "zh_tw": "八字眉",
+      "zh_cn": "八字眉"
+     },
+     "en": "slightly worried downturned eyebrows"
+    }
+   ],
+   "skin": [
+    {
+     "id": "porcelain",
+     "name": {
+      "en": "Porcelain",
+      "ja": "透けるような白肌",
+      "zh_tw": "極白",
+      "zh_cn": "极白"
+     },
+     "en": "very pale porcelain skin"
+    },
+    {
+     "id": "cool_fair",
+     "name": {
+      "en": "Cool Fair",
+      "ja": "青白い肌",
+      "zh_tw": "冷白",
+      "zh_cn": "冷白"
+     },
+     "en": "cool fair skin"
+    },
+    {
+     "id": "warm_fair",
+     "name": {
+      "en": "Warm Fair",
+      "ja": "血色のよい白肌",
+      "zh_tw": "白裡透紅",
+      "zh_cn": "白里透红"
+     },
+     "en": "warm rosy fair skin"
+    },
+    {
+     "id": "natural",
+     "name": {
+      "en": "Natural",
+      "ja": "自然な肌色",
+      "zh_tw": "自然膚色",
+      "zh_cn": "自然肤色"
+     },
+     "en": "natural light beige skin"
+    },
+    {
+     "id": "tan",
+     "name": {
+      "en": "Tan",
+      "ja": "小麦色",
+      "zh_tw": "小麥色",
+      "zh_cn": "小麦色"
+     },
+     "en": "healthy sun-tanned skin"
+    }
+   ],
+   "hair_length": [
+    {
+     "id": "short",
+     "name": {
+      "en": "Short",
+      "ja": "ショート",
+      "zh_tw": "短髮",
+      "zh_cn": "短发"
+     },
+     "en": "short",
+     "rank": 1
+    },
+    {
+     "id": "bob",
+     "name": {
+      "en": "Bob",
+      "ja": "あご丈",
+      "zh_tw": "及下巴",
+      "zh_cn": "及下巴"
+     },
+     "en": "chin-length",
+     "rank": 2
+    },
+    {
+     "id": "shoulder",
+     "name": {
+      "en": "Shoulder",
+      "ja": "肩丈",
+      "zh_tw": "及肩",
+      "zh_cn": "及肩"
+     },
+     "en": "shoulder-length",
+     "rank": 3
+    },
+    {
+     "id": "chest",
+     "name": {
+      "en": "Chest",
+      "ja": "胸丈",
+      "zh_tw": "及胸",
+      "zh_cn": "及胸"
+     },
+     "en": "long",
+     "rank": 4
+    },
+    {
+     "id": "waist",
+     "name": {
+      "en": "Waist",
+      "ja": "腰丈",
+      "zh_tw": "及腰",
+      "zh_cn": "及腰"
+     },
+     "en": "waist-length",
+     "rank": 5
+    }
+   ],
+   "hair_texture": [
+    {
+     "id": "straight",
+     "name": {
+      "en": "Straight",
+      "ja": "ストレート",
+      "zh_tw": "直髮",
+      "zh_cn": "直发"
+     },
+     "en": "straight"
+    },
+    {
+     "id": "slight_wave",
+     "name": {
+      "en": "Slight Wave",
+      "ja": "ゆるいウェーブ",
+      "zh_tw": "微捲",
+      "zh_cn": "微卷"
+     },
+     "en": "slightly wavy"
+    },
+    {
+     "id": "wavy",
+     "name": {
+      "en": "Wavy",
+      "ja": "ウェーブ",
+      "zh_tw": "大波浪",
+      "zh_cn": "大波浪"
+     },
+     "en": "wavy"
+    },
+    {
+     "id": "curly",
+     "name": {
+      "en": "Curly",
+      "ja": "カール",
+      "zh_tw": "捲髮",
+      "zh_cn": "卷发"
+     },
+     "en": "curly"
+    }
+   ],
+   "hair_color": [
+    {
+     "id": "jet_black",
+     "name": {
+      "en": "Jet Black",
+      "ja": "漆黒",
+      "zh_tw": "烏黑",
+      "zh_cn": "乌黑"
+     },
+     "en": "jet-black"
+    },
+    {
+     "id": "dark_brown",
+     "name": {
+      "en": "Dark Brown",
+      "ja": "こげ茶",
+      "zh_tw": "深棕",
+      "zh_cn": "深棕"
+     },
+     "en": "dark brown"
+    },
+    {
+     "id": "chestnut",
+     "name": {
+      "en": "Chestnut",
+      "ja": "栗色",
+      "zh_tw": "栗棕",
+      "zh_cn": "栗棕"
+     },
+     "en": "chestnut brown"
+    },
+    {
+     "id": "auburn",
+     "name": {
+      "en": "Auburn",
+      "ja": "赤褐色",
+      "zh_tw": "紅棕",
+      "zh_cn": "红棕"
+     },
+     "en": "auburn"
+    },
+    {
+     "id": "honey_blonde",
+     "name": {
+      "en": "Honey Blonde",
+      "ja": "ハニーブロンド",
+      "zh_tw": "蜂蜜金",
+      "zh_cn": "蜂蜜金"
+     },
+     "en": "honey-blonde"
+    },
+    {
+     "id": "platinum",
+     "name": {
+      "en": "Platinum",
+      "ja": "プラチナ",
+      "zh_tw": "鉑金",
+      "zh_cn": "铂金"
+     },
+     "en": "platinum blonde"
+    },
+    {
+     "id": "silver",
+     "name": {
+      "en": "Silver",
+      "ja": "銀白",
+      "zh_tw": "銀白",
+      "zh_cn": "银白"
+     },
+     "en": "silver-white"
+    },
+    {
+     "id": "blue_black",
+     "name": {
+      "en": "Blue Black",
+      "ja": "青みがかった黒",
+      "zh_tw": "藍黑",
+      "zh_cn": "蓝黑"
+     },
+     "en": "blue-black"
+    },
+    {
+     "id": "pink",
+     "name": {
+      "en": "Pink",
+      "ja": "桜色",
+      "zh_tw": "櫻花粉",
+      "zh_cn": "樱花粉"
+     },
+     "en": "soft sakura pink"
+    },
+    {
+     "id": "lavender",
+     "name": {
+      "en": "Lavender",
+      "ja": "ラベンダー",
+      "zh_tw": "薰衣草紫",
+      "zh_cn": "薰衣草紫"
+     },
+     "en": "lavender"
+    }
+   ],
+   "hair_style": [
+    {
+     "id": "down",
+     "name": {
+      "en": "Down",
+      "ja": "下ろし髪",
+      "zh_tw": "放下",
+      "zh_cn": "放下"
+     },
+     "en": "worn down",
+     "min_rank": 1
+    },
+    {
+     "id": "blunt_bangs",
+     "name": {
+      "en": "Down with Blunt Bangs",
+      "ja": "下ろし髪・ぱっつん前髪",
+      "zh_tw": "放下，齊瀏海",
+      "zh_cn": "放下，齐刘海"
+     },
+     "en": "worn down with blunt bangs",
+     "min_rank": 2
+    },
+    {
+     "id": "asym_bob",
+     "name": {
+      "en": "Asymmetric Bob",
+      "ja": "アシンメトリーボブ",
+      "zh_tw": "不對稱鮑伯頭",
+      "zh_cn": "不对称鲍伯头"
+     },
+     "en": "cut in an asymmetric bob, longer on one side",
+     "min_rank": 2,
+     "max_rank": 2
+    },
+    {
+     "id": "half_up",
+     "name": {
+      "en": "Half Up",
+      "ja": "ハーフアップ",
+      "zh_tw": "公主頭",
+      "zh_cn": "公主头"
+     },
+     "en": "in a half-up style",
+     "min_rank": 3
+    },
+    {
+     "id": "low_pony",
+     "name": {
+      "en": "Low Ponytail",
+      "ja": "ローポニーテール",
+      "zh_tw": "低馬尾",
+      "zh_cn": "低马尾"
+     },
+     "en": "tied in a low ponytail",
+     "min_rank": 3
+    },
+    {
+     "id": "high_pony",
+     "name": {
+      "en": "High Ponytail",
+      "ja": "ハイポニーテール",
+      "zh_tw": "高馬尾",
+      "zh_cn": "高马尾"
+     },
+     "en": "tied in a high ponytail",
+     "min_rank": 3
+    },
+    {
+     "id": "twin_tails",
+     "name": {
+      "en": "Twin Tails",
+      "ja": "ツインテール",
+      "zh_tw": "雙馬尾",
+      "zh_cn": "双马尾"
+     },
+     "en": "tied in twin tails",
+     "min_rank": 1
+    },
+    {
+     "id": "bun",
+     "name": {
+      "en": "Bun",
+      "ja": "まとめ髪",
+      "zh_tw": "盤髮",
+      "zh_cn": "盘发"
+     },
+     "en": "pinned up in a loose bun with side locks framing the face",
+     "min_rank": 3
+    },
+    {
+     "id": "side_braid",
+     "name": {
+      "en": "Side Braid",
+      "ja": "サイド三つ編み",
+      "zh_tw": "側編辮",
+      "zh_cn": "侧编辫"
+     },
+     "en": "in a single side braid over the shoulder",
+     "min_rank": 4
+    },
+    {
+     "id": "double_buns",
+     "name": {
+      "en": "Double Buns",
+      "ja": "お団子ふたつ",
+      "zh_tw": "雙丸子頭",
+      "zh_cn": "双丸子头"
+     },
+     "en": "in two buns on top of the head",
+     "min_rank": 2
+    }
+   ],
+   "mole": [
+    {
+     "id": "none",
+     "position": null,
+     "name": {
+      "en": "None",
+      "ja": "なし",
+      "zh_tw": "無",
+      "zh_cn": "无"
+     },
+     "en": ""
+    },
+    {
+     "id": "left_under_eye",
+     "position": "left_under_eye",
+     "name": {
+      "en": "Under Left Eye",
+      "ja": "左目の下",
+      "zh_tw": "左眼下",
+      "zh_cn": "左眼下"
+     },
+     "en": "a small beauty mark under her left eye"
+    },
+    {
+     "id": "right_under_eye",
+     "position": "right_under_eye",
+     "name": {
+      "en": "Under Right Eye",
+      "ja": "右目の下",
+      "zh_tw": "右眼下",
+      "zh_cn": "右眼下"
+     },
+     "en": "a small beauty mark under her right eye"
+    },
+    {
+     "id": "left_mouth",
+     "position": "left_mouth",
+     "name": {
+      "en": "Left of Mouth",
+      "ja": "左の口元",
+      "zh_tw": "左嘴角",
+      "zh_cn": "左嘴角"
+     },
+     "en": "a small beauty mark near the left corner of her mouth"
+    },
+    {
+     "id": "right_mouth",
+     "position": "right_mouth",
+     "name": {
+      "en": "Right of Mouth",
+      "ja": "右の口元",
+      "zh_tw": "右嘴角",
+      "zh_cn": "右嘴角"
+     },
+     "en": "a small beauty mark near the right corner of her mouth"
+    },
+    {
+     "id": "chin",
+     "position": "chin",
+     "name": {
+      "en": "Chin",
+      "ja": "あご",
+      "zh_tw": "下巴",
+      "zh_cn": "下巴"
+     },
+     "en": "a small beauty mark on her chin"
+    },
+    {
+     "id": "left_neck",
+     "position": "left_neck",
+     "name": {
+      "en": "Left Neck",
+      "ja": "左の首筋",
+      "zh_tw": "左頸",
+      "zh_cn": "左颈"
+     },
+     "en": "a small beauty mark on the left side of her neck"
+    }
+   ],
+   "features": [
+    {
+     "id": "none",
+     "name": {
+      "en": "None",
+      "ja": "なし",
+      "zh_tw": "無",
+      "zh_cn": "无"
+     },
+     "en": ""
+    },
+    {
+     "id": "dimples",
+     "name": {
+      "en": "Dimples",
+      "ja": "えくぼ",
+      "zh_tw": "酒窩",
+      "zh_cn": "酒窝"
+     },
+     "en": "dimples when smiling"
+    },
+    {
+     "id": "freckles",
+     "name": {
+      "en": "Freckles",
+      "ja": "鼻のそばかす",
+      "zh_tw": "鼻頭雀斑",
+      "zh_cn": "鼻头雀斑"
+     },
+     "en": "light freckles across the nose"
+    },
+    {
+     "id": "fang",
+     "name": {
+      "en": "Fang",
+      "ja": "八重歯",
+      "zh_tw": "虎牙",
+      "zh_cn": "虎牙"
+     },
+     "en": "a small visible fang when grinning"
+    },
+    {
+     "id": "full_lips",
+     "name": {
+      "en": "Full Lips",
+      "ja": "ふっくらした唇",
+      "zh_tw": "豐唇",
+      "zh_cn": "丰唇"
+     },
+     "en": "full lips"
+    }
+   ],
+   "accessories": [
+    {
+     "id": "none",
+     "name": {
+      "en": "None",
+      "ja": "なし",
+      "zh_tw": "無",
+      "zh_cn": "无"
+     },
+     "en": "",
+     "weight": 40
+    },
+    {
+     "id": "glasses_thin",
+     "name": {
+      "en": "Thin Glasses",
+      "ja": "細縁メガネ",
+      "zh_tw": "細框眼鏡",
+      "zh_cn": "细框眼镜"
+     },
+     "en": "thin silver-rimmed glasses",
+     "weight": 1
+    },
+    {
+     "id": "glasses_round",
+     "name": {
+      "en": "Round Glasses",
+      "ja": "丸メガネ",
+      "zh_tw": "圓框眼鏡",
+      "zh_cn": "圆框眼镜"
+     },
+     "en": "round tortoiseshell glasses",
+     "weight": 1
+    },
+    {
+     "id": "ear_cuff",
+     "name": {
+      "en": "Ear Cuff",
+      "ja": "イヤーカフ",
+      "zh_tw": "耳骨夾",
+      "zh_cn": "耳骨夹"
+     },
+     "en": "a small silver ear cuff",
+     "weight": 4
+    },
+    {
+     "id": "hairpins",
+     "name": {
+      "en": "Crossed Hairpins",
+      "ja": "クロスヘアピン",
+      "zh_tw": "交叉髮夾",
+      "zh_cn": "交叉发夹"
+     },
+     "en": "two crossed hairpins",
+     "weight": 4
+    },
+    {
+     "id": "monocle",
+     "name": {
+      "en": "Monocle",
+      "ja": "片眼鏡",
+      "zh_tw": "單片眼鏡",
+      "zh_cn": "单片眼镜"
+     },
+     "en": "a monocle on a thin chain",
+     "weight": 1
+    },
+    {
+     "id": "glasses_cat_eye",
+     "name": {
+      "en": "Cat-eye Glasses",
+      "ja": "キャットアイ眼鏡",
+      "zh_tw": "貓眼框眼鏡",
+      "zh_cn": "猫眼框眼镜"
+     },
+     "en": "upswept black cat-eye glasses frames",
+     "weight": 1
+    },
+    {
+     "id": "glasses_square",
+     "name": {
+      "en": "Thick Square Glasses",
+      "ja": "黒縁スクエア眼鏡",
+      "zh_tw": "黑色粗方框眼鏡",
+      "zh_cn": "黑色粗方框眼镜"
+     },
+     "en": "thick black square-framed glasses",
+     "weight": 1
+    },
+    {
+     "id": "glasses_rimless",
+     "name": {
+      "en": "Rimless Glasses",
+      "ja": "縁なし眼鏡",
+      "zh_tw": "無框眼鏡",
+      "zh_cn": "无框眼镜"
+     },
+     "en": "rimless glasses with thin gold temples",
+     "weight": 1
+    },
+    {
+     "id": "glasses_half_rim",
+     "name": {
+      "en": "Half-rim Glasses",
+      "ja": "ハーフリム眼鏡",
+      "zh_tw": "半框眼鏡",
+      "zh_cn": "半框眼镜"
+     },
+     "en": "half-rim browline glasses with a dark upper frame",
+     "weight": 1
+    },
+    {
+     "id": "glasses_clear",
+     "name": {
+      "en": "Clear Oversized Glasses",
+      "ja": "クリアフレーム眼鏡",
+      "zh_tw": "透明大框眼鏡",
+      "zh_cn": "透明大框眼镜"
+     },
+     "en": "oversized clear transparent acrylic frame glasses",
+     "weight": 1
+    },
+    {
+     "id": "glasses_octagon",
+     "name": {
+      "en": "Gold Octagon Glasses",
+      "ja": "八角形メタル眼鏡",
+      "zh_tw": "金色八角框眼鏡",
+      "zh_cn": "金色八角框眼镜"
+     },
+     "en": "thin gold octagonal metal-frame glasses",
+     "weight": 1
+    },
+    {
+     "id": "glasses_red",
+     "name": {
+      "en": "Red Frame Glasses",
+      "ja": "赤縁眼鏡",
+      "zh_tw": "紅框眼鏡",
+      "zh_cn": "红框眼镜"
+     },
+     "en": "glasses with a thin glossy red frame",
+     "weight": 1
+    }
+   ],
+   "signature_color": [
+    {
+     "id": "navy",
+     "name": {
+      "en": "Navy",
+      "ja": "紺",
+      "zh_tw": "深藍",
+      "zh_cn": "深蓝"
+     },
+     "hex": "#1F3A68",
+     "en": "deep navy blue hair ribbon"
+    },
+    {
+     "id": "rose",
+     "name": {
+      "en": "Rose",
+      "ja": "ローズピンク",
+      "zh_tw": "玫瑰粉",
+      "zh_cn": "玫瑰粉"
+     },
+     "hex": "#D9718C",
+     "en": "rose pink hair ribbon"
+    },
+    {
+     "id": "amber",
+     "name": {
+      "en": "Amber",
+      "ja": "山吹色",
+      "zh_tw": "橘黃",
+      "zh_cn": "橘黄"
+     },
+     "hex": "#F2A33A",
+     "en": "orange-yellow hair ribbon"
+    },
+    {
+     "id": "lilac",
+     "name": {
+      "en": "Lilac",
+      "ja": "藤色",
+      "zh_tw": "銀紫",
+      "zh_cn": "银紫"
+     },
+     "hex": "#9A8FB8",
+     "en": "lavender silver hair ribbon"
+    },
+    {
+     "id": "crimson",
+     "name": {
+      "en": "Crimson",
+      "ja": "緋色",
+      "zh_tw": "緋紅",
+      "zh_cn": "绯红"
+     },
+     "hex": "#B3263A",
+     "en": "crimson red hair ribbon"
+    },
+    {
+     "id": "mint",
+     "name": {
+      "en": "Mint",
+      "ja": "ミントグリーン",
+      "zh_tw": "薄荷綠",
+      "zh_cn": "薄荷绿"
+     },
+     "hex": "#5BB89A",
+     "en": "mint green hair ribbon"
+    },
+    {
+     "id": "sky",
+     "name": {
+      "en": "Sky Blue",
+      "ja": "空色",
+      "zh_tw": "天藍",
+      "zh_cn": "天蓝"
+     },
+     "hex": "#5DA9E9",
+     "en": "sky blue hair ribbon"
+    },
+    {
+     "id": "gold",
+     "name": {
+      "en": "Gold",
+      "ja": "金",
+      "zh_tw": "金",
+      "zh_cn": "金"
+     },
+     "hex": "#C9A227",
+     "en": "gold hair ribbon"
+    }
+   ]
+  }
+ },
+ "male": {
+  "look": {
+   "age": [
+    {
+     "id": "18_25",
+     "name": {
+      "en": "Age 18–25",
+      "ja": "18〜25歳",
+      "zh_tw": "18–25 歲",
+      "zh_cn": "18–25 岁"
+     },
+     "years": [
+      18,
+      25
+     ],
+     "en": "{age}-year-old, youthful face"
+    },
+    {
+     "id": "26_35",
+     "name": {
+      "en": "Age 26–35",
+      "ja": "26〜35歳",
+      "zh_tw": "26–35 歲",
+      "zh_cn": "26–35 岁"
+     },
+     "years": [
+      26,
+      35
+     ],
+     "en": "{age}-year-old adult, mature face"
+    },
+    {
+     "id": "36_45",
+     "name": {
+      "en": "Age 36–45",
+      "ja": "36〜45歳",
+      "zh_tw": "36–45 歲",
+      "zh_cn": "36–45 岁"
+     },
+     "years": [
+      36,
+      45
+     ],
+     "en": "{age}-year-old middle-aged, visible nasolabial folds, crow's feet"
+    },
+    {
+     "id": "46_55",
+     "name": {
+      "en": "Age 46–55",
+      "ja": "46〜55歳",
+      "zh_tw": "46–55 歲",
+      "zh_cn": "46–55 岁"
+     },
+     "years": [
+      46,
+      55
+     ],
+     "en": "{age}-year-old, clearly aged face, wrinkles, greying hair"
+    },
+    {
+     "id": "56_65",
+     "name": {
+      "en": "Age 56–65",
+      "ja": "56〜65歳",
+      "zh_tw": "56–65 歲",
+      "zh_cn": "56–65 岁"
+     },
+     "years": [
+      56,
+      65
+     ],
+     "en": "{age}-year-old elderly, deeply wrinkled face, grey and white hair"
+    }
+   ],
+   "height": [
+    {
+     "id": "very_short",
+     "name": {
+      "en": "Very Short",
+      "ja": "とても低い",
+      "zh_tw": "很矮",
+      "zh_cn": "很矮"
+     },
+     "cm": [
+      145,
+      155
+     ],
+     "en": "very short"
+    },
+    {
+     "id": "short",
+     "name": {
+      "en": "Short",
+      "ja": "低め",
+      "zh_tw": "矮",
+      "zh_cn": "矮"
+     },
+     "cm": [
+      156,
+      163
+     ],
+     "en": "short"
+    },
+    {
+     "id": "average",
+     "name": {
+      "en": "Average",
+      "ja": "普通",
+      "zh_tw": "中等",
+      "zh_cn": "中等"
+     },
+     "cm": [
+      164,
+      172
+     ],
+     "en": "average height"
+    },
+    {
+     "id": "tall",
+     "name": {
+      "en": "Tall",
+      "ja": "高め",
+      "zh_tw": "高",
+      "zh_cn": "高"
+     },
+     "cm": [
+      173,
+      182
+     ],
+     "en": "tall"
+    },
+    {
+     "id": "very_tall",
+     "name": {
+      "en": "Very Tall",
+      "ja": "とても高い",
+      "zh_tw": "很高",
+      "zh_cn": "很高"
+     },
+     "cm": [
+      183,
+      192
+     ],
+     "en": "very tall"
+    }
+   ],
+   "figure": [
+    {
+     "id": "slim",
+     "name": {
+      "en": "Slim",
+      "ja": "痩せ型",
+      "zh_tw": "瘦",
+      "zh_cn": "瘦"
+     },
+     "en": "slim"
+    },
+    {
+     "id": "skinny",
+     "name": {
+      "en": "Skinny",
+      "ja": "骨と皮",
+      "zh_tw": "骨瘦如柴",
+      "zh_cn": "骨瘦如柴"
+     },
+     "en": "very skinny, bony"
+    },
+    {
+     "id": "lanky",
+     "name": {
+      "en": "Lanky",
+      "ja": "ひょろ長い",
+      "zh_tw": "瘦長",
+      "zh_cn": "瘦长"
+     },
+     "en": "lanky, long-limbed"
+    },
+    {
+     "id": "average",
+     "name": {
+      "en": "Average",
+      "ja": "普通",
+      "zh_tw": "普通",
+      "zh_cn": "普通"
+     },
+     "en": "average build"
+    },
+    {
+     "id": "muscular",
+     "name": {
+      "en": "Muscular",
+      "ja": "筋肉質",
+      "zh_tw": "壯碩",
+      "zh_cn": "壮硕"
+     },
+     "en": "muscular, broad-shouldered"
+    },
+    {
+     "id": "stocky",
+     "name": {
+      "en": "Stocky",
+      "ja": "ずんぐり",
+      "zh_tw": "矮壯",
+      "zh_cn": "矮壮"
+     },
+     "en": "stocky, thick-set"
+    },
+    {
+     "id": "chubby",
+     "name": {
+      "en": "Chubby",
+      "ja": "ぽっちゃり",
+      "zh_tw": "微胖",
+      "zh_cn": "微胖"
+     },
+     "en": "chubby, soft round body"
+    },
+    {
+     "id": "fat",
+     "name": {
+      "en": "Fat",
+      "ja": "太め",
+      "zh_tw": "胖",
+      "zh_cn": "胖"
+     },
+     "en": "fat, heavyset, big belly"
+    },
+    {
+     "id": "hunched",
+     "name": {
+      "en": "Hunched",
+      "ja": "猫背",
+      "zh_tw": "駝背",
+      "zh_cn": "驼背"
+     },
+     "en": "thin with a hunched back"
+    },
+    {
+     "id": "pear",
+     "name": {
+      "en": "Pear-Shaped",
+      "ja": "下半身が広い",
+      "zh_tw": "下半身寬",
+      "zh_cn": "下半身宽"
+     },
+     "en": "narrow shoulders, wide hips"
+    }
+   ],
+   "face": [
+    {
+     "id": "oval",
+     "name": {
+      "en": "Oval",
+      "ja": "卵型",
+      "zh_tw": "鵝蛋臉",
+      "zh_cn": "鹅蛋脸"
+     },
+     "en": "oval face with a clean jawline"
+    },
+    {
+     "id": "round",
+     "name": {
+      "en": "Round",
+      "ja": "丸顔",
+      "zh_tw": "圓臉",
+      "zh_cn": "圆脸"
+     },
+     "en": "round soft apple-cheeked face"
+    },
+    {
+     "id": "baby",
+     "name": {
+      "en": "Baby Face",
+      "ja": "童顔",
+      "zh_tw": "娃娃臉",
+      "zh_cn": "娃娃脸"
+     },
+     "en": "youthful round face with a small rounded chin"
+    },
+    {
+     "id": "v_shape",
+     "name": {
+      "en": "V-shaped",
+      "ja": "瓜実顔",
+      "zh_tw": "瓜子臉",
+      "zh_cn": "瓜子脸"
+     },
+     "en": "V-shaped face with high cheekbones"
+    },
+    {
+     "id": "soft_square",
+     "name": {
+      "en": "Soft Square",
+      "ja": "角丸顔",
+      "zh_tw": "方圓臉",
+      "zh_cn": "方圆脸"
+     },
+     "en": "soft square face with a defined jaw"
+    },
+    {
+     "id": "long",
+     "name": {
+      "en": "Long",
+      "ja": "面長",
+      "zh_tw": "長臉",
+      "zh_cn": "长脸"
+     },
+     "en": "long elegant face"
+    }
+   ],
+   "eye_shape": [
+    {
+     "id": "phoenix",
+     "name": {
+      "en": "Phoenix Eyes",
+      "ja": "切れ長の目",
+      "zh_tw": "鳳眼",
+      "zh_cn": "凤眼"
+     },
+     "en": "narrow upswept almond-shaped eyes"
+    },
+    {
+     "id": "almond",
+     "name": {
+      "en": "Almond Eyes",
+      "ja": "アーモンド形の目",
+      "zh_tw": "杏眼",
+      "zh_cn": "杏眼"
+     },
+     "en": "large almond-shaped eyes"
+    },
+    {
+     "id": "round",
+     "name": {
+      "en": "Round Eyes",
+      "ja": "丸い目",
+      "zh_tw": "圓眼",
+      "zh_cn": "圆眼"
+     },
+     "en": "big round eyes"
+    },
+    {
+     "id": "droopy",
+     "name": {
+      "en": "Droopy Eyes",
+      "ja": "たれ目",
+      "zh_tw": "下垂眼",
+      "zh_cn": "下垂眼"
+     },
+     "en": "gentle drooping eyes"
+    },
+    {
+     "id": "cat",
+     "name": {
+      "en": "Cat Eyes",
+      "ja": "つり目",
+      "zh_tw": "上挑貓眼",
+      "zh_cn": "上挑猫眼"
+     },
+     "en": "upturned cat-like eyes"
+    },
+    {
+     "id": "hooded",
+     "name": {
+      "en": "Hooded Eyes",
+      "ja": "気だるげな半月目",
+      "zh_tw": "慵懶半月眼",
+      "zh_cn": "慵懒半月眼"
+     },
+     "en": "sleepy half-lidded eyes"
+    }
+   ],
+   "eye_color": [
+    {
+     "id": "black",
+     "name": {
+      "en": "Black",
+      "ja": "黒",
+      "zh_tw": "黑色",
+      "zh_cn": "黑色"
+     },
+     "en": "deep black irises"
+    },
+    {
+     "id": "dark_gray",
+     "name": {
+      "en": "Dark Gray",
+      "ja": "濃い灰色",
+      "zh_tw": "深灰色",
+      "zh_cn": "深灰色"
+     },
+     "en": "dark gray irises"
+    },
+    {
+     "id": "brown",
+     "name": {
+      "en": "Brown",
+      "ja": "焦げ茶",
+      "zh_tw": "深棕色",
+      "zh_cn": "深棕色"
+     },
+     "en": "warm dark brown irises"
+    },
+    {
+     "id": "amber",
+     "name": {
+      "en": "Amber",
+      "ja": "琥珀色",
+      "zh_tw": "琥珀色",
+      "zh_cn": "琥珀色"
+     },
+     "en": "warm amber irises"
+    },
+    {
+     "id": "emerald",
+     "name": {
+      "en": "Emerald",
+      "ja": "翡翠色",
+      "zh_tw": "翡翠綠",
+      "zh_cn": "翡翠绿"
+     },
+     "en": "bright emerald green irises"
+    },
+    {
+     "id": "ice_blue",
+     "name": {
+      "en": "Ice Blue",
+      "ja": "アイスブルー",
+      "zh_tw": "冰藍色",
+      "zh_cn": "冰蓝色"
+     },
+     "en": "icy pale blue irises"
+    },
+    {
+     "id": "violet",
+     "name": {
+      "en": "Violet",
+      "ja": "すみれ色",
+      "zh_tw": "紫羅蘭色",
+      "zh_cn": "紫罗兰色"
+     },
+     "en": "violet irises"
+    },
+    {
+     "id": "ruby",
+     "name": {
+      "en": "Ruby",
+      "ja": "ルビー色",
+      "zh_tw": "紅寶石色",
+      "zh_cn": "红宝石色"
+     },
+     "en": "ruby red irises"
+    },
+    {
+     "id": "heterochromia",
+     "name": {
+      "en": "Heterochromia (Blue & Gold)",
+      "ja": "オッドアイ（青と金）",
+      "zh_tw": "異色瞳（藍與金）",
+      "zh_cn": "异色瞳（蓝与金）"
+     },
+     "en": "heterochromia, one blue eye and one gold eye"
+    }
+   ],
+   "brows": [
+    {
+     "id": "straight_thick",
+     "name": {
+      "en": "Straight Thick",
+      "ja": "太い平行眉",
+      "zh_tw": "平直濃眉",
+      "zh_cn": "平直浓眉"
+     },
+     "en": "straight thick eyebrows"
+    },
+    {
+     "id": "soft_arch",
+     "name": {
+      "en": "Soft Arch",
+      "ja": "やわらかなアーチ眉",
+      "zh_tw": "柔和弧眉",
+      "zh_cn": "柔和弧眉"
+     },
+     "en": "soft arched eyebrows"
+    },
+    {
+     "id": "thin_angled",
+     "name": {
+      "en": "Thin Angled",
+      "ja": "細いつり眉",
+      "zh_tw": "細挑眉",
+      "zh_cn": "细挑眉"
+     },
+     "en": "thin sharply angled eyebrows"
+    },
+    {
+     "id": "short_thick",
+     "name": {
+      "en": "Short Thick",
+      "ja": "短く太い眉",
+      "zh_tw": "短粗眉",
+      "zh_cn": "短粗眉"
+     },
+     "en": "short thick eyebrows"
+    },
+    {
+     "id": "worried",
+     "name": {
+      "en": "Worried",
+      "ja": "困り眉",
+      "zh_tw": "八字眉",
+      "zh_cn": "八字眉"
+     },
+     "en": "slightly worried downturned eyebrows"
+    }
+   ],
+   "skin": [
+    {
+     "id": "porcelain",
+     "name": {
+      "en": "Porcelain",
+      "ja": "透けるような白肌",
+      "zh_tw": "極白",
+      "zh_cn": "极白"
+     },
+     "en": "very pale porcelain skin"
+    },
+    {
+     "id": "cool_fair",
+     "name": {
+      "en": "Cool Fair",
+      "ja": "青白い肌",
+      "zh_tw": "冷白",
+      "zh_cn": "冷白"
+     },
+     "en": "cool fair skin"
+    },
+    {
+     "id": "warm_fair",
+     "name": {
+      "en": "Warm Fair",
+      "ja": "血色のよい白肌",
+      "zh_tw": "白裡透紅",
+      "zh_cn": "白里透红"
+     },
+     "en": "warm rosy fair skin"
+    },
+    {
+     "id": "natural",
+     "name": {
+      "en": "Natural",
+      "ja": "自然な肌色",
+      "zh_tw": "自然膚色",
+      "zh_cn": "自然肤色"
+     },
+     "en": "natural light beige skin"
+    },
+    {
+     "id": "tan",
+     "name": {
+      "en": "Tan",
+      "ja": "小麦色",
+      "zh_tw": "小麥色",
+      "zh_cn": "小麦色"
+     },
+     "en": "healthy sun-tanned skin"
+    },
+    {
+     "id": "olive",
+     "name": {
+      "en": "Olive",
+      "ja": "オリーブ色の肌",
+      "zh_tw": "橄欖膚色",
+      "zh_cn": "橄榄肤色"
+     },
+     "en": "olive skin"
+    },
+    {
+     "id": "brown",
+     "name": {
+      "en": "Brown",
+      "ja": "褐色の肌",
+      "zh_tw": "棕色",
+      "zh_cn": "棕色"
+     },
+     "en": "brown skin"
+    },
+    {
+     "id": "dark",
+     "name": {
+      "en": "Dark Brown",
+      "ja": "濃い褐色の肌",
+      "zh_tw": "深棕色",
+      "zh_cn": "深棕色"
+     },
+     "en": "deep dark brown skin"
+    }
+   ],
+   "hair_length": [
+    {
+     "id": "short",
+     "name": {
+      "en": "Short",
+      "ja": "ショート",
+      "zh_tw": "短髮",
+      "zh_cn": "短发"
+     },
+     "en": "short",
+     "rank": 1
+    },
+    {
+     "id": "bob",
+     "name": {
+      "en": "Bob",
+      "ja": "あご丈",
+      "zh_tw": "及下巴",
+      "zh_cn": "及下巴"
+     },
+     "en": "chin-length",
+     "rank": 2
+    },
+    {
+     "id": "shoulder",
+     "name": {
+      "en": "Shoulder",
+      "ja": "肩丈",
+      "zh_tw": "及肩",
+      "zh_cn": "及肩"
+     },
+     "en": "shoulder-length",
+     "rank": 3
+    },
+    {
+     "id": "chest",
+     "name": {
+      "en": "Chest",
+      "ja": "胸丈",
+      "zh_tw": "及胸",
+      "zh_cn": "及胸"
+     },
+     "en": "long",
+     "rank": 4
+    },
+    {
+     "id": "waist",
+     "name": {
+      "en": "Waist",
+      "ja": "腰丈",
+      "zh_tw": "及腰",
+      "zh_cn": "及腰"
+     },
+     "en": "waist-length",
+     "rank": 5
+    }
+   ],
+   "hair_texture": [
+    {
+     "id": "straight",
+     "name": {
+      "en": "Straight",
+      "ja": "ストレート",
+      "zh_tw": "直髮",
+      "zh_cn": "直发"
+     },
+     "en": "straight"
+    },
+    {
+     "id": "slight_wave",
+     "name": {
+      "en": "Slight Wave",
+      "ja": "ゆるいウェーブ",
+      "zh_tw": "微捲",
+      "zh_cn": "微卷"
+     },
+     "en": "slightly wavy"
+    },
+    {
+     "id": "wavy",
+     "name": {
+      "en": "Wavy",
+      "ja": "ウェーブ",
+      "zh_tw": "大波浪",
+      "zh_cn": "大波浪"
+     },
+     "en": "wavy"
+    },
+    {
+     "id": "curly",
+     "name": {
+      "en": "Curly",
+      "ja": "カール",
+      "zh_tw": "捲髮",
+      "zh_cn": "卷发"
+     },
+     "en": "curly"
+    }
+   ],
+   "hair_color": [
+    {
+     "id": "jet_black",
+     "name": {
+      "en": "Jet Black",
+      "ja": "漆黒",
+      "zh_tw": "烏黑",
+      "zh_cn": "乌黑"
+     },
+     "en": "jet-black"
+    },
+    {
+     "id": "dark_brown",
+     "name": {
+      "en": "Dark Brown",
+      "ja": "こげ茶",
+      "zh_tw": "深棕",
+      "zh_cn": "深棕"
+     },
+     "en": "dark brown"
+    },
+    {
+     "id": "chestnut",
+     "name": {
+      "en": "Chestnut",
+      "ja": "栗色",
+      "zh_tw": "栗棕",
+      "zh_cn": "栗棕"
+     },
+     "en": "chestnut brown"
+    },
+    {
+     "id": "auburn",
+     "name": {
+      "en": "Auburn",
+      "ja": "赤褐色",
+      "zh_tw": "紅棕",
+      "zh_cn": "红棕"
+     },
+     "en": "auburn"
+    },
+    {
+     "id": "honey_blonde",
+     "name": {
+      "en": "Honey Blonde",
+      "ja": "ハニーブロンド",
+      "zh_tw": "蜂蜜金",
+      "zh_cn": "蜂蜜金"
+     },
+     "en": "honey-blonde"
+    },
+    {
+     "id": "platinum",
+     "name": {
+      "en": "Platinum",
+      "ja": "プラチナ",
+      "zh_tw": "鉑金",
+      "zh_cn": "铂金"
+     },
+     "en": "platinum blonde"
+    },
+    {
+     "id": "silver",
+     "name": {
+      "en": "Silver",
+      "ja": "銀白",
+      "zh_tw": "銀白",
+      "zh_cn": "银白"
+     },
+     "en": "silver-white"
+    },
+    {
+     "id": "blue_black",
+     "name": {
+      "en": "Blue Black",
+      "ja": "青みがかった黒",
+      "zh_tw": "藍黑",
+      "zh_cn": "蓝黑"
+     },
+     "en": "blue-black"
+    },
+    {
+     "id": "pink",
+     "name": {
+      "en": "Pink",
+      "ja": "桜色",
+      "zh_tw": "櫻花粉",
+      "zh_cn": "樱花粉"
+     },
+     "en": "soft sakura pink"
+    },
+    {
+     "id": "lavender",
+     "name": {
+      "en": "Lavender",
+      "ja": "ラベンダー",
+      "zh_tw": "薰衣草紫",
+      "zh_cn": "薰衣草紫"
+     },
+     "en": "lavender"
+    }
+   ],
+   "mole": [
+    {
+     "id": "none",
+     "position": null,
+     "name": {
+      "en": "None",
+      "ja": "なし",
+      "zh_tw": "無",
+      "zh_cn": "无"
+     },
+     "en": ""
+    },
+    {
+     "id": "left_under_eye",
+     "position": "left_under_eye",
+     "name": {
+      "en": "Under Left Eye",
+      "ja": "左目の下",
+      "zh_tw": "左眼下",
+      "zh_cn": "左眼下"
+     },
+     "en": "a small beauty mark under the left eye"
+    },
+    {
+     "id": "right_under_eye",
+     "position": "right_under_eye",
+     "name": {
+      "en": "Under Right Eye",
+      "ja": "右目の下",
+      "zh_tw": "右眼下",
+      "zh_cn": "右眼下"
+     },
+     "en": "a small beauty mark under the right eye"
+    },
+    {
+     "id": "left_mouth",
+     "position": "left_mouth",
+     "name": {
+      "en": "Left of Mouth",
+      "ja": "左の口元",
+      "zh_tw": "左嘴角",
+      "zh_cn": "左嘴角"
+     },
+     "en": "a small beauty mark near the left corner of the mouth"
+    },
+    {
+     "id": "right_mouth",
+     "position": "right_mouth",
+     "name": {
+      "en": "Right of Mouth",
+      "ja": "右の口元",
+      "zh_tw": "右嘴角",
+      "zh_cn": "右嘴角"
+     },
+     "en": "a small beauty mark near the right corner of the mouth"
+    },
+    {
+     "id": "chin",
+     "position": "chin",
+     "name": {
+      "en": "Chin",
+      "ja": "あご",
+      "zh_tw": "下巴",
+      "zh_cn": "下巴"
+     },
+     "en": "a small beauty mark on the chin"
+    },
+    {
+     "id": "left_neck",
+     "position": "left_neck",
+     "name": {
+      "en": "Left Neck",
+      "ja": "左の首筋",
+      "zh_tw": "左頸",
+      "zh_cn": "左颈"
+     },
+     "en": "a small beauty mark on the left side of the neck"
+    }
+   ],
+   "features": [
+    {
+     "id": "none",
+     "name": {
+      "en": "None",
+      "ja": "なし",
+      "zh_tw": "無",
+      "zh_cn": "无"
+     },
+     "en": ""
+    },
+    {
+     "id": "dimples",
+     "name": {
+      "en": "Dimples",
+      "ja": "えくぼ",
+      "zh_tw": "酒窩",
+      "zh_cn": "酒窝"
+     },
+     "en": "dimples when smiling"
+    },
+    {
+     "id": "freckles",
+     "name": {
+      "en": "Freckles",
+      "ja": "鼻のそばかす",
+      "zh_tw": "鼻頭雀斑",
+      "zh_cn": "鼻头雀斑"
+     },
+     "en": "light freckles across the nose"
+    },
+    {
+     "id": "fang",
+     "name": {
+      "en": "Fang",
+      "ja": "八重歯",
+      "zh_tw": "虎牙",
+      "zh_cn": "虎牙"
+     },
+     "en": "a small visible fang when grinning"
+    },
+    {
+     "id": "full_lips",
+     "name": {
+      "en": "Full Lips",
+      "ja": "ふっくらした唇",
+      "zh_tw": "豐唇",
+      "zh_cn": "丰唇"
+     },
+     "en": "full lips"
+    }
+   ],
+   "expression": [
+    {
+     "id": "smirk",
+     "name": {
+      "en": "Sly Smirk",
+      "ja": "ずる賢い冷笑",
+      "zh_tw": "狡猾冷笑",
+      "zh_cn": "狡猾冷笑"
+     },
+     "en": "sly smirk, slightly sinister look"
+    },
+    {
+     "id": "cold_stare",
+     "name": {
+      "en": "Cold Stare",
+      "ja": "冷たい目",
+      "zh_tw": "冷眼",
+      "zh_cn": "冷眼"
+     },
+     "en": "cold expressionless stare, menacing"
+    },
+    {
+     "id": "sneer",
+     "name": {
+      "en": "Sneer",
+      "ja": "軽蔑",
+      "zh_tw": "輕蔑",
+      "zh_cn": "轻蔑"
+     },
+     "en": "contemptuous sneer, one lip curled"
+    },
+    {
+     "id": "scheming",
+     "name": {
+      "en": "Scheming Grin",
+      "ja": "企む笑み",
+      "zh_tw": "算計的笑",
+      "zh_cn": "算计的笑"
+     },
+     "en": "scheming grin, narrowed eyes"
+    },
+    {
+     "id": "suspicious",
+     "name": {
+      "en": "Suspicious Squint",
+      "ja": "陰気な細目",
+      "zh_tw": "陰沉瞇眼",
+      "zh_cn": "阴沉眯眼"
+     },
+     "en": "narrowed suspicious eyes, dark brooding look"
+    },
+    {
+     "id": "smug",
+     "name": {
+      "en": "Smug",
+      "ja": "得意げ",
+      "zh_tw": "得意",
+      "zh_cn": "得意"
+     },
+     "en": "smug half smile, looking down on others"
+    },
+    {
+     "id": "mocking",
+     "name": {
+      "en": "Mocking",
+      "ja": "嘲笑",
+      "zh_tw": "嘲笑",
+      "zh_cn": "嘲笑"
+     },
+     "en": "mocking smile, raised eyebrow"
+    },
+    {
+     "id": "blank_creepy",
+     "name": {
+      "en": "Blank",
+      "ja": "無表情",
+      "zh_tw": "面無表情",
+      "zh_cn": "面无表情"
+     },
+     "en": "eerie blank face with a faint unsettling smile"
+    }
+   ]
+  }
+ }
+}

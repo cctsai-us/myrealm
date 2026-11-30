@@ -1,0 +1,29 @@
+{
+ "name": {
+  "zh_tw": "日本鳥居",
+  "zh_cn": "日本鸟居",
+  "en": "Japanese torii",
+  "ja": "和風鳥居"
+ },
+ "assets": {
+  "home.background": "01a22b04-d0dc-7912-a382-89860942d2b6",
+  "home.symbol_coin": "01a22b1e-1d5b-7b10-b4eb-5360d5ce7117",
+  "home.symbol_sword": "01a22b1e-565b-7b71-a6e2-4efd6c15687f",
+  "home.symbol_key": "01a22b1e-5dee-7530-a714-b84a596eb09a",
+  "home.symbol_talisman": "01a22b1e-65bf-77c2-985d-a0881b54eef0",
+  "home.symbol_hourglass": "01a22b1e-6915-76b1-855c-d3169c0821a5",
+  "home.symbol_capsule": "01a22b1e-6c26-76e2-a82a-47aa7adc7b49",
+  "home.hud_bar_coin": "01a22b04-cebf-7021-b5dd-c18e1e3dde4f",
+  "home.hud_bar_gem": "01a22b04-cebf-7021-b5dd-c18e1e3dde4f",
+  "home.hud_coin_icon": "01a22b04-b229-7510-8589-3629c1daa73f",
+  "home.hud_gem_icon": "01a22b04-b785-7dd0-88ec-a5d95542f9fe",
+  "home.coin_plus": "01a22b04-be61-7a23-bcde-0072db620a2f",
+  "home.gem_plus": "01a22b0e-8de2-73b2-8c15-bad0788b4736",
+  "home.envelope": "01a22b04-b3ed-7840-9cda-b9a548b8dff4",
+  "home.envelope_dot": "01a22b04-b5ae-7fa0-ab94-d1bcf3da0ab7",
+  "home.menu": "01a22b04-bcae-7f62-8287-f49b8702b7e2",
+  "home.bet_plate": "01a22b04-b053-79d1-8a18-97b1f544485f",
+  "home.icon_attack": "01a22b04-b94f-7780-b589-a2c1b73cbde9",
+  "home.icon_result": "01a22b04-baf4-7d71-8845-aa1999d9374e"
+ }
+}

@@ -1,7 +1,8 @@
 'use client';
 // One site: name / date / summary / letter / clue, scene + crop, live switch; boss, maids, thieves as JSON;
-// its events: title, date, altered, prefer, mission cost, sources + verified, victims, repair costs per level,
-// repair lines, pages (kind, scene file, picture + crop, characters, narrative) with a phone preview.
+// its events: title, date, altered, prefer, mission fee, sources + verified, risks, repair costs per level,
+// repair lines, pages (kind, scene source file, picture + crop, figures, narrative) with a phone preview.
+// Texts carry a status (null = not written, draft, approved by CC); an event goes live only with approved texts.
 import { useParams } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
@@ -11,15 +12,15 @@ import AssetPicker, { type Img } from '@/components/AssetPicker';
 import CropBox, { type Crop } from '@/components/CropBox';
 import PhonePreview, { type Fig } from '@/components/PhonePreview';
 
-type T = { zh?: string | null; en?: string | null };
-type Page = { kind: 'time_place' | 'history' | 'thief'; scene: string | null; scene_asset_id: string | null;
+type T = { zh?: string | null; en?: string | null; status?: string | null };
+type Scene = { source?: string | null; source_url?: string | null; license?: string | null; generated?: string | null };
+type Page = { kind: 'time_place' | 'history' | 'rift'; scene: Scene; scene_asset_id: string | null;
               image: Img | null; scene_crop: Crop | null; figure_ids: string[]; narrative: T };
 type Ev = { id: string; no: number; title: T; date: string | null; altered: T; prefer: string | null; repair_lines: T[];
-            mission_cost: number | null; sources: { title: string; url?: string | null }[]; verified: boolean;
-            victims: { name: string; note: string }[]; live: boolean; pages: Page[]; repair_costs: number[] };
+            mission_fee: number | null; sources: { title: string; url?: string | null; note?: string | null }[]; verified: boolean;
+            risks: { text: T; character_ids: string[] }[]; live: boolean; pages: Page[]; repair_costs: number[] };
 type Site = { id: string; code: string; no: number; name: T; date: { calendar?: string; from?: string; to?: string };
               region: string; summary: T; letter: T; clue: T; boss: object | null; maids: object; thieves: object;
-              battle_suits: object[]; weapon_pool: object[]; special_move_pool: object[];
               scene: Img | null; scene_crop: Crop | null; live: boolean; era: { code: string; name: T }; events: Ev[] };
 
 const PHONE = 1290 / 2796;                                           // spec proposal: 9:19.5 frame
@@ -71,9 +72,6 @@ export default function SiteEditor() {
         <JsonField label={t('boss')} value={s.boss} onSave={(v) => patch({ boss: v })} />
         <JsonField label={t('maids')} value={s.maids} onSave={(v) => patch({ maids: v })} />
         <JsonField label={t('thieves')} value={s.thieves} onSave={(v) => patch({ thieves: v })} />
-        <JsonField label={t('battleSuits')} value={s.battle_suits} onSave={(v) => patch({ battle_suits: v })} />
-        <JsonField label={t('weaponPool')} value={s.weapon_pool} onSave={(v) => patch({ weapon_pool: v })} />
-        <JsonField label={t('specialMovePool')} value={s.special_move_pool} onSave={(v) => patch({ special_move_pool: v })} />
         <div className="flex items-end">
           <button onClick={() => call(`${P}/live`, 'POST', { live: !s.live })}
                   className={`rounded px-3 py-1 text-white ${s.live ? 'bg-red-700' : 'bg-green-700'}`}>{s.live ? t('goOffline') : t('goLive')}</button>
@@ -85,13 +83,26 @@ export default function SiteEditor() {
   );
 }
 
-function TextField({ label, value, onSave, area, langs = ['zh'] }: { label: string; value: T; onSave: (v: T) => void;
-                                                                     area?: boolean; langs?: ('zh' | 'en')[] }) {
+function Status({ value, onChange }: { value?: string | null; onChange: (s: string | null) => void }) {
+  const t = useTranslations('era');                                  // labels
+  const color = value === 'approved' ? 'text-green-700' : value === 'draft' ? 'text-amber-700' : 'text-slate-400';   // at a glance
+  return (
+    <select value={value ?? ''} onChange={(e) => onChange(e.target.value || null)} className={`ml-2 rounded border px-1 text-xs ${color}`}>
+      <option value="">{t('status_.none')}</option>
+      <option value="draft">{t('status_.draft')}</option>
+      <option value="approved">{t('status_.approved')}</option>
+    </select>                                                       // null / draft / approved
+  );
+}
+
+function TextField({ label, value, onSave, area, langs = ['zh'], status }: { label: string; value: T; onSave: (v: T) => void;
+                                                                     area?: boolean; langs?: ('zh' | 'en')[]; status?: boolean }) {
   const [v, setV] = useState<T>(value ?? {});                        // local edit
   useEffect(() => setV(value ?? {}), [value]);                       // reload from the server
   const save = () => JSON.stringify(v) !== JSON.stringify(value ?? {}) && onSave(v);   // only when changed
   return (
     <label className="block">{label}
+      {status && <Status value={v.status} onChange={(st) => { const n = { ...v, status: st }; setV(n); onSave(n); }} />}
       {langs.map((l) => area
         ? <textarea key={l} rows={6} value={v[l] ?? ''} onChange={(e) => setV({ ...v, [l]: e.target.value })} onBlur={save} className="mt-1 block w-full rounded border px-2 py-1" />
         : <input key={l} value={v[l] ?? ''} placeholder={l} onChange={(e) => setV({ ...v, [l]: e.target.value })} onBlur={save} className="mt-1 block w-full rounded border px-2 py-1" />)}
@@ -120,9 +131,9 @@ function EventEditor({ e, figs, call }: { e: Ev; figs: Fig[]; call: (p: string, 
   const [pages, setPages] = useState<Page[]>(e.pages);               // edited pages
   const [levels, setLevels] = useState(e.repair_costs);              // edited coins per level
   const [sources, setSources] = useState(e.sources);                 // edited sources
-  const [victims, setVictims] = useState(e.victims);                 // edited victims
+  const [risks, setRisks] = useState(e.risks);                       // edited risks
   const [preview, setPreview] = useState(false);                     // phone preview open
-  useEffect(() => { setPages(e.pages); setLevels(e.repair_costs); setSources(e.sources); setVictims(e.victims); }, [e]);
+  useEffect(() => { setPages(e.pages); setLevels(e.repair_costs); setSources(e.sources); setRisks(e.risks); }, [e]);
   const P = `/events/${e.id}`;                                       // this event's API path
   const setPage = (i: number, d: Partial<Page>) => setPages(pages.map((p, j) => (j === i ? { ...p, ...d } : p)));   // edit one
   const move = (i: number, by: number) => { const n = [...pages]; const [p] = n.splice(i, 1); n.splice(i + by, 0, p); setPages(n); };
@@ -139,8 +150,8 @@ function EventEditor({ e, figs, call }: { e: Ev; figs: Fig[]; call: (p: string, 
                 className={`rounded px-3 py-1 text-white ${e.live ? 'bg-red-700' : 'bg-green-700'}`}>{e.live ? t('goOffline') : t('goLive')}</button>
       </div>
       <div className="grid gap-3 md:grid-cols-3">
-        <TextField label={t('eventTitle')} value={e.title} onSave={(v) => call(P, 'PATCH', { title: v })} />
-        <TextField label={t('altered')} value={e.altered} onSave={(v) => call(P, 'PATCH', { altered: v })} />
+        <TextField label={t('eventTitle')} value={e.title} status onSave={(v) => call(P, 'PATCH', { title: v })} />
+        <TextField label={t('altered')} value={e.altered} status onSave={(v) => call(P, 'PATCH', { altered: v })} />
         <label className="block">{t('date')}
           <input defaultValue={e.date ?? ''} onBlur={(x) => x.target.value !== (e.date ?? '') && call(P, 'PATCH', { date: x.target.value || null })} className="mt-1 block w-full rounded border px-2 py-1" />
         </label>
@@ -151,7 +162,7 @@ function EventEditor({ e, figs, call }: { e: Ev; figs: Fig[]; call: (p: string, 
           </select>
         </label>
         <label className="block">{t('missionCost')}
-          <input type="number" min={0} defaultValue={e.mission_cost ?? ''} onBlur={(x) => call(P, 'PATCH', { mission_cost: x.target.value === '' ? null : Number(x.target.value) })} className="mt-1 block w-full rounded border px-2 py-1" />
+          <input type="number" min={0} defaultValue={e.mission_fee ?? ''} onBlur={(x) => call(P, 'PATCH', { mission_fee: x.target.value === '' ? null : Number(x.target.value) })} className="mt-1 block w-full rounded border px-2 py-1" />
         </label>
         <label className="flex items-end gap-2">
           <input type="checkbox" checked={e.verified} onChange={(x) => call(P, 'PATCH', { verified: x.target.checked })} />{t('verified')}
@@ -170,9 +181,11 @@ function EventEditor({ e, figs, call }: { e: Ev; figs: Fig[]; call: (p: string, 
               <div className="flex gap-2">
                 <span className="font-bold">{i + 1}.</span>
                 <select value={p.kind} onChange={(x) => setPage(i, { kind: x.target.value as Page['kind'] })} className="rounded border px-1">
-                  {(['time_place', 'history', 'thief'] as const).map((k) => <option key={k} value={k}>{t(`kind.${k}`)}</option>)}
+                  {(['time_place', 'history', 'rift'] as const).map((k) => <option key={k} value={k}>{t(`kind.${k}`)}</option>)}
                 </select>
-                <input value={p.scene ?? ''} onChange={(x) => setPage(i, { scene: x.target.value || null })} placeholder={t('sceneFile')} className="w-28 rounded border px-1 font-mono" />
+                <input value={p.scene?.source ?? ''} onChange={(x) => setPage(i, { scene: { ...p.scene, source: x.target.value || null } })} placeholder={t('sceneFile')} className="w-28 rounded border px-1 font-mono" />
+                {p.scene?.generated && <span className="font-mono text-xs text-slate-500">→ {p.scene.generated}</span>}
+                <Status value={p.narrative.status} onChange={(st) => setPage(i, { narrative: { ...p.narrative, status: st } })} />
                 <button disabled={i === 0} onClick={() => move(i, -1)}>↑</button>
                 <button disabled={i === pages.length - 1} onClick={() => move(i, 1)}>↓</button>
                 <button onClick={() => setPages(pages.filter((_, j) => j !== i))} className="ml-auto text-red-600">{t('remove')}</button>
@@ -191,13 +204,13 @@ function EventEditor({ e, figs, call }: { e: Ev; figs: Fig[]; call: (p: string, 
             </div>
           </div>))}
         <div className="flex gap-2">
-          <button onClick={() => setPages([...pages, { kind: 'history', scene: null, scene_asset_id: null, image: null, scene_crop: null, figure_ids: [], narrative: {} }])}
+          <button onClick={() => setPages([...pages, { kind: 'history', scene: {}, scene_asset_id: null, image: null, scene_crop: null, figure_ids: [], narrative: {} }])}
                   className="rounded border px-3 py-1">{t('addPage')}</button>
           <button onClick={savePages} className="rounded bg-slate-800 px-3 py-1 text-white">{t('savePages')}</button>
         </div>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-[220px_1fr]">               {/* coins | sources, then risks full width */}
         <div>
           <div className="mb-1 font-bold">{t('levels')}</div>
           {levels.map((c, i) => (
@@ -216,29 +229,33 @@ function EventEditor({ e, figs, call }: { e: Ev; figs: Fig[]; call: (p: string, 
             <div key={i} className="mb-1 flex gap-1">
               <input value={x.title} placeholder={t('sourceTitle')} onChange={(y) => setSources(sources.map((z, j) => (j === i ? { ...z, title: y.target.value } : z)))} className="flex-1 rounded border px-1" />
               <input value={x.url ?? ''} placeholder="URL" onChange={(y) => setSources(sources.map((z, j) => (j === i ? { ...z, url: y.target.value } : z)))} className="flex-1 rounded border px-1" />
+              <input value={x.note ?? ''} placeholder={t('note')} onChange={(y) => setSources(sources.map((z, j) => (j === i ? { ...z, note: y.target.value } : z)))} className="flex-1 rounded border px-1" />
               <button onClick={() => setSources(sources.filter((_, j) => j !== i))} className="text-red-600">×</button>
             </div>))}
-          <button onClick={() => setSources([...sources, { title: '', url: '' }])} className="rounded border px-2">＋</button>
-          <button onClick={() => call(P, 'PATCH', { sources: sources.map((x) => ({ title: x.title, url: x.url || null })) })} className="ml-2 rounded bg-slate-800 px-3 text-white">{t('save')}</button>
+          <button onClick={() => setSources([...sources, { title: '', url: '', note: '' }])} className="rounded border px-2">＋</button>
+          <button onClick={() => call(P, 'PATCH', { sources: sources.map((x) => ({ title: x.title, url: x.url || null, note: x.note || null })) })} className="ml-2 rounded bg-slate-800 px-3 text-white">{t('save')}</button>
         </div>
-        <div>
-          <div className="mb-1 font-bold">{t('victims')}</div>
-          {victims.map((x, i) => (
-            <div key={i} className="mb-1 flex gap-1">
-              <input value={x.name} placeholder={t('name')} onChange={(y) => setVictims(victims.map((z, j) => (j === i ? { ...z, name: y.target.value } : z)))} className="flex-1 rounded border px-1" />
-              <input value={x.note} placeholder={t('note')} onChange={(y) => setVictims(victims.map((z, j) => (j === i ? { ...z, note: y.target.value } : z)))} className="flex-1 rounded border px-1" />
-              <button onClick={() => setVictims(victims.filter((_, j) => j !== i))} className="text-red-600">×</button>
+        <div className="md:col-span-2">
+          <div className="mb-1 font-bold">{t('risks')}</div>
+          {risks.map((x, i) => (
+            <div key={i} className="mb-1 flex items-center gap-1">
+              <input value={x.text.zh ?? ''} placeholder={t('riskText')} onChange={(y) => setRisks(risks.map((z, j) => (j === i ? { ...z, text: { ...z.text, zh: y.target.value } } : z)))} className="flex-1 rounded border px-1" />
+              <Status value={x.text.status} onChange={(st) => setRisks(risks.map((z, j) => (j === i ? { ...z, text: { ...z.text, status: st } } : z)))} />
+              <button onClick={() => setRisks(risks.filter((_, j) => j !== i))} className="text-red-600">×</button>
             </div>))}
-          <button onClick={() => setVictims([...victims, { name: '', note: '' }])} className="rounded border px-2">＋</button>
-          <button onClick={() => call(P, 'PATCH', { victims })} className="ml-2 rounded bg-slate-800 px-3 text-white">{t('save')}</button>
+          <button onClick={() => setRisks([...risks, { text: {}, character_ids: [] }])} className="rounded border px-2">＋</button>
+          <button onClick={() => call(P, 'PATCH', { risks })} className="ml-2 rounded bg-slate-800 px-3 text-white">{t('save')}</button>
         </div>
       </div>
 
       <div>
         <div className="mb-1 font-bold">{t('repairLines')}</div>
         {e.repair_lines.map((l, i) => (
-          <input key={i} defaultValue={l.zh ?? ''} placeholder={t('level', { n: i + 1 })} className="mb-1 block w-full rounded border px-2 py-1"
-                 onBlur={(x) => x.target.value !== (l.zh ?? '') && call(P, 'PATCH', { repair_lines: e.repair_lines.map((y, j) => (j === i ? { ...y, zh: x.target.value } : y)) })} />))}
+          <div key={i} className="mb-1 flex items-center">
+            <input defaultValue={l.zh ?? ''} placeholder={t('level', { n: i + 1 })} className="block w-full rounded border px-2 py-1"
+                   onBlur={(x) => x.target.value !== (l.zh ?? '') && call(P, 'PATCH', { repair_lines: e.repair_lines.map((y, j) => (j === i ? { ...y, zh: x.target.value } : y)) })} />
+            <Status value={l.status} onChange={(st) => call(P, 'PATCH', { repair_lines: e.repair_lines.map((y, j) => (j === i ? { ...y, status: st } : y)) })} />
+          </div>))}
       </div>
 
       {preview && <PhonePreview pages={pages} figs={figs} onClose={() => setPreview(false)} />}

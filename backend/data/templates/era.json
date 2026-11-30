@@ -1,0 +1,27 @@
+{
+ "id": "str",
+ "name": {
+  "en": "str",
+  "ja": "str",
+  "zh_tw": "str",
+  "zh_cn": "str"
+ },
+ "year": "int",
+ "sites": "templates/era/site.json",
+ "universe": {
+  "race": "templates/era/race.json",
+  "maid": {
+   "traits_pool": "templates/global/traits.json",
+   "list": "templates/era/maid.json"
+  },
+  "rift": {
+   "traits_pool": "templates/global/traits.json",
+   "list": "templates/era/rift.json"
+  },
+  "figure": "templates/era/figure.json",
+  "weapon": "templates/era/weapon.json"
+ },
+ "screens": {
+  "<screen>.<slot>": "str（素材庫 asset id；只放遊戲畫面裡 scope＝era 的位置）"
+ }
+}

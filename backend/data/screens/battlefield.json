@@ -1,0 +1,111 @@
+{
+ "name": {
+  "zh_tw": "我的戰場（目前地點）",
+  "zh_cn": "我的战场",
+  "en": "Battlefield",
+  "ja": "戦場"
+ },
+ "tab": "battlefield",
+ "route": "/battlefield",
+ "status": "planned",
+ "doc": "企劃書「畫面設計（2026/11/25 討論）」",
+ "elements": [
+  {
+   "id": "site",
+   "name": {
+    "zh_tw": "目前地點與裂痕",
+    "zh_cn": "目前地點與裂痕",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "list",
+   "source": "era.sites[]",
+   "note": ""
+  },
+  {
+   "id": "fight_button",
+   "name": {
+    "zh_tw": "「戰鬥」圓形按鈕（分頁列正上方右側，紅點）",
+    "zh_cn": "「戰鬥」圓形按鈕（分頁列正上方右側，紅點）",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "button",
+   "source": "",
+   "note": ""
+  }
+ ],
+ "texts": [
+  {
+   "key": "fight",
+   "value": {
+    "zh_tw": "戰鬥",
+    "zh_cn": "",
+    "en": "",
+    "ja": ""
+   }
+  }
+ ],
+ "assets": [
+  {
+   "slot": "background",
+   "name": {
+    "zh_tw": "背景",
+    "zh_cn": "背景",
+    "en": "",
+    "ja": ""
+   },
+   "scope": "era",
+   "size": "810x1440",
+   "asset_id": ""
+  },
+  {
+   "slot": "site_art",
+   "name": {
+    "zh_tw": "地點場景插圖",
+    "zh_cn": "地點場景插圖",
+    "en": "",
+    "ja": ""
+   },
+   "scope": "era",
+   "size": "810x1440",
+   "asset_id": ""
+  }
+ ],
+ "settings": [],
+ "layout": [
+  {
+   "id": "background",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "z": 0
+  },
+  {
+   "id": "site_art",
+   "x": 5,
+   "y": 6,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  },
+  {
+   "id": "site",
+   "x": 5,
+   "y": 21,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  },
+  {
+   "id": "fight_button",
+   "x": 5,
+   "y": 36,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  }
+ ],
+ "references": []
+}

@@ -1,0 +1,61 @@
+{
+ "name": {
+  "zh_tw": "倉庫",
+  "zh_cn": "仓库",
+  "en": "Storage",
+  "ja": "倉庫"
+ },
+ "tab": "agency",
+ "route": "/agency/storage",
+ "status": "planned",
+ "doc": "企劃書「畫面設計（2026/11/25 討論）」",
+ "elements": [
+  {
+   "id": "items",
+   "name": {
+    "zh_tw": "裝備、服裝、護符",
+    "zh_cn": "裝備、服裝、護符",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "list",
+   "source": "",
+   "note": ""
+  }
+ ],
+ "texts": [],
+ "assets": [
+  {
+   "slot": "background",
+   "name": {
+    "zh_tw": "背景",
+    "zh_cn": "背景",
+    "en": "",
+    "ja": ""
+   },
+   "scope": "game",
+   "size": "",
+   "asset_id": ""
+  }
+ ],
+ "settings": [],
+ "layout": [
+  {
+   "id": "background",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "z": 0
+  },
+  {
+   "id": "items",
+   "x": 5,
+   "y": 6,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  }
+ ],
+ "references": []
+}

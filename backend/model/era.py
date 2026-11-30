@@ -20,6 +20,7 @@ class Era(IdMixin, AuditMixin, Base):
     __tablename__ = "era"                                            # 時代 (planning only)
     __table_args__ = {"schema": SCHEMA}                              # game.era
     code: Mapped[str] = mapped_column(Text, nullable=False, unique=True)   # honnoji_1582
+    sid: Mapped[str] = mapped_column(Text, nullable=False, unique=True, server_default=sql_text("sys.new_sid('game.era')"))   # 8 letters (0018)
     no: Mapped[int] = mapped_column(Integer, nullable=False)         # appendix order
     region: Mapped[str] = mapped_column(Text, nullable=False)        # japan
     region_zh: Mapped[str] = mapped_column(Text, nullable=False, server_default="")   # 日本
@@ -27,12 +28,15 @@ class Era(IdMixin, AuditMixin, Base):
     years: Mapped[str] = mapped_column(Text, nullable=False, server_default="")   # as written
     summary: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("{}"))   # {zh}
     women: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("{}"))   # {zh}
+    race: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("{}"))   # {region, negative, allow: {maid|rift: {key: [uuid]}}} (0016)
+    data: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("{}"))   # one whole era of templates/era.json (0025)
 
 
 class Site(IdMixin, AuditMixin, Base):
     __tablename__ = "site"                                           # 地點
     __table_args__ = {"schema": SCHEMA}                              # game.site
     code: Mapped[str] = mapped_column(Text, nullable=False, unique=True)   # 04_atago
+    sid: Mapped[str] = mapped_column(Text, nullable=False, unique=True, server_default=sql_text("sys.new_sid('game.site')"))   # 8 letters (0018)
     era_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("game.era.id", ondelete="RESTRICT"), nullable=False)   # parent
     no: Mapped[int] = mapped_column(Integer, nullable=False)         # 1..10
     name: Mapped[Any] = mapped_column(JSONB, nullable=False)         # {zh, en}
@@ -44,9 +48,6 @@ class Site(IdMixin, AuditMixin, Base):
     boss: Mapped[Optional[Any]] = mapped_column(JSONB)               # as in site.json
     maids: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("{}"))   # star5 / star3_4 / star1_2
     thieves: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("{}"))   # archetypes / outfit_pool
-    battle_suits: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("[]"))   # maid battle suits
-    weapon_pool: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("[]"))   # weapons
-    special_move_pool: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("[]"))   # special moves
     scene_asset_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("game.asset.id", ondelete="SET NULL"))   # 場景插圖
     scene_crop: Mapped[Optional[Any]] = mapped_column(JSONB)         # {x, y, w, h}
     live: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=FALSE)   # drawable
@@ -57,6 +58,7 @@ class Event(IdMixin, AuditMixin, Base):
     __table_args__ = {"schema": SCHEMA}                              # game.event
     site_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("game.site.id", ondelete="CASCADE"), nullable=False)   # parent
     no: Mapped[int] = mapped_column(Integer, nullable=False)         # 1..5
+    sid: Mapped[str] = mapped_column(Text, nullable=False, unique=True, server_default=sql_text("sys.new_sid('game.event')"))   # 8 letters (0018)
     title: Mapped[Any] = mapped_column(JSONB, nullable=False)        # {zh}
     date: Mapped[Optional[str]] = mapped_column(Text)                # 5/27
     altered: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("{}"))   # {zh}
@@ -64,10 +66,10 @@ class Event(IdMixin, AuditMixin, Base):
     repair_lines: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("[]"))   # 5 x {zh}
     repair_costs: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("[]"))   # coins per level
     pages: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("[]"))   # swipe pages
-    mission_cost: Mapped[Optional[int]] = mapped_column(Integer)     # 任務經費
+    mission_fee: Mapped[Optional[int]] = mapped_column(Integer)      # 任務經費 (0014: was mission_cost)
     sources: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("[]"))   # [{title, url}]
     verified: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=FALSE)   # 已查證
-    victims: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("[]"))   # [{name, note}]
+    risks: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("[]"))   # [{text, character_ids}] (0014: was victims)
     live: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=FALSE)   # playable
 
 
@@ -92,6 +94,12 @@ class Clash(Exception):
 
 class EraRepo:
     """Every read and write of game.era, site, event, figure."""
+
+    def random_event(self):
+        """(era, site, event) of one Event at random (owner 11-29: the sortie's place until maids are assigned)."""
+        q = (select(Era, Site, Event).join(Site, Site.era_id == Era.id).join(Event, Event.site_id == Site.id)
+             .order_by(func.random()).limit(1))
+        return self.db.execute(q).first()
 
     def __init__(self, db: Session):
         self.db = db                                                 # the request's session
@@ -136,6 +144,19 @@ class EraRepo:
 
     def event_by_no(self, site_id: uuid.UUID, no: int) -> Optional[Event]:
         return self.db.scalars(select(Event).where(Event.site_id == site_id, Event.no == no)).first()   # one event
+
+    def site_by_sid(self, era_id: uuid.UUID, sid: str) -> Optional[Site]:
+        """The era's site with this 8-letter sid; None when missing."""
+        return self.db.scalars(select(Site).where(Site.sid == sid, Site.era_id == era_id)).first()   # sid is unique; era_id keeps it in this era
+
+    def event_by_sid(self, era_id: uuid.UUID, sid: str) -> Optional[Event]:
+        """The era's Event with this 8-letter sid; None when missing."""
+        return self.db.scalars(select(Event).join(Site, Site.id == Event.site_id)   # an Event knows its era through its site
+                               .where(Event.sid == sid, Site.era_id == era_id)).first()   # only this era's Event
+
+    def site_in_era(self, era_id: uuid.UUID, code: str) -> Optional[Site]:
+        """The era's site with this code (era.json maids.list "site"); None when missing."""
+        return self.db.scalars(select(Site).where(Site.code == code, Site.era_id == era_id)).first()   # code within this era
 
     def event_counts(self) -> dict:
         """site_id -> (all, live) event counts, for the site list."""

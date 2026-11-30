@@ -1,0 +1,50 @@
+{
+  "_comment": "時代（era）。內容只取自企劃書附錄；穿著規範、武器、竊賊典型人物尚未定（null／空），之後補。欄位說明見 ../README.md。",
+  "id": "red_cliffs_208",
+  "no": 4,
+  "region": "china",
+  "name": {
+    "zh": "赤壁之戰"
+  },
+  "year": "208",
+  "summary": {
+    "zh": "孫權和劉備聯軍火燒曹操大軍"
+  },
+  "women": {
+    "zh": "孫夫人（孫尚香）、大喬、小喬、甄宓"
+  },
+  "sites": [],
+  "race": {
+    "region": "china",
+    "allow": {
+      "skin": [
+        "porcelain",
+        "warm_fair",
+        "natural",
+        "tan"
+      ],
+      "hair_color": [
+        "jet_black",
+        "blue_black",
+        "dark_brown"
+      ],
+      "eye_color": [
+        "black",
+        "brown",
+        "dark_gray"
+      ]
+    },
+    "negative": "dyed hair, colored hair"
+  },
+  "outfit": {
+    "normal": [],
+    "battle_suits": [],
+    "dress_code": null
+  },
+  "weapon_pool": [],
+  "special_move_pool": [],
+  "thieves": {
+    "archetypes": null,
+    "outfit_pool": null
+  }
+}

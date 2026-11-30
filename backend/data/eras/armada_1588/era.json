@@ -1,0 +1,53 @@
+{
+  "_comment": "時代（era）。內容只取自企劃書附錄；穿著規範、武器、竊賊典型人物尚未定（null／空），之後補。欄位說明見 ../README.md。",
+  "id": "armada_1588",
+  "no": 12,
+  "region": "england",
+  "name": {
+    "zh": "無敵艦隊"
+  },
+  "year": "1587–1588",
+  "summary": {
+    "zh": "蘇格蘭女王瑪麗被處死，英國擊退西班牙無敵艦隊"
+  },
+  "women": {
+    "zh": "伊莉莎白一世、蘇格蘭女王瑪麗、貝絲・斯洛克莫頓"
+  },
+  "sites": [],
+  "race": {
+    "region": "western_europe",
+    "allow": {
+      "skin": [
+        "porcelain",
+        "cool_fair",
+        "warm_fair",
+        "natural"
+      ],
+      "hair_color": [
+        "dark_brown",
+        "chestnut",
+        "auburn",
+        "honey_blonde"
+      ],
+      "eye_color": [
+        "brown",
+        "ice_blue",
+        "emerald",
+        "dark_gray",
+        "amber"
+      ]
+    },
+    "negative": "dyed hair, colored hair"
+  },
+  "outfit": {
+    "normal": [],
+    "battle_suits": [],
+    "dress_code": null
+  },
+  "weapon_pool": [],
+  "special_move_pool": [],
+  "thieves": {
+    "archetypes": null,
+    "outfit_pool": null
+  }
+}

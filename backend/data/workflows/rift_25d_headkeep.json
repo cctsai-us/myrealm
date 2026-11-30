@@ -1,0 +1,20 @@
+{
+ "name": {
+  "en": "Rift 2.5D (head keep + mask)",
+  "ja": "Rift 2.5D（頭部保持＋仮面）",
+  "zh_cn": "Rift 2.5D（保头＋面具）",
+  "zh_tw": "Rift 2.5D（保頭＋面具）"
+ },
+ "step": "rift_25d",
+ "graph": null,
+ "body3d": true,
+ "gpu_id": "ai-02/3",
+ "params": "new_maid.json＋style_25d.json＋pose_edit_probe.json head_keep＋RMBG；會加面具字，女僕不能用",
+ "proven": {
+  "date": "2026-11-29",
+  "note": "07 回報；老闆是否核准未說明"
+ },
+ "source": "script/rift_3d_25d.py",
+ "status": "unconfirmed",
+ "gpu_kind": "comfyui_anima"
+}

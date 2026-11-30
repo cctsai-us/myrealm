@@ -1,0 +1,50 @@
+{
+  "_comment": "時代（era）。內容只取自企劃書附錄；穿著規範、武器、竊賊典型人物尚未定（null／空），之後補。欄位說明見 ../README.md。",
+  "id": "han_zhaojun",
+  "no": 1,
+  "region": "china",
+  "name": {
+    "zh": "西漢・昭君出塞與成帝後宮"
+  },
+  "year": "西元前 33–7",
+  "summary": {
+    "zh": "王昭君嫁入匈奴；趙飛燕姊妹得寵，後宮爭鬥"
+  },
+  "women": {
+    "zh": "王昭君、趙飛燕、趙合德、班婕妤"
+  },
+  "sites": [],
+  "race": {
+    "region": "china",
+    "allow": {
+      "skin": [
+        "porcelain",
+        "warm_fair",
+        "natural",
+        "tan"
+      ],
+      "hair_color": [
+        "jet_black",
+        "blue_black",
+        "dark_brown"
+      ],
+      "eye_color": [
+        "black",
+        "brown",
+        "dark_gray"
+      ]
+    },
+    "negative": "dyed hair, colored hair"
+  },
+  "outfit": {
+    "normal": [],
+    "battle_suits": [],
+    "dress_code": null
+  },
+  "weapon_pool": [],
+  "special_move_pool": [],
+  "thieves": {
+    "archetypes": null,
+    "outfit_pool": null
+  }
+}

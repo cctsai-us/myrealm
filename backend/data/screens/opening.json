@@ -1,0 +1,66 @@
+{
+ "name": {
+  "zh_tw": "開場",
+  "zh_cn": "开场",
+  "en": "Opening",
+  "ja": "オープニング"
+ },
+ "tab": "other",
+ "route": "/opening",
+ "status": "planned",
+ "doc": "企劃書「畫面設計（2026/11/25 討論）」",
+ "elements": [
+  {
+   "id": "story",
+   "name": {
+    "zh_tw": "開場劇情",
+    "zh_cn": "開場劇情",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "page",
+   "source": "",
+   "note": ""
+  }
+ ],
+ "texts": [],
+ "assets": [
+  {
+   "slot": "background",
+   "name": {
+    "zh_tw": "背景",
+    "zh_cn": "背景",
+    "en": "",
+    "ja": ""
+   },
+   "scope": "game",
+   "size": "810x1440",
+   "asset_id": ""
+  }
+ ],
+ "settings": [],
+ "layout": [
+  {
+   "id": "background",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "z": 0
+  },
+  {
+   "id": "story",
+   "x": 5,
+   "y": 6,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  }
+ ],
+ "references": [
+  "01a22907-7745-75f2-883d-5a3030da9041",
+  "01a22907-bf4c-7ac0-b321-ddf48b358933",
+  "01a22907-4375-7273-b809-6db7f5b4b5bb",
+  "01a22907-51e2-7301-a2ff-9821d43d6bd4"
+ ]
+}

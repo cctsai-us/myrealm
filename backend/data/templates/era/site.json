@@ -1,0 +1,32 @@
+{
+ "site": [
+  {
+   "id": "str",
+   "name": {
+    "en": "str",
+    "ja": "str",
+    "zh_tw": "str",
+    "zh_cn": "str"
+   },
+   "date": {
+    "calendar": "str",
+    "from": "str",
+    "to": "str"
+   },
+   "summary": {
+    "en": "str",
+    "ja": "str",
+    "zh_tw": "str",
+    "zh_cn": "str"
+   },
+   "letter": {
+    "en": "str",
+    "ja": "str",
+    "zh_tw": "str",
+    "zh_cn": "str"
+   },
+   "events": "templates/era/event.json",
+   "media": "templates/global/media.json"
+  }
+ ]
+}

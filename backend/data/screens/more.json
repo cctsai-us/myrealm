@@ -1,0 +1,40 @@
+{
+ "name": {
+  "zh_tw": "更多",
+  "zh_cn": "更多",
+  "en": "More",
+  "ja": "その他"
+ },
+ "tab": "more",
+ "route": "/more",
+ "status": "planned",
+ "doc": "企劃書「畫面設計（2026/11/25 討論）」",
+ "elements": [
+  {
+   "id": "menu",
+   "name": {
+    "zh_tw": "選單",
+    "zh_cn": "選單",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "nav",
+   "source": "",
+   "note": ""
+  }
+ ],
+ "texts": [],
+ "assets": [],
+ "settings": [],
+ "layout": [
+  {
+   "id": "menu",
+   "x": 5,
+   "y": 6,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  }
+ ],
+ "references": []
+}

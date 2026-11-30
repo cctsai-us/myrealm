@@ -1,0 +1,50 @@
+{
+  "_comment": "時代（era）。內容只取自企劃書附錄；穿著規範、武器、竊賊典型人物尚未定（null／空），之後補。欄位說明見 ../README.md。",
+  "id": "bakumatsu",
+  "no": 23,
+  "region": "japan",
+  "name": {
+    "zh": "幕末"
+  },
+  "year": "1863–1868",
+  "summary": {
+    "zh": "新選組、坂本龍馬、大政奉還、戊辰戰爭"
+  },
+  "women": {
+    "zh": "篤姬、和宮、楢崎龍（阿龍）、新島八重、中野竹子"
+  },
+  "sites": [],
+  "race": {
+    "region": "japan",
+    "allow": {
+      "skin": [
+        "porcelain",
+        "warm_fair",
+        "natural",
+        "tan"
+      ],
+      "hair_color": [
+        "jet_black",
+        "blue_black",
+        "dark_brown"
+      ],
+      "eye_color": [
+        "black",
+        "brown",
+        "dark_gray"
+      ]
+    },
+    "negative": "blonde hair, light brown hair, brown hair, dyed hair, colored hair, blue eyes, green eyes"
+  },
+  "outfit": {
+    "normal": [],
+    "battle_suits": [],
+    "dress_code": null
+  },
+  "weapon_pool": [],
+  "special_move_pool": [],
+  "thieves": {
+    "archetypes": null,
+    "outfit_pool": null
+  }
+}

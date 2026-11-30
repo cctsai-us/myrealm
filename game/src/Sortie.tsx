@@ -1,0 +1,143 @@
+// 出擊準備 (owner 11-29), over the home tab: drawn from the "sortie" screen (admin sketchboard); the card shows the picked maid (picture, name,
+// strength, endurance from GET /api/v1/player/sortie), the members row is a carousel of all of them. Frames are the
+// screen's picture slots (media pool); until one is picked a plain stand-in is drawn so the layout still reads.
+import Outlined from './Outlined';
+import { useEffect, useRef, useState } from 'react';
+import { Image, Pressable, ScrollView, Text, View } from 'react-native';
+import ScreenView, { Screen, ScreenBox } from './ScreenView';
+import { assetUrl, playerApi } from './api';
+import { lang } from './i18n';
+import Store from './Store';
+import { useFonts } from 'expo-font';
+
+const STATS = ['strength', 'intelligence', 'endurance', 'stamina'] as const;
+const COLOR = { strength: '#c0392b', intelligence: '#2f6fb5', endurance: '#2e8b57', stamina: '#d08a1e' } as const;   // each stat's own colour: bar fill and level square   // owner 11-29: all four
+type Stat = (typeof STATS)[number];
+type M = { id: string; image: string; name: Record<string, string>; stats: Record<Stat, { value: number | null; max: number; level?: number }> };
+type N4 = Record<string, string | null> | null;
+type Foe = { nickname: string; picture: string | null; era: N4; site: N4; event: N4 } | null;
+type Data = { maids: M[]; foe: Foe; after_spin: string; cost: number | null; balances: { coin: number; gem: number } };
+const FRAMES = new Set(['foe_frame', 'supply_button', 'hud_coin_frame', 'hud_gem_frame', 'envelope', 'cost_box', 'card', 'close', 'portrait', 'member_tray', 'go_button', 'back_button', 'details_button']);
+const STANDIN: Record<string, object> = {                            // until a frame picture is picked (sketchboard)
+  hud_coin_frame: { backgroundColor: 'rgba(30,20,10,0.75)', borderColor: '#c9a227', borderWidth: 1.5, borderRadius: 999 },
+  hud_gem_frame: { backgroundColor: 'rgba(30,20,10,0.75)', borderColor: '#3fae6a', borderWidth: 1.5, borderRadius: 999 },
+  envelope: { backgroundColor: 'rgba(30,20,10,0.75)', borderColor: '#c9a227', borderWidth: 1.5, borderRadius: 8 },
+  foe_frame: { backgroundColor: '#fff7e6', borderColor: '#c9a227', borderWidth: 1.5, borderRadius: 999 },
+  supply_button: { backgroundColor: '#d9822b', borderColor: '#e3c26a', borderWidth: 1.5, borderRadius: 8 },
+  cost_box: { backgroundColor: '#fff7e6', borderColor: '#c9a227', borderWidth: 1.5, borderRadius: 8 },
+  card: { backgroundColor: '#fbf6ea', borderColor: '#8b1a1a', borderWidth: 4, borderRadius: 14 },
+  portrait: { backgroundColor: '#e4efe4', borderColor: '#c9a227', borderWidth: 2, borderRadius: 6 },
+  name_tag: { backgroundColor: '#fffaf0', borderColor: '#c9a227', borderWidth: 1.5, borderRadius: 6 },
+  member_tray: { backgroundColor: '#2b2b33', borderColor: '#c9a227', borderWidth: 2, borderRadius: 8 },
+  go_button: { backgroundColor: '#9f1d1d', borderColor: '#e3c26a', borderWidth: 2, borderRadius: 999 },
+  back_button: { backgroundColor: '#1f1f24', borderColor: '#c9a227', borderWidth: 1.5, borderRadius: 999 },
+  details_button: { backgroundColor: '#1f1f24', borderColor: '#c9a227', borderWidth: 1.5, borderRadius: 999 },
+  close: { backgroundColor: '#5a2a1a', borderColor: '#e3c26a', borderWidth: 2, borderRadius: 999 },
+};
+
+export default function Sortie({ onClose }: { onClose: () => void }) {   // drawn over the home tab (no route: static hosting opens index.html)
+  useFonts({ AoyagiReishoTitle: require('../assets/fonts/AoyagiReishoTitle.ttf'), LuckiestGuy: require('../assets/fonts/LuckiestGuy.ttf') });   // + Go! button font (owner 11-29: Luckiest Guy, Google Fonts, Apache-2.0)
+    // 隸書 title: only the letters of era/site names (script/font_subset.py)
+  const [d, setD] = useState<Data | null>(null);
+  const [pick, setPick] = useState(0);
+  const [titleW, setTitleW] = useState(0);                           // title box width (px): do all three names fit                               // the maid on the card
+  const [msg, setMsg] = useState('');
+  const [store, setStore] = useState(false);                         // 商店 over this screen
+  const strip = useRef<any>(null);  // eslint-disable-line @typescript-eslint/no-explicit-any
+                                  // the carousel
+  const [itemW, setItemW] = useState(0);                             // one carousel item + gap (px)
+  const [slots, setSlots] = useState<{ off: string | null; on: string | null }>({ off: null, on: null });   // member frame pictures
+  useEffect(() => { playerApi<Data>('/api/v1/player/sortie').then(setD).catch((e) => setMsg((e as Error).message)); }, []);
+  const m = d?.maids[pick];
+  const nm = (x: N4) => (x ? x[lang()] || x.zh_tw || x.zh || '' : '');   // era / site / event names
+  const name = (x?: M) => (x ? x.name[lang()] || x.name.zh_tw || '' : '');
+  const home = onClose;                                              // back to the slot
+  const short = !!d && d.cost != null && d.balances.coin < d.cost;   // not enough coins for this sortie
+  const go = (i: number) => {                                        // ‹ › : the next maid onto the card, the carousel follows
+    if (!d?.maids.length) return;
+    const k = (i + d.maids.length) % d.maids.length; setPick(k);
+    strip.current?.scrollTo({ x: Math.max(0, k - 1) * itemW, animated: true });
+  };
+  const place = (full: boolean) => [d?.foe?.era, d?.foe?.site, ...(full ? [d?.foe?.event] : [])].map((x) => nm(x ?? null)).filter(Boolean).join('·');
+
+  const [pics, setPics] = useState<Record<string, string | null>>({});   // frame pictures picked on the sketchboard
+  const has = (id: string) => !!pics[id];                            // its frame has a picture: no stand-in text
+  const renderBox = (b: ScreenBox, s: Screen) => {
+    if (pics[b.id] === undefined) setTimeout(() => setPics((x) => ({ ...x, [b.id]: b.image })), 0);
+    if (b.id === 'member_slot' || b.id === 'member_slot_on') {       // used by the carousel, not drawn here
+      if ((b.id === 'member_slot' ? slots.off : slots.on) !== b.image) setTimeout(() => setSlots((x) => ({ ...x, [b.id === 'member_slot' ? 'off' : 'on']: b.image })), 0);
+      return null;
+    }
+    if (b.id === 'go_button_off') return null;                       // the grey picture: drawn in go_button's place when coins are short
+    if (b.id === 'go_button' && short && pics.go_button_off)         // not enough coins: the grey sortie button
+      return <Image source={{ uri: assetUrl(pics.go_button_off)! }} resizeMode="contain" style={{ flex: 1 }} />;
+    const stat = STATS.find((k) => b.id === k || b.id === `icon_${k}` || b.id === `bar_${k}`);
+    if (stat && b.id === `icon_${stat}`)                             // icon frame; no picture yet: its label
+      return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', ...(b.image ? {} : { backgroundColor: '#fffaf0', borderColor: '#c9a227', borderWidth: 1, borderRadius: 4 }) }}>
+        {b.image && <Image source={{ uri: assetUrl(b.image)! }} resizeMode="stretch" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} />}
+        <Text adjustsFontSizeToFit numberOfLines={1} style={{ fontSize: 13, lineHeight: 15, fontWeight: '800', color: '#3a2a1a' }}>{s.texts[stat]}</Text>
+        {m?.stats[stat].level != null && <View style={{ position: 'absolute', right: -25, top: '50%', marginTop: -10.5, width: 21, height: 21, borderRadius: 5, backgroundColor: COLOR[stat], borderWidth: 1.5, borderColor: '#3a1a08', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>   {/* the stat's level: a number on a square in the stat's own colour, shaped like the gold's + (owner 11-29) */}
+          <View style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '45%', backgroundColor: 'rgba(255,255,255,0.28)' }} />   {/* the + button's light top bevel */}
+          <Outlined size={12} font={s.styles?.fonts?.number} fill="#ffffff" stroke="#2a1205" width={1.2}>{String(m.stats[stat].level)}</Outlined></View>}</View>;   {/* the label on its badge; a tight line height keeps the CJK glyphs in the badge's middle */}
+    if (FRAMES.has(b.id) && !b.image) return <View style={{ flex: 1, ...STANDIN[b.id] }} />;   // stand-in frame
+    if (stat && b.id === `bar_${stat}`) {                            // stat bar: track (frame) + fill = value / her max
+      const x = m?.stats[stat]; const fill = x && x.max ? Math.max(0, Math.min(1, (x.value ?? 0) / x.max)) : 0;
+      return <View style={{ flex: 1, justifyContent: 'center' }}>
+        {b.image ? <Image source={{ uri: assetUrl(b.image)! }} resizeMode="stretch" style={{ position: 'absolute', inset: 0 }} /> : <View style={{ position: 'absolute', inset: 0, backgroundColor: '#e7dfcf', borderRadius: 999 }} />}
+        <View style={{ width: `${fill * 100}%`, height: '70%', borderRadius: 999, backgroundColor: COLOR[stat] }} />
+      </View>;
+    }
+    switch (b.id) {
+      case 'title': {                                                 // the era (owner 11-29: no site)
+        const px = 26;
+        const t = nm(d?.foe?.era ?? null) || s.texts.title;            // the era only (owner 11-29)
+        return <View style={{ flex: 1 }} onLayout={(e) => setTitleW(e.nativeEvent.layout.width)}>
+          <View style={{ flex: 1, justifyContent: 'center' }}><Text adjustsFontSizeToFit numberOfLines={1} style={{ textAlign: 'center', textAlignVertical: 'center', color: '#8b1a1a', fontSize: px, fontFamily: s.styles?.fonts?.title }}>{t.split('·').map((part, i) => i ? [<Text key={i} style={{ fontFamily: 'sans-serif' }}>·</Text>, part] : part)}</Text></View></View>;   {/* the title font draws no '·' */}   {/* brush (screen styles) */}
+      }
+      case 'supply': return <Pressable onPress={() => setStore(true)} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>{has('supply_button') ? null : <Text style={{ color: '#fff', fontSize: 18, fontWeight: '900' }}>＋</Text>}</Pressable>;
+      case 'coin_plus': case 'gem_plus': return <Pressable onPress={() => setStore(true)} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>{has(b.id === 'coin_plus' ? 'hud_coin_frame' : 'hud_gem_frame') ? null : b.image ? <Image source={{ uri: assetUrl(b.image)! }} resizeMode="contain" style={{ width: '100%', height: '100%' }} /> : <Text style={{ color: '#ffd36a', fontSize: 18, fontWeight: '900' }}>＋</Text>}</Pressable>;
+      case 'prev': case 'next': return <Pressable onPress={() => go(pick + (b.id === 'prev' ? -1 : 1))} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>{has(b.id === 'prev' ? 'arrow_left' : 'arrow_right') ? null : <Text style={{ color: '#e3c26a', fontSize: 22, fontWeight: '900' }}>{b.id === 'prev' ? '‹' : '›'}</Text>}</Pressable>;
+      case 'maid_image': return m ? (                                  // upper body (owner 11-29): the top half of her full-body picture
+        <View style={{ flex: 1, overflow: 'hidden' }}>
+          <Image source={{ uri: assetUrl(m.image)! }} resizeMode="cover" style={{ width: '100%', height: '200%' }} />
+        </View>) : null;
+      case 'strength': case 'intelligence': case 'endurance': case 'stamina':
+        return <View style={{ flex: 1, justifyContent: 'center' }}><Text numberOfLines={1} style={{ textAlign: 'right', fontSize: 17, lineHeight: 20, color: '#3a2a1a', fontFamily: s.styles?.fonts?.number }}>{m?.stats[b.id].value ?? '—'}</Text></View>;   // right-aligned, middle of the bar
+      case 'cost': return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>   {/* 出擊經費: the number only, centred; same look as the slot's gold (owner 11-29) */}
+        <Outlined size={15} font={s.styles?.fonts?.number} fill={short ? '#ff8a7a' : '#fff9d2'} stroke="#321404" width={1.5} drop="#210d02">{d && d.cost != null ? d.cost.toLocaleString() : '—'}</Outlined>
+      </View>;
+      case 'pick_name': return m ? <View style={{ flex: 1, justifyContent: 'center' }}>   {/* the selected maid's name in the banner (owner 11-29) */}
+        <Text numberOfLines={1} style={{ textAlign: 'center', fontSize: 15, fontWeight: '800', color: '#3a2a1a' }}>{name(m)}</Text></View> : null;
+      case 'hud_coin': case 'hud_gem':                                 // top bar: gold (from the slot), gems (hard currency)
+        return <View style={{ flex: 1, justifyContent: 'center' }}><Text adjustsFontSizeToFit numberOfLines={1} style={{ textAlign: 'right', textAlignVertical: 'center', color: '#fff', fontSize: 13, fontWeight: '800' }}>{d ? d.balances[b.id === 'hud_coin' ? 'coin' : 'gem'].toLocaleString() : ''}</Text></View>;
+      case 'mail': return <Pressable onPress={() => setMsg(s.texts.soon)} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>{has('envelope') ? null : <Text style={{ fontSize: 20 }}>✉</Text>}</Pressable>;   // envelope: letters later
+      case 'close': return <Pressable onPress={home} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>   {/* its picture is the button */}
+        {b.image ? <Image source={{ uri: assetUrl(b.image)! }} resizeMode="contain" style={{ width: '100%', height: '100%' }} /> : <Text style={{ color: '#fff', fontSize: 20, fontWeight: '900' }}>×</Text>}</Pressable>;                                // its picture is drawn; tapping is the box below
+      case 'go': return <Pressable disabled={short} onPress={() => setMsg(s.texts.soon)} style={{ flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 999, backgroundColor: short && !has('go_button_off') ? 'rgba(90,90,90,0.85)' : 'transparent' }}>   {/* grey: not enough coins */}
+        <Outlined size={30} style={{ transform: [{ translateY: 4 }] }} font={s.styles?.fonts?.button} fill={short ? '#e6e6e6' : '#fff9d2'} stroke="#321404" width={2.5} drop="#210d02">{s.texts.go}</Outlined></Pressable>;   {/* outlined like the gold: readable on the grey button */}
+      case 'back': return <Pressable onPress={home} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>{has('back_button') ? null : <Text style={{ color: '#fff', fontSize: 24, fontWeight: '900' }}>←</Text>}</Pressable>;   {/* arrow only (owner 11-29) */}
+      case 'details': return <Pressable onPress={() => setMsg(s.texts.soon)} style={{ flex: 1 }} />;   // the button's own arrow, no words (owner 11-29)
+      case 'members': return (                                         // carousel: every maid, tap one to put her on the card
+        <ScrollView ref={strip} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ alignItems: 'center', gap: 8, paddingHorizontal: 4 }}>
+          {(d?.maids ?? []).map((x, i) => (
+            <Pressable key={x.id} onPress={() => setPick(i)} onLayout={i === 1 ? (e) => setItemW(e.nativeEvent.layout.x) : undefined} style={{ height: '100%', aspectRatio: 0.82 }}>
+              <View style={{ flex: 1, overflow: 'hidden', borderRadius: 6, borderWidth: i === pick ? 3 : 1.5, borderColor: i === pick ? '#e3c26a' : '#8a7a5a', backgroundColor: '#3a3a44' }}>
+                <Image source={{ uri: assetUrl(x.image)! }} resizeMode="cover" style={{ width: '100%', height: '320%' }} />   {/* head and shoulders */}
+              </View>
+              {(i === pick ? slots.on : slots.off) && <Image source={{ uri: assetUrl((i === pick ? slots.on : slots.off)!)! }} resizeMode="stretch" style={{ position: 'absolute', inset: 0 }} />}
+              <View style={{ position: 'absolute', bottom: 3, left: '8%', right: '8%', borderRadius: 4, backgroundColor: '#8b1a1a', borderWidth: 1, borderColor: '#e3c26a' }}><Text numberOfLines={1} style={{ textAlign: 'center', color: '#fff9d2', fontSize: 11, lineHeight: 15, fontWeight: '800' }}>{name(x)}</Text></View>   {/* name on a deep red, gold-edged plate (owner 11-29: not black) */}
+            </Pressable>))}
+        </ScrollView>);
+      default: return undefined;
+    }
+  };
+  return (
+    <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 100 }} pointerEvents="box-none">   {/* over the slot: its coins / gems / menu stay visible */}
+      <ScreenView code="sortie" transparent renderBox={renderBox}
+        overlay={<>
+          {store && <Store onClose={() => setStore(false)} />}
+          {msg ? <Pressable onPress={() => setMsg('')} style={{ position: 'absolute', left: '15%', right: '15%', top: '45%', zIndex: 30, padding: 14, borderRadius: 10, backgroundColor: 'rgba(0,0,0,0.8)' }}><Text style={{ color: '#fff', textAlign: 'center', fontSize: 16 }}>{msg}</Text></Pressable> : null}
+        </>} />
+    </View>
+  );
+}

@@ -1,0 +1,50 @@
+{
+  "_comment": "時代（era）。內容只取自企劃書附錄；穿著規範、武器、竊賊典型人物尚未定（null／空），之後補。欄位說明見 ../README.md。",
+  "id": "osaka_1614",
+  "no": 14,
+  "region": "japan",
+  "name": {
+    "zh": "大坂之陣"
+  },
+  "year": "1614–1615",
+  "summary": {
+    "zh": "德川攻下大坂城，豐臣家滅亡"
+  },
+  "women": {
+    "zh": "淀殿、千姬、阿初（常高院）、大藏卿局"
+  },
+  "sites": [],
+  "race": {
+    "region": "japan",
+    "allow": {
+      "skin": [
+        "porcelain",
+        "warm_fair",
+        "natural",
+        "tan"
+      ],
+      "hair_color": [
+        "jet_black",
+        "blue_black",
+        "dark_brown"
+      ],
+      "eye_color": [
+        "black",
+        "brown",
+        "dark_gray"
+      ]
+    },
+    "negative": "blonde hair, light brown hair, brown hair, dyed hair, colored hair, blue eyes, green eyes"
+  },
+  "outfit": {
+    "normal": [],
+    "battle_suits": [],
+    "dress_code": null
+  },
+  "weapon_pool": [],
+  "special_move_pool": [],
+  "thieves": {
+    "archetypes": null,
+    "outfit_pool": null
+  }
+}

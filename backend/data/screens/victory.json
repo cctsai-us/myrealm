@@ -1,0 +1,142 @@
+{
+ "name": {
+  "zh_tw": "勝利（擊破）",
+  "zh_cn": "胜利",
+  "en": "Victory",
+  "ja": "勝利"
+ },
+ "tab": "battlefield",
+ "route": "/battle/:id/win",
+ "status": "planned",
+ "doc": "企劃書「畫面設計（2026/11/25 討論）」",
+ "elements": [
+  {
+   "id": "title",
+   "name": {
+    "zh_tw": "「擊破！」",
+    "zh_cn": "「擊破！」",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "text",
+   "source": "",
+   "note": ""
+  },
+  {
+   "id": "bundles",
+   "name": {
+    "zh_tw": "包袱（4 個開 3 個）",
+    "zh_cn": "包袱（4 個開 3 個）",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "list",
+   "source": "",
+   "note": ""
+  },
+  {
+   "id": "guard",
+   "name": {
+    "zh_tw": "鎮守（可「更換」）",
+    "zh_cn": "鎮守（可「更換」）",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "button",
+   "source": "",
+   "note": ""
+  }
+ ],
+ "texts": [
+  {
+   "key": "title",
+   "value": {
+    "zh_tw": "擊破！",
+    "zh_cn": "",
+    "en": "",
+    "ja": ""
+   }
+  },
+  {
+   "key": "change",
+   "value": {
+    "zh_tw": "更換",
+    "zh_cn": "",
+    "en": "",
+    "ja": ""
+   }
+  }
+ ],
+ "assets": [
+  {
+   "slot": "bundle",
+   "name": {
+    "zh_tw": "包袱",
+    "zh_cn": "包袱",
+    "en": "",
+    "ja": ""
+   },
+   "scope": "game",
+   "size": "",
+   "asset_id": ""
+  },
+  {
+   "slot": "effect",
+   "name": {
+    "zh_tw": "擊破特效",
+    "zh_cn": "擊破特效",
+    "en": "",
+    "ja": ""
+   },
+   "scope": "game",
+   "size": "",
+   "asset_id": ""
+  }
+ ],
+ "settings": [],
+ "layout": [
+  {
+   "id": "bundle",
+   "x": 5,
+   "y": 6,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  },
+  {
+   "id": "effect",
+   "x": 5,
+   "y": 21,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  },
+  {
+   "id": "title",
+   "x": 5,
+   "y": 36,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  },
+  {
+   "id": "bundles",
+   "x": 5,
+   "y": 51,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  },
+  {
+   "id": "guard",
+   "x": 5,
+   "y": 66,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  }
+ ],
+ "references": [
+  "01a22907-1b42-7422-a57f-db4665e276d7"
+ ]
+}

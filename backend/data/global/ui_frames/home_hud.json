@@ -1,0 +1,114 @@
+{
+ "screen": "home",
+ "source_asset_id": "01a22986-9405-7010-8f3f-be30fadd284f",
+ "note": "owner 11-29: the slot's top bar, plate, menu, envelopes, message icons and our reel symbols; one Meshy call, solid background (cut out with RMBG after)",
+ "upscalers": [
+  "4x_foolhardy_Remacri.pth"
+ ],
+ "meshy_sheet": {
+  "ai_model": "gpt-image-2-5-sunburst",
+  "aspect_ratio": "3:4",
+  "remove_background": false,
+  "prompt": "Using the reference mobile slot game screen only as the style guide (bright cel-shaded casual game UI, wood and gold), make ONE UI sprite sheet on a plain solid pure white background. Absolutely no text, no letters, no numbers. Every piece fully opaque, complete, not overlapping, with generous white space between pieces, laid out in a neat grid. Pieces: 1) one EMPTY long wooden counter bar like the reference's top-left bar, but with NO coin and NO plus button on it; 2) one gold coin icon with a crown emblem; 3) one green emerald gemstone icon, EXACTLY the same size as the gold coin; 4) one square plus button with a GOLD background and a white plus sign; 5) one gold mail envelope icon, closed; 6) the SAME envelope, identical size, with a bold bright red notification dot on its top-right corner that clearly stands out; 7) one square wooden menu button with three thick cream-white horizontal lines that are clearly visible; 8) one empty wooden plate like the reference's small cream plate under the energy bar, but made of wood; 9) one small round gold icon button with crossed swords symbol; 10) one small round gold icon button with a right arrow symbol; 11) six slot reel symbols in exactly the same style and size as the reference's reel symbols: a gold coin, a katana sword, an old ornate key, a paper talisman charm, an hourglass, a capsule toy ball.",
+  "task_id": "01a22afc-4a8c-757e-a8a6-92cd6d90606c"
+ },
+ "meshy_slices": {
+  "note": "px boxes on the 1152x1536 sheet (white background: RMBG after the 4x)",
+  "wood_bar": [
+   24,
+   144,
+   1126,
+   319
+  ],
+  "coin_icon": [
+   16,
+   401,
+   246,
+   644
+  ],
+  "gem_icon": [
+   252,
+   401,
+   474,
+   634
+  ],
+  "plus_gold": [
+   491,
+   421,
+   684,
+   619
+  ],
+  "envelope": [
+   701,
+   436,
+   909,
+   609
+  ],
+  "envelope_dot": [
+   918,
+   398,
+   1140,
+   609
+  ],
+  "menu_wood": [
+   24,
+   691,
+   246,
+   919
+  ],
+  "bet_plate_wood": [
+   268,
+   726,
+   699,
+   894
+  ],
+  "icon_attack": [
+   718,
+   714,
+   922,
+   919
+  ],
+  "icon_result": [
+   932,
+   714,
+   1130,
+   919
+  ],
+  "symbol_coin": [
+   11,
+   1079,
+   242,
+   1322
+  ],
+  "symbol_sword": [
+   224,
+   974,
+   396,
+   1389
+  ],
+  "symbol_key": [
+   400,
+   1001,
+   574,
+   1359
+  ],
+  "symbol_talisman": [
+   558,
+   1006,
+   754,
+   1379
+  ],
+  "symbol_hourglass": [
+   758,
+   1026,
+   928,
+   1369
+  ],
+  "symbol_capsule": [
+   916,
+   1096,
+   1149,
+   1344
+  ]
+ }
+}

@@ -45,7 +45,7 @@ def upgrade() -> None:
           no integer NOT NULL,                                       -- 1..10 inside the era
           name jsonb NOT NULL,                                       -- {{zh, en}}
           date jsonb NOT NULL DEFAULT '{{}}'::jsonb,                 -- {{calendar, from, to}}
-          region text NOT NULL DEFAULT '',                           -- thief ethnicity (rift/templates/thief_traits.json)
+          region text NOT NULL DEFAULT '',                           -- thief ethnicity (figures/rift/templates/traits.json)
           summary jsonb NOT NULL DEFAULT '{{}}'::jsonb,              -- one line {{zh}}
           letter jsonb NOT NULL DEFAULT '{{}}'::jsonb,               -- the former master's letter {{zh}}
           clue jsonb NOT NULL DEFAULT '{{}}'::jsonb,                 -- 過關線索 {{zh}}

@@ -1,0 +1,10 @@
+{
+  "_comment": "2.5D pass after every Qwen-Image-Edit result (owner rule; recipe from myrealm_01 2026-11-26, proven on approved sprites). Graph = new_maid.json with node 7 removed and LoadImage(edit output) -> VAEEncode -> KSampler latent; RMBG in the same graph (RGBA out). denoise: 0.55 proven; 0.45 or lower stays flat (rejected), above 0.65 changes identity. Positive = setting new_maid_prompt ({look} = her traits, {uniform} = the new outfit); negative = setting new_maid_negative + negative_extra.",
+  "version": 1,
+  "kind": "comfyui_anima",
+  "gpu_id": "ai-02/2",
+  "denoise": 0.55,
+  "negative_extra": "flat color, blurry, extra limbs, bare skin, revealing clothes",
+  "rmbg": {"class_type": "RMBG", "inputs": {"model": "RMBG-2.0", "sensitivity": 1.0, "process_res": 1024, "mask_blur": 0, "mask_offset": 0,
+           "invert_output": false, "refine_foreground": true, "unload_model": false, "background": "Alpha", "background_color": "#222222"}}
+}

@@ -1,0 +1,20 @@
+{
+ "name": {
+  "en": "Team picture (4 maids)",
+  "ja": "集合写真（4 人）",
+  "zh_cn": "合照（四人）",
+  "zh_tw": "合照（四人）"
+ },
+ "step": "team",
+ "graph": null,
+ "body3d": false,
+ "gpu_id": "ai-02/0",
+ "params": "版面：data/global/poses/team_layouts.json",
+ "proven": {
+  "date": "2026-11-29",
+  "note": "老闆核准上線；轉身是純文字，不符合 3D 素體規定，要改（07）"
+ },
+ "source": "POST /admin/maids/team（worker/render.py run_team、helper/team_compose.py）",
+ "status": "approved",
+ "gpu_kind": "comfyui_edit"
+}

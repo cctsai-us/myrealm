@@ -1,0 +1,48 @@
+{
+  "_comment": "時代（era）。內容只取自企劃書附錄；穿著規範、武器、竊賊典型人物尚未定（null／空），之後補。欄位說明見 ../README.md。",
+  "id": "cleopatra",
+  "no": 2,
+  "region": "egypt",
+  "name": {
+    "zh": "埃及豔后"
+  },
+  "year": "西元前 31–30",
+  "summary": {
+    "zh": "亞克興海戰戰敗，埃及被羅馬吞併"
+  },
+  "women": {
+    "zh": "克麗奧佩特拉七世、屋大薇、侍女夏爾米昂和伊拉斯"
+  },
+  "sites": [],
+  "race": {
+    "region": "north_africa",
+    "allow": {
+      "skin": [
+        "olive",
+        "tan",
+        "brown"
+      ],
+      "hair_color": [
+        "jet_black",
+        "dark_brown"
+      ],
+      "eye_color": [
+        "brown",
+        "black",
+        "amber"
+      ]
+    },
+    "negative": "dyed hair, colored hair"
+  },
+  "outfit": {
+    "normal": [],
+    "battle_suits": [],
+    "dress_code": null
+  },
+  "weapon_pool": [],
+  "special_move_pool": [],
+  "thieves": {
+    "archetypes": null,
+    "outfit_pool": null
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "_comment": "時代（era）。內容只取自企劃書附錄；穿著規範、武器、竊賊典型人物尚未定（null／空），之後補。欄位說明見 ../README.md。",
+  "id": "napoleon",
+  "no": 19,
+  "region": "france",
+  "name": {
+    "zh": "拿破崙"
+  },
+  "year": "1804–1815",
+  "summary": {
+    "zh": "拿破崙稱帝、遠征、滑鐵盧戰敗"
+  },
+  "women": {
+    "zh": "約瑟芬、瑪麗・路易莎、斯塔爾夫人、寶琳・波拿巴"
+  },
+  "sites": [],
+  "race": {
+    "region": "western_europe",
+    "allow": {
+      "skin": [
+        "porcelain",
+        "cool_fair",
+        "warm_fair",
+        "natural"
+      ],
+      "hair_color": [
+        "dark_brown",
+        "chestnut",
+        "auburn",
+        "honey_blonde"
+      ],
+      "eye_color": [
+        "brown",
+        "ice_blue",
+        "emerald",
+        "dark_gray",
+        "amber"
+      ]
+    },
+    "negative": "dyed hair, colored hair"
+  },
+  "outfit": {
+    "normal": [],
+    "battle_suits": [],
+    "dress_code": null
+  },
+  "weapon_pool": [],
+  "special_move_pool": [],
+  "thieves": {
+    "archetypes": null,
+    "outfit_pool": null
+  }
+}

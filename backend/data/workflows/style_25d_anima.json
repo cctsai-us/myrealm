@@ -1,0 +1,46 @@
+{
+ "name": {
+  "en": "2.5D pass (Anima img2img 0.55 + cut-out)",
+  "ja": "2.5D（Anima img2img 0.55＋背景除去）",
+  "zh_cn": "2.5D（Anima img2img 0.55＋去背）",
+  "zh_tw": "2.5D（Anima img2img 0.55＋去背）"
+ },
+ "step": "pass_25d",
+ "graph": {
+  "kind": "comfyui_anima",
+  "rmbg": {
+   "inputs": {
+    "model": "RMBG-2.0",
+    "mask_blur": 0,
+    "background": "Alpha",
+    "mask_offset": 0,
+    "process_res": 1024,
+    "sensitivity": 1.0,
+    "unload_model": false,
+    "invert_output": false,
+    "background_color": "#222222",
+    "refine_foreground": true
+   },
+   "class_type": "RMBG"
+  },
+  "gpu_id": "ai-02/2",
+  "denoise": 0.55,
+  "version": 1,
+  "_comment": "2.5D pass after every Qwen-Image-Edit result (owner rule; recipe from myrealm_01 2026-11-26, proven on approved sprites). Graph = new_maid.json with node 7 removed and LoadImage(edit output) -> VAEEncode -> KSampler latent; RMBG in the same graph (RGBA out). denoise: 0.55 proven; 0.45 or lower stays flat (rejected), above 0.65 changes identity. Positive = setting new_maid_prompt ({look} = her traits, {uniform} = the new outfit); negative = setting new_maid_negative + negative_extra.",
+  "negative_extra": "flat color, blurry, extra limbs, bare skin, revealing clothes"
+ },
+ "body3d": false,
+ "gpu_id": "ai-02/2",
+ "proven": {
+  "date": "2026-11-29",
+  "note": "每張 Qwen-Edit 圖都要過（老闆規定）；script/era_25d.py 同一份"
+ },
+ "source": "backend/data/templates/render/style_25d.json",
+ "status": "approved",
+ "gpu_kind": "comfyui_anima",
+ "config": {
+  "hires_scale": 2.0,
+  "hires_denoise": 0.45,
+  "hires_upscale_method": "bislerp"
+ }
+}

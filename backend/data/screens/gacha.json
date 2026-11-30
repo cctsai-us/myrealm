@@ -1,0 +1,83 @@
+{
+ "name": {
+  "zh_tw": "包袱／扭蛋",
+  "zh_cn": "包袱／扭蛋",
+  "en": "Bundles & capsules",
+  "ja": "包み・ガチャ"
+ },
+ "tab": "battlefield",
+ "route": "/gacha",
+ "status": "planned",
+ "doc": "企劃書「畫面設計（2026/11/25 討論）」",
+ "elements": [
+  {
+   "id": "capsule",
+   "name": {
+    "zh_tw": "扭蛋（護符、金幣、裝備、轉數）",
+    "zh_cn": "扭蛋（護符、金幣、裝備、轉數）",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "list",
+   "source": "",
+   "note": ""
+  },
+  {
+   "id": "odds",
+   "name": {
+    "zh_tw": "機率公布",
+    "zh_cn": "機率公布",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "text",
+   "source": "",
+   "note": ""
+  }
+ ],
+ "texts": [
+  {
+   "key": "odds",
+   "value": {
+    "zh_tw": "機率",
+    "zh_cn": "",
+    "en": "",
+    "ja": ""
+   }
+  }
+ ],
+ "assets": [
+  {
+   "slot": "capsule",
+   "name": {
+    "zh_tw": "扭蛋",
+    "zh_cn": "扭蛋",
+    "en": "",
+    "ja": ""
+   },
+   "scope": "game",
+   "size": "",
+   "asset_id": ""
+  }
+ ],
+ "settings": [],
+ "layout": [
+  {
+   "id": "capsule",
+   "x": 5,
+   "y": 6,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  },
+  {
+   "id": "odds",
+   "x": 5,
+   "y": 21,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  }
+ ],
+ "references": []
+}

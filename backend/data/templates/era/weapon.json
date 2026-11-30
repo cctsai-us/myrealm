@@ -1,0 +1,14 @@
+{
+ "weapon": [
+  {
+   "id": "str",
+   "name": {
+    "en": "str",
+    "ja": "str",
+    "zh_tw": "str",
+    "zh_cn": "str"
+   },
+   "prompt": "str"
+  }
+ ]
+}

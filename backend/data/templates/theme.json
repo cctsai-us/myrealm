@@ -1,0 +1,11 @@
+{
+ "name": {
+  "en": "str",
+  "ja": "str",
+  "zh_tw": "str",
+  "zh_cn": "str"
+ },
+ "assets": {
+  "<screen>.<slot>": "str（素材庫 asset id；只放 scope＝theme 的位置）"
+ }
+}

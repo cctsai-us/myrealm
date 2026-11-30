@@ -1,0 +1,188 @@
+{
+ "personas": [
+  {
+   "id": "rift_m_01",
+   "expression": {
+    "en": "cold calculating stare",
+    "ja": "冷たく計算高い目つき",
+    "zh_tw": "冷靜算計的眼神",
+    "zh_cn": "冷静算计的眼神"
+   },
+   "personality": {
+    "traits": {
+     "en": "the mastermind: patient and cold, plans every move several steps ahead and treats people as pieces on a board",
+     "ja": "黒幕型。忍耐強く冷静で、何手も先まで計算し、人を盤上の駒のように扱う",
+     "zh_tw": "策士型：沉得住氣、冷靜，每一步都算到好幾步之後，把人當成棋盤上的棋子",
+     "zh_cn": "策士型：沉得住气、冷静，每一步都算到好几步之后，把人当成棋盘上的棋子"
+    },
+    "speech": {
+     "en": "quiet, polite and slow; never raises his voice",
+     "ja": "静かで丁寧、ゆっくり話す。決して声を荒げない",
+     "zh_tw": "說話安靜、客氣、慢條斯理，從不提高音量",
+     "zh_cn": "说话安静、客气、慢条斯理，从不提高音量"
+    }
+   }
+  },
+  {
+   "id": "rift_m_02",
+   "expression": {
+    "en": "grim scowl",
+    "ja": "険しいしかめ面",
+    "zh_tw": "兇狠的皺眉",
+    "zh_cn": "凶狠的皱眉"
+   },
+   "personality": {
+    "traits": {
+     "en": "the brute: big, blunt and loyal to whoever leads him; solves every problem by force",
+     "ja": "力押し型。体が大きく単純で、上の者に忠実。どんな問題も力で片づける",
+     "zh_tw": "打手型：塊頭大、直來直往，對帶頭的人忠心，什麼問題都用蠻力解決",
+     "zh_cn": "打手型：块头大、直来直往，对带头的人忠心，什么问题都用蛮力解决"
+    },
+    "speech": {
+     "en": "short growls and plain orders",
+     "ja": "短くうなり、命令口調",
+     "zh_tw": "說話短促像低吼，只會下命令",
+     "zh_cn": "说话短促像低吼，只会下命令"
+    }
+   }
+  },
+  {
+   "id": "rift_m_03",
+   "expression": {
+    "en": "sly grin",
+    "ja": "ずる賢いにやり笑い",
+    "zh_tw": "狡猾的咧嘴笑",
+    "zh_cn": "狡猾的咧嘴笑"
+   },
+   "personality": {
+    "traits": {
+     "en": "the trickster: cheerful and slippery, wins trust with jokes and then turns on you; loves chaos",
+     "ja": "トリックスター型。陽気でつかみどころがなく、冗談で信用させてから裏切る。混乱が好き",
+     "zh_tw": "騙徒型：開朗又滑溜，用玩笑騙到信任再翻臉，喜歡製造混亂",
+     "zh_cn": "骗徒型：开朗又滑溜，用玩笑骗到信任再翻脸，喜欢制造混乱"
+    },
+    "speech": {
+     "en": "fast and teasing, full of jokes",
+     "ja": "早口でからかうように、冗談ばかり",
+     "zh_tw": "說話快、愛挖苦，玩笑不斷",
+     "zh_cn": "说话快、爱挖苦，玩笑不断"
+    }
+   }
+  },
+  {
+   "id": "rift_m_04",
+   "expression": {
+    "en": "blank watchful face",
+    "ja": "無表情で用心深い顔",
+    "zh_tw": "面無表情、處處提防",
+    "zh_cn": "面无表情、处处提防"
+   },
+   "personality": {
+    "traits": {
+     "en": "the professional thief: calm and greedy, works only for the reward and slips away the moment a job goes wrong",
+     "ja": "職業泥棒型。落ち着いて欲深く、報酬のためだけに動き、仕事がまずくなるとすぐ姿を消す",
+     "zh_tw": "職業竊賊型：冷靜又貪心，只為酬勞做事，一出差錯就馬上溜走",
+     "zh_cn": "职业窃贼型：冷静又贪心，只为酬劳做事，一出差错就马上溜走"
+    },
+    "speech": {
+     "en": "few words, all business",
+     "ja": "口数が少なく、用件だけ話す",
+     "zh_tw": "話很少，只談正事",
+     "zh_cn": "话很少，只谈正事"
+    }
+   }
+  },
+  {
+   "id": "rift_f_01",
+   "expression": {
+    "en": "charming smile that never reaches her eyes",
+    "ja": "目だけ笑っていない魅力的な微笑み",
+    "zh_tw": "迷人卻眼裡沒有笑意的微笑",
+    "zh_cn": "迷人却眼里没有笑意的微笑"
+   },
+   "personality": {
+    "traits": {
+     "en": "the charmer: graceful and persuasive, wins hearts to open doors, then uses what she learns",
+     "ja": "魅了型。優雅で口がうまく、人の心をつかんで扉を開かせ、知ったことを利用する",
+     "zh_tw": "魅惑型：優雅、會說話，先收服人心讓人敞開大門，再利用打聽到的事",
+     "zh_cn": "魅惑型：优雅、会说话，先收服人心让人敞开大门，再利用打听到的事"
+    },
+    "speech": {
+     "en": "sweet and flattering, gently asks questions",
+     "ja": "甘く持ち上げるように、そっと質問を重ねる",
+     "zh_tw": "語氣甜、愛奉承，輕輕地一直問問題",
+     "zh_cn": "语气甜、爱奉承，轻轻地一直问问题"
+    }
+   }
+  },
+  {
+   "id": "rift_f_02",
+   "expression": {
+    "en": "sharp focused eyes",
+    "ja": "鋭く集中した目",
+    "zh_tw": "銳利專注的眼神",
+    "zh_cn": "锐利专注的眼神"
+   },
+   "personality": {
+    "traits": {
+     "en": "the infiltrator: blends into any crowd as a maid, merchant or pilgrim; patient, observant and cold under the disguise",
+     "ja": "潜入型。女中、商人、巡礼など、どんな人混みにも溶け込む。辛抱強く観察眼が鋭く、変装の下は冷たい",
+     "zh_tw": "潛入型：扮成侍女、商人、巡禮者都能混進人群；有耐心、觀察入微，偽裝底下很冷漠",
+     "zh_cn": "潜入型：扮成侍女、商人、巡礼者都能混进人群；有耐心、观察入微，伪装底下很冷漠"
+    },
+    "speech": {
+     "en": "changes her voice to fit each disguise",
+     "ja": "変装ごとに話し方を変える",
+     "zh_tw": "每換一種偽裝就換一種說話方式",
+     "zh_cn": "每换一种伪装就换一种说话方式"
+    }
+   }
+  },
+  {
+   "id": "rift_f_03",
+   "expression": {
+    "en": "fierce proud glare",
+    "ja": "激しく誇り高いにらみ",
+    "zh_tw": "兇悍高傲的瞪視",
+    "zh_cn": "凶悍高傲的瞪视"
+   },
+   "personality": {
+    "traits": {
+     "en": "the zealot: believes the timeline must be broken and follows the cause with fiery, reckless devotion",
+     "ja": "狂信型。歴史は壊すべきだと信じ、燃えるような向こう見ずな献身で大義に従う",
+     "zh_tw": "狂熱型：深信歷史必須被打斷，以火熱又不顧一切的忠誠追隨這個信念",
+     "zh_cn": "狂热型：深信历史必须被打断，以火热又不顾一切的忠诚追随这个信念"
+    },
+    "speech": {
+     "en": "loud and passionate, speaks in slogans",
+     "ja": "大声で熱っぽく、標語のように話す",
+     "zh_tw": "聲音大、情緒激昂，說話像在喊口號",
+     "zh_cn": "声音大、情绪激昂，说话像在喊口号"
+    }
+   }
+  },
+  {
+   "id": "rift_f_04",
+   "expression": {
+    "en": "bored half-lidded look",
+    "ja": "退屈そうな半目",
+    "zh_tw": "百無聊賴的半瞇眼",
+    "zh_cn": "百无聊赖的半眯眼"
+   },
+   "personality": {
+    "traits": {
+     "en": "the mercenary: lazy and sarcastic, fights well but only for pay; will switch sides for a better offer",
+     "ja": "傭兵型。怠けがちで皮肉屋。腕は立つが報酬のためだけに戦い、条件がよければ寝返る",
+     "zh_tw": "傭兵型：懶散又愛諷刺，身手好但只為錢打，有更好的價碼就倒戈",
+     "zh_cn": "佣兵型：懒散又爱讽刺，身手好但只为钱打，有更好的价码就倒戈"
+    },
+    "speech": {
+     "en": "drawling, sarcastic, sighs a lot",
+     "ja": "気だるく皮肉っぽく、ため息が多い",
+     "zh_tw": "拖長音、愛諷刺，常常嘆氣",
+     "zh_cn": "拖长音、爱讽刺，常常叹气"
+    }
+   }
+  }
+ ]
+}

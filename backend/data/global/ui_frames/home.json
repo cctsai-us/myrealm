@@ -1,0 +1,168 @@
+{
+ "screen": "home",
+ "source_asset_id": "01a22abf-0e27-7fb2-a5c9-5db4215c252f",
+ "note": "owner 11-29: the slot screen's pieces on the clean background (01a22907-14ab… x2 = 01a22abf-7daa…); one Meshy call for all of them",
+ "upscalers": [
+  "4x_foolhardy_Remacri.pth"
+ ],
+ "meshy_sheet": {
+  "ai_model": "gpt-image-2-5-sunburst",
+  "aspect_ratio": "3:4",
+  "remove_background": true,
+  "prompt": "Using the reference mobile slot game screen only as the style guide, make ONE UI sprite sheet on a transparent background that contains these pieces of the screen as separate EMPTY pieces. Absolutely no text, no letters, no numbers, no characters, no star. Pieces: 1) the top-left gold coin counter bar: the gold coin icon with the empty wooden bar; 2) the green square plus button; 3) the orange square menu button with three white lines; 4) the red Japanese torii slot machine frame with its roof, pillars, straw rope and white paper streamers, with the reel area in the middle completely empty and transparent; 5) the empty wooden sign plaque above the reels; 6) the empty white reel window with three columns; 7) the empty cyan energy bar frame; 8) the empty small cream bet plate; 9) the big round red SPIN button with gold sakura ornament on its gold wave pedestal, no text; 10) one hanging paper lantern with a gold sakura crest; 11) one white stone fox statue with a red bib; 12) one stone garden lantern; 13) six slot reel symbols as separate icons: a gold coin, a katana sword, an old key, a paper talisman, an hourglass, a capsule toy ball. Lay the pieces out in a neat grid with generous empty space between them; every piece complete, not overlapping, not cut off, same art style, colors and materials as the reference.",
+  "task_id": "01a22ac1-90dd-7699-837b-00a39e1c64c4"
+ },
+ "meshy_slices": {
+  "note": "px boxes on the 1152x1536 sheet; coin bar / plus / menu reuse the sortie sheet's capsule and the design's menu",
+  "slot_theme": [
+   15,
+   150,
+   738,
+   888
+  ],
+  "plaque": [
+   738,
+   192,
+   1142,
+   382
+  ],
+  "reel_window": [
+   738,
+   418,
+   1138,
+   668
+  ],
+  "energy_bar": [
+   706,
+   688,
+   1142,
+   784
+  ],
+  "bet_plate": [
+   788,
+   793,
+   1078,
+   892
+  ],
+  "spin_button": [
+   18,
+   902,
+   452,
+   1282
+  ],
+  "lantern_hang": [
+   460,
+   932,
+   614,
+   1282
+  ],
+  "fox": [
+   626,
+   912,
+   852,
+   1288
+  ],
+  "stone_lantern": [
+   886,
+   898,
+   1104,
+   1292
+  ],
+  "symbol_coin": [
+   32,
+   1318,
+   202,
+   1492
+  ],
+  "symbol_sword": [
+   203,
+   1298,
+   394,
+   1497
+  ],
+  "symbol_key": [
+   398,
+   1322,
+   578,
+   1497
+  ],
+  "symbol_talisman": [
+   612,
+   1308,
+   748,
+   1502
+  ],
+  "symbol_hourglass": [
+   798,
+   1312,
+   928,
+   1502
+  ],
+  "symbol_capsule": [
+   958,
+   1322,
+   1128,
+   1497
+  ]
+ },
+ "frames": [
+  {
+   "code": "machine",
+   "box": [
+    0,
+    13.5,
+    100,
+    61
+   ],
+   "cutout": true,
+   "edit": false,
+   "no_upscale": true,
+   "note": "owner 11-29: the slot design's machine incl. its two stone lanterns whole (no hard cuts); only the fox head (bottom right) and loose stones (bottom left) are cleared",
+   "clear": [
+    [
+     0,
+     87,
+     21,
+     100
+    ],
+    [
+     79,
+     87,
+     100,
+     100
+    ],
+    [
+     72,
+     93,
+     79,
+     100
+    ]
+   ]
+  }
+ ],
+ "opaque": {
+  "note": "owner 11-29: the torii must be solid: any pixel with alpha > solid_above becomes fully opaque",
+  "slot_theme": {
+   "solid_above": 8
+  }
+ },
+ "swap_icon": {
+  "note": "owner 11-29: the gem bar = the slot's coin bar with the gem in place of the coin",
+  "gem_bar": {
+   "base": "coin_bar",
+   "icon_from": "hud_gem_frame",
+   "icon_box": [
+    0,
+    0,
+    14,
+    100
+   ],
+   "cover_box": [
+    0,
+    0,
+    24,
+    100
+   ]
+  }
+ }
+}

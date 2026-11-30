@@ -1,0 +1,31 @@
+{
+ "name": {
+  "en": "2.5D with the head kept + hi-res",
+  "ja": "2.5D（頭部保持）＋高解像度",
+  "zh_tw": "2.5D（保頭）＋高解析度",
+  "zh_cn": "2.5D（保头）＋高分辨率"
+ },
+ "step": "pass_25d_head",
+ "body3d": true,
+ "gpu_kind": "comfyui_anima",
+ "gpu_id": null,
+ "graph": {
+  "base_graph": "templates/render/new_maid.json",
+  "head_keep": "templates/render/pose_edit_probe.json head_keep",
+  "rmbg": "templates/render/style_25d.json rmbg"
+ },
+ "params": "FaceSegment keeps the head, body repainted at denoise, then latent x hires_scale at hires_denoise, RMBG cut-out",
+ "config": {
+  "denoise": 0.55,
+  "hires_scale": 2.0,
+  "hires_denoise": 0.45,
+  "hires_upscale_method": "bislerp",
+  "outfit_placeholder": "her new outfit"
+ },
+ "proven": {
+  "date": "2026-11-29",
+  "note": "合照 12 張保頭 2.5D、6 位 hires 重做"
+ },
+ "source": "script/rift_3d_25d.py (level -) + script/maid_hires_redo.py",
+ "status": "testing"
+}

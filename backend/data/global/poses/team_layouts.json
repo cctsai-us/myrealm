@@ -1,0 +1,85 @@
+{
+  "team_layouts": [
+    {
+      "code": "team4_front",
+      "name": {
+        "en": "Team of 4",
+        "ja": "4人チーム",
+        "zh_tw": "四人隊伍",
+        "zh_cn": "四人队伍"
+      },
+      "width": 1296,
+      "height": 2304,
+      "background": "#FFFFFF",
+      "denoise": 0.3,
+      "slots": [
+        {
+          "x": 0.15,
+          "y": 0.72,
+          "h": 0.9,
+          "crop": 1.0,
+          "z": 2,
+          "body_yaw": -45,
+          "pose_set": "stand"
+        },
+        {
+          "x": 0.45,
+          "y": 0.855,
+          "h": 1.35,
+          "crop": 1.0,
+          "z": 4,
+          "body_yaw": 0,
+          "pose_set": "stand"
+        },
+        {
+          "x": 0.74,
+          "y": 0.705,
+          "h": 0.85,
+          "crop": 1.0,
+          "z": 3,
+          "body_yaw": 45,
+          "pose_set": "stand"
+        },
+        {
+          "x": 0.9,
+          "y": 0.68,
+          "h": 0.78,
+          "crop": 1.0,
+          "z": 1,
+          "body_yaw": 45,
+          "pose_set": "stand"
+        }
+      ],
+      "fit": "frame",
+      "body_frac": 0.9688,
+      "_body_frac_source": "alpha height / picture height of the female base render (Walking_Armature CLOSE, 832x1216, rift_3d_render.py)",
+      "_compose_comment": "owner 11-29: compose only approved pose pictures (variant <pose_set>_<body_yaw>); never generate here",
+      "edge_erode_px": 0,
+      "seam_px": 14,
+      "seam_denoise": 0.6,
+      "_seam_comment": "owner 11-29: approved pose pictures carry a white rim (RMBG at 1024 on 1664x2432); the 2.5D pass repaints only a seam_px band around each figure (faces kept) at seam_denoise; edge_erode_px pulls each cut-out's alpha in (0 = off)"
+    }
+  ],
+  "team_turns": [
+    {
+      "code": "to_picture_right",
+      "name": {
+        "en": "Turn right",
+        "ja": "右向き",
+        "zh_tw": "朝右",
+        "zh_cn": "朝右"
+      },
+      "prompt": "Turn this same girl slightly, about 20 degrees, so that her body and face point toward the right edge of the picture. Keep the same face, expression, hairstyle, hair accessories, outfit, colors, body build and art style. Plain white background, whole body visible."
+    },
+    {
+      "code": "to_picture_left",
+      "name": {
+        "en": "Turn left",
+        "ja": "左向き",
+        "zh_tw": "朝左",
+        "zh_cn": "朝左"
+      },
+      "prompt": "Turn this same girl slightly, about 20 degrees, so that her body and face point toward the left edge of the picture. Keep the same face, expression, hairstyle, hair accessories, outfit, colors, body build and art style. Plain white background, whole body visible."
+    }
+  ]
+}

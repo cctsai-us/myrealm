@@ -1,0 +1,181 @@
+{
+ "name": {
+  "zh_tw": "單一女僕頁",
+  "zh_cn": "单一女仆页",
+  "en": "Maid detail",
+  "ja": "メイド詳細"
+ },
+ "tab": "maids",
+ "route": "/maids/:id",
+ "status": "planned",
+ "doc": "企劃書「畫面設計（2026/11/25 討論）」",
+ "elements": [
+  {
+   "id": "portrait",
+   "name": {
+    "zh_tw": "全身立繪",
+    "zh_cn": "全身立繪",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "image",
+   "source": "maid.media",
+   "note": ""
+  },
+  {
+   "id": "profile",
+   "name": {
+    "zh_tw": "基本資料",
+    "zh_cn": "基本資料",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "text",
+   "source": "maid",
+   "note": ""
+  },
+  {
+   "id": "stats",
+   "name": {
+    "zh_tw": "屬性、體力",
+    "zh_cn": "屬性、體力",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "text",
+   "source": "maid.stats",
+   "note": ""
+  },
+  {
+   "id": "bond",
+   "name": {
+    "zh_tw": "羈絆",
+    "zh_cn": "羈絆",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "text",
+   "source": "",
+   "note": ""
+  },
+  {
+   "id": "gear",
+   "name": {
+    "zh_tw": "裝備與服裝",
+    "zh_cn": "裝備與服裝",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "list",
+   "source": "",
+   "note": ""
+  },
+  {
+   "id": "job",
+   "name": {
+    "zh_tw": "指派工作",
+    "zh_cn": "指派工作",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "button",
+   "source": "",
+   "note": ""
+  },
+  {
+   "id": "log",
+   "name": {
+    "zh_tw": "行動紀錄",
+    "zh_cn": "行動紀錄",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "list",
+   "source": "",
+   "note": ""
+  }
+ ],
+ "texts": [],
+ "assets": [
+  {
+   "slot": "background",
+   "name": {
+    "zh_tw": "背景",
+    "zh_cn": "背景",
+    "en": "",
+    "ja": ""
+   },
+   "scope": "game",
+   "size": "",
+   "asset_id": ""
+  }
+ ],
+ "settings": [],
+ "layout": [
+  {
+   "id": "background",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "z": 0
+  },
+  {
+   "id": "portrait",
+   "x": 5,
+   "y": 6.0,
+   "w": 90,
+   "h": 12.0,
+   "z": 1
+  },
+  {
+   "id": "profile",
+   "x": 5,
+   "y": 19.0,
+   "w": 90,
+   "h": 12.0,
+   "z": 1
+  },
+  {
+   "id": "stats",
+   "x": 5,
+   "y": 32.0,
+   "w": 90,
+   "h": 12.0,
+   "z": 1
+  },
+  {
+   "id": "bond",
+   "x": 5,
+   "y": 45.0,
+   "w": 90,
+   "h": 12.0,
+   "z": 1
+  },
+  {
+   "id": "gear",
+   "x": 5,
+   "y": 58.0,
+   "w": 90,
+   "h": 12.0,
+   "z": 1
+  },
+  {
+   "id": "job",
+   "x": 5,
+   "y": 71.0,
+   "w": 90,
+   "h": 12.0,
+   "z": 1
+  },
+  {
+   "id": "log",
+   "x": 5,
+   "y": 84.0,
+   "w": 90,
+   "h": 12.0,
+   "z": 1
+  }
+ ],
+ "references": []
+}

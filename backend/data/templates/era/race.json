@@ -1,0 +1,16 @@
+{
+ "race": {
+  "allow": {
+   "skin": [
+    "str"
+   ],
+   "hair_color": [
+    "str"
+   ],
+   "eye_color": [
+    "str"
+   ]
+  },
+  "negative": "str"
+ }
+}

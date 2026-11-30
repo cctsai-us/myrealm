@@ -1,0 +1,14 @@
+{
+ "team": "team_compose",
+ "pass_25d": "style_25d_anima",
+ "rift_25d": "rift_25d_headkeep",
+ "maid_base": "maid_base_anima",
+ "compose_3d": "compose_3d_qwen",
+ "outfit_edit": "outfit_edit_qwen",
+ "body3d_render": "body3d_blender",
+ "pose_3d": "pose_anypose",
+ "pass_25d_head": "head_keep_25d",
+ "scene_edit": "scene_edit_qwen",
+ "scene_25d": "scene_25d_anima",
+ "scene_upscale": "scene_upscale"
+}

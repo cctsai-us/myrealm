@@ -1,0 +1,275 @@
+{
+  "facedetailer_ipadapters": [
+    {
+      "route": "FaceDetailer + IP-Adapter",
+      "card": "ai-02/2",
+      "kind": "comfyui_qimage",
+      "ckpt": "animagine-xl-3.1.safetensors",
+      "ipadapter_file": "ip-adapter-plus_sdxl_vit-h.safetensors",
+      "clip_vision": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
+      "bbox_detector": "bbox/face_yolov8m.pt",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "positive_by_level": {
+        "1": "opaque solid ceramic mask completely covering face and eyes, no visible human eyes underneath, (wearing cracked white porcelain kintsugi mask:1.3), full face mask covering eyes and nose, glowing blue slit cat eyes glowing from dark eyeholes, gold cracks on white ceramic, traditional japanese mask, anime style, highly detailed",
+        "2": "opaque solid ceramic mask completely covering face and eyes, no visible human eyes underneath, (wearing cracked silver-grey matte porcelain kintsugi mask:1.3), full face mask covering eyes and nose, glowing blue slit cat eyes glowing from dark eyeholes, gold cracks on dark grey ceramic surface, traditional japanese mask, anime style, highly detailed",
+        "3": "opaque solid ceramic mask completely covering face and eyes, no visible human eyes underneath, (wearing cracked crimson red porcelain kintsugi mask:1.3), vivid deep red ceramic face mask, glowing blue slit cat eyes glowing from dark eyeholes, bright golden kintsugi cracks on red surface, traditional japanese theater mask, anime style, highly detailed",
+        "4": "opaque solid ceramic mask completely covering face and eyes, no visible human eyes underneath, (wearing cracked kitsune fox kintsugi mask with pointed ears:1.3), white porcelain fox mask, fox ears on top, red and gold accent markings, glowing blue slit cat eyes glowing from dark eyeholes, golden kintsugi lines, traditional japanese yokai mask, anime style, highly detailed",
+        "5": "opaque solid ceramic mask completely covering face and eyes, no visible human eyes underneath, (wearing cracked hannya oni demon kintsugi mask with curved horns:1.3), menacing demon porcelain mask, sharp curved horns on forehead, deep red and dark ceramic, glowing blue slit cat eyes glowing from dark eyeholes, bold golden kintsugi repair cracks, traditional japanese oni mask, anime style, dramatic lighting, highly detailed"
+      },
+      "negative": "(worst quality, low quality:1.4), (normal quality:1.2), (bare face, unmasked, human eyes, human mouth:1.4), lowres, bad anatomy, bad face, deformed, blurry, bad proportions, duplicate, watermark, signature, text, error, visible eyes, face visible through mask, transparent mask, makeup, skin, eyelids, eyebrows",
+      "IPAdapterAdvanced": {
+        "weight": 0.85,
+        "weight_type": "linear",
+        "combine_embeds": "concat",
+        "embeds_scaling": "V only",
+        "start_at": 0.0,
+        "end_at": 1.0,
+        "attn_mask": null,
+        "image_negative": null
+      },
+      "FaceDetailer": {
+        "seed": 42,
+        "control_after_generate": "fixed",
+        "guide_size": 1024,
+        "guide_size_for": true,
+        "max_size": 1024,
+        "steps": 30,
+        "cfg": 6.5,
+        "sampler_name": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 0.92,
+        "denoise_range": [
+          0.58,
+          0.65
+        ],
+        "feather": 10,
+        "noise_mask": true,
+        "force_inpaint": true,
+        "bbox_threshold": 0.5,
+        "bbox_dilation": 15,
+        "bbox_crop_factor": 1.8,
+        "drop_size": 10,
+        "cycle": 1,
+        "wildcard": "",
+        "noise_mask_feather": 12,
+        "inpaint_model": false,
+        "tiled_encode": false,
+        "tiled_decode": false,
+        "sam_model_opt": null,
+        "segm_detector_opt": null,
+        "detailer_hook": null,
+        "scheduler_func_opt": null
+      },
+      "Preprocessing": {
+        "rembg_mask_reference": true,
+        "rembg_node": "ComfyUI-RMBG",
+        "rembg_model": "RMBG-2.0",
+        "sensitivity": 1.0,
+        "process_res": 1024,
+        "mask_blur": 0,
+        "mask_offset": 0,
+        "refine_foreground": false,
+        "background": "Color",
+        "background_color": "#FFFFFF",
+        "rift_background_color": "#FFFFFF",
+        "rift_background_method": "python composite on white canvas, RGB (Meshy Q30 方案 A)",
+        "invert_output": false
+      },
+      "Postprocessing": {
+        "global_2.5d_pass": false
+      },
+      "rift_3d": {
+        "ckpt": "animagine-xl-3.1.safetensors",
+        "controlnet": "controlnet-depth-sdxl-1.0.safetensors",
+        "cn_strength": 0.825,
+        "cn_start": 0.0,
+        "cn_end": 0.85,
+        "ipa_weight": 0.8,
+        "ipa_weight_type": "linear",
+        "ipa_combine": "concat",
+        "ipa_scaling": "V only",
+        "denoise": 0.65,
+        "cfg": 6.75,
+        "steps": 30,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "seed": 42,
+        "width": 832,
+        "height": 1216,
+        "pose": "REST",
+        "qwen_prompt": "Combine Image 1 and Image 2 into a single cohesive character illustration:\n1. POSE & STRUCTURE: Strictly preserve the exact dynamic pose, body proportions, hand gestures, head orientation, and the 3D-modeled mask on the face from Image 1. The mask's shape, horns, cracks, and placement must remain identical to Image 1.\n2. CHARACTER IDENTITY & CLOTHING: Transfer all character features from Image 2 onto this body—replicate the exact 48-year-old overweight/stocky build, traditional kosode robe, conical bamboo hat (sugegasa), bamboo backpack basket, leg wraps (kyahan), and straw sandals (waraji). Keep the exact color palette, fabric textures, and accessories from Image 2.\n3. HARMONIZATION: Seamlessly integrate the mask onto the character's face under the bamboo hat, blending natural shadows and hair tufts around the mask edges while keeping the eyes completely obscured by the mask. Output as a clean anime character concept art.",
+        "denoise_25d_try": [
+          0.3,
+          0.36,
+          0.55
+        ],
+        "_denoise_25d_try_comment": "owner 11-28 try combos: Meshy Q3 0.30 / 0.36; style_25d.json proven 0.55",
+        "pose_drop": "full body standing pose, front view, arms relaxed at her sides not covering the body, ",
+        "_pose_drop_comment": "owner 11-28 'try 1': pose words quoted from the rift's own prompt; removed so the skeleton alone sets the pose (web: pose words in the prompt override OpenPose)",
+        "pose_cn_strength_try": [
+          1.0,
+          1.2,
+          1.5
+        ],
+        "_pose_cn_strength_try_comment": "web 11-28: weight 1.0 or higher; ComfyUI guide: above 1.5 artifacts",
+        "qwen_pose_prompt_try": "TEST ONLY (myrealm_07 11-29, owner away, not approved): Redraw the person from Image 1 in the exact pose shown in Image 2: same body angle, arm and leg positions and head direction. Keep everything else from Image 1 unchanged: the face mask, outfit, hat, basket, body build, colors and art style. Plain white background.",
+        "qwen_text_pose_try": {
+          "_comment": "TEST ONLY (myrealm_07 11-29, owner away, not approved): text-only pose edits on his own 2D picture",
+          "body45l": "Turn this character's whole body 45 degrees to his left, three-quarter view. Keep the same face mask, outfit, hat, basket, body build, colors and art style. Plain white background.",
+          "head45l": "Turn only this character's head 45 degrees to his left; the body stays facing forward. Keep the same face mask, outfit, hat, basket, body build, colors and art style. Plain white background.",
+          "walk": "Make this character walk forward with a long stride, one foot in front of the other, arms swinging. Keep the same face mask, outfit, hat, basket, body build, colors and art style. Plain white background.",
+          "kick": "Make this character do a high front kick, one leg raised high, arms out for balance. Keep the same face mask, outfit, hat, basket, body build, colors and art style. Plain white background.",
+          "angle45l": "将镜头向左旋转45度 Rotate the camera 45 degrees to the left.",
+          "_angle_comment": "angle45l = the multiple-angles LoRA's own trigger wording (dx8152 model card)",
+          "body34": "Show this same character in a three-quarter view: his body and face turned 45 degrees to the left, we see his right side and his back basket. Keep the same face mask, outfit, hat, basket, body build, colors and art style. Plain white background.",
+          "angle90l": "将镜头向左旋转90度 Rotate the camera 90 degrees to the left.",
+          "anglesideview": "将镜头转为侧面视角 Turn the camera to a side view.",
+          "head45l_strong": "Turn this character's head sharply to his left so we see his face in profile, his body still facing forward. Keep the same face mask, outfit, hat, basket, body build, colors and art style. Plain white background."
+        },
+        "qwen_prompt_generic_try": "TEST ONLY (myrealm_07 11-29; Meshy's qwen_prompt with the one-rift details taken out). Combine Image 1 and Image 2 into a single cohesive character illustration: 1. POSE & STRUCTURE: Strictly preserve the exact pose, head orientation, and the 3D-modeled mask on the face from Image 1. The mask's shape, cracks, colors and placement must remain identical to Image 1. 2. CHARACTER IDENTITY & CLOTHING: Transfer all character features from Image 2 onto this body: the exact age, build, hairstyle, clothing, headwear, accessories and footwear. Keep the exact color palette, fabric textures and accessories from Image 2. 3. HARMONIZATION: Seamlessly integrate the mask onto the character's face, blending natural shadows and hair around the mask edges while keeping the eyes completely covered by the mask. Output as a clean anime character concept art.",
+        "qwen_pose_generic_try": {
+          "_comment": "TEST ONLY (myrealm_07 11-29): generic text pose edits; side = multiple-angles merge, its own trigger words, started from body34 (5/5 in test; from the front picture 1-2/5)",
+          "walk": "Make this character walk forward with a long stride, one foot in front of the other, arms swinging. Keep the same face mask, outfit, headwear, accessories, hairstyle, body build, colors and art style. Plain white background.",
+          "kick": "Make this character do a high front kick, one leg raised high, arms out for balance. Keep the same face mask, outfit, headwear, accessories, hairstyle, body build, colors and art style. Plain white background.",
+          "body34": "Show this same character in a three-quarter view: body and face turned 45 degrees to the character's left. Keep the same face mask, outfit, headwear, accessories, hairstyle, body build, colors and art style. Plain white background.",
+          "head45": "Turn this character's head sharply to the character's left so we see the face in profile, the body still facing forward. Keep the same face mask, outfit, headwear, accessories, hairstyle, body build, colors and art style. Plain white background.",
+          "side": "将镜头转为侧面视角 Turn the camera to a side view."
+        },
+        "qwen_prompt_maid_try": "TEST ONLY (myrealm_07 11-29; Meshy's qwen_prompt with the mask lines taken out, for maids on the female base body). Combine Image 1 and Image 2 into a single cohesive character illustration: 1. POSE & STRUCTURE: Strictly preserve the exact pose, body angle and head orientation from Image 1. 2. CHARACTER IDENTITY & CLOTHING: Transfer all character features from Image 2 onto this body: the exact face, eyes, hairstyle, hair color, glasses, build, clothing, headwear, accessories and footwear. Keep the exact color palette, fabric textures and accessories from Image 2. 3. HARMONIZATION: Output as a clean anime character concept art on a plain white background.",
+        "qwen_prompt_maid_right_try": "TEST ONLY (myrealm_07 11-29; Meshy's qwen_prompt with the mask lines taken out, for maids on the female base body). Combine Image 1 and Image 2 into a single cohesive character illustration: 1. POSE & STRUCTURE: Strictly preserve the exact pose, body angle and head orientation from Image 1. 2. CHARACTER IDENTITY & CLOTHING: Transfer all character features from Image 2 onto this body: the exact face, eyes, hairstyle, hair color, glasses, build, clothing, headwear, accessories and footwear. Keep the exact color palette, fabric textures and accessories from Image 2. 3. ANGLE: turn her slightly, about 20 degrees, so that her body and face point toward the right edge of the picture. 4. HARMONIZATION: Output as a clean anime character concept art on a plain white background.",
+        "qwen_prompt_maid_left_try": "TEST ONLY (myrealm_07 11-29; Meshy's qwen_prompt with the mask lines taken out, for maids on the female base body). Combine Image 1 and Image 2 into a single cohesive character illustration: 1. POSE & STRUCTURE: Strictly preserve the exact pose, body angle and head orientation from Image 1. 2. CHARACTER IDENTITY & CLOTHING: Transfer all character features from Image 2 onto this body: the exact face, eyes, hairstyle, hair color, glasses, build, clothing, headwear, accessories and footwear. Keep the exact color palette, fabric textures and accessories from Image 2. 3. ANGLE: turn her slightly, about 20 degrees, so that her body and face point toward the left edge of the picture. 4. HARMONIZATION: Output as a clean anime character concept art on a plain white background."
+      },
+      "rift_3d_grid": {
+        "_comment": "owner 11-28: try every combination. Values from web search 11-28: xinsir openpose card example 1.0; ComfyUI mixing guide (eastondev) openpose 1.0/end 0.7, depth 0.6/end 0.6; union third-party 0.65-0.8; Meshy depth 0.825/0.85",
+        "pose_cn": [
+          "controlnet-openpose-sdxl-xinsir.safetensors",
+          "controlnet-union-sdxl-promax-xinsir.safetensors",
+          "OpenPoseXL2-thibaud.safetensors"
+        ],
+        "pose_strength": [
+          0.65,
+          0.8,
+          1.0
+        ],
+        "pose_end": [
+          0.7,
+          1.0
+        ],
+        "depth": [
+          [
+            0.6,
+            0.6
+          ],
+          [
+            0.825,
+            0.85
+          ]
+        ],
+        "poses": [
+          [
+            "REST",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "Walking_Armature",
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            "Walking_Armature",
+            12,
+            25,
+            0,
+            0
+          ],
+          [
+            "Running_Armature",
+            5,
+            -25,
+            0,
+            0
+          ]
+        ]
+      },
+      "rift_3d_poses": {
+        "_comment": "owner 11-28/29: 45-degree face/body, kick, other poses. Turns = owner's 45; frames found in the action (STRIDE = feet furthest apart, KNEE = a knee highest). No kick action in any glb yet (only Running/Walking).",
+        "poses": [
+          {
+            "name": "front",
+            "action": "STRAIGHT",
+            "frame": "0",
+            "head_yaw": 0,
+            "body_yaw": 0
+          },
+          {
+            "name": "head45l",
+            "action": "STRAIGHT",
+            "frame": "0",
+            "head_yaw": 45,
+            "body_yaw": 0
+          },
+          {
+            "name": "head45r",
+            "action": "STRAIGHT",
+            "frame": "0",
+            "head_yaw": -45,
+            "body_yaw": 0
+          },
+          {
+            "name": "body45l",
+            "action": "STRAIGHT",
+            "frame": "0",
+            "head_yaw": 0,
+            "body_yaw": 45
+          },
+          {
+            "name": "body45r",
+            "action": "STRAIGHT",
+            "frame": "0",
+            "head_yaw": 0,
+            "body_yaw": -45
+          },
+          {
+            "name": "walk",
+            "action": "Walking_Armature",
+            "frame": "STRIDE",
+            "head_yaw": 0,
+            "body_yaw": 0
+          },
+          {
+            "name": "walk_body45",
+            "action": "Walking_Armature",
+            "frame": "STRIDE",
+            "head_yaw": 0,
+            "body_yaw": 45
+          },
+          {
+            "name": "run",
+            "action": "Running_Armature",
+            "frame": "STRIDE",
+            "head_yaw": 0,
+            "body_yaw": 0
+          },
+          {
+            "name": "run_knee",
+            "action": "Running_Armature",
+            "frame": "KNEE",
+            "head_yaw": 0,
+            "body_yaw": 0
+          }
+        ]
+      }
+    }
+  ]
+}

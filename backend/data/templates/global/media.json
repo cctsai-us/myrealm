@@ -1,0 +1,29 @@
+{
+ "images": [
+  {
+   "order": "int",
+   "asset_id": "str",
+   "url": "str",
+   "status": "str（pending、approved、rejected）",
+   "review": {
+    "note": "str（退回原因；核准可空）",
+    "by": "str（審的人：登入 email）",
+    "at": "int（時間 ms）"
+   }
+  }
+ ],
+ "videos": [
+  {
+   "order": "int",
+   "asset_id": "str",
+   "url": "str",
+   "status": "str（pending、approved、rejected）",
+   "duration_min": "float",
+   "review": {
+    "note": "str（退回原因；核准可空）",
+    "by": "str（審的人：登入 email）",
+    "at": "int（時間 ms）"
+   }
+  }
+ ]
+}

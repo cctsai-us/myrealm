@@ -1,0 +1,149 @@
+{
+ "name": {
+  "en": "Maid first picture (Anima + 2.5D LoRA)",
+  "ja": "メイド初回画像（Anima＋2.5D LoRA）",
+  "zh_cn": "女仆第一张（Anima＋2.5D LoRA）",
+  "zh_tw": "女僕第一張（Anima＋2.5D LoRA）"
+ },
+ "step": "maid_base",
+ "graph": {
+  "graph": {
+   "1": {
+    "_note": "Anima merge base",
+    "inputs": {
+     "unet_name": "FnMoChIrMrgBl5_int8ConvRot.safetensors",
+     "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader"
+   },
+   "2": {
+    "_note": "Anima text encoder",
+    "inputs": {
+     "type": "stable_diffusion",
+     "device": "default",
+     "clip_name": "qwen_3_06b_base.safetensors"
+    },
+    "class_type": "CLIPLoader"
+   },
+   "3": {
+    "_note": "image VAE",
+    "inputs": {
+     "vae_name": "qwen_image_vae.safetensors"
+    },
+    "class_type": "VAELoader"
+   },
+   "4": {
+    "_note": "our 2.5D maid LoRA (trained on the 100 maids)",
+    "inputs": {
+     "model": [
+      "1",
+      0
+     ],
+     "lora_name": "mymaid25d_anima_c_e3.safetensors",
+     "strength_model": 0.5
+    },
+    "class_type": "LoraLoaderModelOnly"
+   },
+   "5": {
+    "_note": "positive: trigger word + her looks",
+    "inputs": {
+     "clip": [
+      "2",
+      0
+     ],
+     "text": "__PROMPT__"
+    },
+    "class_type": "CLIPTextEncode"
+   },
+   "6": {
+    "_note": "negative",
+    "inputs": {
+     "clip": [
+      "2",
+      0
+     ],
+     "text": "__NEG__"
+    },
+    "class_type": "CLIPTextEncode"
+   },
+   "7": {
+    "_note": "portrait size",
+    "inputs": {
+     "width": 832,
+     "height": 1216,
+     "batch_size": 1
+    },
+    "class_type": "EmptySD3LatentImage"
+   },
+   "8": {
+    "_note": "30 steps, cfg 4",
+    "inputs": {
+     "cfg": 4.0,
+     "seed": "__SEED__",
+     "model": [
+      "4",
+      0
+     ],
+     "steps": 30,
+     "denoise": 1.0,
+     "negative": [
+      "6",
+      0
+     ],
+     "positive": [
+      "5",
+      0
+     ],
+     "scheduler": "simple",
+     "latent_image": [
+      "7",
+      0
+     ],
+     "sampler_name": "er_sde"
+    },
+    "class_type": "KSampler"
+   },
+   "9": {
+    "_note": "decode",
+    "inputs": {
+     "vae": [
+      "3",
+      0
+     ],
+     "samples": [
+      "8",
+      0
+     ]
+    },
+    "class_type": "VAEDecode"
+   },
+   "10": {
+    "_note": "save (gpu_mgmt returns it as base64)",
+    "inputs": {
+     "images": [
+      "9",
+      0
+     ],
+     "filename_prefix": "__PREFIX__"
+    },
+    "class_type": "SaveImage"
+   }
+  },
+  "version": 1,
+  "_comment": "New maid full-body picture: Anima merge + our LoRA mymaid25d_anima_c_e3 (0.5), txt2img 832x1216, er_sde 30 steps cfg 4 (the probe of 2026-11-24). worker/render.py fills __PROMPT__, __NEG__, __SEED__, __PREFIX__."
+ },
+ "body3d": false,
+ "gpu_id": null,
+ "proven": {
+  "date": "2026-11-24",
+  "note": "前 4 位女僕；11-29 不屬於 era 的 4 位（老闆：look good）"
+ },
+ "source": "backend/data/templates/render/new_maid.json",
+ "status": "approved",
+ "gpu_kind": "comfyui_image",
+ "config": {
+  "hires_scale": 0,
+  "hires_denoise": 0.45,
+  "hires_upscale_method": "bislerp"
+ }
+}

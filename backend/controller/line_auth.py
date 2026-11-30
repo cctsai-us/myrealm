@@ -29,12 +29,12 @@ def first_use(id_token: str) -> bool:
         return True
 
 
-def who(id_token: str) -> tuple[str, str | None]:
-    """(LINE user id, display name) for a valid token, else NotSignedIn."""
+def who(id_token: str) -> tuple[str, str | None, str | None]:
+    """(LINE user id, display name, picture URL) for a valid token, else NotSignedIn."""
     now = time.time()
     hit = _seen.get(id_token)                                        # same token again within 10 min: no LINE call
     if hit and hit[2] > now:
-        return hit[0], hit[1]
+        return hit[0], hit[1], hit[3]
     try:
         r = httpx.post(VERIFY, data={"id_token": id_token, "client_id": os.environ["LINE_CHANNEL_ID"]}, timeout=10)
     except httpx.HTTPError as e:                                     # LINE unreachable: ask to retry
@@ -49,5 +49,5 @@ def who(id_token: str) -> tuple[str, str | None]:
     if len(_seen) > 10_000:                                          # keep memory bounded
         for k in [k for k, v in _seen.items() if v[2] <= now]:
             del _seen[k]
-    _seen[id_token] = (d["sub"], d.get("name"), min(float(d.get("exp", 0)), now + 600))
-    return d["sub"], d.get("name")
+    _seen[id_token] = (d["sub"], d.get("name"), min(float(d.get("exp", 0)), now + 600), d.get("picture"))
+    return d["sub"], d.get("name"), d.get("picture")

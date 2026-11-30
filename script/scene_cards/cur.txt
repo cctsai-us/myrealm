@@ -1,0 +1,8 @@
+19:55:52 job ca005569-ea55-4a7f-8651-edbf00f36816 comfyui_anima ai-02/1
+19:55:52 job 0c7933bd-7e55-4a69-b019-cf71c0adb9cd comfyui_anima ai-02/2
+19:55:52 job abf0ccd7-3888-4383-812c-32f87de6c758 comfyui_anima ai-02/1
+19:55:46 job 0cf93af1-68c0-49be-b9fa-dbe4dd0e5287 comfyui_anima ai-02/2
+19:55:46 job 614e9b56-750f-4fdd-a25e-66f9666edd11 comfyui_anima ai-02/1
+19:55:46 job 19d01f7b-dc9f-47b1-833a-eb4230a70bb6 comfyui_anima ai-02/2
+19:55:46 job 6be1d943-f8f6-41e2-b331-e6c4ca48e15f comfyui_anima ai-02/2
+19:55:52 job 05ddda0f-03be-40d4-b4f1-6bbd1a0b4480 comfyui_anima ai-02/1

@@ -1,13 +1,19 @@
-"""Generated maids: candidate sets (gen_personas.roll_set snapshots), the chosen maid, trust, outfits, name word list."""
+"""Maids (data = templates/era/maid.json, 0020), the chosen maid, trust, outfits, name word list."""
 import uuid
 from typing import Any, Optional
 
 from sqlalchemy import BigInteger, Boolean, ForeignKey, Index, Integer, SmallInteger, Text, UniqueConstraint
 from sqlalchemy import text as sql_text
 from sqlalchemy.dialects.postgresql import JSONB, UUID
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy import case, exists, func, select                    # queries (Repo only): pool state, free maids, random, word match
+from sqlalchemy.dialects.postgresql import insert                    # upserts
+from sqlalchemy.exc import IntegrityError                            # unique clashes -> Clash
+from sqlalchemy.orm import Mapped, Session, mapped_column            # typed columns, the request's session
+
+from uuid_utils.compat import uuid7                                  # ids for upserts
 
 from model.core.base import NOW_MS, AuditMixin, Base, IdMixin
+from model.era import Clash                                          # the one clash error the controllers already catch
 
 SCHEMA = "game"
 PLAYER_FK = "game.player.id"
@@ -37,25 +43,18 @@ class MaidCandidateSet(IdMixin, AuditMixin, Base):
 
 
 class Maid(IdMixin, AuditMixin, Base):
-    """A generated maid, shared by the whole game (gen_personas.roll_set). Taken while a player_maid points at her,
-    offered while she is in an open candidate set, else available to be offered again."""
+    """One maid: data holds a full maid of templates/era/maid.json (0020). Regular maids are made ahead without a
+    player, site or Event; those three are filled when she is assigned. Figure maids carry figure_id."""
     __tablename__ = "maid"
-    __table_args__ = (UniqueConstraint("source_seed", "archetype"), Index("ix_maid_archetype", "archetype"),
-                      {"schema": SCHEMA})
-    archetype: Mapped[str] = mapped_column(Text, nullable=False)
-    default_name: Mapped[str] = mapped_column(Text, nullable=False)
-    registry_no: Mapped[str] = mapped_column(Text, nullable=False)
-    image_seed: Mapped[int] = mapped_column(BigInteger, nullable=False)
-    source_seed: Mapped[int] = mapped_column(BigInteger, nullable=False)
-    traits_version: Mapped[int] = mapped_column(Integer, nullable=False)
-    personas_version: Mapped[int] = mapped_column(Integer, nullable=False)
-    height_cm: Mapped[Optional[int]] = mapped_column(SmallInteger)
-    signature_hex: Mapped[Optional[str]] = mapped_column(Text)
-    rare: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=sql_text("'[]'::jsonb"))
-    look: Mapped[Any] = mapped_column(JSONB, nullable=False)
-    about: Mapped[Any] = mapped_column(JSONB, nullable=False)
-    personality: Mapped[Any] = mapped_column(JSONB, nullable=False)
-    profile: Mapped[Any] = mapped_column(JSONB, nullable=False)     # role, age, expression, profile_card, backstory, interview
+    __table_args__ = ({"schema": SCHEMA},)                           # keys live in migrations 0018 / 0020
+    kind: Mapped[str] = mapped_column(Text, nullable=False, server_default=sql_text("'persona'"))   # ck_maid_kind values
+    era_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("game.era.id", ondelete="RESTRICT"))   # her era
+    figure_id: Mapped[Optional[str]] = mapped_column(Text)            # her figure's id (0020: was famous_code)
+    event_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("game.event.id", ondelete="RESTRICT"))   # set when assigned
+    player_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey(PLAYER_FK, ondelete="CASCADE"))   # set when assigned
+    site_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("game.site.id", ondelete="RESTRICT"))   # set when assigned
+    status: Mapped[str] = mapped_column(Text, nullable=False, server_default=sql_text("'pending'"))   # ck_maid_status values
+    data: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=sql_text("'{}'::jsonb"))   # the whole maid (0020)
 
 
 class MaidCandidate(IdMixin, Base):
@@ -109,6 +108,8 @@ class Outfit(IdMixin, AuditMixin, Base):
     reference_path: Mapped[Optional[str]] = mapped_column(Text)
     active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_text("true"))
     sort: Mapped[int] = mapped_column(Integer, nullable=False, server_default=sql_text("0"))
+    kind: Mapped[str] = mapped_column(Text, nullable=False, server_default=sql_text("'uniform'"))   # uniform / battle_suit / casual (0031)
+    names: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=sql_text("'{}'::jsonb"))   # {en, ja, zh_tw, zh_cn} (0031)
 
 
 class MaidOutfit(Base):
@@ -120,3 +121,169 @@ class MaidOutfit(Base):
     outfit_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("game.outfit.id"), primary_key=True)
     unlocked_at: Mapped[int] = mapped_column(BigInteger, nullable=False, server_default=NOW_MS)
     worn: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_text("false"))
+
+
+class MaidRepo:
+    """Every read and write of game.maid and the tables around her (as EraRepo / PlayerRepo)."""
+
+    def __init__(self, db: Session):
+        self.db = db                                                 # the request's session
+
+    def get(self, maid_id: uuid.UUID) -> Optional[Maid]:
+        return self.db.get(Maid, maid_id)                            # None when missing
+
+    def by_data_id(self, cid: str) -> Optional[Maid]:
+        """The maid whose data.id (her 12-letter id) is cid."""
+        return self.db.scalars(select(Maid).where(Maid.data["id"].astext == cid)).first()
+
+    def of_player(self, player_id: uuid.UUID) -> list[Maid]:
+        """Maids of one player, oldest first."""
+        return list(self.db.scalars(select(Maid).where(Maid.player_id == player_id).order_by(Maid.created_at)))
+
+    def has_event_maid(self, player_id: uuid.UUID, event_id: uuid.UUID) -> bool:
+        """This player already has her maid of this Event (uq_maid_player_id_event_id)."""
+        return self.db.scalars(select(Maid.id).where(Maid.player_id == player_id,
+                                                     Maid.event_id == event_id)).first() is not None   # one per player + Event
+
+    def has_figure_maid(self, player_id: uuid.UUID, era_id: uuid.UUID, figure_id: str) -> bool:
+        """This player already has this figure's maid in this era (uq_maid_player_id_era_id_figure_id)."""
+        return self.db.scalars(select(Maid.id).where(Maid.player_id == player_id, Maid.era_id == era_id,
+                                                     Maid.figure_id == figure_id)).first() is not None   # one per player + era + figure
+
+    # ---------- writes inside one transaction (the controller decides when it ends) ----------
+    def add(self, *rows) -> None:
+        self.db.add_all(rows)                                        # staged, not committed
+
+    def flush(self) -> None:
+        """Send staged rows now; Clash("duplicate") after a rollback when a unique index refuses."""
+        try:
+            self.db.flush()                                          # ids / indexes checked here
+        except IntegrityError as e:
+            self.db.rollback()                                       # session usable again
+            raise Clash("duplicate") from e                          # same player twice / maid offered twice
+
+    def commit(self) -> None:
+        """End the transaction; Clash(<DB error type>) after a rollback when the DB refuses."""
+        try:
+            self.db.commit()                                         # all or nothing
+        except IntegrityError as e:
+            self.db.rollback()                                       # session usable again
+            raise Clash(type(e.orig).__name__) from e                # put_outfit shows this type (as before)
+
+    def refresh(self, row) -> None:
+        self.db.refresh(row)                                         # timestamps from the DB
+
+    def is_taken(self, maid_id: uuid.UUID) -> bool:
+        """She is in someone's candidate set or was chosen by a player: never removed."""
+        return self.db.scalars(select(exists().where(MaidCandidate.maid_id == maid_id))).one()   # player_maid archived (0022)
+
+    def delete(self, m: Maid) -> None:
+        """Remove her row, staged; assets keep their files (maid_id SET NULL), render jobs go (CASCADE)."""
+        self.db.delete(m)                                            # committed by commit()
+
+    def remove(self, row) -> None:
+        self.db.delete(row)                                          # e.g. a word
+        self.db.commit()                                             # gone
+
+    # ---------- the pool ----------
+    def pool(self, state: Optional[str], limit: int) -> list[tuple[Maid, str]]:
+        """Admin: maids with available / offered / taken, newest first."""
+        offered = exists().where(MaidCandidate.maid_id == Maid.id, MaidCandidate.open)   # in an open set
+        st = case((offered, "offered"), else_="available").label("state")   # player_maid archived (0022)
+        q = select(Maid, st).order_by(Maid.created_at.desc()).limit(limit)   # newest first
+        return [(m, s) for m, s in self.db.execute(q.where(st == state) if state else q)]
+
+    # ---------- candidate sets ----------
+    def candidate(self, candidate_id: uuid.UUID) -> Optional[MaidCandidate]:
+        return self.db.get(MaidCandidate, candidate_id)              # None when missing
+
+    def candidate_set(self, set_id: uuid.UUID) -> Optional[MaidCandidateSet]:
+        return self.db.get(MaidCandidateSet, set_id)                 # None when missing
+
+    def latest_set(self, player_id: uuid.UUID) -> Optional[MaidCandidateSet]:
+        return self.db.scalars(select(MaidCandidateSet).where(MaidCandidateSet.player_id == player_id)
+                               .order_by(MaidCandidateSet.roll_no.desc())).first()   # highest roll_no
+
+    def set_rows(self, set_id: uuid.UUID) -> list[tuple[MaidCandidate, Maid]]:
+        return list(self.db.execute(select(MaidCandidate, Maid).join(Maid, Maid.id == MaidCandidate.maid_id)
+                                    .where(MaidCandidate.set_id == set_id).order_by(MaidCandidate.slot)).all())   # slot order
+
+    def set_maid_ids(self, set_id: uuid.UUID) -> list[uuid.UUID]:
+        return list(self.db.scalars(select(MaidCandidate.maid_id).where(MaidCandidate.set_id == set_id)))   # the set's 4
+
+    def open_candidates(self, set_id: uuid.UUID) -> list[MaidCandidate]:
+        return list(self.db.scalars(select(MaidCandidate).where(MaidCandidate.set_id == set_id, MaidCandidate.open)))
+
+    # ---------- the chosen maid ----------
+    def player_maid(self, player_maid_id: uuid.UUID, lock: bool = False) -> Optional[PlayerMaid]:
+        q = select(PlayerMaid).where(PlayerMaid.id == player_maid_id)   # one chosen maid
+        return self.db.scalars(q.with_for_update() if lock else q).first()   # lock: trust changes never lose one
+
+    def active(self, player_id: uuid.UUID) -> Optional[PlayerMaid]:
+        return self.db.scalars(select(PlayerMaid).where(PlayerMaid.player_id == player_id, PlayerMaid.is_active)).first()
+
+    def chosen_ids(self, player_id: uuid.UUID) -> set[uuid.UUID]:
+        return set(self.db.scalars(select(PlayerMaid.maid_id).where(PlayerMaid.player_id == player_id)))   # ever chosen
+
+    def trust_history(self, player_maid_id: uuid.UUID, limit: int) -> list[MaidTrustEvent]:
+        return list(self.db.scalars(select(MaidTrustEvent).where(MaidTrustEvent.player_maid_id == player_maid_id)
+                                    .order_by(MaidTrustEvent.at.desc(), MaidTrustEvent.id.desc()).limit(limit)))   # newest first
+
+    # ---------- outfits ----------
+    def outfit(self, code: str) -> Optional[Outfit]:
+        return self.db.scalars(select(Outfit).where(Outfit.code == code)).first()   # None when missing
+
+    def outfit_in_use(self, outfit_id) -> bool:                      # some maid already owns it (maid_outfit)
+        return self.db.scalar(select(exists().where(MaidOutfit.outfit_id == outfit_id))) or False
+
+    def delete_outfit(self, o: Outfit) -> None:                      # remove one outfit row (owner 11-29: delete button)
+        self.db.delete(o)
+        self.commit()
+
+    def upsert_outfit(self, code: str, vals: dict, now: int) -> Outfit:
+        """Create or edit an outfit by code; Clash(<DB error type>) on bad data."""
+        stmt = insert(Outfit).values(id=uuid7(), code=code, **vals)  # new
+        try:
+            self.db.execute(stmt.on_conflict_do_update(index_elements=[Outfit.code], set_={**vals, "updated_at": now}))   # or edit
+        except IntegrityError as e:                                  # NOT NULL / check refused at execute
+            self.db.rollback()                                       # session usable again
+            raise Clash(type(e.orig).__name__) from e                # shown as before
+        self.commit()                                                # Clash on a refused commit
+        return self.outfit(code)                                     # what the DB holds
+
+    def outfits_of(self, player_maid_id: uuid.UUID) -> list[tuple[Outfit, MaidOutfit]]:
+        return list(self.db.execute(select(Outfit, MaidOutfit).join(MaidOutfit, MaidOutfit.outfit_id == Outfit.id)
+                                    .where(MaidOutfit.player_maid_id == player_maid_id)
+                                    .order_by(Outfit.sort, Outfit.code)).all())   # her unlocked outfits
+
+    def owned(self, player_maid_id: uuid.UUID, outfit_id: uuid.UUID) -> Optional[MaidOutfit]:
+        return self.db.get(MaidOutfit, (player_maid_id, outfit_id))  # None: still locked
+
+    def grant(self, player_maid_id: uuid.UUID, outfit_id: uuid.UUID) -> None:
+        self.db.execute(insert(MaidOutfit).values(player_maid_id=player_maid_id, outfit_id=outfit_id)
+                        .on_conflict_do_nothing(index_elements=[MaidOutfit.player_maid_id, MaidOutfit.outfit_id]))   # idempotent
+
+    def wear(self, player_maid_id: uuid.UUID, outfit_id: uuid.UUID) -> None:
+        """Only this outfit worn: take the others off first (one-worn index), then put it on; not committed."""
+        for mo in self.db.scalars(select(MaidOutfit).where(MaidOutfit.player_maid_id == player_maid_id, MaidOutfit.worn)):
+            mo.worn = False                                          # off
+        self.db.flush()                                              # free the one-worn index first
+        self.owned(player_maid_id, outfit_id).worn = True            # on
+
+    # ---------- word list ----------
+    def words(self) -> list[WordBlock]:
+        return list(self.db.scalars(select(WordBlock).order_by(WordBlock.word)))   # a-z
+
+    def word(self, word: str) -> Optional[WordBlock]:
+        return self.db.scalars(select(WordBlock).where(WordBlock.word == word)).first()   # normalized word
+
+    def blocked_word(self, norm: str) -> Optional[str]:
+        return self.db.scalars(select(WordBlock.word).where(WordBlock.active,
+                                                            func.strpos(norm, WordBlock.word) > 0)).first()   # a blocked word inside the name
+
+    def upsert_words(self, words: list[str], note: Optional[str], now: int) -> None:
+        for w in words:                                              # normalized, unique
+            self.db.execute(insert(WordBlock).values(id=uuid7(), word=w, note=note, active=True)
+                            .on_conflict_do_update(index_elements=[WordBlock.word],
+                                                   set_={"note": note, "active": True, "updated_at": now}))
+        self.db.commit()                                             # all at once

@@ -75,7 +75,10 @@ def test_seed_matches_site_json(admin_h, made):
     assert [p["kind"] for p in e0["pages"]] == [p["kind"] for p in s0["pages"]]   # page order
     assert e0["pages"][1]["figure_ids"] == []                       # placeholder names are not figure ids
     assert set(s0["pages"][1]["characters"]) <= set(v["unlinked"])  # ... and are reported back
-    assert e0["pages"][0]["scene"] == s0["pages"][0]["scene"]        # file name kept
+    assert e0["pages"][0]["scene"] == s0["pages"][0]["scene"]        # scene object kept
+    assert e0["mission_fee"] == s0["mission_fee"] and e0["sources"] == s0["sources"]   # new fields copied
+    assert [r["text"] for r in e0["risks"]] == [r["text"] for r in s0["risks"]]   # risk texts kept
+    assert all(r["character_ids"] == [] for r in e0["risks"])        # placeholder names are not figure ids
     r = client.put(f"{A}/sites/{sc}", json={**{k: v2 for k, v2 in src.items() if k not in ("_comment", "id")},
                                             "era": {**src["era"], "id": v["era"]["code"]}}, headers=admin_h)
     assert r.status_code == 200 and len(r.json()["events"]) == len(src["events"])   # again: upsert, no dupes
@@ -85,14 +88,20 @@ def test_event_and_site_live(admin_h, made):
     sc, v = seed_site(admin_h, made)                                 # real atago data
     sid, e = v["id"], v["events"][0]                                 # site, first event
     r = client.post(f"{A}/events/{e['id']}/live", json={"live": True}, headers=admin_h)   # nothing filled
-    assert r.status_code == 409 and "出處" in r.json()["detail"]["message"]   # lists what is missing
+    assert r.status_code == 409 and "已查證" in r.json()["detail"]["message"]   # lists what is missing
     img = scene(admin_h)                                             # approved scene
-    pages = [{**p, "scene_asset_id": img} for p in e["pages"]]       # same pages + pictures
+    ok = lambda t: {**(t or {}), "status": "approved"}               # noqa: E731 - CC approved this text
+    pages = [{**p, "scene_asset_id": img, "narrative": ok(p["narrative"])} for p in e["pages"]]   # pictures + approved text
     pages = [{k: p[k] for k in ("kind", "scene", "scene_asset_id", "figure_ids", "narrative")} for p in pages]
     assert client.put(f"{A}/events/{e['id']}/pages", json={"pages": pages}, headers=admin_h).status_code == 200
     r = client.patch(f"{A}/events/{e['id']}", json={"sources": [{"title": "某書"}], "verified": True,
-                                                    "prefer": "intelligence", "mission_cost": 50,
+                                                    "prefer": "intelligence", "mission_fee": 50,
                                                     "repair_costs": [100] * 5}, headers=admin_h)   # 5 levels
+    assert r.status_code == 200                                      # filled
+    r = client.post(f"{A}/events/{e['id']}/live", json={"live": True}, headers=admin_h)   # texts still draft
+    assert r.status_code == 409 and "CC 核准的文字" in r.json()["detail"]["message"]   # drafts block going live
+    r = client.patch(f"{A}/events/{e['id']}", json={"title": ok(e["title"]), "altered": ok(e["altered"]),
+                                                    "repair_lines": [ok(t) for t in e["repair_lines"]]}, headers=admin_h)
     assert r.status_code == 200                                      # filled
     r = client.post(f"{A}/events/{e['id']}/live", json={"live": True}, headers=admin_h)
     assert r.status_code == 200 and r.json()["live"] is True         # live

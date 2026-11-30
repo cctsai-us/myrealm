@@ -1,0 +1,50 @@
+{
+  "_comment": "時代（era）。內容只取自企劃書附錄；穿著規範、武器、竊賊典型人物尚未定（null／空），之後補。欄位說明見 ../README.md。",
+  "id": "pompeii_79",
+  "no": 3,
+  "region": "rome",
+  "name": {
+    "zh": "龐貝城"
+  },
+  "year": "79",
+  "summary": {
+    "zh": "維蘇威火山爆發，龐貝被火山灰掩埋"
+  },
+  "women": {
+    "zh": "雷克提娜（向老普林尼求救的人）、茱莉亞・費利克斯（經營出租房產的女商人）、茱莉亞・德魯西拉（死於龐貝的猶太公主）、法比亞・塞庫迪娜（逃出的倖存者）"
+  },
+  "sites": [],
+  "race": {
+    "region": "mediterranean",
+    "allow": {
+      "skin": [
+        "olive",
+        "tan",
+        "natural"
+      ],
+      "hair_color": [
+        "jet_black",
+        "dark_brown",
+        "chestnut"
+      ],
+      "eye_color": [
+        "brown",
+        "amber",
+        "emerald",
+        "dark_gray"
+      ]
+    },
+    "negative": "dyed hair, colored hair"
+  },
+  "outfit": {
+    "normal": [],
+    "battle_suits": [],
+    "dress_code": null
+  },
+  "weapon_pool": [],
+  "special_move_pool": [],
+  "thieves": {
+    "archetypes": null,
+    "outfit_pool": null
+  }
+}

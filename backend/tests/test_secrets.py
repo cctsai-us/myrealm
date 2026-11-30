@@ -67,7 +67,7 @@ def test_no_secret_in_any_player_endpoint(board, players, admin_h, put_setting):
     c2 = call("POST", "/api/v1/maid/candidates/reroll")              # second set
     call("POST", "/api/v1/maid/choose", json={"candidate_id": c2["candidates"][0]["id"], "name": "測"})   # choose
     pm = call("GET", "/api/v1/maid")                                 # my maid
-    client.post(f"/api/v1/admin/maids/{pm['id']}/outfits", json={"outfit_code": o}, headers=admin_h)   # grant outfit
+    client.post(f"/api/v1/admin/maids/{pm['id']}/outfits", json={"outfit_code": o, "player_id": str(pid)}, headers=admin_h)   # grant outfit
     call("PUT", "/api/v1/maid/outfit", json={"outfit_code": o})      # wear it
     call("GET", "/api/v1/maid/candidates")                           # after choosing
     for url in ("/api/v1/player", "/api/v1/mansion", "/api/v1/player/points", "/api/v1/player/badges",

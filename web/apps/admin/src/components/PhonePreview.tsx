@@ -1,6 +1,6 @@
 'use client';
 // Phone preview of an event's swipe pages as the player would see them (spec 2-4): the scene with its crop, the
-// narrative, figures as their chest-up crop, and on the thief page the maid
+// narrative, figures as their chest-up crop, and on the rift page the maid
 // slot and the 派女僕・任務經費 button.
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
@@ -8,7 +8,7 @@ import type { Img } from './AssetPicker';
 import type { Crop } from './CropBox';
 
 type T = { zh?: string | null; en?: string | null };
-type Page = { kind: 'time_place' | 'history' | 'thief'; image: Img | null; scene_crop: Crop | null; figure_ids: string[]; narrative: T };
+type Page = { kind: 'time_place' | 'history' | 'rift'; image: Img | null; scene_crop: Crop | null; figure_ids: string[]; narrative: T };
 export type Fig = { id: string; name: T; full: Img | null; bust_crop: Crop | null };
 
 function Cropped({ img, crop, className }: { img: Img; crop: Crop | null; className: string }) {
@@ -38,7 +38,7 @@ export default function PhonePreview({ pages, figs, onClose }: { pages: Page[]; 
               : <div key={c} className="text-[10px]">{g?.name.zh ?? c}</div>; })}
           </div>}
           <div className="whitespace-pre-wrap">{p?.narrative.zh}</div>
-          {p?.kind === 'thief' && <>
+          {p?.kind === 'rift' && <>
             <div className="flex h-16 items-center justify-center rounded border border-dashed">{t('maidSlot')}</div>
             <div className="rounded bg-amber-600 py-2 text-center font-bold">{t('sendMaid')}</div>
           </>}

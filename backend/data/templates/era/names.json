@@ -1,0 +1,18 @@
+{
+ "female": [
+  {
+   "en": "str",
+   "ja": "str",
+   "zh_tw": "str",
+   "zh_cn": "str"
+  }
+ ],
+ "male": [
+  {
+   "en": "str",
+   "ja": "str",
+   "zh_tw": "str",
+   "zh_cn": "str"
+  }
+ ]
+}

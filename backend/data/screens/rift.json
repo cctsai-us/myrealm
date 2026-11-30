@@ -1,0 +1,130 @@
+{
+ "name": {
+  "zh_tw": "裂痕頁（左右滑）",
+  "zh_cn": "裂痕页",
+  "en": "Rift pages",
+  "ja": "裂け目"
+ },
+ "tab": "battlefield",
+ "route": "/battlefield/rift/:id",
+ "status": "planned",
+ "doc": "企劃書「畫面設計（2026/11/25 討論）」",
+ "elements": [
+  {
+   "id": "p1",
+   "name": {
+    "zh_tw": "第 1 頁：時間、地點",
+    "zh_cn": "第 1 頁：時間、地點",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "page",
+   "source": "event.pages[0]",
+   "note": ""
+  },
+  {
+   "id": "p2",
+   "name": {
+    "zh_tw": "第 2 頁：主要人物（半身像）、真實歷史",
+    "zh_cn": "第 2 頁：主要人物（半身像）、真實歷史",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "page",
+   "source": "event.pages[1]",
+   "note": ""
+  },
+  {
+   "id": "p3",
+   "name": {
+    "zh_tw": "第 3 頁：斷紋登場、被改成的內容",
+    "zh_cn": "第 3 頁：斷紋登場、被改成的內容",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "page",
+   "source": "event.pages[2]",
+   "note": ""
+  },
+  {
+   "id": "slots",
+   "name": {
+    "zh_tw": "女僕空位",
+    "zh_cn": "女僕空位",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "list",
+   "source": "",
+   "note": ""
+  },
+  {
+   "id": "go",
+   "name": {
+    "zh_tw": "「討伐斷紋！」按鈕",
+    "zh_cn": "「討伐斷紋！」按鈕",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "button",
+   "source": "",
+   "note": ""
+  }
+ ],
+ "texts": [
+  {
+   "key": "go",
+   "value": {
+    "zh_tw": "討伐斷紋！",
+    "zh_cn": "",
+    "en": "",
+    "ja": ""
+   }
+  }
+ ],
+ "assets": [],
+ "settings": [],
+ "layout": [
+  {
+   "id": "p1",
+   "x": 5,
+   "y": 6,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  },
+  {
+   "id": "p2",
+   "x": 5,
+   "y": 21,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  },
+  {
+   "id": "p3",
+   "x": 5,
+   "y": 36,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  },
+  {
+   "id": "slots",
+   "x": 5,
+   "y": 51,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  },
+  {
+   "id": "go",
+   "x": 5,
+   "y": 66,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  }
+ ],
+ "references": []
+}

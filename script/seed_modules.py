@@ -8,6 +8,8 @@ from pathlib import Path
 
 import httpx
 
+sys.exit("seed_modules.py is disabled (owner 2026-11-28): data goes in through the admin site / API only")   # stops before any call
+
 SEED = Path(__file__).resolve().parent / "seed"
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:4800").rstrip("/") + "/api/v1/admin"
 H = {"X-Admin-Key": os.environ["ADMIN_KEY"]}
@@ -51,3 +53,11 @@ for era_json in sorted(ERAS.glob("*/era.json")):                     # eras that
     for site_json in sorted((era_json.parent / "sites").glob("*/site.json")):   # 01_azuchi ... 10_yamazaki
         s = jload(site_json)                                         # one site with its events
         call("PUT", f"/sites/{s['id']}", {k: v for k, v in s.items() if k not in ("_comment", "id")})   # upsert
+
+DATA = ERAS.parent                                                   # backend/data
+call("POST", "/catalog/import", {                                    # every catalog row gets its uuid7 here
+    "maid_traits": jload(DATA / "templates" / "maid" / "traits.json"),   # default maid traits
+    "rift_traits": jload(DATA / "figures" / "rift" / "templates" / "traits.json"),   # default rift traits
+    "levels": jload(DATA / "figures" / "rift" / "templates" / "levels.json"),   # 5 levels
+    "eras": [jload(p) for p in sorted(ERAS.glob("*/era.json"))],     # 27 eras: words, weapons, suits, moves, race
+})

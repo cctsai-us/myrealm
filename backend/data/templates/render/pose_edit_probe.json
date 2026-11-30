@@ -1,0 +1,119 @@
+{
+  "_comment": "Pose probe (CC 2026-11-27 'hack it until you prove it works'): Qwen-Image-Edit changes the pose of her approved picture, then the 2.5D pass. Texts live here until poses are managed on the admin site.",
+  "edit": "Change the pose of the woman in image 1 to {pose}. Keep her face, expression, hair, skin, body shape, height, clothes and the plain white background exactly the same. Full body.",
+  "swap": {
+    "from": "standing, front view",
+    "to": "{pose}"
+  },
+  "edit_look": "Change the pose of the woman in image 1 to {pose}. She is: {look}. Keep her face, expression, hair style, hair color, eye color, skin color, beauty marks, body shape, height, clothes, clothing colors and accessories exactly the same, on a plain background. Full body.",
+  "anypose": {
+    "_comment": "AnyPose model card prompt (as v10_anypose.py), without its field-of-view sentence so she stays full body; owner 11-27 vs.webp",
+    "unet": "qwen_image_edit_2511_fp8_scaled_lightning_4steps_anypose07_merged.safetensors",
+    "gpu_id": "ai-02/1",
+    "prompt": "Make the person in image 1 do the exact same pose of the person in image 2. Changing the style and background of the image of the person in image 1 is undesirable, so don't do it. The new pose should be pixel accurate to the pose we are trying to copy. The position of the arms and head and legs should be the same as the pose we are trying to copy. Head tilt and eye gaze pose should match the person in image 2. Remove the background of image 2, and replace it with the background of image 1. Keep the face, hair, clothes, accessories and anything held in the hands of the person in image 1 exactly the same. Full body. Don't change the identity of the person in image 1, keep their appearance the same."
+  },
+  "pose_ref": {
+    "fight_right": "full body, one anime woman in a plain long kimono, fighting stance, both fists raised in front of her chest, feet apart, three-quarter view, body and face turned toward the right side of the picture, plain white background, single person, no text",
+    "fight_left": "full body, one anime woman in a plain long kimono, fighting stance, both fists raised in front of her chest, feet apart, three-quarter view, body and face turned toward the left side of the picture, plain white background, single person, no text"
+  },
+  "head_keep": {
+    "_comment": "2.5D pass keeps the head of the pose edit (FaceSegment mask, inverted = repaint all but the head); owner 11-27 '2.5d is a must'",
+    "class_type": "FaceSegment",
+    "inputs": {
+      "Skin": true,
+      "Nose": true,
+      "Left-eye": true,
+      "Right-eye": true,
+      "Left-eyebrow": true,
+      "Right-eyebrow": true,
+      "Left-ear": true,
+      "Right-ear": true,
+      "Mouth": true,
+      "Upper-lip": true,
+      "Lower-lip": true,
+      "Hair": true,
+      "Earring": true,
+      "process_res": 1216,
+      "mask_blur": 16,
+      "mask_offset": 32,
+      "invert_output": true,
+      "unload_model": false,
+      "background": "Alpha",
+      "background_color": "#222222"
+    }
+  },
+  "edit_scale": 0.9,
+  "era_swap": {
+    "from": "1girl, solo, ",
+    "to": "1girl, solo, {pose}, "
+  },
+  "poses": {
+    "hands_on_hips": "body slightly turned to the side, hands on hips, posing",
+    "team_turn_right": "three-quarter front view, her chest and face toward the viewer, body angled slightly to the right side of the picture, looking at viewer, standing, not from behind",
+    "team_front": "standing facing the viewer, looking at viewer",
+    "fight_right": "fighting stance, both fists raised in front of her chest, body turned toward the right side of the picture, three-quarter view, face and eyes toward the right side of the picture, standing, full body, not from behind",
+    "fight_left": "fighting stance, both fists raised in front of her chest, body turned toward the left side of the picture, three-quarter view, face and eyes toward the left side of the picture, standing, full body, not from behind",
+    "kick_left": "high kick, one leg raised high toward the left side of the picture, both fists up, standing on one foot, body turned toward the left side of the picture, full body, not from behind",
+    "kick_right": "high kick, one leg raised high toward the right side of the picture, both fists up, standing on one foot, body turned toward the right side of the picture, full body, not from behind",
+    "team_turn_left": "three-quarter front view, her chest and face toward the viewer, body angled slightly to the left side of the picture, looking at viewer, standing, not from behind"
+  },
+  "team": {
+    "_comment": "4-maid team picture (as team.webp): each maid posed alone, then stacked; x = center of the slot (0-1 of width), crop_top = part of her height kept from the top, z = draw order (higher = front).",
+    "width": 864,
+    "height": 1536,
+    "top": 0.19,
+    "crop_top": 0.62,
+    "back_slots": [
+      1,
+      4
+    ],
+    "back_words": [
+      "hat"
+    ],
+    "slots": [
+      {
+        "slot": 1,
+        "pose": "team_turn_right",
+        "x": 0.14,
+        "scale": 0.66,
+        "z": 1,
+        "lift": 0
+      },
+      {
+        "slot": 2,
+        "pose": "team_front",
+        "x": 0.38,
+        "scale": 0.66,
+        "z": 4,
+        "lift": 0
+      },
+      {
+        "slot": 3,
+        "pose": "team_turn_left",
+        "x": 0.62,
+        "scale": 0.66,
+        "z": 3,
+        "lift": 0
+      },
+      {
+        "slot": 4,
+        "pose": "team_turn_left",
+        "x": 0.86,
+        "scale": 0.66,
+        "z": 2,
+        "lift": 0
+      }
+    ],
+    "blend": {
+      "_comment": "doc/team_picture_meshy_method.md (owner 11-28): whole-picture low-denoise harmonization",
+      "prompt": "mymaid25d, masterpiece, 4 anime maidens standing together, official game art style",
+      "denoise": 0.3
+    }
+  },
+  "style_ref": "/home/cctsai/dev/ComfyUI/input/style_ref_head.png",
+  "edit_styled": "Change the pose of the woman in image 2 to {pose}. Render her in the 2.5D semi-realistic anime style of image 1: soft 3D lighting, painterly shading, glossy highlights, thin lines. Copy only the rendering style from image 1, never its face, hair, eyes, clothes or colors. The woman of image 2 is: {look}. Keep her face, expression, hair style and hair color, eye color, skin, body shape, height, clothes and accessories exactly as in image 2, on a plain white background. Full body.",
+  "look_cut": {
+    "after": "1girl, solo, ",
+    "before": ", full body"
+  }
+}

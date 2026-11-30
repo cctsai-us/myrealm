@@ -1,5 +1,5 @@
 'use client';
-// 地點與史實: pick an era (27, appendix order; eras without sites are greyed), list its sites with live counts.
+// 時代・地點・Event: pick an era (27, appendix order; eras without sites are greyed), list its sites with live counts.
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';

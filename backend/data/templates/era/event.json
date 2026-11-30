@@ -1,0 +1,100 @@
+{
+ "event": [
+  {
+   "id": "str",
+   "title": {
+    "en": "str",
+    "ja": "str",
+    "zh_tw": "str",
+    "zh_cn": "str",
+    "status": "str"
+   },
+   "date": {
+    "calendar": "str（lunar／gregorian，同 site.date）",
+    "from": "str（m/d）",
+    "to": "str（m/d；一天內就同 from）"
+   },
+   "altered": {
+    "en": "str",
+    "ja": "str",
+    "zh_tw": "str",
+    "zh_cn": "str",
+    "status": "str"
+   },
+   "prefer": "str",
+   "pages": [
+    {
+     "id": "str",
+     "kind": "str",
+     "figure_ids": [
+      "str"
+     ],
+     "narrative": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str",
+      "status": "str"
+     },
+     "scene": {
+      "source": "str",
+      "source_url": "str",
+      "license": "str",
+      "generated": "str",
+      "reference": {
+       "source": "str",
+       "source_url": "str",
+       "license": "str",
+       "use": "str"
+      },
+      "asset_id": "str（這一頁處理好的那張場景圖，9:16、1440×2560；POST …/scene 登錄）",
+      "base_asset_id": "str（老闆選的實景底圖：素材庫 media，資料夾 scene_base/<era>；POST …/pages/{id}/base 登錄）",
+      "edit": "str（給 Qwen-Edit 的英文指示：拿掉現代物品，以及這頁要改的地方）",
+      "prompt": "str（這頁的正面提示詞，英文；產圖時接在 common 後面）",
+      "denoise": "float（2.5D 那一步的強度；null＝用 workflow 的預設值）"
+     },
+     "status": "str（pending、approved、rejected；每一頁審一次）",
+     "review": {
+      "note": "str（退回原因；核准可空）",
+      "by": "str（審的人：登入 email）",
+      "at": "int（時間 ms）"
+     }
+    }
+   ],
+   "repair_lines": [
+    {
+     "en": "str",
+     "ja": "str",
+     "zh_tw": "str",
+     "zh_cn": "str",
+     "status": "str"
+    }
+   ],
+   "mission_fee": "int",
+   "sources": [
+    {
+     "title": "str",
+     "url": "str",
+     "note": "str"
+    }
+   ],
+   "risks": [
+    {
+     "text": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str",
+      "status": "str"
+     }
+    }
+   ],
+   "media": "templates/global/media.json",
+   "scene_prompt": {
+    "common": "str（3 頁共用的正面提示詞，英文）",
+    "negative": "str（3 頁共用的負面提示詞，英文）",
+    "card": "str（出處：場景卡檔名和版本）"
+   }
+  }
+ ]
+}

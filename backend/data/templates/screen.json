@@ -1,0 +1,67 @@
+{
+ "name": {
+  "en": "str",
+  "ja": "str",
+  "zh_tw": "str",
+  "zh_cn": "str"
+ },
+ "tab": "str（home、maids、battlefield、agency、more、other）",
+ "route": "str（MINI App 路徑）",
+ "status": "str（planned、building、live）",
+ "doc": "str（企劃書段落）",
+ "elements": [
+  {
+   "id": "str",
+   "name": {
+    "en": "str",
+    "ja": "str",
+    "zh_tw": "str",
+    "zh_cn": "str"
+   },
+   "kind": "str（image、text、button、list、page、nav、widget、input、filter、chat）",
+   "source": "str（資料來源）",
+   "note": "str"
+  }
+ ],
+ "texts": [
+  {
+   "key": "str",
+   "value": {
+    "en": "str",
+    "ja": "str",
+    "zh_tw": "str",
+    "zh_cn": "str"
+   }
+  }
+ ],
+ "assets": [
+  {
+   "slot": "str",
+   "name": {
+    "en": "str",
+    "ja": "str",
+    "zh_tw": "str",
+    "zh_cn": "str"
+   },
+   "scope": "str（game＝全遊戲一張；theme＝每套主題一張，存在 themes/<code>.json；era＝每個時代一張，存在 era.json 的 screens）",
+   "size": "str（例 810x1440）",
+   "asset_id": "str（scope＝game 才填）"
+  }
+ ],
+ "settings": [
+  "str（系統設定的 key）"
+ ],
+ "layout": [
+  {
+   "id": "str（素材位置 slot 或元件 id）",
+   "x": "float（左，%）",
+   "y": "float（上，%）",
+   "w": "float（寬，%）",
+   "h": "float（高，%）",
+   "z": "int（疊放順序）"
+  }
+ ],
+ "references": [
+  "str（素材庫 asset id：這個畫面的示意圖，草圖旁顯示）"
+ ]
+}

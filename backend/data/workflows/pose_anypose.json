@@ -1,0 +1,36 @@
+{
+ "name": {
+  "en": "3D pose (AnyPose + base body)",
+  "ja": "3D ポーズ（AnyPose＋素体）",
+  "zh_tw": "3D 姿勢（AnyPose＋素體）",
+  "zh_cn": "3D 姿势（AnyPose＋素体）"
+ },
+ "step": "pose_3d",
+ "body3d": true,
+ "gpu_kind": "comfyui_edit",
+ "gpu_id": "ai-02/1",
+ "graph": {
+  "unet": "qwen_image_edit_2511_fp8_scaled_lightning_4steps_anypose07_merged.safetensors",
+  "prompt": "Make the person in image 1 do the exact same pose of the person in image 2. Changing the style and background of the image of the person in image 1 is undesirable, so don't do it. The new pose should be pixel accurate to the pose we are trying to copy. The position of the arms and head and legs should be the same as the pose we are trying to copy. Head tilt and eye gaze pose should match the person in image 2. Remove the background of image 2, and replace it with the background of image 1. Keep the face, hair, clothes, accessories and anything held in the hands of the person in image 1 exactly the same. Full body. Don't change the identity of the person in image 1, keep their appearance the same.",
+  "base_graph": "templates/render/outfit_edit.json",
+  "edit_scale": 0.9
+ },
+ "params": "image 1 = her picture on a card of config.card_color (edit_scale; grey since 11-29, white made a checkerboard), image 2 = the base body render (helper/body3d.py); AnyPose model card words",
+ "config": {
+  "model": "base_{gender}_fightidle",
+  "animation": "FightIdle_Armature",
+  "frame": "1",
+  "body_yaw": 0,
+  "width": 832,
+  "height": 1216,
+  "card_color": "#808080",
+  "mask_grow_px": 3,
+  "outfit_words": "The person in image 1 wears exactly the outfit shown in image 3, the same design, colors, details and shoes: {words}"
+ },
+ "proven": {
+  "date": "2026-11-29",
+  "note": "合照 ap_sheet：角度照 3D、本人保住（老闆看過）；備戰姿勢 11-29 新加"
+ },
+ "source": "script/rift_3d_anypose.py",
+ "status": "testing"
+}

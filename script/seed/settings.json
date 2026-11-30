@@ -32,6 +32,14 @@
         "E": 120
       },
       "note": "修一級史實要幾分鐘：看派去的女僕在該史實偏好屬性上的等級（企劃書「派女僕修史實」，暫定）"
+    },
+    "new_maid_prompt": {
+      "value": "mymaid25d, 1girl, solo, {look}, {uniform}, full body, standing, front view, looking at viewer, white background",
+      "note": "new maid picture (Anima + LoRA); {look} = her traits in English, {uniform} = personas.json shared.uniform.en"
+    },
+    "new_maid_negative": {
+      "value": "lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, cropped, worst quality, low quality, watermark, nsfw, (child, loli, chibi:1.3), multiple girls, (large breasts:1.2), cleavage, head out of frame",
+      "note": "new maid picture negative prompt"
     }
   }
 }

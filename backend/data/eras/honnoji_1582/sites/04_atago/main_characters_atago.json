@@ -1,0 +1,322 @@
+{
+  "stage": "京都・本能寺之變",
+  "shishi": "① 愛宕山連歌會（1582 年 5 月 27 日）",
+  "note": "史料中三人都沒有可靠的身高、體重紀錄；design 欄位的身高、體重、體型為設計提案值，待 CC 決定。",
+  "characters": [
+    {
+      "uuid": "3282efe0-1fa6-4bab-aee2-b2cb0c0d26d2",
+      "id": "akechi_mitsuhide",
+      "name": "明智光秀",
+      "kana": "あけち みつひで",
+      "role": "吟出發句「ときは今天が下しる五月かな」的人，連歌會的發起者",
+      "historical": {
+        "birth_year": "不明；有力說法為 1516 年或 1528 年，近年也有 1540 年以後之說",
+        "age_in_1582": "約 42–66 歲（依出生年說法而異）",
+        "height_cm": null,
+        "weight_kg": null,
+        "appearance_notes": [
+          "本德寺肖像（1613 年）相貌溫和、不粗獷；但沒有文獻證明他長得英俊",
+          "《稻葉家譜》記載被信長責打時假髮被打飛；另有信長稱他「金柑頭」（禿頭）之說"
+        ],
+        "sources": [
+          "https://president.jp/articles/-/110662",
+          "https://www.jprime.jp/articles/print/17228"
+        ]
+      },
+      "design": {
+        "age_look": "50 多歲",
+        "height_cm": 162,
+        "weight_kg": 55,
+        "figure": "中等身材、清瘦，文武兼備的文人武將，不是猛將體格",
+        "outfit": "黑色烏帽子；素色直垂（深綠或灰褐），連歌會場合的正式但低調裝束",
+        "appearance": "細長的臉，表情溫和沉穩，眼神帶一點憂慮；不露頭頂",
+        "detail": {
+          "body": "身高約 162 cm，頭身比約 7 頭身（配合女僕畫風）；肩膀不寬，腰背挺直，手指修長，站姿端正、雙手輕放身前",
+          "face": "細長的瓜子臉，顴骨略高；臉頰微瘦，看得出年紀與勞心",
+          "eyes": "細長的單眼皮，眼尾微微下垂，眼神沉穩、若有所思，帶一點憂慮",
+          "eyebrows": "細長、略向下彎的眉，眉間有淺淺的皺紋",
+          "nose_mouth": "鼻樑挺直；嘴唇薄，嘴角平，不笑",
+          "facial_hair": "上唇與下巴有修剪整齊的短鬍，夾雜少許白鬍",
+          "skin": "偏白、略帶黃的膚色，眼角有細紋",
+          "hair": "戴烏帽子，不露頭頂；鬢角露出少許灰白髮",
+          "headwear": "黑色漆紗烏帽子（立烏帽子），帽繩繫在下巴",
+          "outfit_layers": [
+            "外層：深綠色素面直垂，上衣與袴同色，胸前有菊綴（白色小繩結）",
+            "家紋：袖與胸前印白色桔梗紋（明智家家紋）",
+            "內層：白色小袖，領口露出一截",
+            "袴：深綠色長袴，下襬拖地"
+          ],
+          "accessories": "腰間插一把短刀（脇差），黑色刀鞘；手持一張折起的懷紙（連歌用）",
+          "colors": "主色深綠、黑；點綴白色家紋與內襯",
+          "expression": "平靜中帶著心事，像是正在斟酌下一句詩",
+          "pose": "全身正面略側（約 15 度），站姿，左手持懷紙於胸前，右手自然下垂",
+          "do_not": "不要盔甲、不要武器拔出、不要誇張的肌肉、不要露出頭頂"
+        },
+        "prompt": "anime style, same art style as maid LoRA, full body, standing, slight three-quarter view, Japanese samurai lord in his 50s, Akechi Mitsuhide, slender upright build, long oval face, narrow single-lid eyes with slightly drooping corners, calm thoughtful worried expression, thin lips, neatly trimmed short mustache and chin beard with some grey, black lacquered tate-eboshi hat with chin cord, dark green hitatare with white kikutoji knots, white bellflower (kikyo) family crests on chest and sleeves, white kosode collar visible, long dark green nagabakama trailing on the floor, wakizashi short sword with black scabbard at waist, holding folded kaishi paper at chest, Sengoku period 1582, soft lighting, transparent background"
+      },
+      "reference_images": [
+        {
+          "desc": "明智光秀肖像（1613 年，岸和田市本德寺藏，PD-Japan），文章內附圖",
+          "url": "https://president.jp/articles/-/110662"
+        },
+        {
+          "desc": "肖像畫解說：相貌溫和、戴烏帽子、金柑頭傳說",
+          "url": "https://www.jprime.jp/articles/print/17228"
+        },
+        {
+          "desc": "龜岡市南鄉公園的明智光秀全身銅像（2020 年新設，兩側有龜山城鯱瓦複製品），文章內附照片",
+          "url": "https://www.mapple.net/original/274863/"
+        },
+        {
+          "desc": "坂本城址公園的明智光秀像",
+          "url": "https://www.toretabi.jp/travel_info/akechi_shiga-kyoto.html"
+        },
+        {
+          "desc": "周山・慈眼寺的黑塗明智光秀坐像（眼光銳利），文章內附照片",
+          "url": "https://serai.jp/hobby/1019019/2"
+        }
+      ]
+    },
+    {
+      "uuid": "7577ff75-c618-47e3-9db9-c90994d49995",
+      "id": "satomura_joha",
+      "name": "里村紹巴",
+      "kana": "さとむら じょうは",
+      "role": "當時連歌界第一人者，愛宕百韻作第三句",
+      "historical": {
+        "birth_year": "1525",
+        "death_year": "1602",
+        "age_in_1582": "約 57 歲",
+        "height_cm": null,
+        "weight_kg": null,
+        "appearance_notes": [
+          "原為奈良興福寺明王院的喝食，1542 年出家，號臨江齋、半醉子",
+          "與織田信長、明智光秀、豐臣秀吉等權貴往來；本能寺之變後曾被秀吉懷疑",
+          "未找到可信的本人肖像"
+        ],
+        "sources": [
+          "https://objecthub.keio.ac.jp/en/object/709",
+          "https://pedia.3rd-in.co.jp/wiki/里村紹巴"
+        ]
+      },
+      "design": {
+        "age_look": "57 歲左右",
+        "height_cm": 158,
+        "weight_kg": 50,
+        "figure": "偏瘦的文人體型，略駝背",
+        "outfit": "剃髮僧形；黑色或墨色僧衣（直綴），手持摺扇或懷紙",
+        "appearance": "有學問的長者，表情機敏、帶點世故的微笑；在權貴間周旋的社交名人",
+        "detail": {
+          "body": "身高約 158 cm，偏瘦，略駝背，肩膀窄；7 頭身",
+          "face": "圓中帶長的臉，兩頰略凹，額頭寬",
+          "eyes": "細眼、眼角有明顯魚尾紋，眼神靈活、帶笑意，像在打量對方",
+          "eyebrows": "稀疏的灰白眉，眉尾下垂",
+          "nose_mouth": "鼻頭略圓；嘴角上揚、似笑非笑的世故微笑",
+          "facial_hair": "無鬍，剃得乾淨",
+          "skin": "偏白，有老人斑與皺紋，符合約 57 歲",
+          "hair": "剃髮光頭，頭頂光滑，後腦微有青色髮根",
+          "headwear": "無；可選擇戴宗匠頭巾（黑色），本次不戴",
+          "outfit_layers": [
+            "外層：墨黑色直綴（僧衣），寬袖、長及腳踝",
+            "內層：淺灰色小袖，領口交疊露出",
+            "腰帶：細的黑色布帶",
+            "足：白色足袋配草履"
+          ],
+          "accessories": "右手持半開的白紙摺扇；左手拿一疊懷紙與一支細筆",
+          "colors": "主色墨黑、淺灰；點綴白色摺扇與懷紙",
+          "expression": "親切又精明的笑容，是在權貴之間周旋自如的社交名人",
+          "pose": "全身正面略側，微微前傾，像是正在對人說話",
+          "do_not": "不要袈裟的鮮豔顏色、不要念珠為主角、不要年輕化"
+        },
+        "prompt": "anime style, same art style as maid LoRA, full body, standing, slight three-quarter view, leaning slightly forward, elderly Japanese renga master monk about 57 years old, Satomura Joha, slim slightly stooped, shaved head, sparse grey drooping eyebrows, narrow smiling eyes with crow's feet, shrewd knowing smile, clean shaven, age spots, black jikitotsu monk robe with wide sleeves, light grey kosode underneath, thin black sash, white tabi and zori, holding a half-open white folding fan in right hand, kaishi papers and a thin brush in left hand, Sengoku period 1582, soft lighting, transparent background"
+      },
+      "reference_images": [
+        {
+          "desc": "同類型參考：飯尾宗祇像（京都大學貴重資料數位典藏，坐像、右膝前放冊子）",
+          "url": "https://rmda.kulib.kyoto-u.ac.jp/en/item/rb00033883"
+        },
+        {
+          "desc": "同類型參考：宗祇像（良勝筆，倚脇息、望向左上方的坐姿）",
+          "url": "https://rmda.kulib.kyoto-u.ac.jp/en/item/rb00033882"
+        },
+        {
+          "desc": "紹巴本人筆跡（懷紙草稿），可作為手持懷紙的參考",
+          "url": "https://objecthub.keio.ac.jp/en/object/709"
+        }
+      ]
+    },
+    {
+      "uuid": "5a36d31c-42dc-4602-be29-28008475cda3",
+      "id": "itokuin_gyoyu",
+      "name": "威德院行祐",
+      "kana": "いとくいん ぎょうゆう",
+      "role": "愛宕山威德院的僧人，連歌會的主人，作第二句（脇句）「水上まさる庭の夏山」",
+      "historical": {
+        "birth_year": null,
+        "age_in_1582": null,
+        "height_cm": null,
+        "weight_kg": null,
+        "appearance_notes": [
+          "愛宕百韻在愛宕山威德院舉行，行祐接在光秀之後作脇句",
+          "生平與長相未找到可靠資料"
+        ],
+        "sources": [
+          "https://chukyo-u.repo.nii.ac.jp/record/17557/files/167010300111tsurusaki-chukyo.pdf"
+        ]
+      },
+      "design": {
+        "age_look": "40 多歲（提案）",
+        "height_cm": 160,
+        "weight_kg": 58,
+        "figure": "結實、精瘦，長年在山中修行的體格",
+        "outfit": "山伏裝束：黑色頭襟、白色鈴懸（上衣與袴）、胸前結袈裟（六顆絨球）、腰後引敷（毛皮）、腳絆、八つ目草鞋；持錫杖與念珠，腰掛法螺",
+        "appearance": "曬黑的臉，眼神銳利但待客周到，作為主人迎接光秀一行",
+        "detail": {
+          "body": "身高約 160 cm，精瘦結實，肩背厚實、小腿有力，長年登山修行的體格；7 頭身",
+          "face": "方中帶長的臉，輪廓分明，下顎線清楚",
+          "eyes": "雙眼皮、眼神銳利有神，但帶著待客的和氣",
+          "eyebrows": "濃黑的粗眉",
+          "nose_mouth": "鼻樑高；嘴唇緊閉、嘴角微微上揚",
+          "facial_hair": "淡淡的鬍渣",
+          "skin": "曬黑的小麥色膚色",
+          "hair": "總髮（長髮束在後腦），或剃髮戴頭襟；本次採剃髮戴頭襟",
+          "headwear": "額前戴黑色頭襟（小型多角帽）",
+          "outfit_layers": [
+            "外層：白色鈴懸（上衣與袴）",
+            "結袈裟：胸前掛著六顆絨球（梵天）的結袈裟",
+            "腰：引敷（腰後的毛皮墊）",
+            "腳：腳絆與八つ目草鞋"
+          ],
+          "accessories": "右手持錫杖，左手持念珠；腰間掛法螺貝",
+          "colors": "主色白；點綴黑色頭襟、結袈裟的彩色絨球、毛皮引敷的褐色",
+          "expression": "沉著自信，作為主人迎接賓客的姿態",
+          "pose": "全身正面略側，挺胸站立，錫杖立在身側",
+          "do_not": "不要寫成武士、不要盔甲、不要過度年老"
+        },
+        "prompt": "anime style, same art style as maid LoRA, full body, standing upright, slight three-quarter view, Japanese yamabushi mountain ascetic monk in his 40s, lean muscular build, tanned skin, defined jawline, thick black eyebrows, sharp but welcoming eyes, light stubble, small black tokin cap on forehead, white suzukake robe and hakama, yuigesa with six pompoms on chest, fur hikishiki at the back, kyahan leggings and yatsume waraji straw sandals, shakujo staff in right hand, prayer beads in left hand, conch shell horn at waist, Sengoku period 1582, soft lighting, transparent background"
+      },
+      "reference_images": [
+        {
+          "desc": "日本觀光廳多語解說：山伏裝束（頭襟、白色鈴懸、引敷、八つ目草鞋、錫杖、結袈裟、法螺）",
+          "url": "https://www.mlit.go.jp/tagengo-db/en/R1-01588.html"
+        },
+        {
+          "desc": "頭襟與山伏全套裝束說明（含腳絆、笈、念珠）",
+          "url": "https://en.wikipedia.org/wiki/Tokin_(headwear)"
+        }
+      ]
+    },
+    {
+      "uuid": "45d82678-3e43-41ca-a964-36beab6af730",
+      "id": "time_thief_atago",
+      "name": "時間竊賊（愛宕山連歌會）",
+      "role": "混進連歌會賓客中的人，抄下光秀的發句，準備連夜送去安土城向信長告密",
+      "rules": {
+        "outfit": "每個史實都換一套不同的服裝，配合該史實的場合偽裝",
+        "face": "永遠戴面具，不露臉；面具分五個等級（白面、黑面、紅面、狐面、鬼面），出現哪一種依玩家已完成的地點數決定，所以同一個史實的時間竊賊要準備五種面具的版本",
+        "generation": "斷紋成員和女僕有相同的特徵結構（年齡、體型、種族、服裝等，以及屬性），範圍比女僕寬很多，可以是世界上的任何人。成員事先生好一批，各自有完整的特徵、立繪、戰鬥姿勢、招式，五種面具各有一批；玩家讀該地點的信時，程式依面具機率從中抽出一位，再隨機給他這一關的屬性數值（CC 2026/11/26 決定）。",
+        "note_on_design": "下方 design 是先前為愛宕山寫的一組固定外觀，現在只能當作事先生好的斷紋成員之一的範例。"
+      },
+      "historical": {
+        "note": "虛構角色，無史料"
+      },
+      "design": {
+        "age_look": "不明（面具遮臉）",
+        "height_cm": 168,
+        "weight_kg": 60,
+        "figure": "修長、比同時代的人略高；動作輕巧，站姿帶一點不協調的現代感（提案）",
+        "outfit": "本史實偽裝成連歌會的賓客：深灰色素襖（素樸的武家便服）、侍烏帽子、腰插扇子；袖口內藏一張抄寫用的懷紙",
+        "mask": "依等級換面具，見 detail.mask_variants（各面具外觀為提案）",
+        "appearance": "看不到臉；只露出下巴到脖子的一小段陰影。整體像一般賓客，但面具讓人一眼看出不對勁",
+        "detail": {
+          "body": "身高約 168 cm，修長、肩膀窄，手指細長；7 頭身",
+          "face": "完全被面具覆蓋，不畫任何五官",
+          "mask": "依等級換面具；五種面具外形都覆蓋整張臉，只有眼孔，不露任何五官",
+          "hair": "烏帽子下露出少許黑髮",
+          "headwear": "黑色侍烏帽子",
+          "outfit_layers": [
+            "外層：深灰色素襖（上衣與袴同色），胸前與袖口有淡淡的家紋位置但留白（不屬於任何家族）",
+            "內層：黑色小袖",
+            "袴：深灰色，及踝",
+            "腳：白色足袋配草履"
+          ],
+          "accessories": "腰插一把摺扇；右手指間夾著一張寫了字的懷紙（抄下的發句）",
+          "colors": "主色深灰、黑；面具顏色依等級而定",
+          "expression": "面具無表情；靠姿勢表現出鬼祟與得意",
+          "pose": "全身正面略側，身體微微側轉，右手把懷紙往袖口裡塞，左手按在胸前",
+          "do_not": "不要露出任何五官、不要拿刀、不要穿忍者服、不要畫成怪物",
+          "mask_variants": [
+            {
+              "zh": "白面",
+              "en": "Blank Mask",
+              "look": "（提案）白色、光滑、無表情，只有兩道細長的眼孔",
+              "prompt": "smooth plain white expressionless full-face mask with narrow eye slits"
+            },
+            {
+              "zh": "黑面",
+              "en": "Black Mask",
+              "look": "（提案）消光黑色，形狀與白面相同",
+              "prompt": "matte black expressionless full-face mask with narrow eye slits"
+            },
+            {
+              "zh": "紅面",
+              "en": "Crimson Mask",
+              "look": "（提案）深紅色亮漆，形狀與白面相同",
+              "prompt": "glossy crimson lacquered expressionless full-face mask with narrow eye slits"
+            },
+            {
+              "zh": "狐面",
+              "en": "Fox Mask",
+              "look": "（提案）白底狐狸面具，眼周與耳朵有紅色、金色花紋，蓋住整張臉",
+              "prompt": "white kitsune fox mask with red and gold markings covering the whole face"
+            },
+            {
+              "zh": "鬼面",
+              "en": "Oni Mask",
+              "look": "（提案）紅黑色鬼面，有角與獠牙，蓋住整張臉",
+              "prompt": "red and black oni demon mask with small horns and fangs covering the whole face"
+            }
+          ]
+        },
+        "prompt": "anime style, same art style as maid LoRA, full body, standing, slight three-quarter view, mysterious masked figure disguised as a guest at a Sengoku period renga poetry gathering, tall slender build, {MASK}, no visible facial features, black samurai eboshi hat with a little black hair showing, dark grey suou robe and matching hakama with blank crest areas, black kosode underneath, white tabi and zori, folding fan tucked in sash, slipping a folded kaishi paper with handwriting into his sleeve, sneaky confident posture, Japan 1582, soft lighting, transparent background",
+        "prompt_note": "把 {MASK} 換成 detail.mask_variants 各項的 prompt，一種面具生一張"
+      },
+      "reference_images": [],
+      "attributes": {
+        "note": "與女僕相同的屬性；勝負用與女僕對女僕相同的公式計算。時間竊賊是一個團隊，分五個等級，以面具區分。每個地點的屬性數值都隨機產生。出現哪一種面具的機率，依玩家已完成的地點數決定（CC 2026/11/26 決定；以下間隔為 CC 舉的例子，鬼面間隔、實際機率與隨機範圍待定）。",
+        "mask_levels": [
+          {
+            "zh": "白面",
+            "en": "Blank Mask"
+          },
+          {
+            "zh": "黑面",
+            "en": "Black Mask",
+            "example_interval": "每 5 個地點"
+          },
+          {
+            "zh": "紅面",
+            "en": "Crimson Mask",
+            "example_interval": "每 10 個地點"
+          },
+          {
+            "zh": "狐面",
+            "en": "Fox Mask",
+            "example_interval": "每 30 個地點"
+          },
+          {
+            "zh": "鬼面",
+            "en": "Oni Mask",
+            "example_interval": null
+          }
+        ],
+        "mask_this_stage": "不固定；依玩家已完成的地點數決定",
+        "values_generated": "每個地點隨機產生",
+        "力量": null,
+        "智慧": null,
+        "耐力": null,
+        "體力": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+ "screen": "home",
+ "source_asset_id": "01a22afd-3816-7ab1-ad96-feaf1533138d",
+ "note": "owner 11-29: the reel symbols were too skinny (portrait); redrawn as landscape, same style, one Meshy call",
+ "upscalers": [
+  "4x_foolhardy_Remacri.pth"
+ ],
+ "meshy_sheet": {
+  "ai_model": "gpt-image-2-5-sunburst",
+  "aspect_ratio": "3:4",
+  "remove_background": false,
+  "prompt": "Using the reference sprite sheet only as the style guide (same bright cel-shaded casual game look, same gold, wood and colours), redraw its six slot reel symbols as LANDSCAPE compositions: each symbol fills a wide box about 4 wide by 3 tall, wider than it is tall, all six EXACTLY the same size, on a plain solid pure white background, fully opaque, no text, no letters, no numbers. 1) a gold coin with a crown emblem, seen slightly from the side so it reads wide; 2) a katana sword lying horizontally; 3) an old ornate gold key lying horizontally with its red tassel; 4) a paper talisman charm tag lying horizontally with its red cord and bell; 5) an hourglass lying on its side on a small wooden stand; 6) a capsule toy ball with coloured balls inside, slightly wider than tall. Lay them out in a neat grid, two per row, generous white space between them, every symbol complete and not cut off.",
+  "task_id": "01a22b15-8518-73bb-9046-05966b7aa0f2"
+ },
+ "meshy_slices": {
+  "note": "px boxes on the 1152x1536 sheet (white background: RMBG after the 4x)",
+  "symbol_coin": [
+   26,
+   111,
+   509,
+   454
+  ],
+  "symbol_sword": [
+   551,
+   186,
+   1149,
+   464
+  ],
+  "symbol_key": [
+   21,
+   586,
+   564,
+   929
+  ],
+  "symbol_talisman": [
+   596,
+   606,
+   1139,
+   874
+  ],
+  "symbol_hourglass": [
+   34,
+   1056,
+   584,
+   1389
+  ],
+  "symbol_capsule": [
+   636,
+   1001,
+   1094,
+   1409
+  ]
+ }
+}

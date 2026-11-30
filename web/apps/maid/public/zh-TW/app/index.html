@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>MyM8</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+    <link rel="preconnect" href="https://static.line-scdn.net" crossorigin />
+    <link rel="preconnect" href="https://mymaid-media-dev1.yoii.ai" crossorigin />
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js" async></script>
+    <style>
+      #splash { position: fixed; inset: 0; background: #0f1016; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      #splash b { font: 900 30px system-ui, sans-serif; color: #ffe066; letter-spacing: 2px; -webkit-text-stroke: 2px #5a2a00; paint-order: stroke; }
+      #splash i { margin-top: 16px; width: 28px; height: 28px; border: 3px solid #ffe06655; border-top-color: #ffe066; border-radius: 50%; animation: s 0.8s linear infinite; }
+      @keyframes s { to { transform: rotate(360deg); } }
+    </style>
+  </head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"><div id="splash"><b>MyM8</b><i></i></div></div>
+  <script src="/zh-TW/app/_expo/static/js/web/__expo-metro-runtime-b6df207378fad70f7d5676de945fdb11.js" defer></script><script src="/zh-TW/app/_expo/static/js/web/__common-97f308ede28137d6c2abcec70d34cf5c.js" defer></script><script src="/zh-TW/app/_expo/static/js/web/entry-ff25ab6050b93ba7f9f352bed4af89d4.js" defer></script>
+</body>
+</html>

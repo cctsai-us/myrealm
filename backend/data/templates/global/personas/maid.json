@@ -1,0 +1,27 @@
+{
+ "personas": [
+  {
+   "id": "str",
+   "expression": {
+    "en": "str",
+    "ja": "str",
+    "zh_tw": "str",
+    "zh_cn": "str"
+   },
+   "personality": {
+    "traits": {
+     "en": "str",
+     "ja": "str",
+     "zh_tw": "str",
+     "zh_cn": "str"
+    },
+    "speech": {
+     "en": "str",
+     "ja": "str",
+     "zh_tw": "str",
+     "zh_cn": "str"
+    }
+   }
+  }
+ ]
+}

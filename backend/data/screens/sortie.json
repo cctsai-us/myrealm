@@ -1,0 +1,1010 @@
+{
+ "doc": "owner 11-29: 參考圖 素材 01a22908-0e4a-7d22-a575-c426ad1e4149（Meshy 出擊準備）；owner 11-29: drawn over the slot (transparent), the slot's coins / gems / menu stay visible; title = era only",
+ "tab": "home",
+ "name": {
+  "en": "Sortie",
+  "ja": "出撃準備",
+  "zh_cn": "出击准备",
+  "zh_tw": "出擊準備"
+ },
+ "route": "/sortie",
+ "texts": [
+  {
+   "key": "title",
+   "value": {
+    "en": "Sortie!",
+    "ja": "出撃！",
+    "zh_cn": "出击！",
+    "zh_tw": "出擊！"
+   }
+  },
+  {
+   "key": "go",
+   "value": {
+    "en": "Go!",
+    "ja": "Go!",
+    "zh_cn": "Go!",
+    "zh_tw": "Go!"
+   }
+  },
+  {
+   "key": "strength",
+   "value": {
+    "en": "Strength",
+    "ja": "力",
+    "zh_cn": "力量",
+    "zh_tw": "力量"
+   }
+  },
+  {
+   "key": "endurance",
+   "value": {
+    "en": "Endurance",
+    "ja": "耐久",
+    "zh_cn": "耐力",
+    "zh_tw": "耐力"
+   }
+  },
+  {
+   "key": "soon",
+   "value": {
+    "en": "Coming soon",
+    "ja": "近日公開",
+    "zh_cn": "即将推出",
+    "zh_tw": "即將推出"
+   }
+  },
+  {
+   "key": "coins",
+   "value": {
+    "en": "coins",
+    "ja": "金貨",
+    "zh_cn": "金币",
+    "zh_tw": "金幣"
+   }
+  },
+  {
+   "key": "intelligence",
+   "value": {
+    "en": "Intelligence",
+    "ja": "知力",
+    "zh_cn": "智慧",
+    "zh_tw": "智慧"
+   }
+  },
+  {
+   "key": "stamina",
+   "value": {
+    "en": "Stamina",
+    "ja": "体力",
+    "zh_cn": "体力",
+    "zh_tw": "體力"
+   }
+  }
+ ],
+ "assets": [
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "背景"
+   },
+   "size": "",
+   "slot": "background",
+   "scope": "game",
+   "asset_id": ""
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "大卡片框（紅金漆框、和紙）"
+   },
+   "size": "",
+   "slot": "card",
+   "scope": "game",
+   "asset_id": "01a22aa1-f911-7ff2-a00c-c5efa4ba4e7e"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "關閉鈕（×）"
+   },
+   "size": "",
+   "slot": "close",
+   "scope": "game",
+   "asset_id": "01a22ad1-e3cc-7302-a722-10fd8c04988e"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "女僕大圖框"
+   },
+   "size": "",
+   "slot": "portrait",
+   "scope": "game",
+   "asset_id": "01a22a96-0f17-7c43-bfe2-509f10395d64"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "直式名牌框"
+   },
+   "size": "",
+   "slot": "name_tag",
+   "scope": "game",
+   "asset_id": "01a22a96-0c22-7701-8e13-e584a9f0278c"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "出擊鈕（不含字）"
+   },
+   "size": "",
+   "slot": "go_button",
+   "scope": "game",
+   "asset_id": "01a22a95-f0e0-7973-9d4b-9e7be2231027"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "成員列底盤"
+   },
+   "size": "",
+   "slot": "member_tray",
+   "scope": "game",
+   "asset_id": "01a22a96-09c9-7621-90c8-428dafe76197"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "成員頭像框（空格）"
+   },
+   "size": "",
+   "slot": "member_slot",
+   "scope": "game",
+   "asset_id": "01a22a96-0111-7d91-9893-8168dfec79c4"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "成員頭像框（已選）"
+   },
+   "size": "",
+   "slot": "member_slot_on",
+   "scope": "game",
+   "asset_id": "01a22a96-054e-72a0-b572-ff7bcb618592"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "返回鈕（不含字）"
+   },
+   "size": "",
+   "slot": "back_button",
+   "scope": "game",
+   "asset_id": "01a22a95-d805-73b1-84d6-281a4dd49f6e"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "出擊詳情鈕（不含字）"
+   },
+   "size": "",
+   "slot": "details_button",
+   "scope": "game",
+   "asset_id": "01a22a95-e782-7bb0-85b3-6777672ecf3e"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "力量圖示框"
+   },
+   "size": "",
+   "slot": "icon_strength",
+   "scope": "game",
+   "asset_id": "01a22a95-feee-7e72-933b-e355c0683b5b"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "力量數值條框"
+   },
+   "size": "",
+   "slot": "bar_strength",
+   "scope": "game",
+   "asset_id": "01a22a95-dabb-7fe3-8ee1-1ebf2a830264"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "智慧圖示框"
+   },
+   "size": "",
+   "slot": "icon_intelligence",
+   "scope": "game",
+   "asset_id": "01a22a95-feee-7e72-933b-e355c0683b5b"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "智慧數值條框"
+   },
+   "size": "",
+   "slot": "bar_intelligence",
+   "scope": "game",
+   "asset_id": "01a22a95-dabb-7fe3-8ee1-1ebf2a830264"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "耐力圖示框"
+   },
+   "size": "",
+   "slot": "icon_endurance",
+   "scope": "game",
+   "asset_id": "01a22a95-feee-7e72-933b-e355c0683b5b"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "耐力數值條框"
+   },
+   "size": "",
+   "slot": "bar_endurance",
+   "scope": "game",
+   "asset_id": "01a22a95-dabb-7fe3-8ee1-1ebf2a830264"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "體力圖示框"
+   },
+   "size": "",
+   "slot": "icon_stamina",
+   "scope": "game",
+   "asset_id": "01a22a95-feee-7e72-933b-e355c0683b5b"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "體力數值條框"
+   },
+   "size": "",
+   "slot": "bar_stamina",
+   "scope": "game",
+   "asset_id": "01a22a95-dabb-7fe3-8ee1-1ebf2a830264"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "出擊經費框（含金幣圖）"
+   },
+   "size": "",
+   "slot": "cost_box",
+   "scope": "game",
+   "asset_id": "01a22a95-e51c-7f81-99f5-44138ada7090"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "頂部金幣框（含金幣圖）"
+   },
+   "size": "",
+   "slot": "hud_coin_frame",
+   "scope": "game",
+   "asset_id": "01a22a95-f804-7fd1-9843-86c15b96232a"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "頂部寶石框（含寶石圖）"
+   },
+   "size": "",
+   "slot": "hud_gem_frame",
+   "scope": "game",
+   "asset_id": "01a22a95-fc2b-7511-984b-b13ae6672e18"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "信封圖示"
+   },
+   "size": "",
+   "slot": "envelope",
+   "scope": "game",
+   "asset_id": "01a22a95-e989-75c3-887b-58e0f692db04"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "目標框"
+   },
+   "size": "",
+   "slot": "foe_frame",
+   "scope": "game",
+   "asset_id": "01a22a95-ed2f-76c2-9638-ca0ca1ebe0dc"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "補給鈕（不含字）"
+   },
+   "size": "",
+   "slot": "supply_button",
+   "scope": "game",
+   "asset_id": "01a22a84-b073-7392-8be1-e8b363da0398"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "輪播左箭頭"
+   },
+   "size": "",
+   "slot": "arrow_left",
+   "scope": "game",
+   "asset_id": "01a22a95-cd81-7602-8154-6ef73ae86951"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "輪播右箭頭"
+   },
+   "size": "",
+   "slot": "arrow_right",
+   "scope": "game",
+   "asset_id": "01a22a95-d252-7022-a95b-cb7c7649ca99"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "＋鈕（金幣、寶石旁）"
+   },
+   "size": "",
+   "slot": "plus_button",
+   "scope": "game",
+   "asset_id": "01a22a84-b073-7392-8be1-e8b363da0398"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "金幣＋鈕"
+   },
+   "size": "",
+   "slot": "coin_plus",
+   "scope": "game",
+   "asset_id": ""
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "寶石＋鈕"
+   },
+   "size": "",
+   "slot": "gem_plus",
+   "scope": "game",
+   "asset_id": ""
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "出擊鈕（金幣不夠，灰色，不含字）"
+   },
+   "size": "",
+   "slot": "go_button_off",
+   "scope": "game",
+   "asset_id": "01a22a95-f4f7-70c2-a7c9-fc7ed5b60cab"
+  }
+ ],
+ "layout": [
+  {
+   "h": 100,
+   "w": 100,
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "id": "background"
+  },
+  {
+   "h": 58,
+   "w": 78,
+   "x": 11,
+   "y": 14.5,
+   "z": 1,
+   "id": "card",
+   "fit": "stretch"
+  },
+  {
+   "h": 4.72,
+   "w": 9.82,
+   "x": 83.57,
+   "y": 13.32,
+   "z": 5,
+   "id": "close"
+  },
+  {
+   "h": 31.46,
+   "w": 40.1,
+   "x": 14.35,
+   "y": 27.67,
+   "z": 2,
+   "id": "portrait"
+  },
+  {
+   "h": 8.06,
+   "w": 60.09,
+   "x": 19.44,
+   "y": 60.9,
+   "z": 2,
+   "id": "go_button"
+  },
+  {
+   "h": 9.6,
+   "w": 88,
+   "x": 6,
+   "y": 76.6,
+   "z": 1,
+   "id": "member_tray"
+  },
+  {
+   "h": 0,
+   "w": 0,
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "id": "member_slot"
+  },
+  {
+   "h": 0,
+   "w": 0,
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "id": "member_slot_on"
+  },
+  {
+   "h": 6.4,
+   "w": 18,
+   "x": 4,
+   "y": 90,
+   "z": 2,
+   "id": "back_button"
+  },
+  {
+   "h": 6.4,
+   "w": 20,
+   "x": 76,
+   "y": 90,
+   "z": 2,
+   "id": "details_button"
+  },
+  {
+   "h": 4.6,
+   "w": 69.33,
+   "x": 14.81,
+   "y": 18.3,
+   "z": 3,
+   "id": "title"
+  },
+  {
+   "h": 29.26,
+   "w": 30.69,
+   "x": 19.05,
+   "y": 28.77,
+   "z": 3,
+   "id": "maid_image"
+  },
+  {
+   "h": 8.06,
+   "w": 60.09,
+   "x": 19.44,
+   "y": 60.9,
+   "z": 3,
+   "id": "go"
+  },
+  {
+   "h": 10.4,
+   "w": 71,
+   "x": 14.5,
+   "y": 76.2,
+   "z": 2,
+   "id": "members"
+  },
+  {
+   "h": 6.4,
+   "w": 10.5,
+   "x": 78,
+   "y": 90,
+   "z": 3,
+   "id": "details"
+  },
+  {
+   "h": 2.85,
+   "w": 9.94,
+   "x": 53.34,
+   "y": 29.25,
+   "z": 2,
+   "id": "icon_strength"
+  },
+  {
+   "h": 1.38,
+   "w": 4.59,
+   "x": 70.35,
+   "y": 29.98,
+   "z": 2,
+   "id": "bar_strength"
+  },
+  {
+   "h": 2.85,
+   "w": 6.47,
+   "x": 75.18,
+   "y": 29.25,
+   "z": 3,
+   "id": "strength"
+  },
+  {
+   "h": 2.85,
+   "w": 9.94,
+   "x": 53.34,
+   "y": 34.16,
+   "z": 2,
+   "id": "icon_intelligence"
+  },
+  {
+   "h": 1.38,
+   "w": 4.59,
+   "x": 70.35,
+   "y": 34.9,
+   "z": 2,
+   "id": "bar_intelligence"
+  },
+  {
+   "h": 2.85,
+   "w": 6.47,
+   "x": 75.18,
+   "y": 34.16,
+   "z": 3,
+   "id": "intelligence"
+  },
+  {
+   "h": 2.85,
+   "w": 9.94,
+   "x": 53.34,
+   "y": 39.08,
+   "z": 2,
+   "id": "icon_endurance"
+  },
+  {
+   "h": 1.38,
+   "w": 4.59,
+   "x": 70.35,
+   "y": 39.81,
+   "z": 2,
+   "id": "bar_endurance"
+  },
+  {
+   "h": 2.85,
+   "w": 6.47,
+   "x": 75.18,
+   "y": 39.08,
+   "z": 3,
+   "id": "endurance"
+  },
+  {
+   "h": 2.85,
+   "w": 9.94,
+   "x": 53.34,
+   "y": 43.99,
+   "z": 2,
+   "id": "icon_stamina"
+  },
+  {
+   "h": 1.38,
+   "w": 4.59,
+   "x": 70.35,
+   "y": 44.73,
+   "z": 2,
+   "id": "bar_stamina"
+  },
+  {
+   "h": 2.85,
+   "w": 6.47,
+   "x": 75.18,
+   "y": 43.99,
+   "z": 3,
+   "id": "stamina"
+  },
+  {
+   "h": 6.49,
+   "w": 30.04,
+   "x": 52.48,
+   "y": 50.48,
+   "z": 2,
+   "id": "cost_box"
+  },
+  {
+   "h": 5.31,
+   "w": 20.6,
+   "x": 53.67,
+   "y": 51.07,
+   "z": 3,
+   "id": "cost"
+  },
+  {
+   "h": 3.5,
+   "w": 53.16,
+   "x": 22.9,
+   "y": 23.3,
+   "z": 2,
+   "id": "foe_frame"
+  },
+  {
+   "h": 2.95,
+   "w": 49,
+   "x": 25,
+   "y": 23.69,
+   "z": 3,
+   "id": "pick_name"
+  },
+  {
+   "h": 3.24,
+   "w": 6.24,
+   "x": 74.67,
+   "y": 52.05,
+   "z": 3,
+   "id": "supply_button"
+  },
+  {
+   "h": 3.24,
+   "w": 6.24,
+   "x": 74.67,
+   "y": 52.05,
+   "z": 4,
+   "id": "supply"
+  },
+  {
+   "h": 4.4,
+   "w": 5,
+   "x": 7.6,
+   "y": 79.2,
+   "z": 3,
+   "id": "arrow_left"
+  },
+  {
+   "h": 4.4,
+   "w": 5,
+   "x": 7.6,
+   "y": 79.2,
+   "z": 4,
+   "id": "prev"
+  },
+  {
+   "h": 4.4,
+   "w": 5,
+   "x": 87.4,
+   "y": 79.2,
+   "z": 3,
+   "id": "arrow_right"
+  },
+  {
+   "h": 4.4,
+   "w": 5,
+   "x": 87.4,
+   "y": 79.2,
+   "z": 4,
+   "id": "next"
+  },
+  {
+   "h": 6.4,
+   "w": 18,
+   "x": 4,
+   "y": 90,
+   "z": 3,
+   "id": "back"
+  },
+  {
+   "h": 0,
+   "w": 0,
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "id": "go_button_off"
+  }
+ ],
+ "status": "building",
+ "styles": {
+  "note": "owner 11-29: era/site title in 隸書 (青柳隷書しも, letters of every era/site name only: script/font_subset.py, bundled in the app); numbers and numbers in Titan One; Go! in Luckiest Guy (owner 11-29)",
+  "fonts": {
+   "title": "AoyagiReishoTitle",
+   "button": "LuckiestGuy",
+   "number": "TitanOne_400Regular"
+  }
+ },
+ "elements": [
+  {
+   "id": "maid_image",
+   "kind": "image",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "女僕圖"
+   },
+   "note": "",
+   "source": "sortie.maids[i].image"
+  },
+  {
+   "id": "maid_name",
+   "kind": "text",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "女僕名字"
+   },
+   "note": "",
+   "source": "sortie.maids[i].name"
+  },
+  {
+   "id": "go",
+   "kind": "button",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "出擊"
+   },
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "members",
+   "kind": "list",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "出擊成員（輪播，左右滑）"
+   },
+   "note": "",
+   "source": "sortie.maids"
+  },
+  {
+   "id": "details",
+   "kind": "button",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "出擊詳情鈕（只有箭頭，不放字）"
+   },
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "close",
+   "kind": "button",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "關閉"
+   },
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "strength",
+   "kind": "text",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "力量"
+   },
+   "note": "",
+   "source": "sortie.maids[i].strength / max"
+  },
+  {
+   "id": "intelligence",
+   "kind": "text",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "智慧"
+   },
+   "note": "",
+   "source": "sortie.maids[i].intelligence / max"
+  },
+  {
+   "id": "endurance",
+   "kind": "text",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "耐力"
+   },
+   "note": "",
+   "source": "sortie.maids[i].endurance / max"
+  },
+  {
+   "id": "stamina",
+   "kind": "text",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "體力"
+   },
+   "note": "",
+   "source": "sortie.maids[i].stamina / max"
+  },
+  {
+   "id": "cost",
+   "kind": "text",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "出擊經費"
+   },
+   "note": "",
+   "source": "sortie.foe.event.mission_fee（任務經費）"
+  },
+  {
+   "id": "foe_head",
+   "kind": "image",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "對手頭像（很小的圓）"
+   },
+   "note": "",
+   "source": "sortie.foe.picture"
+  },
+  {
+   "id": "foe_name",
+   "kind": "text",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "對手暱稱"
+   },
+   "note": "",
+   "source": "sortie.foe.nickname"
+  },
+  {
+   "id": "title",
+   "kind": "text",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "標題：時代（只放時代）"
+   },
+   "note": "",
+   "source": "sortie.foe.era"
+  },
+  {
+   "id": "supply",
+   "kind": "button",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "＋（去商店）"
+   },
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "prev",
+   "kind": "button",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "輪播 ‹"
+   },
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "next",
+   "kind": "button",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "輪播 ›"
+   },
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "back",
+   "kind": "button",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "返回（只有箭頭）"
+   },
+   "note": "",
+   "source": ""
+  }
+ ],
+ "settings": [
+  "level_stat_ranges",
+  "sortie_after_spin",
+  "sortie_maids",
+  "stamina_max"
+ ],
+ "references": [
+  "01a22908-0e4a-7d22-a575-c426ad1e4149"
+ ]
+}

@@ -6,11 +6,71 @@ from fastapi import APIRouter, Body, Depends
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-from controller import maid, setting
+from controller import maid, screen, setting, theme, workflow        # + render workflows, game screens, themes (11-29)
 from core.database import get_db
 from dependency.admin import admin
 
 router = APIRouter(prefix="/admin", tags=["admin"], dependencies=[Depends(admin)])
+
+
+@router.get("/me")                                                   # who is signed in (the admin site header)
+def me(who: str = Depends(admin)) -> dict:
+    return {"email": who}                                            # Access email, "admin-key" for scripts
+
+
+@router.post("/themes/import")                                       # repo themes/*.json -> settings
+def import_themes(db: Session = Depends(get_db)) -> dict:
+    return theme.import_all(db)
+
+
+@router.get("/themes")                                               # every theme + the active one
+def list_themes(db: Session = Depends(get_db)) -> dict:
+    return theme.all_themes(db)
+
+
+@router.put("/themes/{code}/assets/{slot}")                          # pick one theme slot ("<screen>.<slot>")
+def pick_theme_asset(code: str, slot: str, asset_id: str = Body("", embed=True), db: Session = Depends(get_db)) -> dict:
+    return theme.pick(db, code, slot, asset_id)
+
+
+@router.put("/themes/active")                                        # the theme in use
+def set_theme(code: str = Body(..., embed=True), db: Session = Depends(get_db)) -> dict:
+    return theme.set_active(db, code)
+
+
+@router.post("/screens/import")                                      # repo screens/*.json -> settings screen.*
+def import_screens(db: Session = Depends(get_db)) -> dict:
+    return screen.import_all(db)
+
+
+@router.get("/screens")                                              # every game screen
+def list_screens(db: Session = Depends(get_db)) -> list[dict]:
+    return screen.all_screens(db)
+
+
+@router.get("/screens/{code}")                                       # one screen
+def get_screen(code: str, db: Session = Depends(get_db)) -> dict:
+    return screen.one(db, code)
+
+
+@router.put("/screens/{code}")                                       # save one screen (file + DB)
+def put_screen(code: str, data: dict[str, Any] = Body(...), db: Session = Depends(get_db)) -> dict:
+    return screen.save(db, code, data)
+
+
+@router.post("/workflows/import")                                    # repo workflows/*.json -> settings wf.* / wf_active
+def import_workflows(db: Session = Depends(get_db)) -> dict:
+    return workflow.import_all(db)
+
+
+@router.put("/workflows/active/{step}")                              # pick one step's workflow (file + DB)
+def choose_workflow(step: str, code: str = Body(..., embed=True), db: Session = Depends(get_db)) -> dict:
+    return workflow.choose(db, step, code)
+
+
+@router.put("/workflows/{code}/config")                              # edit one workflow's config (file + DB), owner 11-29
+def workflow_config(code: str, config: dict[str, Any] = Body(...), db: Session = Depends(get_db)) -> dict:
+    return workflow.save_config(db, code, config)
 
 
 @router.get("/settings")

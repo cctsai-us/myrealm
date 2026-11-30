@@ -16,7 +16,8 @@
       "women": {
         "zh": "王昭君、趙飛燕、趙合德、班婕妤"
       },
-      "sites_dir": null
+      "sites_dir": null,
+      "era_file": "han_zhaojun/era.json"
     },
     {
       "no": 2,
@@ -33,7 +34,8 @@
       "women": {
         "zh": "克麗奧佩特拉七世、屋大薇、侍女夏爾米昂和伊拉斯"
       },
-      "sites_dir": null
+      "sites_dir": null,
+      "era_file": "cleopatra/era.json"
     },
     {
       "no": 3,
@@ -50,24 +52,25 @@
       "women": {
         "zh": "雷克提娜（向老普林尼求救的人）、茱莉亞・費利克斯（經營出租房產的女商人）、茱莉亞・德魯西拉（死於龐貝的猶太公主）、法比亞・塞庫迪娜（逃出的倖存者）"
       },
-      "sites_dir": null
+      "sites_dir": null,
+      "era_file": "pompeii_79/era.json"
     },
     {
       "no": 4,
-      "id": "red_cliffs_208",
+      "id": "sanguo_208",
       "region": "china",
       "region_zh": "中國",
       "name": {
-        "zh": "赤壁之戰"
+        "en": "Three Kingdoms",
+        "ja": "三国時代",
+        "zh_tw": "三國",
+        "zh_cn": "三国"
       },
       "years": "208",
-      "summary": {
-        "zh": "孫權和劉備聯軍火燒曹操大軍"
-      },
-      "women": {
-        "zh": "孫夫人（孫尚香）、大喬、小喬、甄宓"
-      },
-      "sites_dir": null
+      "summary": {},
+      "women": {},
+      "sites_dir": null,
+      "era_file": "sanguo_208/era.json"
     },
     {
       "no": 5,
@@ -84,7 +87,8 @@
       "women": {
         "zh": "武則天、上官婉兒、太平公主、韋皇后"
       },
-      "sites_dir": null
+      "sites_dir": null,
+      "era_file": "wu_zhou/era.json"
     },
     {
       "no": 6,
@@ -101,7 +105,8 @@
       "women": {
         "zh": "楊貴妃、虢國夫人、公孫大娘（劍舞名家）"
       },
-      "sites_dir": null
+      "sites_dir": null,
+      "era_file": "an_shi_755/era.json"
     },
     {
       "no": 7,
@@ -118,7 +123,8 @@
       "women": {
         "zh": "紫式部、清少納言、和泉式部、中宮彰子、中宮定子"
       },
-      "sites_dir": null
+      "sites_dir": null,
+      "era_file": "heian_court/era.json"
     },
     {
       "no": 8,
@@ -135,7 +141,8 @@
       "women": {
         "zh": "巴御前、靜御前、北條政子、建禮門院德子"
       },
-      "sites_dir": null
+      "sites_dir": null,
+      "era_file": "genpei_1180/era.json"
     },
     {
       "no": 9,
@@ -152,7 +159,8 @@
       "women": {
         "zh": "貞德、約蘭德・德・阿拉貢、克莉絲汀・德・皮桑"
       },
-      "sites_dir": null
+      "sites_dir": null,
+      "era_file": "orleans_1429/era.json"
     },
     {
       "no": 10,
@@ -169,7 +177,8 @@
       "women": {
         "zh": "安妮・博林、阿拉貢的凱瑟琳、珍・西摩、瑪麗公主"
       },
-      "sites_dir": null
+      "sites_dir": null,
+      "era_file": "henry_viii/era.json"
     },
     {
       "no": 11,
@@ -186,7 +195,8 @@
       "women": {
         "zh": "濃姬、阿市、細川玉、阿松"
       },
-      "sites_dir": "honnoji_1582/sites"
+      "sites_dir": "honnoji_1582/sites",
+      "era_file": "honnoji_1582/era.json"
     },
     {
       "no": 12,
@@ -203,7 +213,8 @@
       "women": {
         "zh": "伊莉莎白一世、蘇格蘭女王瑪麗、貝絲・斯洛克莫頓"
       },
-      "sites_dir": null
+      "sites_dir": null,
+      "era_file": "armada_1588/era.json"
     },
     {
       "no": 13,
@@ -220,7 +231,8 @@
       "women": {
         "zh": "寧寧（北政所）、小松姬、立花誾千代"
       },
-      "sites_dir": null
+      "sites_dir": null,
+      "era_file": "sekigahara_1600/era.json"
     },
     {
       "no": 14,
@@ -237,7 +249,8 @@
       "women": {
         "zh": "淀殿、千姬、阿初（常高院）、大藏卿局"
       },
-      "sites_dir": null
+      "sites_dir": null,
+      "era_file": "osaka_1614/era.json"
     },
     {
       "no": 15,
@@ -254,7 +267,8 @@
       "women": {
         "zh": "繪島、月光院、天英院"
       },
-      "sites_dir": null
+      "sites_dir": null,
+      "era_file": "ooku_ejima_1714/era.json"
     },
     {
       "no": 16,
@@ -271,7 +285,8 @@
       "women": {
         "zh": "孝賢皇后（富察氏）、繼后烏拉那拉氏、令妃（魏佳氏）、純妃"
       },
-      "sites_dir": null
+      "sites_dir": null,
+      "era_file": "qianlong_harem/era.json"
     },
     {
       "no": 17,
@@ -288,7 +303,8 @@
       "women": {
         "zh": "阿比蓋爾・亞當斯、瑪莎・華盛頓、黛博拉・桑普森（女扮男裝從軍）"
       },
-      "sites_dir": null
+      "sites_dir": null,
+      "era_file": "us_revolution/era.json"
     },
     {
       "no": 18,
@@ -305,7 +321,8 @@
       "women": {
         "zh": "瑪麗・安東尼、朗巴勒親王妃、羅蘭夫人、夏綠蒂・科黛、伊莉莎白夫人"
       },
-      "sites_dir": null
+      "sites_dir": null,
+      "era_file": "french_revolution/era.json"
     },
     {
       "no": 19,
@@ -322,7 +339,8 @@
       "women": {
         "zh": "約瑟芬、瑪麗・路易莎、斯塔爾夫人、寶琳・波拿巴"
       },
-      "sites_dir": null
+      "sites_dir": null,
+      "era_file": "napoleon/era.json"
     },
     {
       "no": 20,
@@ -339,7 +357,8 @@
       "women": {
         "zh": "伊莉莎白皇后（茜茜）、蘇菲大公夫人、斯蒂芬妮太子妃"
       },
-      "sites_dir": null
+      "sites_dir": null,
+      "era_file": "sisi/era.json"
     },
     {
       "no": 21,
@@ -356,7 +375,8 @@
       "women": {
         "zh": "南丁格爾、瑪麗・西科爾、維多利亞女王"
       },
-      "sites_dir": null
+      "sites_dir": null,
+      "era_file": "crimean_war/era.json"
     },
     {
       "no": 22,
@@ -373,7 +393,8 @@
       "women": {
         "zh": "哈莉特・塔布曼、克拉拉・巴頓、瑪麗・林肯"
       },
-      "sites_dir": null
+      "sites_dir": null,
+      "era_file": "us_civil_war/era.json"
     },
     {
       "no": 23,
@@ -390,7 +411,8 @@
       "women": {
         "zh": "篤姬、和宮、楢崎龍（阿龍）、新島八重、中野竹子"
       },
-      "sites_dir": null
+      "sites_dir": null,
+      "era_file": "bakumatsu/era.json"
     },
     {
       "no": 24,
@@ -407,7 +429,8 @@
       "women": {
         "zh": "慈禧、珍妃、隆裕皇后、德齡（慈禧的女官）"
       },
-      "sites_dir": null
+      "sites_dir": null,
+      "era_file": "late_qing/era.json"
     },
     {
       "no": 25,
@@ -424,7 +447,8 @@
       "women": {
         "zh": "薇奧莉特・傑索普（船上的女侍者）、瑪格麗特・布朗、伊達・施特勞斯、羅斯伯爵夫人"
       },
-      "sites_dir": null
+      "sites_dir": null,
+      "era_file": "titanic_1912/era.json"
     },
     {
       "no": 26,
@@ -441,7 +465,8 @@
       "women": {
         "zh": "亞歷山德拉皇后、奧爾加、塔蒂亞娜、瑪麗亞、安娜塔西亞四位女大公"
       },
-      "sites_dir": null
+      "sites_dir": null,
+      "era_file": "romanov_end/era.json"
     },
     {
       "no": 27,
@@ -458,7 +483,8 @@
       "women": {
         "zh": "林氏好、純純、愛愛（當時的偶像歌手），及揀茶女、咖啡店女給、電話接線生"
       },
-      "sites_dir": null
+      "sites_dir": null,
+      "era_file": "dadaocheng_1930s/era.json"
     }
   ]
 }

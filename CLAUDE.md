@@ -16,6 +16,10 @@ are not optional. Read doc/handoff.md first for where things stand.
 - Status questions: verified answer at once; no "almost done" guesses.
 
 ## How to work
+- ALWAYS MVC (owner 2026-11-27):
+  - router: HTTP only → one controller call.
+  - controller: logic only. Never imports sqlalchemy or core.database, never calls `db.*`; every read and write goes through a model Repo (`XxxRepo(db).get/add/delete/commit`).
+  - model: tables + Repo, the only place with queries and commits.
 - Propose before building: show the files and real code, a comment on every line; wait for an explicit go.
   A pick of an option is not a go; anger ("FIX IT") is not approval.
 - The owner decides: never choose models, versions, vendors, spend or options for them — list options with costs.

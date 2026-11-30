@@ -1,0 +1,450 @@
+{
+ "female": {
+  "look": {
+   "height": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "cm": [
+      "int",
+      "int"
+     ],
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "body_type": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "face": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "eye_shape": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "eye_color": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "brows": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "skin": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "hair_length": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "rank": "int",
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "hair_texture": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "hair_color": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "hair_style": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "min_rank": "int",
+     "max_rank": "int（選填：沒寫＝髮長沒有上限）",
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "mole": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "position": "str（選填：「無」選項沒有位置，為 null）",
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "features": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "accessories": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "signature_color": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "hex": "str",
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ]
+  },
+  "normal": [
+   {
+    "suit": false,
+    "inner": "str"
+   },
+   {
+    "suit": true,
+    "id": "str",
+    "inner": "str（必填：蓋住身體的主衣；沒有就不能抽）"
+   }
+  ],
+  "battle_suit": [
+   {
+    "suit": false,
+    "inner": "str"
+   },
+   {
+    "suit": true,
+    "id": "str",
+    "inner": "str（必填：蓋住身體的主衣；沒有就不能抽）"
+   }
+  ]
+ },
+ "male": {
+  "look": {
+   "age": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "years": [
+      "int",
+      "int"
+     ],
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "height": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "cm": [
+      "int",
+      "int"
+     ],
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "figure": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "face": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "eye_shape": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "eye_color": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "brows": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "skin": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "hair_length": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "rank": "int",
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "hair_texture": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "hair_color": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "mole": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "position": "str（選填：「無」選項沒有位置，為 null）",
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "features": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ],
+   "expression": [
+    {
+     "id": "str",
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "en": "str（「無」選項可為空字串：不加進提示詞）",
+     "weight": "int（選填，預設 1：抽中的比重）"
+    }
+   ]
+  },
+  "normal": [
+   {
+    "suit": false,
+    "inner": "str"
+   },
+   {
+    "suit": true,
+    "id": "str",
+    "inner": "str（必填：蓋住身體的主衣；沒有就不能抽）"
+   }
+  ],
+  "battle_suit": [
+   {
+    "suit": false,
+    "inner": "str"
+   },
+   {
+    "suit": true,
+    "id": "str",
+    "inner": "str（必填：蓋住身體的主衣；沒有就不能抽）"
+   }
+  ]
+ }
+}

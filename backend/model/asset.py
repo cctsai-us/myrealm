@@ -5,6 +5,7 @@ import uuid
 from typing import Any, Optional
 
 from sqlalchemy import BigInteger, ForeignKey, Index, Integer, Text, select
+from sqlalchemy import func as sql_func                               # counts (media pool)
 from sqlalchemy import text as sql_text
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.exc import DBAPIError, IntegrityError
@@ -33,12 +34,21 @@ class Asset(IdMixin, AuditMixin, Base):
     prompt: Mapped[Optional[str]] = mapped_column(Text)
     style: Mapped[Optional[str]] = mapped_column(Text)
     variant: Mapped[Optional[str]] = mapped_column(Text)
+    outfit_kind: Mapped[Optional[str]] = mapped_column(Text)       # casual / uniform / battle_suit, NULL = not known (0032)
+    outfit_code: Mapped[Optional[str]] = mapped_column(Text)       # the outfit she wears ('casual' = her own), NULL = not known (0033)
     width: Mapped[Optional[int]] = mapped_column(Integer)
     height: Mapped[Optional[int]] = mapped_column(Integer)
     gpu_job_id: Mapped[Optional[str]] = mapped_column(Text)
     status: Mapped[str] = mapped_column(Text, nullable=False, server_default=sql_text("'pending'"))
     review_note: Mapped[Optional[str]] = mapped_column(Text)
     reviewed_at: Mapped[Optional[int]] = mapped_column(BigInteger)
+    storage: Mapped[str] = mapped_column(Text, nullable=False, server_default=sql_text("'local'"))   # local / s3 (0015)
+    s3_key: Mapped[Optional[str]] = mapped_column(Text)            # key in the bucket = path under ASSET_ROOT
+    s3_at: Mapped[Optional[int]] = mapped_column(BigInteger)       # when it was uploaded
+    render_job_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("game.render_job.id", ondelete="SET NULL"))   # made by (0016)
+    rift_member_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("game.rift_member.id", ondelete="SET NULL"))   # owner (0016)
+    player_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("game.player.id", ondelete="SET NULL"))   # only this player (0016)
+    ids: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=sql_text("'{}'::jsonb"))   # every uuid in the picture (0016)
 
 
 class Refused(Exception):
@@ -79,9 +89,52 @@ class AssetRepo:
         self.db.refresh(a)                                           # what the DB holds now
         return a
 
+    def approved_poses_in(self, outfit_code: str) -> list[Asset]:
+        """Approved pose pictures (variant set) of maids wearing this outfit, oldest first (team shot by outfit)."""
+        return list(self.db.scalars(select(Asset).where(Asset.outfit_code == outfit_code, Asset.status == "approved",
+                                                        Asset.variant.is_not(None), Asset.maid_id.is_not(None))
+                                    .order_by(Asset.created_at)))
+
+    def set_outfit_code(self, a: Asset, code) -> Asset:
+        """The outfit she wears on this picture (0033); not a locked column."""
+        a.outfit_code = code
+        self.db.commit()
+        self.db.refresh(a)
+        return a
+
+    def set_outfit_kind(self, a: Asset, kind) -> Asset:
+        """Her clothing class on this picture (0032); not a locked column, so approved pictures can be tagged too."""
+        a.outfit_kind = kind
+        self.db.commit()
+        self.db.refresh(a)
+        return a
+
+    def set_s3(self, a: Asset, key: str, at: int) -> Asset:
+        """The file is now also in the bucket (the guard does not lock these columns)."""
+        a.storage, a.s3_key, a.s3_at = "s3", key, at                 # only the storage columns
+        self.db.commit()
+        self.db.refresh(a)                                           # what the DB holds now
+        return a
+
+    def local_only(self, limit: int) -> list[Asset]:
+        """Rows whose file is only on ai-02, oldest first (for the S3 backfill)."""
+        return list(self.db.scalars(select(Asset).where(Asset.storage == "local").order_by(Asset.created_at)
+                                    .limit(min(max(limit, 1), 1000))))
+
     def delete(self, a: Asset) -> None:
         self.db.delete(a)                                            # pending / rejected only (trigger)
         self.db.commit()
+
+    def of_maid(self, maid_id: uuid.UUID) -> list[Asset]:
+        """Every asset of one maid, any status (to delete her)."""
+        return list(self.db.scalars(select(Asset).where(Asset.maid_id == maid_id)))   # pending, approved, rejected
+
+    def purge(self, rows: list[Asset]) -> None:
+        """Delete these rows even when approved; only the maid delete API (0027). Staged: the caller commits."""
+        self.db.execute(sql_text("SET LOCAL myrealm.purge = 'on'"))  # this transaction only
+        for a in rows:
+            self.db.delete(a)                                        # each row
+        self.db.flush()                                              # before her maid row goes
 
     def search(self, status=None, maid_id=None, mansion_id=None, outfit_id=None, limit: int = 100,
                kind=None) -> list[Asset]:
@@ -99,6 +152,24 @@ class AssetRepo:
         """Approved assets of one owner column, oldest first."""
         return list(self.db.scalars(select(Asset).where(getattr(Asset, col) == value, Asset.status == "approved")
                                     .order_by(Asset.created_at)))
+
+    def pool_folders(self) -> list[tuple[str, int]]:
+        """Media pool folders with their item counts (kinds media / model3d, 0028)."""
+        f = Asset.origin["pool"]["folder"].astext                    # origin.pool.folder
+        q = select(f, sql_func.count()).where(Asset.kind.in_(("media", "model3d"))).group_by(f).order_by(f)
+        return [(a or "", n) for a, n in self.db.execute(q)]
+
+    def pool(self, folder=None, kind=None, text=None, limit: int = 200, offset: int = 0) -> list[Asset]:
+        """Media pool items, newest first; filters: folder, kind (media / model3d), words in the prompt."""
+        q = select(Asset).where(Asset.kind.in_(("media", "model3d")))
+        if folder:
+            q = q.where(Asset.origin["pool"]["folder"].astext == folder)
+        if kind:
+            q = q.where(Asset.kind == kind)
+        if text:
+            q = q.where(Asset.prompt.ilike(f"%{text}%"))
+        q = q.order_by(Asset.created_at.desc()).limit(min(max(limit, 1), 500)).offset(max(offset, 0))
+        return list(self.db.scalars(q))
 
     def owners(self, maid_id=None, outfit_id=None, mansion_id=None) -> tuple:
         """The owner rows for origin (each None when not given or missing)."""

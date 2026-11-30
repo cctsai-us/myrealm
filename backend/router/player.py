@@ -2,11 +2,11 @@
 import uuid                                                          # path ids
 from typing import Any                                               # event detail
 
-from fastapi import APIRouter, Depends                               # routes, injection
+from fastapi import APIRouter, Depends, Header, Query                # routes, injection, headers, query params
 from pydantic import BaseModel, Field                                # request bodies
 from sqlalchemy.orm import Session                                   # type of the injected session only
 
-from controller import player                                        # everything goes through the controller
+from controller import pbl, player, slot, sortie                     # everything goes through the controllers
 from core.database import get_db                                     # session per request
 from dependency.admin import admin                                   # admin key / Cloudflare Access
 from dependency.line import current_player                           # LINE token -> player
@@ -61,9 +61,97 @@ def consent(body: ConsentIn, p: Player = Depends(current_player), db: Session = 
     return {"consents": player.add_consent(db, p, body.kind, body.version, body.granted)}   # the new state
 
 
+class SpinIn(BaseModel):                                             # POST /player/slot/spin
+    model_config = {"extra": "forbid"}                               # nothing but bet and spin_id
+    bet: int = Field(..., ge=1, le=1000)                             # spins used (one of the slot's bets)
+    spin_id: str = Field(..., min_length=36, max_length=36)          # a uuid made by the app: retries are safe
+
+
+@router.get("/slot")                                                 # the slot: balances, next spin, bets, published odds
+def slot_state(p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return slot.player_state(db, p)
+
+
+@router.get("/alerts")                                               # 即時訊息 on the slot (owner 11-29): attacks on you, your attacks that ended
+def alerts(p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return sortie.alerts(db, p)
+
+
+@router.get("/sortie")                                               # 出擊準備: maids to send (picture, name, strength, endurance)
+def sortie_maids(p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return sortie.maids(db, p)
+
+
+@router.post("/slot/spin")                                           # one spin (server draws and pays; logged)
+def slot_spin(body: SpinIn, x_client: str = Header(""), p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    if p.status != "active":                                         # suspended / left players cannot play
+        raise AppError(403, "player.inactive", "帳號已停用")
+    return slot.player_spin(db, p, body.bet, body.spin_id, player.client_info(x_client))
+
+
 @router.post("/events")                                              # behavior log from the page
 def events(body: EventsIn, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
     return {"stored": player.record(db, p, [e.model_dump() for e in body.events])}   # how many stored
+
+
+class NewPlayerIn(BaseModel):                                        # POST /admin/players
+    display_name: str = Field(..., min_length=1, max_length=50)      # shown in the admin list
+
+
+@admin_router.get("/players/{player_id}/log")                        # one player's actions, newest first
+def player_log(player_id: uuid.UUID, kind: str | None = Query(None, max_length=64), before: int | None = Query(None),
+               limit: int = Query(50, ge=1, le=200), db: Session = Depends(get_db)) -> dict:
+    return player.log(db, player_id, kind, before, limit)
+
+
+@admin_router.get("/players/{player_id}/ledger")                     # one player's points ledger, newest first
+def player_ledger(player_id: uuid.UUID, kind: str | None = Query(None, max_length=64), before: int | None = Query(None),
+                  limit: int = Query(50, ge=1, le=200), db: Session = Depends(get_db)) -> dict:
+    return pbl.ledger(db, player_id, kind, before, limit)
+
+
+@admin_router.get("/players/{player_id}/pbl")                        # points, badges, leaderboard places
+def player_pbl(player_id: uuid.UUID, db: Session = Depends(get_db)) -> dict:
+    return player.pbl_view(db, player_id)
+
+
+class StatusIn(BaseModel):
+    status: str = Field(..., pattern="^(active|suspended|left)$")
+    reason: str = Field(..., min_length=1, max_length=500)
+
+
+@admin_router.put("/players/{player_id}/status")                     # suspend / restore, with a reason (logged)
+def player_status(player_id: uuid.UUID, body: StatusIn, who: str = Depends(admin), db: Session = Depends(get_db)) -> dict:
+    return player.set_status(db, player_id, body.status, body.reason, who)
+
+
+class AdjustIn(BaseModel):
+    kind: str = Field(..., min_length=1, max_length=64)
+    delta: int = Field(..., ge=-1_000_000_000, le=1_000_000_000)
+    reason: str = Field(..., min_length=1, max_length=500)
+
+
+@admin_router.post("/players/{player_id}/points")                    # give / take points by hand, with a reason (logged)
+def player_adjust(player_id: uuid.UUID, body: AdjustIn, who: str = Depends(admin), db: Session = Depends(get_db)) -> dict:
+    return player.adjust_points(db, player_id, body.kind, body.delta, body.reason, who)
+
+
+@admin_router.get("/players/{player_id}/slot")                       # one player's slot totals (spins, spins used, payouts)
+def player_slot(player_id: uuid.UUID, db: Session = Depends(get_db)) -> dict:
+    return slot.stats(db, player_id)
+
+
+@admin_router.post("/players")                                       # a player without LINE / Facebook (admin use only)
+def create_player(body: NewPlayerIn, db: Session = Depends(get_db)) -> dict:
+    return player.view(db, player.create(db, body.display_name))     # the new player (existing view)
+
+
+@admin_router.get("/players")                                        # list / search, before /players/{player_id}
+def list_players(q: str | None = Query(None, max_length=100),
+                 status: str | None = Query(None, pattern="^(active|suspended|left)$"),
+                 limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0),
+                 db: Session = Depends(get_db)) -> dict:
+    return player.search(db, q, status, limit, offset)               # {total, players}
 
 
 @admin_router.get("/players/{player_id}")                            # one player

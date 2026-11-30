@@ -1,0 +1,111 @@
+{
+ "name": {
+  "zh_tw": "商店",
+  "zh_cn": "商店",
+  "en": "Store",
+  "ja": "ショップ"
+ },
+ "tab": "home",
+ "route": "/store",
+ "status": "building",
+ "doc": "owner 11-29: 補給 / 金幣＋ / 寶石＋ go here; blank with a title for now",
+ "texts": [
+  {
+   "key": "title",
+   "value": {
+    "zh_tw": "商店",
+    "zh_cn": "商店",
+    "en": "Store",
+    "ja": "ショップ"
+   }
+  }
+ ],
+ "assets": [
+  {
+   "slot": "background",
+   "name": {
+    "zh_tw": "背景",
+    "zh_cn": "",
+    "en": "",
+    "ja": ""
+   },
+   "scope": "game",
+   "size": "",
+   "asset_id": ""
+  },
+  {
+   "slot": "back_arrow",
+   "name": {
+    "zh_tw": "返回箭頭",
+    "zh_cn": "",
+    "en": "",
+    "ja": ""
+   },
+   "scope": "game",
+   "size": "",
+   "asset_id": ""
+  }
+ ],
+ "elements": [
+  {
+   "id": "title",
+   "name": {
+    "zh_tw": "標題",
+    "zh_cn": "",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "text",
+   "source": "",
+   "note": ""
+  },
+  {
+   "id": "back",
+   "name": {
+    "zh_tw": "返回（箭頭）",
+    "zh_cn": "",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "button",
+   "source": "",
+   "note": ""
+  }
+ ],
+ "settings": [],
+ "references": [],
+ "layout": [
+  {
+   "id": "background",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "z": 0
+  },
+  {
+   "id": "back_arrow",
+   "x": 4,
+   "y": 3,
+   "w": 10,
+   "h": 5,
+   "z": 1
+  },
+  {
+   "id": "back",
+   "x": 4,
+   "y": 3,
+   "w": 10,
+   "h": 5,
+   "z": 2
+  },
+  {
+   "id": "title",
+   "x": 20,
+   "y": 3,
+   "w": 60,
+   "h": 5,
+   "z": 2
+  }
+ ]
+}

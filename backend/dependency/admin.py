@@ -17,7 +17,12 @@ def _access_email(token: str) -> str | None:
     try:
         key = client.get_signing_key_from_jwt(token).key              # the key that signed this token
         claims = jwt.decode(token, key, algorithms=["RS256"], audience=aud, issuer=f"https://{team}")  # sig, aud, iss, exp
-        return claims.get("email") or None                            # who signed in (for audit logs)
+        if claims.get("email"):                                       # a person signed in through Access
+            return claims["email"]                                    # who signed in (for audit logs)
+        e2e = os.getenv("CF_ACCESS_E2E_ID", "")                       # the one service token allowed in (env, not code)
+        if e2e and hmac.compare_digest(claims.get("common_name", ""), e2e):   # Access signed it for that token
+            return "service:e2e"                                      # audit name; the id itself is never logged
+        return None                                                   # any other service token: refused
     except (jwt.PyJWTError, jwt.PyJWKClientError):                    # bad, expired or foreign token; keys unreachable
         return None
 

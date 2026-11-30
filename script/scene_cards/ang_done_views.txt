@@ -1,0 +1,12 @@
+mask_1_white_left34_L
+mask_1_white_left34_M
+mask_1_white_left34_S
+mask_1_white_right34_L
+mask_1_white_right34_M
+mask_1_white_right34_S
+mask_1_white_side_L
+mask_1_white_side_M
+mask_1_white_top_L
+mask_1_white_top_S
+mask_2_gray_left34_M
+mask_2_gray_right34_L

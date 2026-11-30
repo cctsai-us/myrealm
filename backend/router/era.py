@@ -7,7 +7,7 @@ from fastapi import APIRouter, Body, Depends, Path, Query            # routes
 from pydantic import BaseModel, Field                                # body checks
 from sqlalchemy.orm import Session                                   # DB session
 
-from controller import era                                           # the logic
+from controller import era, era_review                              # the logic; page / media review (11-29)
 from core.database import get_db                                     # session per request
 from dependency.admin import admin                                   # X-Admin-Key or Access
 from helper.errors import AppError                                   # {"code","message"} errors
@@ -38,13 +38,24 @@ class EraIn(BaseModel):                                              # eras.json
 
 class PageIn(BaseModel):                                             # site.json events[].pages[] / admin edit
     no: Optional[int] = None                                         # seed: page number; admin: list order
-    kind: Literal["time_place", "history", "thief"]                  # page type
-    scene: Optional[str] = Field(None, max_length=200)               # file name
+    kind: Literal["time_place", "history", "rift"]                   # page type
+    scene: dict[str, Any] = {}                                       # {source, source_url, license, generated, reference}
     scene_asset_id: Optional[uuid.UUID] = None                       # picture
     scene_crop: Optional[Crop] = None                                # crop
     figure_ids: list[uuid.UUID] = Field([], max_length=20)           # figures on the page (admin site)
     characters: list[str] = Field([], max_length=20)                 # seed: site.json list; only our figure ids are kept
-    narrative: Text = {}                                             # {zh}
+    narrative: Text = {}                                             # {zh, status}
+
+
+class Source(BaseModel):
+    title: str = Field(..., min_length=1, max_length=300)            # what it is
+    url: Optional[str] = Field(None, max_length=2000)                # link
+    note: Optional[str] = Field(None, max_length=2000)               # what it supports
+
+
+class Risk(BaseModel):
+    text: Text                                                       # {zh, status}: what the maid must prevent
+    character_ids: list[str] = Field([], max_length=20)              # figures involved (only our figure ids are kept)
 
 
 class EventIn(BaseModel):                                            # site.json events[]
@@ -54,6 +65,9 @@ class EventIn(BaseModel):                                            # site.json
     altered: Text = {}                                               # {zh}
     prefer: Optional[Prefer] = None                                  # attribute
     repair_lines: list[Text] = Field([], max_length=20)              # maid lines
+    mission_fee: Optional[int] = Field(None, ge=0)                   # 任務經費
+    sources: list[Source] = Field([], max_length=50)                 # 出處
+    risks: list[Risk] = Field([], max_length=50)                     # 風險
     pages: list[PageIn] = Field([], max_length=20)                   # swipe pages
 
 
@@ -68,10 +82,7 @@ class SiteIn(BaseModel):                                             # site.json
     clue: Text = {}                                                  # {zh}
     boss: Optional[dict[str, Any]] = None                            # as is
     maids: dict[str, Any] = {}                                       # star5 / star3_4 / star1_2
-    thieves: dict[str, Any] = {}                                     # archetypes / outfit_pool
-    battle_suits: list[dict[str, Any]] = []                          # maid battle suits
-    weapon_pool: list[dict[str, Any]] = []                           # weapons
-    special_move_pool: list[dict[str, Any]] = []                     # special moves
+    thieves: dict[str, Any] = {}                                     # archetypes_extra (pools are in era.json, 0016)
     events: list[EventIn] = Field([], max_length=20)                 # 5 in the plan
 
 
@@ -85,22 +96,9 @@ class SitePatch(BaseModel):
     clue: Optional[Text] = None                                      # {zh}
     boss: Optional[dict[str, Any]] = None                            # as is
     maids: Optional[dict[str, Any]] = None                           # rosters
-    thieves: Optional[dict[str, Any]] = None                         # thief pools
-    battle_suits: Optional[list[dict[str, Any]]] = None              # maid battle suits
-    weapon_pool: Optional[list[dict[str, Any]]] = None               # weapons
-    special_move_pool: Optional[list[dict[str, Any]]] = None         # special moves
+    thieves: Optional[dict[str, Any]] = None                         # archetypes_extra
     scene_asset_id: Optional[uuid.UUID] = None                       # 場景插圖
     scene_crop: Optional[Crop] = None                                # crop
-
-
-class Source(BaseModel):
-    title: str = Field(..., min_length=1, max_length=300)            # what it is
-    url: Optional[str] = Field(None, max_length=2000)                # link
-
-
-class Victim(BaseModel):
-    name: str = Field(..., min_length=1, max_length=200)             # who
-    note: str = Field("", max_length=2000)                           # how
 
 
 class EventPatch(BaseModel):
@@ -110,10 +108,10 @@ class EventPatch(BaseModel):
     prefer: Optional[Prefer] = None                                  # attribute
     repair_lines: Optional[list[Text]] = Field(None, max_length=20)  # maid lines
     repair_costs: Optional[list[Annotated[int, Field(ge=0)]]] = Field(None, max_length=20)   # coins per level
-    mission_cost: Optional[int] = Field(None, ge=0)                  # 任務經費
+    mission_fee: Optional[int] = Field(None, ge=0)                   # 任務經費
     sources: Optional[list[Source]] = Field(None, max_length=50)     # 出處
     verified: Optional[bool] = None                                  # 已查證
-    victims: Optional[list[Victim]] = Field(None, max_length=100)    # 受害者
+    risks: Optional[list[Risk]] = Field(None, max_length=50)         # 風險
 
 
 class FigureIn(BaseModel):
@@ -136,6 +134,11 @@ def list_eras(db: Session = Depends(get_db)) -> list[dict]:
     return era.eras(db)
 
 
+@admin_router.post("/eras/import")                                   # import action: repo era.json files -> game.era.data
+def import_eras(db: Session = Depends(get_db)) -> dict:
+    return era.import_all(db)
+
+
 @admin_router.put("/eras/{code}")
 def put_era(body: EraIn, code: str = Path(..., pattern=CODE), db: Session = Depends(get_db)) -> dict:
     return era.put_era(db, code, body.model_dump())
@@ -145,6 +148,16 @@ def put_era(body: EraIn, code: str = Path(..., pattern=CODE), db: Session = Depe
 def delete_era(code: str, db: Session = Depends(get_db)) -> dict:
     era.delete_era(db, code)
     return {"ok": True}
+
+
+@admin_router.put("/eras/{code}/data")                               # one whole era.json, stored as sent
+def put_era_data(data: dict[str, Any] = Body(...), code: str = Path(..., pattern=CODE), db: Session = Depends(get_db)) -> dict:
+    return era.put_data(db, code, data)
+
+
+@admin_router.get("/eras/{code}/data")                               # read it back
+def get_era_data(code: str = Path(..., pattern=CODE), db: Session = Depends(get_db)) -> dict:
+    return era.get_data(db, code)
 
 
 # ---------- sites ----------
@@ -228,3 +241,53 @@ def get_figure(figure_id: uuid.UUID, db: Session = Depends(get_db)) -> dict:
 def delete_figure(figure_id: uuid.UUID, db: Session = Depends(get_db)) -> dict:
     era.delete_figure(db, figure_id)
     return {"ok": True}
+
+
+# ---------- review (owner 11-29): every page and media item has a status; a rejected one needs a reason ----------
+class ReviewIn(BaseModel):                                           # approve / reject
+    status: Literal["pending", "approved", "rejected"]
+    note: str = Field("", max_length=1000)                           # the reason (required to reject)
+
+
+class SceneIn(BaseModel):                                            # a processed scene picture on ai-02
+    path: str = Field(..., max_length=1000)                          # under ASSET_ROOT, 1440x2560
+
+
+@admin_router.post("/eras/{code}/pages/{page_id}/scene")             # register one page's scene picture
+def scene_picture(code: str, page_id: str, body: SceneIn, who: str = Depends(admin), db: Session = Depends(get_db)) -> dict:
+    return era_review.register_scene(db, code, page_id, body.path, who)
+
+
+@admin_router.put("/eras/{code}/pages/{page_id}/review")             # approve / reject one page
+def review_page(code: str, page_id: str, body: ReviewIn, who: str = Depends(admin), db: Session = Depends(get_db)) -> dict:
+    return era_review.review_page(db, code, page_id, body.status, body.note, who)
+
+
+@admin_router.put("/eras/{code}/media/{asset_id}/review")            # approve / reject one media item
+def review_media(code: str, asset_id: str, body: ReviewIn, who: str = Depends(admin), db: Session = Depends(get_db)) -> dict:
+    return era_review.review_media(db, code, asset_id, body.status, body.note, who)
+
+
+class RegenIn(BaseModel):                                            # optional body of a regen
+    page_ids: Optional[list[str]] = Field(None, max_length=10)       # only these pages (owner 11-29); none = all
+
+
+@admin_router.post("/eras/{code}/events/{event_id}/regen")           # regen one Event (scene worker)
+def regen_event(code: str, event_id: str, body: Optional[RegenIn] = Body(None), who: str = Depends(admin),
+                db: Session = Depends(get_db)) -> dict:
+    return era_review.regen_event(db, code, event_id, who, body.page_ids if body else None)
+
+
+@admin_router.patch("/eras/{code}/nodes/{node_id}")                  # change some fields of one site / Event / page
+def edit_node(code: str, node_id: str, fields: dict[str, Any] = Body(...), who: str = Depends(admin), db: Session = Depends(get_db)) -> dict:
+    return era_review.edit_node(db, code, node_id, fields, who)
+
+
+@admin_router.put("/eras/{code}/screens/{slot}")                     # one per-era screen slot (asset id, "" clears)
+def pick_era_screen(code: str, slot: str, asset_id: str = Body("", embed=True), who: str = Depends(admin), db: Session = Depends(get_db)) -> dict:
+    return era_review.pick_screen(db, code, slot, asset_id, who)
+
+
+@admin_router.post("/eras/{code}/pages/{page_id}/base")              # register one page's real-photo base picture
+def scene_base(code: str, page_id: str, body: SceneIn, who: str = Depends(admin), db: Session = Depends(get_db)) -> dict:
+    return era_review.register_base(db, code, page_id, body.path, who)

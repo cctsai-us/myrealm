@@ -1,0 +1,12 @@
+{
+ "name": {
+  "zh_tw": "法國大革命",
+  "zh_cn": "法国大革命",
+  "en": "French Revolution",
+  "ja": "フランス革命"
+ },
+ "assets": {
+  "home.background": "01a22986-97ea-7e10-a436-943d7fc407ba",
+  "home.spin_button": "01a22986-901c-7ff1-bf2f-7aad612b5c24"
+ }
+}

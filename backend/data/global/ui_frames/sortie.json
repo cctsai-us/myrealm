@@ -1,0 +1,423 @@
+{
+ "screen": "sortie",
+ "source_asset_id": "01a22a31-d9fd-73b2-b036-d6d0c2d1e007",
+ "note": "owner 11-29: ComfyUI extracts the frames of the Meshy design (出擊準備); box = x, y, w, h in % of the design",
+ "edit_prompt": "Keep the outer red lacquer border, the gold corner ornaments and the gold cloud ornaments exactly as they are, with the same thickness, colors and position. Remove everything inside the border: all text, titles, numbers, icons, buttons, the close button, the character portrait and the stat bars, and fill those areas with the same plain washi paper texture. Do not change anything outside the border. No new objects.",
+ "frames": [
+  {
+   "code": "card",
+   "box": [
+    3.36,
+    8.72,
+    93.52,
+    60.16
+   ],
+   "cutout": false,
+   "note": "red border x 39-827, y 144-1048 on the 864x1536 design, + 10 px",
+   "keep_border": {
+    "note": "design px: the band (red border to the inner gold line) is pasted whole; gold/red pixels of the corner ornaments and just outside the border by color, feathered; outside is transparent",
+    "border": [
+     39,
+     144,
+     827,
+     1048
+    ],
+    "band": 20,
+    "out": 3,
+    "corner_top": 78,
+    "corner_bottom": 100,
+    "tr": "mirror_tl",
+    "clean_side": [
+     400,
+     600
+    ],
+    "clean_top": [
+     300,
+     560
+    ]
+   },
+   "paper": {
+    "workflow": "wf.ui_paper_zimage",
+    "prompt": "flat top-down scan of plain cream Japanese washi paper, soft even fibers, very faint light beige cloud pattern, evenly lit, no objects, no text, no frame, no border, seamless texture"
+   }
+  },
+  {
+   "code": "hud_coin_frame",
+   "box": [
+    27.08,
+    2.21,
+    25.69,
+    4.3
+   ],
+   "cutout": true,
+   "prompt": "Remove the number. Keep the capsule frame and the gold coin icon exactly as they are. No new objects."
+  },
+  {
+   "code": "hud_gem_frame",
+   "box": [
+    60.53,
+    2.21,
+    20.25,
+    4.3
+   ],
+   "cutout": true,
+   "prompt": "Remove the number. Keep the capsule frame and the blue gem icon exactly as they are. No new objects."
+  },
+  {
+   "code": "plus_button",
+   "box": [
+    52.2,
+    2.34,
+    7.29,
+    4.04
+   ],
+   "cutout": true,
+   "edit": false
+  },
+  {
+   "code": "envelope",
+   "box": [
+    88.31,
+    2.08,
+    9.61,
+    4.56
+   ],
+   "cutout": true,
+   "edit": false,
+   "note": "the design's ☰ menu button (no envelope in this design)"
+  },
+  {
+   "code": "close",
+   "box": [
+    86.11,
+    10.03,
+    10.19,
+    5.34
+   ],
+   "cutout": true,
+   "edit": false
+  },
+  {
+   "code": "foe_frame",
+   "box": [
+    22.11,
+    18.36,
+    52.43,
+    4.36
+   ],
+   "cutout": true,
+   "prompt": "Remove the text and the red circle with the letter inside. Keep the empty ornate banner frame and its paper inside exactly as they are. No new objects."
+  },
+  {
+   "code": "portrait",
+   "box": [
+    9.26,
+    23.83,
+    42.36,
+    32.23
+   ],
+   "cutout": true,
+   "prompt": "Remove the girl, the vertical name tag and the background scene inside the frame; fill the inside with the same plain washi paper. Keep the gold frame and its corner ornaments exactly as they are. No new objects."
+  },
+  {
+   "code": "name_tag",
+   "box": [
+    10.19,
+    41.41,
+    7.41,
+    8.66
+   ],
+   "cutout": true,
+   "prompt": "Remove the character and the small flower inside. Keep the empty vertical tag frame exactly as it is. No new objects."
+  },
+  {
+   "code": "icon_strength",
+   "box": [
+    52.31,
+    25.0,
+    10.42,
+    3.91
+   ],
+   "cutout": true,
+   "prompt": "Remove all text, letters and numbers. Keep the frame, its border, ornaments and colors exactly as they are. No new objects.",
+   "note": "one label badge, used for all four stats"
+  },
+  {
+   "code": "bar_strength",
+   "box": [
+    69.44,
+    25.98,
+    17.36,
+    2.15
+   ],
+   "cutout": true,
+   "prompt": "Make the bar completely empty: remove any colored fill. Keep the grey rounded track and its border exactly as they are. No new objects.",
+   "note": "one empty track, used for all four bars"
+  },
+  {
+   "code": "cost_box",
+   "box": [
+    53.12,
+    43.49,
+    39.0,
+    12.24
+   ],
+   "cutout": true,
+   "prompt": "Remove all text, numbers, the coin, the red mark and the orange button inside. Keep the empty paper box with its gold corner ornaments exactly as it is. No new objects."
+  },
+  {
+   "code": "supply_button",
+   "box": [
+    74.77,
+    50.13,
+    15.74,
+    4.69
+   ],
+   "cutout": true,
+   "prompt": "Remove the text. Keep the orange button and the plus sign exactly as they are. No new objects."
+  },
+  {
+   "code": "go_button",
+   "box": [
+    18.06,
+    57.03,
+    63.43,
+    9.31
+   ],
+   "cutout": true,
+   "prompt": "Remove the two large characters in the middle. Keep the button, its metal frame and the flower ornaments at both ends exactly as they are. No new objects."
+  },
+  {
+   "code": "member_tray",
+   "box": [
+    2.43,
+    69.73,
+    95.83,
+    14.52
+   ],
+   "cutout": true,
+   "prompt": "Remove the four portrait cards, their names and the two arrows. Keep only the empty dark tray with its gold corner ornaments exactly as it is. No new objects."
+  },
+  {
+   "code": "member_slot_on",
+   "box": [
+    10.53,
+    70.7,
+    19.44,
+    12.24
+   ],
+   "cutout": true,
+   "prompt": "Remove the girl and the name. Keep the empty glowing gold card frame and the empty name plate exactly as they are. No new objects."
+  },
+  {
+   "code": "member_slot",
+   "box": [
+    30.79,
+    70.7,
+    18.87,
+    12.24
+   ],
+   "cutout": true,
+   "prompt": "Remove the girl and the name. Keep the empty card frame and the empty name plate exactly as they are. No new objects."
+  },
+  {
+   "code": "arrow_left",
+   "box": [
+    4.4,
+    74.28,
+    5.32,
+    5.08
+   ],
+   "cutout": true,
+   "edit": false
+  },
+  {
+   "code": "arrow_right",
+   "box": [
+    90.97,
+    74.28,
+    5.56,
+    5.08
+   ],
+   "cutout": true,
+   "edit": false
+  },
+  {
+   "code": "back_button",
+   "box": [
+    3.01,
+    87.3,
+    37.04,
+    6.38
+   ],
+   "cutout": true,
+   "prompt": "Remove the text. Keep the button frame and the left arrow exactly as they are. No new objects."
+  },
+  {
+   "code": "details_button",
+   "box": [
+    59.95,
+    87.3,
+    36.81,
+    6.38
+   ],
+   "cutout": true,
+   "prompt": "Remove the text. Keep the button frame and the right arrow exactly as they are. No new objects."
+  }
+ ],
+ "upscale": "wf.scene_upscale nodes 1-3 (RealESRGAN_x4plus), no resize: 4x the edit",
+ "upscalers": [
+  "4x_foolhardy_Remacri.pth"
+ ],
+ "meshy_sheet": {
+  "note": "owner 11-29: Meshy makes every frame in ONE call (\"send us everything at once, i don't want to overpay\"); then sliced on ai-02",
+  "ai_model": "gpt-image-2-5-sunburst",
+  "aspect_ratio": "3:4",
+  "remove_background": true,
+  "prompt": "Using the reference mobile game screen only as the style guide, make ONE UI sprite sheet on a transparent background that contains every UI piece of this screen as separate EMPTY pieces. Absolutely no text, no letters, no numbers, no characters, no people, no portraits. Pieces: 1) the large ornate red lacquer card frame with gold corner ornaments and plain empty washi paper inside; 2) the top capsule frame with the gold coin icon and an empty number area; 3) the top capsule frame with the blue gem icon and an empty number area; 4) the square orange plus button; 5) the round red close button with the X; 6) the empty target banner frame; 7) the empty gold portrait frame; 8) the small empty vertical name tag; 9) the small empty stat label badge; 10) one empty grey rounded progress bar track; 11) the empty fee box with gold corners; 12) the large sortie button in grey metal with flower ornaments, no text; 13) the same large sortie button in red lacquer, no text; 14) the empty dark member carousel tray with gold corners; 15) an empty portrait card slot with a glowing gold border and an empty name plate; 16) an empty portrait card slot with a normal gold border and an empty name plate; 17) a left gold arrow and a right gold arrow; 18) two empty dark pill buttons with gold trim, one with only a left arrow and one with only a right arrow; 19) a small gold mail envelope icon. Lay the pieces out in a neat grid with generous empty space between them; every piece complete, not overlapping, not cut off, same art style, colors and materials as the reference.",
+  "task_id": "01a22a8a-1ddb-72b1-b67b-fb7c877103e3"
+ },
+ "meshy_slices": {
+  "note": "px boxes on the 1152x1536 sheet -> screen slot; each piece is trimmed to its alpha and upscaled 4x",
+  "card": [
+   30,
+   45,
+   540,
+   820
+  ],
+  "hud_coin_frame": [
+   555,
+   48,
+   968,
+   128
+  ],
+  "hud_gem_frame": [
+   555,
+   158,
+   968,
+   238
+  ],
+  "close": [
+   990,
+   82,
+   1128,
+   218
+  ],
+  "foe_frame": [
+   538,
+   268,
+   1142,
+   372
+  ],
+  "portrait": [
+   545,
+   395,
+   806,
+   815
+  ],
+  "name_tag": [
+   818,
+   395,
+   918,
+   597
+  ],
+  "icon_strength": [
+   932,
+   418,
+   1132,
+   522
+  ],
+  "bar_strength": [
+   812,
+   605,
+   1128,
+   665
+  ],
+  "cost_box": [
+   812,
+   672,
+   1130,
+   815
+  ],
+  "go_button_off": [
+   28,
+   828,
+   572,
+   982
+  ],
+  "go_button": [
+   578,
+   828,
+   1148,
+   982
+  ],
+  "member_tray": [
+   26,
+   993,
+   1128,
+   1172
+  ],
+  "member_slot_on": [
+   30,
+   1188,
+   266,
+   1466
+  ],
+  "member_slot": [
+   280,
+   1188,
+   498,
+   1462
+  ],
+  "arrow_left": [
+   515,
+   1238,
+   598,
+   1348
+  ],
+  "arrow_right": [
+   610,
+   1238,
+   692,
+   1348
+  ],
+  "back_button": [
+   710,
+   1193,
+   913,
+   1322
+  ],
+  "details_button": [
+   922,
+   1193,
+   1126,
+   1322
+  ],
+  "envelope": [
+   840,
+   1348,
+   976,
+   1448
+  ]
+ },
+ "meshy_lighten": {
+  "note": "owner 11-29: the ornaments by the target banner lighter; boxes in % of the piece, gold pixels blended toward the paper",
+  "card": {
+   "boxes": [
+    [
+     8,
+     9.5,
+     33,
+     20.5
+    ],
+    [
+     68,
+     9.5,
+     95,
+     20.5
+    ]
+   ],
+   "amount": 0.55
+  }
+ }
+}

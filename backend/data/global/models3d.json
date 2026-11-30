@@ -1,0 +1,156 @@
+[
+ {
+  "id": "base_female",
+  "kind": "base",
+  "gender": "female",
+  "level": null,
+  "path": "models3d/base/female.glb",
+  "s3_key": "models3d/base/female.glb",
+  "sha256": "133e0daedce278af58f9533c413e89e215faed92da86275cd4ca00c94abb718d",
+  "bytes": 902428,
+  "source": "rig_prep/Meshy_AI_Anime_Female_Basemesh_10k_Rigged_20261129_animated_mixamo_All_animation.glb"
+ },
+ {
+  "id": "base_male",
+  "kind": "base",
+  "gender": "male",
+  "level": null,
+  "path": "models3d/base/male.glb",
+  "s3_key": "models3d/base/male.glb",
+  "sha256": "442e756d586b0fc098f261dc4d3b574647ffc02a6e3c20f51231eee99b893483",
+  "bytes": 888876,
+  "source": "rig_prep/body_male.glb"
+ },
+ {
+  "id": "mask_female_lv1",
+  "kind": "mask",
+  "gender": "female",
+  "level": 1,
+  "path": "models3d/mask/female_lv1.glb",
+  "s3_key": "models3d/mask/female_lv1.glb",
+  "sha256": "75b90772bec7236a3058fd1a4e7722103516bbc7af8f8db6287ceee95e975c6e",
+  "bytes": 45965556,
+  "source": "rig_prep/owner_edit/female_mask_lv1_rigged.glb"
+ },
+ {
+  "id": "mask_female_lv2",
+  "kind": "mask",
+  "gender": "female",
+  "level": 2,
+  "path": "models3d/mask/female_lv2.glb",
+  "s3_key": "models3d/mask/female_lv2.glb",
+  "sha256": "c7e5e4dbc59297bae4970818a0c559185f6bc8b975bdc0d91d39047fbcf88240",
+  "bytes": 45979756,
+  "source": "rig_prep/owner_edit/female_mask_lv2_rigged.glb"
+ },
+ {
+  "id": "mask_female_lv3",
+  "kind": "mask",
+  "gender": "female",
+  "level": 3,
+  "path": "models3d/mask/female_lv3.glb",
+  "s3_key": "models3d/mask/female_lv3.glb",
+  "sha256": "38bb27b3b3295d5a1467aa074eefc60454b173a745655f577abfecfcb17ba635",
+  "bytes": 47344544,
+  "source": "rig_prep/owner_edit/female_mask_lv3_rigged.glb"
+ },
+ {
+  "id": "mask_female_lv4",
+  "kind": "mask",
+  "gender": "female",
+  "level": 4,
+  "path": "models3d/mask/female_lv4.glb",
+  "s3_key": "models3d/mask/female_lv4.glb",
+  "sha256": "6a1284f814c8ffd6a153db3b7cda83ef67fa806a2c1eca42612ba4122e3a63e3",
+  "bytes": 51825376,
+  "source": "rig_prep/owner_edit/female_mask_lv4_rigged.glb"
+ },
+ {
+  "id": "mask_female_lv5",
+  "kind": "mask",
+  "gender": "female",
+  "level": 5,
+  "path": "models3d/mask/female_lv5.glb",
+  "s3_key": "models3d/mask/female_lv5.glb",
+  "sha256": "4267795254de744fceec4bf0950da1e163c18aced8b839a3d9ec43760599cac6",
+  "bytes": 63372364,
+  "source": "rig_prep/owner_edit/lv5_0735/female_mask_lv5_rigged.glb"
+ },
+ {
+  "id": "mask_male_lv1",
+  "kind": "mask",
+  "gender": "male",
+  "level": 1,
+  "path": "models3d/mask/male_lv1.glb",
+  "s3_key": "models3d/mask/male_lv1.glb",
+  "sha256": "5ed3b2fdc1d1d2f10fda9565bdcfa80f71c71651e346c97e1ed14e3733b4b0aa",
+  "bytes": 46382236,
+  "source": "rig_prep/owner_edit/male_mask_lv1_rigged.glb"
+ },
+ {
+  "id": "mask_male_lv2",
+  "kind": "mask",
+  "gender": "male",
+  "level": 2,
+  "path": "models3d/mask/male_lv2.glb",
+  "s3_key": "models3d/mask/male_lv2.glb",
+  "sha256": "415b26bbc39853fc87abb56d8006e08f100af7cd33512253ded924c7f3eeb28d",
+  "bytes": 45969764,
+  "source": "rig_prep/owner_edit/male_mask_lv2_rigged.glb"
+ },
+ {
+  "id": "mask_male_lv3",
+  "kind": "mask",
+  "gender": "male",
+  "level": 3,
+  "path": "models3d/mask/male_lv3.glb",
+  "s3_key": "models3d/mask/male_lv3.glb",
+  "sha256": "81e89db1df34cffb7d008de544d76fa399f691ac6076fabcb120f2aec7d7fa00",
+  "bytes": 47334712,
+  "source": "rig_prep/owner_edit/male_mask_lv3_rigged.glb"
+ },
+ {
+  "id": "mask_male_lv4",
+  "kind": "mask",
+  "gender": "male",
+  "level": 4,
+  "path": "models3d/mask/male_lv4.glb",
+  "s3_key": "models3d/mask/male_lv4.glb",
+  "sha256": "ac98ed5983930ea2957058b9fd7904b1d6bffb2d08a01dfa699aee4bd94a8f07",
+  "bytes": 51815384,
+  "source": "rig_prep/owner_edit/male_mask_lv4_rigged.glb"
+ },
+ {
+  "id": "mask_male_lv5",
+  "kind": "mask",
+  "gender": "male",
+  "level": 5,
+  "path": "models3d/mask/male_lv5.glb",
+  "s3_key": "models3d/mask/male_lv5.glb",
+  "sha256": "90c903b6518ffb6194ed4dee1602d54f9ec8bafe0fc78a1fbab66e163908688d",
+  "bytes": 63361812,
+  "source": "rig_prep/owner_edit/lv5_0735/male_mask_lv5_rigged.glb"
+ },
+ {
+  "id": "base_female_fightidle",
+  "kind": "base",
+  "gender": "female",
+  "level": null,
+  "path": "models3d/base/female_fightidle.glb",
+  "s3_key": "models3d/base/female_fightidle.glb",
+  "sha256": "a100af074f1692be98ec72fcc28faa9f07ff130db1c05e7a47e6fe63d2510f3c",
+  "bytes": 563372,
+  "source": "base_female + Mixamo 'Bouncing Fight Idle' (owner 11-29, downloaded on Mixamo with our body) via script/body3d_retarget.py; action FightIdle_Armature"
+ },
+ {
+  "id": "base_male_fightidle",
+  "kind": "base",
+  "gender": "male",
+  "level": null,
+  "path": "models3d/base/male_fightidle.glb",
+  "s3_key": "models3d/base/male_fightidle.glb",
+  "sha256": "d091fa6faaa5f83d15f1c672f0e22f481e4a2239c3db15f386f98d9b1b3992ef",
+  "bytes": 553356,
+  "source": "base_male + Mixamo 'Bouncing Fight Idle' (owner 11-29, downloaded on Mixamo with our body) via script/body3d_retarget.py; action FightIdle_Armature"
+ }
+]

@@ -1,0 +1,20 @@
+{
+ "name": {
+  "en": "3D base-body render (Blender)",
+  "ja": "3D 素体レンダー（Blender）",
+  "zh_cn": "3D 素体渲染（Blender）",
+  "zh_tw": "3D 素體渲染（Blender）"
+ },
+ "step": "body3d_render",
+ "graph": null,
+ "body3d": true,
+ "gpu_id": "ai-02/3",
+ "params": "<glb> <out dir> <prefix> <action|REST|STRAIGHT> <frame|STRIDE|KNEE|CLOSE> <W> <H> [yaw pitch roll] [body_yaw]; 輸出 _rgba.png、_depth_0001.png、_openpose.json",
+ "proven": {
+  "date": "2026-11-28",
+  "note": "老闆核准 rigged glb＋Blender；STRAIGHT、CLOSE 為 11-29 加（07）"
+ },
+ "source": "script/rift_3d_render.py",
+ "status": "approved",
+ "gpu_kind": "pyscript"
+}

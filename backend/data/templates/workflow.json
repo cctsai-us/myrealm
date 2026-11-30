@@ -1,0 +1,12 @@
+{
+ "name": {"en": "str", "ja": "str", "zh_tw": "str", "zh_cn": "str"},
+ "step": "str（出圖步驟：maid_base、outfit_edit、pass_25d、body3d_render、compose_3d、rift_25d、team …）",
+ "gpu_kind": "str（gpu_mgmt kind，例：comfyui_image、comfyui_edit、comfyui_anima、pyscript）",
+ "gpu_id": "str 或 null（釘的卡，例：ai-02/0；null＝不釘）",
+ "source": "str（graph 檔或腳本的 repo 路徑）",
+ "graph": "object 或 null（ComfyUI graph 原文；腳本類為 null）",
+ "params": "str（選填：腳本參數、提示詞 key 等）",
+ "status": "str（approved、test_only、unconfirmed）",
+ "proven": {"date": "str（YYYY-MM-DD）", "note": "str"},
+ "body3d": "bool（是否用 3D 素體控制，見 global/models3d.json）"
+}

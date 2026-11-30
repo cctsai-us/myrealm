@@ -1,0 +1,53 @@
+{
+  "_comment": "時代（era）。內容只取自企劃書附錄；穿著規範、武器、竊賊典型人物尚未定（null／空），之後補。欄位說明見 ../README.md。",
+  "id": "sisi",
+  "no": 20,
+  "region": "austria",
+  "name": {
+    "zh": "茜茜公主"
+  },
+  "year": "1853–1898",
+  "summary": {
+    "zh": "訂婚、入宮、加冕匈牙利王后、梅耶林事件、在日內瓦遇刺"
+  },
+  "women": {
+    "zh": "伊莉莎白皇后（茜茜）、蘇菲大公夫人、斯蒂芬妮太子妃"
+  },
+  "sites": [],
+  "race": {
+    "region": "western_europe",
+    "allow": {
+      "skin": [
+        "porcelain",
+        "cool_fair",
+        "warm_fair",
+        "natural"
+      ],
+      "hair_color": [
+        "dark_brown",
+        "chestnut",
+        "auburn",
+        "honey_blonde"
+      ],
+      "eye_color": [
+        "brown",
+        "ice_blue",
+        "emerald",
+        "dark_gray",
+        "amber"
+      ]
+    },
+    "negative": "dyed hair, colored hair"
+  },
+  "outfit": {
+    "normal": [],
+    "battle_suits": [],
+    "dress_code": null
+  },
+  "weapon_pool": [],
+  "special_move_pool": [],
+  "thieves": {
+    "archetypes": null,
+    "outfit_pool": null
+  }
+}

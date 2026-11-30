@@ -1,0 +1,1206 @@
+{
+ "female": [
+  {
+   "en": "Sakura",
+   "ja": "桜",
+   "zh_tw": "櫻",
+   "zh_cn": "樱"
+  },
+  {
+   "en": "Kiku",
+   "ja": "菊",
+   "zh_tw": "菊",
+   "zh_cn": "菊"
+  },
+  {
+   "en": "Take",
+   "ja": "竹",
+   "zh_tw": "竹",
+   "zh_cn": "竹"
+  },
+  {
+   "en": "Tsuru",
+   "ja": "鶴",
+   "zh_tw": "鶴",
+   "zh_cn": "鹤"
+  },
+  {
+   "en": "Kame",
+   "ja": "亀",
+   "zh_tw": "龜",
+   "zh_cn": "龟"
+  },
+  {
+   "en": "Tsuki",
+   "ja": "月",
+   "zh_tw": "月",
+   "zh_cn": "月"
+  },
+  {
+   "en": "Hana",
+   "ja": "花",
+   "zh_tw": "花",
+   "zh_cn": "花"
+  },
+  {
+   "en": "Hoshi",
+   "ja": "星",
+   "zh_tw": "星",
+   "zh_cn": "星"
+  },
+  {
+   "en": "Tsuyu",
+   "ja": "露",
+   "zh_tw": "露",
+   "zh_cn": "露"
+  },
+  {
+   "en": "Shizu",
+   "ja": "静",
+   "zh_tw": "靜",
+   "zh_cn": "静"
+  },
+  {
+   "en": "Setsu",
+   "ja": "節",
+   "zh_tw": "節",
+   "zh_cn": "节"
+  },
+  {
+   "en": "Kinu",
+   "ja": "絹",
+   "zh_tw": "絹",
+   "zh_cn": "绢"
+  },
+  {
+   "en": "Ito",
+   "ja": "糸",
+   "zh_tw": "糸",
+   "zh_cn": "糸"
+  },
+  {
+   "en": "Na",
+   "ja": "菜",
+   "zh_tw": "菜",
+   "zh_cn": "菜"
+  },
+  {
+   "en": "Momo",
+   "ja": "桃",
+   "zh_tw": "桃",
+   "zh_cn": "桃"
+  },
+  {
+   "en": "Yuzu",
+   "ja": "柚",
+   "zh_tw": "柚",
+   "zh_cn": "柚"
+  },
+  {
+   "en": "Kiri",
+   "ja": "桐",
+   "zh_tw": "桐",
+   "zh_cn": "桐"
+  },
+  {
+   "en": "Yanagi",
+   "ja": "柳",
+   "zh_tw": "柳",
+   "zh_cn": "柳"
+  },
+  {
+   "en": "Kaoru",
+   "ja": "薫",
+   "zh_tw": "薰",
+   "zh_cn": "薰"
+  },
+  {
+   "en": "Kaori",
+   "ja": "香",
+   "zh_tw": "香",
+   "zh_cn": "香"
+  },
+  {
+   "en": "Miyabi",
+   "ja": "雅",
+   "zh_tw": "雅",
+   "zh_cn": "雅"
+  },
+  {
+   "en": "Tama",
+   "ja": "珠",
+   "zh_tw": "珠",
+   "zh_cn": "珠"
+  },
+  {
+   "en": "Koto",
+   "ja": "琴",
+   "zh_tw": "琴",
+   "zh_cn": "琴"
+  },
+  {
+   "en": "Suzu",
+   "ja": "鈴",
+   "zh_tw": "鈴",
+   "zh_cn": "铃"
+  },
+  {
+   "en": "Mari",
+   "ja": "鞠",
+   "zh_tw": "鞠",
+   "zh_cn": "鞠"
+  },
+  {
+   "en": "Sachi",
+   "ja": "幸",
+   "zh_tw": "幸",
+   "zh_cn": "幸"
+  },
+  {
+   "en": "Fuku",
+   "ja": "福",
+   "zh_tw": "福",
+   "zh_cn": "福"
+  },
+  {
+   "en": "Hisa",
+   "ja": "寿",
+   "zh_tw": "壽",
+   "zh_cn": "寿"
+  },
+  {
+   "en": "Ki",
+   "ja": "喜",
+   "zh_tw": "喜",
+   "zh_cn": "喜"
+  },
+  {
+   "en": "Mai",
+   "ja": "舞",
+   "zh_tw": "舞",
+   "zh_cn": "舞"
+  },
+  {
+   "en": "Uta",
+   "ja": "歌",
+   "zh_tw": "歌",
+   "zh_cn": "歌"
+  },
+  {
+   "en": "Fumi",
+   "ja": "文",
+   "zh_tw": "文",
+   "zh_cn": "文"
+  },
+  {
+   "en": "Shiori",
+   "ja": "栞",
+   "zh_tw": "栞",
+   "zh_cn": "栞"
+  },
+  {
+   "en": "Kazu",
+   "ja": "和",
+   "zh_tw": "和",
+   "zh_cn": "和"
+  },
+  {
+   "en": "Yu",
+   "ja": "優",
+   "zh_tw": "優",
+   "zh_cn": "优"
+  },
+  {
+   "en": "Ai",
+   "ja": "愛",
+   "zh_tw": "愛",
+   "zh_cn": "爱"
+  },
+  {
+   "en": "Kokoro",
+   "ja": "心",
+   "zh_tw": "心",
+   "zh_cn": "心"
+  },
+  {
+   "en": "Yui",
+   "ja": "結",
+   "zh_tw": "結",
+   "zh_cn": "结"
+  },
+  {
+   "en": "Yui",
+   "ja": "唯",
+   "zh_tw": "唯",
+   "zh_cn": "唯"
+  },
+  {
+   "en": "Yo",
+   "ja": "葉",
+   "zh_tw": "葉",
+   "zh_cn": "叶"
+  },
+  {
+   "en": "Katsura",
+   "ja": "桂",
+   "zh_tw": "桂",
+   "zh_cn": "桂"
+  },
+  {
+   "en": "Momiji",
+   "ja": "椛",
+   "zh_tw": "椛",
+   "zh_cn": "椛"
+  },
+  {
+   "en": "Azusa",
+   "ja": "梓",
+   "zh_tw": "梓",
+   "zh_cn": "梓"
+  },
+  {
+   "en": "Itsuki",
+   "ja": "樹",
+   "zh_tw": "樹",
+   "zh_cn": "树"
+  },
+  {
+   "en": "Izumi",
+   "ja": "泉",
+   "zh_tw": "泉",
+   "zh_cn": "泉"
+  },
+  {
+   "en": "Nagisa",
+   "ja": "渚",
+   "zh_tw": "渚",
+   "zh_cn": "渚"
+  },
+  {
+   "en": "Shio",
+   "ja": "汐",
+   "zh_tw": "汐",
+   "zh_cn": "汐"
+  },
+  {
+   "en": "Nami",
+   "ja": "波",
+   "zh_tw": "波",
+   "zh_cn": "波"
+  },
+  {
+   "en": "Midori",
+   "ja": "碧",
+   "zh_tw": "碧",
+   "zh_cn": "碧"
+  },
+  {
+   "en": "Ai",
+   "ja": "藍",
+   "zh_tw": "藍",
+   "zh_cn": "藍"
+  },
+  {
+   "en": "Beni",
+   "ja": "紅",
+   "zh_tw": "紅",
+   "zh_cn": "红"
+  },
+  {
+   "en": "Akane",
+   "ja": "茜",
+   "zh_tw": "茜",
+   "zh_cn": "茜"
+  },
+  {
+   "en": "Yukari",
+   "ja": "紫",
+   "zh_tw": "紫",
+   "zh_cn": "紫"
+  },
+  {
+   "en": "Hinata",
+   "ja": "陽",
+   "zh_tw": "陽",
+   "zh_cn": "阳"
+  },
+  {
+   "en": "Hare",
+   "ja": "晴",
+   "zh_tw": "晴",
+   "zh_cn": "晴"
+  },
+  {
+   "en": "Sora",
+   "ja": "空",
+   "zh_tw": "空",
+   "zh_cn": "空"
+  },
+  {
+   "en": "Niji",
+   "ja": "虹",
+   "zh_tw": "虹",
+   "zh_cn": "虹"
+  },
+  {
+   "en": "Yu",
+   "ja": "夕",
+   "zh_tw": "夕",
+   "zh_cn": "夕"
+  },
+  {
+   "en": "Asa",
+   "ja": "朝",
+   "zh_tw": "朝",
+   "zh_cn": "朝"
+  },
+  {
+   "en": "Akatsuki",
+   "ja": "暁",
+   "zh_tw": "曉",
+   "zh_cn": "晓"
+  },
+  {
+   "en": "Haru",
+   "ja": "春",
+   "zh_tw": "春",
+   "zh_cn": "春"
+  },
+  {
+   "en": "Natsu",
+   "ja": "夏",
+   "zh_tw": "夏",
+   "zh_cn": "夏"
+  },
+  {
+   "en": "Aki",
+   "ja": "秋",
+   "zh_tw": "秋",
+   "zh_cn": "秋"
+  },
+  {
+   "en": "Fuyu",
+   "ja": "冬",
+   "zh_tw": "冬",
+   "zh_cn": "冬"
+  },
+  {
+   "en": "Hatsu",
+   "ja": "初",
+   "zh_tw": "初",
+   "zh_cn": "初"
+  },
+  {
+   "en": "Saki",
+   "ja": "早",
+   "zh_tw": "早",
+   "zh_cn": "早"
+  },
+  {
+   "en": "Waka",
+   "ja": "若",
+   "zh_tw": "若",
+   "zh_cn": "若"
+  },
+  {
+   "en": "Nao",
+   "ja": "直",
+   "zh_tw": "直",
+   "zh_cn": "直"
+  },
+  {
+   "en": "Jun",
+   "ja": "純",
+   "zh_tw": "純",
+   "zh_cn": "純"
+  },
+  {
+   "en": "Sumi",
+   "ja": "澄",
+   "zh_tw": "澄",
+   "zh_cn": "澄"
+  },
+  {
+   "en": "Kei",
+   "ja": "佳",
+   "zh_tw": "佳",
+   "zh_cn": "佳"
+  },
+  {
+   "en": "Rei",
+   "ja": "麗",
+   "zh_tw": "麗",
+   "zh_cn": "丽"
+  },
+  {
+   "en": "Tae",
+   "ja": "妙",
+   "zh_tw": "妙",
+   "zh_cn": "妙"
+  },
+  {
+   "en": "Minori",
+   "ja": "稔",
+   "zh_tw": "稔",
+   "zh_cn": "稔"
+  },
+  {
+   "en": "Toyo",
+   "ja": "豊",
+   "zh_tw": "豐",
+   "zh_cn": "丰"
+  },
+  {
+   "en": "Mino",
+   "ja": "実",
+   "zh_tw": "實",
+   "zh_cn": "实"
+  },
+  {
+   "en": "Nae",
+   "ja": "苗",
+   "zh_tw": "苗",
+   "zh_cn": "苗"
+  },
+  {
+   "en": "Me",
+   "ja": "芽",
+   "zh_tw": "芽",
+   "zh_cn": "芽"
+  },
+  {
+   "en": "Ma",
+   "ja": "茉",
+   "zh_tw": "茉",
+   "zh_cn": "茉"
+  },
+  {
+   "en": "Ri",
+   "ja": "莉",
+   "zh_tw": "莉",
+   "zh_cn": "莉"
+  },
+  {
+   "en": "Hagi",
+   "ja": "萩",
+   "zh_tw": "萩",
+   "zh_cn": "萩"
+  },
+  {
+   "en": "Ayame",
+   "ja": "菖",
+   "zh_tw": "菖",
+   "zh_cn": "菖"
+  },
+  {
+   "en": "Yo",
+   "ja": "蓉",
+   "zh_tw": "蓉",
+   "zh_cn": "蓉"
+  },
+  {
+   "en": "Kusu",
+   "ja": "楠",
+   "zh_tw": "楠",
+   "zh_cn": "楠"
+  },
+  {
+   "en": "Maki",
+   "ja": "槙",
+   "zh_tw": "槙",
+   "zh_cn": "槙"
+  },
+  {
+   "en": "Sugi",
+   "ja": "杉",
+   "zh_tw": "杉",
+   "zh_cn": "杉"
+  },
+  {
+   "en": "Hinoki",
+   "ja": "桧",
+   "zh_tw": "檜",
+   "zh_cn": "桧"
+  },
+  {
+   "en": "Kuri",
+   "ja": "栗",
+   "zh_tw": "栗",
+   "zh_cn": "栗"
+  },
+  {
+   "en": "Kaki",
+   "ja": "柿",
+   "zh_tw": "柿",
+   "zh_cn": "柿"
+  },
+  {
+   "en": "Fuki",
+   "ja": "蕗",
+   "zh_tw": "蕗",
+   "zh_cn": "蕗"
+  },
+  {
+   "en": "Seri",
+   "ja": "芹",
+   "zh_tw": "芹",
+   "zh_cn": "芹"
+  },
+  {
+   "en": "Yomogi",
+   "ja": "蓬",
+   "zh_tw": "蓬",
+   "zh_cn": "蓬"
+  },
+  {
+   "en": "Shii",
+   "ja": "椎",
+   "zh_tw": "椎",
+   "zh_cn": "椎"
+  },
+  {
+   "en": "Nashi",
+   "ja": "梨",
+   "zh_tw": "梨",
+   "zh_cn": "梨"
+  },
+  {
+   "en": "Kan",
+   "ja": "柑",
+   "zh_tw": "柑",
+   "zh_cn": "柑"
+  },
+  {
+   "en": "Hishi",
+   "ja": "菱",
+   "zh_tw": "菱",
+   "zh_cn": "菱"
+  },
+  {
+   "en": "Fu",
+   "ja": "芙",
+   "zh_tw": "芙",
+   "zh_cn": "芙"
+  },
+  {
+   "en": "Ichigo",
+   "ja": "苺",
+   "zh_tw": "苺",
+   "zh_cn": "莓"
+  },
+  {
+   "en": "Natsume",
+   "ja": "棗",
+   "zh_tw": "棗",
+   "zh_cn": "枣"
+  },
+  {
+   "en": "Muku",
+   "ja": "椋",
+   "zh_tw": "椋",
+   "zh_cn": "椋"
+  }
+ ],
+ "male": [
+  {
+   "en": "Taro",
+   "ja": "太郎",
+   "zh_tw": "太郎",
+   "zh_cn": "太郎"
+  },
+  {
+   "en": "Saburo",
+   "ja": "三郎",
+   "zh_tw": "三郎",
+   "zh_cn": "三郎"
+  },
+  {
+   "en": "Goro",
+   "ja": "五郎",
+   "zh_tw": "五郎",
+   "zh_cn": "五郎"
+  },
+  {
+   "en": "Rokuro",
+   "ja": "六郎",
+   "zh_tw": "六郎",
+   "zh_cn": "六郎"
+  },
+  {
+   "en": "Shichiro",
+   "ja": "七郎",
+   "zh_tw": "七郎",
+   "zh_cn": "七郎"
+  },
+  {
+   "en": "Hachiro",
+   "ja": "八郎",
+   "zh_tw": "八郎",
+   "zh_cn": "八郎"
+  },
+  {
+   "en": "Kuro",
+   "ja": "九郎",
+   "zh_tw": "九郎",
+   "zh_cn": "九郎"
+  },
+  {
+   "en": "Juro",
+   "ja": "十郎",
+   "zh_tw": "十郎",
+   "zh_cn": "十郎"
+  },
+  {
+   "en": "Ichiro",
+   "ja": "一郎",
+   "zh_tw": "一郎",
+   "zh_cn": "一郎"
+  },
+  {
+   "en": "Koroku",
+   "ja": "小六",
+   "zh_tw": "小六",
+   "zh_cn": "小六"
+  },
+  {
+   "en": "Yoichi",
+   "ja": "与一",
+   "zh_tw": "與一",
+   "zh_cn": "与一"
+  },
+  {
+   "en": "Yohei",
+   "ja": "与平",
+   "zh_tw": "與平",
+   "zh_cn": "与平"
+  },
+  {
+   "en": "Kichibei",
+   "ja": "吉平",
+   "zh_tw": "吉平",
+   "zh_cn": "吉平"
+  },
+  {
+   "en": "Kichiji",
+   "ja": "吉次",
+   "zh_tw": "吉次",
+   "zh_cn": "吉次"
+  },
+  {
+   "en": "Kichizo",
+   "ja": "吉蔵",
+   "zh_tw": "吉藏",
+   "zh_cn": "吉藏"
+  },
+  {
+   "en": "Jinpachi",
+   "ja": "甚八",
+   "zh_tw": "甚八",
+   "zh_cn": "甚八"
+  },
+  {
+   "en": "Jinroku",
+   "ja": "甚六",
+   "zh_tw": "甚六",
+   "zh_cn": "甚六"
+  },
+  {
+   "en": "Genta",
+   "ja": "源太",
+   "zh_tw": "源太",
+   "zh_cn": "源太"
+  },
+  {
+   "en": "Genji",
+   "ja": "源次",
+   "zh_tw": "源次",
+   "zh_cn": "源次"
+  },
+  {
+   "en": "Genpachi",
+   "ja": "源八",
+   "zh_tw": "源八",
+   "zh_cn": "源八"
+  },
+  {
+   "en": "Gonroku",
+   "ja": "権六",
+   "zh_tw": "權六",
+   "zh_cn": "权六"
+  },
+  {
+   "en": "Gonpachi",
+   "ja": "権八",
+   "zh_tw": "權八",
+   "zh_cn": "权八"
+  },
+  {
+   "en": "Kansuke",
+   "ja": "勘助",
+   "zh_tw": "勘助",
+   "zh_cn": "勘助"
+  },
+  {
+   "en": "Kanpei",
+   "ja": "勘平",
+   "zh_tw": "勘平",
+   "zh_cn": "勘平"
+  },
+  {
+   "en": "Denpachi",
+   "ja": "伝八",
+   "zh_tw": "傳八",
+   "zh_cn": "传八"
+  },
+  {
+   "en": "Densuke",
+   "ja": "伝助",
+   "zh_tw": "傳助",
+   "zh_cn": "传助"
+  },
+  {
+   "en": "Heisuke",
+   "ja": "平助",
+   "zh_tw": "平助",
+   "zh_cn": "平助"
+  },
+  {
+   "en": "Heihachi",
+   "ja": "平八",
+   "zh_tw": "平八",
+   "zh_cn": "平八"
+  },
+  {
+   "en": "Heita",
+   "ja": "平太",
+   "zh_tw": "平太",
+   "zh_cn": "平太"
+  },
+  {
+   "en": "Magoroku",
+   "ja": "孫六",
+   "zh_tw": "孫六",
+   "zh_cn": "孙六"
+  },
+  {
+   "en": "Magoshichi",
+   "ja": "孫七",
+   "zh_tw": "孫七",
+   "zh_cn": "孙七"
+  },
+  {
+   "en": "Magohachi",
+   "ja": "孫八",
+   "zh_tw": "孫八",
+   "zh_cn": "孙八"
+  },
+  {
+   "en": "Tokichi",
+   "ja": "藤吉",
+   "zh_tw": "藤吉",
+   "zh_cn": "藤吉"
+  },
+  {
+   "en": "Tohachi",
+   "ja": "藤八",
+   "zh_tw": "藤八",
+   "zh_cn": "藤八"
+  },
+  {
+   "en": "Yahei",
+   "ja": "弥平",
+   "zh_tw": "彌平",
+   "zh_cn": "弥平"
+  },
+  {
+   "en": "Yaroku",
+   "ja": "弥六",
+   "zh_tw": "彌六",
+   "zh_cn": "弥六"
+  },
+  {
+   "en": "Yashichi",
+   "ja": "弥七",
+   "zh_tw": "彌七",
+   "zh_cn": "弥七"
+  },
+  {
+   "en": "Chokichi",
+   "ja": "長吉",
+   "zh_tw": "長吉",
+   "zh_cn": "长吉"
+  },
+  {
+   "en": "Chohachi",
+   "ja": "長八",
+   "zh_tw": "長八",
+   "zh_cn": "长八"
+  },
+  {
+   "en": "Choji",
+   "ja": "長次",
+   "zh_tw": "長次",
+   "zh_cn": "长次"
+  },
+  {
+   "en": "Shosuke",
+   "ja": "庄助",
+   "zh_tw": "庄助",
+   "zh_cn": "庄助"
+  },
+  {
+   "en": "Shohachi",
+   "ja": "庄八",
+   "zh_tw": "庄八",
+   "zh_cn": "庄八"
+  },
+  {
+   "en": "Shokichi",
+   "ja": "庄吉",
+   "zh_tw": "庄吉",
+   "zh_cn": "庄吉"
+  },
+  {
+   "en": "Sohachi",
+   "ja": "宗八",
+   "zh_tw": "宗八",
+   "zh_cn": "宗八"
+  },
+  {
+   "en": "Sosuke",
+   "ja": "宗助",
+   "zh_tw": "宗助",
+   "zh_cn": "宗助"
+  },
+  {
+   "en": "Shinpachi",
+   "ja": "新八",
+   "zh_tw": "新八",
+   "zh_cn": "新八"
+  },
+  {
+   "en": "Shinroku",
+   "ja": "新六",
+   "zh_tw": "新六",
+   "zh_cn": "新六"
+  },
+  {
+   "en": "Shinkichi",
+   "ja": "新吉",
+   "zh_tw": "新吉",
+   "zh_cn": "新吉"
+  },
+  {
+   "en": "Seihachi",
+   "ja": "清八",
+   "zh_tw": "清八",
+   "zh_cn": "清八"
+  },
+  {
+   "en": "Seisuke",
+   "ja": "清助",
+   "zh_tw": "清助",
+   "zh_cn": "清助"
+  },
+  {
+   "en": "Seikichi",
+   "ja": "清吉",
+   "zh_tw": "清吉",
+   "zh_cn": "清吉"
+  },
+  {
+   "en": "Kihachi",
+   "ja": "喜八",
+   "zh_tw": "喜八",
+   "zh_cn": "喜八"
+  },
+  {
+   "en": "Kisuke",
+   "ja": "喜助",
+   "zh_tw": "喜助",
+   "zh_cn": "喜助"
+  },
+  {
+   "en": "Kiroku",
+   "ja": "喜六",
+   "zh_tw": "喜六",
+   "zh_cn": "喜六"
+  },
+  {
+   "en": "Kyusuke",
+   "ja": "久助",
+   "zh_tw": "久助",
+   "zh_cn": "久助"
+  },
+  {
+   "en": "Kyuhachi",
+   "ja": "久八",
+   "zh_tw": "久八",
+   "zh_cn": "久八"
+  },
+  {
+   "en": "Kyuzo",
+   "ja": "久蔵",
+   "zh_tw": "久藏",
+   "zh_cn": "久藏"
+  },
+  {
+   "en": "Risuke",
+   "ja": "利助",
+   "zh_tw": "利助",
+   "zh_cn": "利助"
+  },
+  {
+   "en": "Rihachi",
+   "ja": "利八",
+   "zh_tw": "利八",
+   "zh_cn": "利八"
+  },
+  {
+   "en": "Kinpachi",
+   "ja": "金八",
+   "zh_tw": "金八",
+   "zh_cn": "金八"
+  },
+  {
+   "en": "Kinji",
+   "ja": "金次",
+   "zh_tw": "金次",
+   "zh_cn": "金次"
+  },
+  {
+   "en": "Ginji",
+   "ja": "銀次",
+   "zh_tw": "銀次",
+   "zh_cn": "银次"
+  },
+  {
+   "en": "Teppei",
+   "ja": "鉄平",
+   "zh_tw": "鐵平",
+   "zh_cn": "铁平"
+  },
+  {
+   "en": "Tetsuji",
+   "ja": "鉄次",
+   "zh_tw": "鐵次",
+   "zh_cn": "铁次"
+  },
+  {
+   "en": "Matsukichi",
+   "ja": "松吉",
+   "zh_tw": "松吉",
+   "zh_cn": "松吉"
+  },
+  {
+   "en": "Takezo",
+   "ja": "竹蔵",
+   "zh_tw": "竹藏",
+   "zh_cn": "竹藏"
+  },
+  {
+   "en": "Umekichi",
+   "ja": "梅吉",
+   "zh_tw": "梅吉",
+   "zh_cn": "梅吉"
+  },
+  {
+   "en": "Tomekichi",
+   "ja": "留吉",
+   "zh_tw": "留吉",
+   "zh_cn": "留吉"
+  },
+  {
+   "en": "Kamekichi",
+   "ja": "亀吉",
+   "zh_tw": "龜吉",
+   "zh_cn": "龟吉"
+  },
+  {
+   "en": "Tsurukichi",
+   "ja": "鶴吉",
+   "zh_tw": "鶴吉",
+   "zh_cn": "鹤吉"
+  },
+  {
+   "en": "Kumahachi",
+   "ja": "熊八",
+   "zh_tw": "熊八",
+   "zh_cn": "熊八"
+  },
+  {
+   "en": "Torakichi",
+   "ja": "虎吉",
+   "zh_tw": "虎吉",
+   "zh_cn": "虎吉"
+  },
+  {
+   "en": "Ryukichi",
+   "ja": "竜吉",
+   "zh_tw": "龍吉",
+   "zh_cn": "龙吉"
+  },
+  {
+   "en": "Katsuzo",
+   "ja": "勝蔵",
+   "zh_tw": "勝藏",
+   "zh_cn": "胜藏"
+  },
+  {
+   "en": "Katsuhei",
+   "ja": "勝平",
+   "zh_tw": "勝平",
+   "zh_cn": "胜平"
+  },
+  {
+   "en": "Chuhachi",
+   "ja": "忠八",
+   "zh_tw": "忠八",
+   "zh_cn": "忠八"
+  },
+  {
+   "en": "Chusuke",
+   "ja": "忠助",
+   "zh_tw": "忠助",
+   "zh_cn": "忠助"
+  },
+  {
+   "en": "Shinpachi",
+   "ja": "信八",
+   "zh_tw": "信八",
+   "zh_cn": "信八"
+  },
+  {
+   "en": "Gisuke",
+   "ja": "義助",
+   "zh_tw": "義助",
+   "zh_cn": "义助"
+  },
+  {
+   "en": "Nisuke",
+   "ja": "仁助",
+   "zh_tw": "仁助",
+   "zh_cn": "仁助"
+  },
+  {
+   "en": "Tokuji",
+   "ja": "徳次",
+   "zh_tw": "德次",
+   "zh_cn": "德次"
+  },
+  {
+   "en": "Mohei",
+   "ja": "茂平",
+   "zh_tw": "茂平",
+   "zh_cn": "茂平"
+  },
+  {
+   "en": "Mokichi",
+   "ja": "茂吉",
+   "zh_tw": "茂吉",
+   "zh_cn": "茂吉"
+  },
+  {
+   "en": "Bunkichi",
+   "ja": "文吉",
+   "zh_tw": "文吉",
+   "zh_cn": "文吉"
+  },
+  {
+   "en": "Bunzo",
+   "ja": "文蔵",
+   "zh_tw": "文藏",
+   "zh_cn": "文藏"
+  },
+  {
+   "en": "Buhei",
+   "ja": "武平",
+   "zh_tw": "武平",
+   "zh_cn": "武平"
+  },
+  {
+   "en": "Shosuke",
+   "ja": "正助",
+   "zh_tw": "正助",
+   "zh_cn": "正助"
+  },
+  {
+   "en": "Shokichi",
+   "ja": "正吉",
+   "zh_tw": "正吉",
+   "zh_cn": "正吉"
+  },
+  {
+   "en": "Yasukichi",
+   "ja": "安吉",
+   "zh_tw": "安吉",
+   "zh_cn": "安吉"
+  },
+  {
+   "en": "Yasuji",
+   "ja": "安次",
+   "zh_tw": "安次",
+   "zh_cn": "安次"
+  },
+  {
+   "en": "Sadakichi",
+   "ja": "定吉",
+   "zh_tw": "定吉",
+   "zh_cn": "定吉"
+  },
+  {
+   "en": "Sadahachi",
+   "ja": "定八",
+   "zh_tw": "定八",
+   "zh_cn": "定八"
+  },
+  {
+   "en": "Shusuke",
+   "ja": "周助",
+   "zh_tw": "周助",
+   "zh_cn": "周助"
+  },
+  {
+   "en": "Shuhei",
+   "ja": "周平",
+   "zh_tw": "周平",
+   "zh_cn": "周平"
+  },
+  {
+   "en": "Sohachi",
+   "ja": "惣八",
+   "zh_tw": "惣八",
+   "zh_cn": "惣八"
+  },
+  {
+   "en": "Sosuke",
+   "ja": "惣助",
+   "zh_tw": "惣助",
+   "zh_cn": "惣助"
+  },
+  {
+   "en": "Senkichi",
+   "ja": "仙吉",
+   "zh_tw": "仙吉",
+   "zh_cn": "仙吉"
+  },
+  {
+   "en": "Sahei",
+   "ja": "左平",
+   "zh_tw": "左平",
+   "zh_cn": "左平"
+  },
+  {
+   "en": "Uhei",
+   "ja": "右平",
+   "zh_tw": "右平",
+   "zh_cn": "右平"
+  },
+  {
+   "en": "Ichisuke",
+   "ja": "市助",
+   "zh_tw": "市助",
+   "zh_cn": "市助"
+  }
+ ]
+}

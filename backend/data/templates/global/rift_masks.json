@@ -1,0 +1,17 @@
+{
+ "rift_masks": [
+  {
+   "id": "str",
+   "level": "int",
+   "name": {
+    "en": "str",
+    "ja": "str",
+    "zh_tw": "str",
+    "zh_cn": "str"
+   },
+   "prompt": "str",
+   "mask_image": "str",
+   "weight_pct": "float %"
+  }
+ ]
+}

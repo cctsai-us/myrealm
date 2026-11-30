@@ -1,0 +1,105 @@
+{
+ "_comment": "Insert Anything (era_rift_mask_insert.py) text prompt: says the mask is worn, so lighting/contact match the picture (owner OK 11-27).",
+ "prompt": "a full-face mask worn tightly on the face, following the face's curve and angle, lit by the same light as the picture, its edges tucked under the hair, soft shadow where it meets the hair and jaw",
+ "draw": {
+  "_comment": "draw mode: his own raw + 2.5D graphs and seeds, mask words from global/rift_masks.json (owner OK 11-27)",
+  "drop": "eyes clearly visible, hair not covering the face, ",
+  "add": ", (wearing a {mask}:1.5)",
+  "negative_add": ", surgical mask, medical mask, cloth face mask",
+  "lora": {
+   "_comment": "riftmask_v1 (myrealm_01, Anima, trained on the 65 mask pictures; triggers from its metadata.csv)",
+   "name": "riftmask_v1.safetensors",
+   "strength": 0.8,
+   "trigger": {
+    "1": "riftmask_white",
+    "2": "riftmask_gray",
+    "3": "riftmask_crimson",
+    "4": "riftmask_fox",
+    "5": "riftmask_oni"
+   }
+  }
+ },
+ "restyle": {
+  "_comment": "owner-approved 2.5D recipe (11-22): Qwen-Edit 2511, image 1 = 2.5D head anchor (style only), image 2 = his head with the mask",
+  "style_ref": "/home/cctsai/dev/ComfyUI/input/style_ref_head.png",
+  "size": 1024,
+  "head_scale": 1.8,
+  "prompt": "Redraw image 2 in the 2.5D semi-realistic anime rendering style of image 1: soft 3D lighting, painterly shading, glossy highlights, thin lines. Copy only the rendering style from image 1, never its face, hair, clothes or colors. Keep everything in image 2 exactly: the mask on the face with the same shape, same colors, same gold crack and same eye holes, the same hair, headwear and clothes, the same framing."
+ },
+ "meshy": {
+  "_comment": "doc/rift_mask_meshy_method.md (owner 11-28): pre-composite + inpaint 0.45-0.55, feather 8-12px, Meshy positive/negative",
+  "positive": "mymaid25d, ({mask}:1.3), covering face, smooth porcelain ceramic texture, anime cel-shaded, masterpiece, high quality",
+  "negative_add": ", bare face, human skin, human eyes, mouth, nose, photorealistic, bad mask, deformed",
+  "denoise": 0.5,
+  "feather": 10
+ },
+ "meshy3d": {
+  "_comment": "doc/rift_mask_meshy_method.md step 3 (owner 11-28): pre-composite from script/rift_mask_3d.py, inpaint 0.36-0.40, Meshy prompt",
+  "positive": "mymaid25d, wearing white cracked mask with glowing blue eyes, anime cel shading, seamless hair cast shadow",
+  "negative_add": ", bare face, human skin, human eyes, mouth, nose, photorealistic, bad mask, deformed",
+  "denoise": 0.38,
+  "feather": 10
+ },
+ "meshy_step3": {
+  "_comment": "Meshy step 3 + its 11-28 answers (Q11-Q14) and final prompt: crop 768x768 around the mask, ImageCompositeMasked, depth ControlNet 0.85, inpaint area = mask alpha dilated 10 px + gaussian 7 px, paste back with that feathered alpha. Ranges given by Meshy: middle / first value taken.",
+  "ckpt": "animagine-xl-3.1.safetensors",
+  "controlnet": "controlnet-depth-sdxl-1.0.safetensors",
+  "strength": 0.85,
+  "denoise": 0.35,
+  "steps": 30,
+  "cfg": 6.5,
+  "sampler": "dpmpp_2m",
+  "scheduler": "karras",
+  "crop": 768,
+  "dilate_px": 10,
+  "feather_px": 7,
+  "prompt": "(masterpiece, best quality:1.2), anime maid, wearing cracked porcelain kintsugi mask, glowing blue cat eyes slit behind mask eyeholes, realistic shading, hair strands overlapping mask edge, seamless integration",
+  "negative": "(worst quality, low quality:1.4), (deformed mask:1.3), displaced mask, extra eyes, realistic photo, blurry, bad anatomy, bad hands, flat 2d paper",
+  "eye_prompt": "(glowing cyan cat-slit eyes:1.3), (luminous blue feline pupils:1.2), ethereal glow inside eye sockets, dark inner mask shadow",
+  "eye_denoise": 0.8,
+  "eye_dilate_px": 2,
+  "eye_feather_px": 2,
+  "_eye_comment": "pass 2 (11-28, owner: fix it): eye sockets only, Meshy Q14 prompt; eye_denoise / dilate / feather tried, not from Meshy",
+  "eye_pass": false,
+  "crop_expand": 0.275,
+  "_fix_comment": "Meshy 11-28 fix: tight crop = mask box + 25-30 % each side (middle taken), resized to 768, inpaint, resized back"
+ },
+ "eye_3d": {
+  "_comment": "Glowing cat eyes drawn on a quad behind each see-through eye hole of the 3D mask (owner 11-28: make the eyes part of the 3D mask, not AI). Colors follow the level-1 design (blue glow, black slit).",
+  "texture_px": [
+   256,
+   128
+  ],
+  "iris_inner": [
+   120,
+   235,
+   255
+  ],
+  "iris_outer": [
+   0,
+   90,
+   200
+  ],
+  "pupil": [
+   5,
+   10,
+   25
+  ],
+  "pupil_width": 0.12,
+  "pupil_height": 0.9,
+  "highlight_at": [
+   0.38,
+   0.3
+  ],
+  "highlight_r": 0.04,
+  "behind": 0.5,
+  "size": 2.0
+ },
+ "meshy_fit": {
+  "_comment": "Meshy 11-28 fix: roll from the eye line, pitch 0, yaw 0 for front-facing art; masks without see-through eye holes: eye width = mesh width x 0.55, eyes at 55-60 % of the mesh height (middle taken)",
+  "pitch_deg": 0.0,
+  "yaw_deg": 0.0,
+  "eye_width_ratio": 0.55,
+  "eye_height_ratio": 0.575
+ }
+}

@@ -1,0 +1,183 @@
+{
+  "id": "bandit_03",
+  "region": {
+    "id": "japan",
+    "zh": "日本",
+    "en": "Japanese"
+  },
+  "archetype": {
+    "id": "merchant",
+    "zh": "商人"
+  },
+  "person": {
+    "gender": {
+      "id": "female",
+      "zh": "女",
+      "en": "woman",
+      "weight": 12
+    },
+    "age": {
+      "id": "18_25",
+      "zh": "18–25 歲",
+      "years": [
+        18,
+        25
+      ],
+      "en": "25-year-old, youthful face",
+      "weight": 10,
+      "value": 25
+    },
+    "figure": {
+      "id": "slim",
+      "zh": "瘦",
+      "en": "slim",
+      "weight": 12
+    },
+    "height": {
+      "id": "very_short",
+      "zh": "很矮",
+      "cm": [
+        145,
+        155
+      ],
+      "en": "very short",
+      "weight": 6,
+      "value": 142
+    },
+    "face": {
+      "id": "baby",
+      "zh": "娃娃臉",
+      "en": "youthful round face with a small rounded chin",
+      "weight": 10
+    },
+    "eye_shape": {
+      "id": "cat",
+      "zh": "上挑貓眼",
+      "en": "upturned cat-like eyes",
+      "weight": 10
+    },
+    "eye_color": {
+      "id": "black",
+      "zh": "黑色",
+      "en": "deep black irises",
+      "weight": 12
+    },
+    "brows": {
+      "id": "worried",
+      "zh": "八字眉",
+      "en": "slightly worried downturned eyebrows",
+      "weight": 6
+    },
+    "skin": {
+      "id": "warm_fair",
+      "zh": "白裡透紅",
+      "en": "warm rosy fair skin",
+      "weight": 12
+    },
+    "hair_length": {
+      "id": "shoulder",
+      "zh": "及肩",
+      "en": "shoulder-length",
+      "rank": 3,
+      "weight": 12
+    },
+    "hair_texture": {
+      "id": "straight",
+      "zh": "直髮",
+      "en": "straight",
+      "weight": 14
+    },
+    "hair_color": {
+      "id": "dark_brown",
+      "zh": "深棕",
+      "en": "dark brown",
+      "weight": 12
+    },
+    "mole": {
+      "id": "left_under_eye",
+      "position": "left_under_eye",
+      "zh": "左眼下",
+      "en": "a small beauty mark under the left eye",
+      "weight": 4
+    },
+    "features": {
+      "id": "full_lips",
+      "zh": "豐唇",
+      "en": "full lips",
+      "weight": 5
+    },
+    "expression": {
+      "id": "blank_creepy",
+      "zh": "面無表情",
+      "en": "eerie blank face with a faint unsettling smile",
+      "weight": 5
+    }
+  },
+  "outfit": {
+    "clothes": {
+      "id": "merchant",
+      "zh": "商人",
+      "en": "merchant's striped kosode with a short haori jacket"
+    },
+    "color": {
+      "id": "indigo",
+      "zh": "靛藍",
+      "en": "indigo",
+      "weight": 12
+    },
+    "hairstyle": {
+      "id": "katsurazutsumi",
+      "zh": "桂包",
+      "gender": "female",
+      "en": "hair wrapped in a white katsura cloth band",
+      "weight": 5
+    },
+    "headwear": {
+      "id": "hood",
+      "zh": "頭巾兜",
+      "en": "cloth hood over the head",
+      "weight": 6
+    },
+    "carry": {
+      "id": "pipe",
+      "zh": "煙管",
+      "en": "a long thin pipe",
+      "weight": 3
+    },
+    "footwear": {
+      "id": "zori",
+      "zh": "草履",
+      "en": "white tabi and straw zori",
+      "weight": 12
+    }
+  },
+  "level": {
+    "id": "blank",
+    "rank": 1,
+    "zh": "白面",
+    "en_name": "Blank Mask",
+    "en": "angular white full-face mask with sharp faceted cheek and nose planes, upward-slanted narrow eye slits with a faint blue glow inside, a thin gold crack running from the forehead down through the right eye, a thin straight mouth line"
+  },
+  "stats": {
+    "strength": 17,
+    "wisdom": 15,
+    "endurance": 30,
+    "stamina": 16
+  },
+  "prompt_person": "mymaid25d, 1woman, solo, Japanese woman, 25-year-old, youthful face, slim body, clearly female body, feminine figure and shoulders, very short, eerie blank face with a faint unsettling smile, slightly evil villain vibe, youthful round face with a small rounded chin, upturned cat-like eyes, deep black irises, slightly worried downturned eyebrows, warm rosy fair skin, shoulder-length, straight, dark brown, a small beauty mark under the left eye, full lips, hair wrapped in a white katsura cloth band, indigo merchant's striped kosode with a short haori jacket, cloth hood over the head, holding a long thin pipe, white tabi and straw zori, modest fully covered clothing, kimono collar fully closed up to the neck, the main kimono reaches the ankles and covers the legs completely, Japan 1582, full body, standing, front view, eye-level shot, whole body from head to feet, both feet visible, white background, 2.5D semi-realistic anime illustration",
+  "prompt_mask": "Take only the mask object from image 2 and put it on the face of the person in image 1: exactly the same white mask as image 2. Copy nothing else from image 2. Keep the person's own hair exactly as in image 1 (same colour, length and style) and keep any headband, hood, hat or cloth on the head exactly as in image 1. The mask is shaped to fit this person's own youthful round face with a small rounded chin exactly: same width as the face, outline follows the jaw and cheeks, perfectly straight and centred, level with the eyes, not tilted. Any hair in front of the face (bangs, side locks) and any headwear stay in front of the mask. No facial features visible. Output the whole image 1 at the same size and framing: full body from head to feet, same position, do not zoom in or crop. Keep everything else exactly the same: body, hair, clothes, items, pose, colours, white background, art style.",
+  "seed": 1582202,
+  "special_moves": [],
+  "weapons": [
+    {
+      "weapon_id": "honnoji_1582.bo",
+      "zh": "棍",
+      "era": "honnoji_1582",
+      "site": "04_atago",
+      "level": 1,
+      "equipped": true,
+      "obtained_at": 1795721457378,
+      "obtained_reason": "site_assigned"
+    }
+  ]
+}

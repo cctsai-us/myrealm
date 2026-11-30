@@ -56,7 +56,7 @@ def weighted_pick(rng: random.Random, options: list, exclude: set) -> dict:
 
 
 def roll_look(rng: random.Random, traits: dict, used: dict) -> dict:
-    attrs, uniq = traits["attributes"], set(traits["unique_in_set"])
+    attrs, uniq = traits["look"], set(traits["unique_in_set"])     # traits.json v4: look options
     look = {}
     for key in TRAIT_KEYS:
         options = attrs[key]
@@ -73,8 +73,12 @@ def roll_look(rng: random.Random, traits: dict, used: dict) -> dict:
     return look
 
 
+def zh(o: dict) -> str:
+    return o["name"]["zh_tw"]                                        # traits.json v4: name {en, ja, zh_tw, zh_cn}
+
+
 def rarity(look: dict, rare_max: int) -> list:
-    return [f"{k}:{v['zh']}" for k, v in look.items() if v.get("weight", 99) <= rare_max]
+    return [f"{k}:{zh(v)}" for k, v in look.items() if v.get("weight", 99) <= rare_max]
 
 
 def roll_about(rng: random.Random, arc: dict, pick: dict, used_birthdays: set) -> dict:

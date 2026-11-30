@@ -7,8 +7,8 @@ import hmac
 import logging
 import os
 
-from controller import maid_chat, player
-from core.database import SessionLocal
+from controller import maid_chat, player, setting                    # setting: the follow nudge text (game.setting)
+from core.database import get_db                                     # the one session source, as every router
 from model.chat import ChatRepo                                      # rollback after an error
 
 log = logging.getLogger("line_webhook")
@@ -22,7 +22,8 @@ def verify(body: bytes, signature: str) -> bool:
 
 def handle(events: list[dict]) -> None:
     """Runs after the 200 went back to LINE (one DB session for the batch)."""
-    db = SessionLocal()
+    gen = get_db()                                                   # same generator the routers use
+    db = next(gen)                                                   # open the session
     try:
         for ev in events:
             uid = (ev.get("source") or {}).get("userId")
@@ -31,7 +32,7 @@ def handle(events: list[dict]) -> None:
             p = player.sign_in(db, uid, None)                        # same provider: same id as the MINI App
             kind = ev.get("type")
             if kind == "follow" and ev.get("replyToken"):            # just added the maid as a friend
-                maid_chat.reply(db, p, ev["replyToken"], nudge="（主人剛剛加你為好友，第一次見面，請自我介紹並打招呼。）")
+                maid_chat.reply(db, p, ev["replyToken"], nudge=setting.get(db, "chat_follow_nudge"))   # text lives in game.setting, managed on the admin site
             elif kind == "message" and (ev.get("message") or {}).get("type") == "text":
                 if maid_chat.store_in(db, p, ev["message"]["text"][:2000], ev["message"].get("id")):
                     maid_chat.reply(db, p, ev["replyToken"])
@@ -39,4 +40,4 @@ def handle(events: list[dict]) -> None:
         log.exception("webhook events")
         ChatRepo(db).rollback()
     finally:
-        db.close()
+        gen.close()                                                  # runs get_db's finally: db.close()

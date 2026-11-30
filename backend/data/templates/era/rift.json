@@ -1,0 +1,108 @@
+{
+ "rift": [
+  {
+   "id": "str",
+   "name": {
+    "en": "str",
+    "ja": "str",
+    "zh_tw": "str",
+    "zh_cn": "str"
+   },
+   "nickname": {
+    "en": "str",
+    "ja": "str",
+    "zh_tw": "str",
+    "zh_cn": "str"
+   },
+   "site_id": "str（指派時填；事先產好時為 null）",
+   "event_id": "str（指派時填；事先產好時為 null）",
+   "persona": {
+    "id": "str",
+    "expression": {
+     "en": "str",
+     "ja": "str",
+     "zh_tw": "str",
+     "zh_cn": "str"
+    },
+    "personality": {
+     "traits": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "speech": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     }
+    }
+   },
+   "gender": "str",
+   "level": "int（指派時填；事先產好時為 null）",
+   "stats": {
+    "strength": "int",
+    "intelligence": "int",
+    "endurance": "int",
+    "stamina": "int"
+   },
+   "weapon": [
+    "str"
+   ],
+   "traits": {
+    "look": {
+     "female": {
+      "height": "str",
+      "body_type": "str",
+      "face": "str",
+      "eye_shape": "str",
+      "eye_color": "str",
+      "brows": "str",
+      "skin": "str",
+      "hair_length": "str",
+      "hair_texture": "str",
+      "hair_color": "str",
+      "hair_style": "str",
+      "mole": "str",
+      "features": "str",
+      "accessories": "str",
+      "signature_color": "str"
+     },
+     "male": {
+      "age": "str",
+      "height": "str",
+      "figure": "str",
+      "face": "str",
+      "eye_shape": "str",
+      "eye_color": "str",
+      "brows": "str",
+      "skin": "str",
+      "hair_length": "str",
+      "hair_texture": "str",
+      "hair_color": "str",
+      "mole": "str",
+      "features": "str",
+      "expression": "str"
+     }
+    },
+    "normal": {
+     "suit": "bool",
+     "id": "str（選填：suit=true 才有）",
+     "inner": "str（選填：suit=false 才有）"
+    },
+    "battle_suit": {}
+   },
+   "media": {
+    "normal": "templates/global/media.json",
+    "battle_suit": {
+     "1": "templates/global/media.json",
+     "2": "templates/global/media.json",
+     "3": "templates/global/media.json",
+     "4": "templates/global/media.json",
+     "5": "templates/global/media.json"
+    }
+   }
+  }
+ ]
+}

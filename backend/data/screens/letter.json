@@ -1,0 +1,111 @@
+{
+ "name": {
+  "zh_tw": "上一任主人的信",
+  "zh_cn": "上一任主人的信",
+  "en": "Letter",
+  "ja": "先代の手紙"
+ },
+ "tab": "battlefield",
+ "route": "/battlefield/letter",
+ "status": "planned",
+ "doc": "企劃書「畫面設計（2026/11/25 討論）」",
+ "elements": [
+  {
+   "id": "letter",
+   "name": {
+    "zh_tw": "信（site.letter）",
+    "zh_cn": "信（site.letter）",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "text",
+   "source": "era.sites[].letter",
+   "note": ""
+  },
+  {
+   "id": "close",
+   "name": {
+    "zh_tw": "關閉",
+    "zh_cn": "關閉",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "button",
+   "source": "",
+   "note": ""
+  }
+ ],
+ "texts": [
+  {
+   "key": "close",
+   "value": {
+    "zh_tw": "關閉",
+    "zh_cn": "",
+    "en": "",
+    "ja": ""
+   }
+  }
+ ],
+ "assets": [
+  {
+   "slot": "paper",
+   "name": {
+    "zh_tw": "信紙",
+    "zh_cn": "信紙",
+    "en": "",
+    "ja": ""
+   },
+   "scope": "game",
+   "size": "",
+   "asset_id": ""
+  },
+  {
+   "slot": "background",
+   "name": {
+    "zh_tw": "背景",
+    "zh_cn": "背景",
+    "en": "",
+    "ja": ""
+   },
+   "scope": "era",
+   "size": "810x1440",
+   "asset_id": ""
+  }
+ ],
+ "settings": [],
+ "layout": [
+  {
+   "id": "background",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "z": 0
+  },
+  {
+   "id": "paper",
+   "x": 5,
+   "y": 6,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  },
+  {
+   "id": "letter",
+   "x": 5,
+   "y": 21,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  },
+  {
+   "id": "close",
+   "x": 5,
+   "y": 36,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  }
+ ],
+ "references": []
+}

@@ -2,7 +2,9 @@
 through the API, edit, go live with checks. All DB access through model.era.EraRepo."""
 from __future__ import annotations                                   # type hints as text
 
+import json                                                          # era.json files
 import uuid                                                          # ids
+from pathlib import Path                                             # backend/data/eras
 
 from uuid_utils.compat import uuid7                                  # time-ordered ids
 
@@ -11,11 +13,11 @@ from helper.errors import AppError                                   # {"code","
 from model.era import Clash, Era, EraRepo, Event, Figure, Site     # Repo + row classes; no sqlalchemy here
 
 ERA_FIELDS = ("no", "region", "region_zh", "name", "years", "summary", "women")   # eras.json fields
-SITE_FIELDS = ("no", "name", "date", "region", "summary", "letter", "clue", "boss", "maids", "thieves",
-               "battle_suits", "weapon_pool", "special_move_pool")   # site.json fields
+SITE_FIELDS = ("no", "name", "date", "region", "summary", "letter", "clue", "boss", "maids",
+               "thieves")                                            # site.json fields (pools are in era.json, 0016)
 SITE_EDIT = SITE_FIELDS + ("scene_asset_id", "scene_crop")           # what PATCH may change (not code, era, live)
-EVENT_FIELDS = ("title", "date", "altered", "prefer", "repair_lines")   # site.json events[] fields
-EVENT_EDIT = EVENT_FIELDS + ("repair_costs", "mission_cost", "sources", "verified", "victims")   # what PATCH may change
+EVENT_FIELDS = ("title", "date", "altered", "prefer", "repair_lines", "mission_fee", "sources", "risks")   # site.json events[]
+EVENT_EDIT = EVENT_FIELDS + ("repair_costs", "verified")             # what PATCH may change
 PAGE_KEYS = ("no", "kind", "scene", "scene_asset_id", "scene_crop", "figure_ids", "narrative")   # one page in event.pages
 FIGURE_FIELDS = ("name", "title", "historical", "design", "reference_images", "full_asset_id", "bust_crop")
 
@@ -65,8 +67,21 @@ def _missing(miss: list[str]) -> None:
 
 
 # ---------- eras ----------
+ERA_DIR = Path(__file__).resolve().parents[1] / "data" / "eras"      # backend/data/eras/<code>/era.json
+
+
+def _counts(d: dict) -> dict:
+    """What one stored era.json holds, for the list."""
+    u = d.get("universe") or {}                                      # race, maid, rift, figure, weapon
+    sites = d.get("sites") or []                                     # sites with their events
+    return {"sites": len(sites), "events": sum(len(s.get("events") or []) for s in sites),
+            "maids": len((u.get("maid") or {}).get("list") or []), "figures": len(u.get("figure") or []),
+            "rifts": len((u.get("rift") or {}).get("list") or []), "weapons": len(u.get("weapon") or [])}
+
+
 def era_view(e: Era) -> dict:
-    return {"id": str(e.id), "code": e.code, **{k: getattr(e, k) for k in ERA_FIELDS}}   # every field
+    return {"id": str(e.id), "sid": e.sid, "code": e.code, **{k: getattr(e, k) for k in ERA_FIELDS},   # every field
+            "counts": _counts(e.data) if e.data else None, "updated_at": e.updated_at}   # None: not imported yet
 
 
 def eras(db) -> list[dict]:
@@ -91,9 +106,46 @@ def delete_era(db, code: str) -> None:
         raise AppError(409, "era.in_use", "這個時代底下還有地點") from e
 
 
+def put_data(db, code: str, data: dict) -> dict:
+    """Store one whole era.json (templates/era.json) in game.era.data as sent, no check (owner 11-28: 3)."""
+    repo = EraRepo(db)                                               # DB access
+    e = repo.by_code(Era, code)                                      # the era row, found by its code
+    if e is None:
+        raise AppError(404, "era.not_found", "沒有這個時代")
+    e.data = data                                                    # the whole era, as sent
+    _save(repo, e)                                                   # commit
+    return {"code": code, "sites": len(data.get("sites") or []),     # what was stored, for the reply
+            "events": sum(len(s.get("events") or []) for s in data.get("sites") or [])}
+
+
+def import_all(db) -> dict:
+    """Import action: every backend/data/eras/<code>/era.json in the new format (templates/era.json) is stored whole
+    in game.era.data of the era with that code (as sent, 11-28: 3). Old-format files and unknown codes are skipped."""
+    done, skipped = [], []                                           # what happened, for the page
+    for f in sorted(ERA_DIR.glob("*/era.json")):                     # one file per era folder
+        code = f.parent.name                                         # folder name = game.era.code
+        data = json.loads(f.read_text(encoding="utf-8"))             # the whole era
+        if "universe" not in data:                                   # the old format
+            skipped.append({"code": code, "why": "old"})
+            continue
+        try:
+            done.append(put_data(db, code, data))                    # same store as PUT /eras/{code}/data
+        except AppError:                                             # no era with this code in the DB
+            skipped.append({"code": code, "why": "no_era"})
+    return {"imported": done, "skipped": skipped}
+
+
+def get_data(db, code: str) -> dict:
+    """The whole era.json stored for this era ({} until put)."""
+    e = EraRepo(db).by_code(Era, code)                               # the era row
+    if e is None:
+        raise AppError(404, "era.not_found", "沒有這個時代")
+    return e.data                                                    # as stored
+
+
 # ---------- sites ----------
 def site_row(s: Site, counts: tuple = (0, 0)) -> dict:
-    return {"id": str(s.id), "code": s.code, "era_id": str(s.era_id), **{k: getattr(s, k) for k in SITE_FIELDS},
+    return {"id": str(s.id), "sid": s.sid, "code": s.code, "era_id": str(s.era_id), **{k: getattr(s, k) for k in SITE_FIELDS},
             "scene_asset_id": _s(s.scene_asset_id), "scene_crop": s.scene_crop, "live": s.live,
             "event_count": counts[0], "event_live": counts[1], "updated_at": s.updated_at}   # list row
 
@@ -107,7 +159,7 @@ def sites(db, era_code: str | None = None) -> list[dict]:
 
 def _figure_ids(repo: EraRepo, page: dict, unlinked: list) -> list[str]:
     """Figure ids for a page: given figure_ids, plus seed `characters` entries that are ids of existing figures.
-    Anything else (e.g. a placeholder name or a thief) is not stored; it is reported in `unlinked`."""
+    Anything else (e.g. a placeholder name) is not stored; it is reported in `unlinked`."""
     out = []                                                         # linked figure ids
     for c in list(page.get("figure_ids") or []) + list(page.get("characters") or []):   # admin ids, then seed list
         try:
@@ -121,9 +173,15 @@ def _figure_ids(repo: EraRepo, page: dict, unlinked: list) -> list[str]:
     return list(dict.fromkeys(out))                                  # no duplicates, order kept
 
 
+def _risks(repo: EraRepo, risks: list, unlinked: list) -> list:
+    """Risks as stored: {text, character_ids}; character_ids keep only ids of existing figures."""
+    return [{"text": r.get("text") or {}, "character_ids": _figure_ids(repo, {"characters": r.get("character_ids")}, unlinked)}
+            for r in risks or []]                                    # one risk each
+
+
 def _page(repo: EraRepo, p: dict, no: int, unlinked: list) -> dict:
     """One page as stored in event.pages (JSON: uuids as text)."""
-    out = {"no": no, "kind": p["kind"], "scene": p.get("scene"),    # number, type, file name
+    out = {"no": no, "kind": p["kind"], "scene": p.get("scene") or {},   # number, type, scene {source, url, license, generated}
            "scene_asset_id": _s(p.get("scene_asset_id")), "scene_crop": p.get("scene_crop"),   # picture + crop
            "figure_ids": _figure_ids(repo, p, unlinked), "narrative": p.get("narrative") or {}}   # people + text
     return {k: out[k] for k in PAGE_KEYS}                            # fixed key order
@@ -159,7 +217,7 @@ def put_site(db, code: str, data: dict) -> dict:
         e = repo.event_by_no(s.id, ed["no"]) or Event(id=uuid7(), site_id=s.id, no=ed["no"], title=ed["title"])
         for k in EVENT_FIELDS:                                       # site.json fields; admin fields kept
             if k in ed:                                              # only what was sent
-                setattr(e, k, ed[k])                                 # copy
+                setattr(e, k, _risks(repo, ed[k], unlinked) if k == "risks" else ed[k])   # copy
         old = {p["no"]: p for p in e.pages or []}                    # keep pictures already chosen
         keep = lambda no: {"scene_asset_id": old.get(no, {}).get("scene_asset_id"),   # noqa: E731 - picture chosen
                            "scene_crop": old.get(no, {}).get("scene_crop"),             # its crop
@@ -182,7 +240,7 @@ def _site_ready(db, repo: EraRepo, s: Site) -> None:
     if not img or img["status"] != "approved":                       # must be approved
         miss.append("已核准的場景插圖")
     if not any(e.live for e in repo.events(s.id)):                   # something to play
-        miss.append("至少 1 個已上線的史實")
+        miss.append("至少 1 個已上線的 Event")
     _missing(miss)                                                   # raise if any
 
 
@@ -220,7 +278,7 @@ def delete_site(db, site_id: uuid.UUID) -> None:
 
 # ---------- events ----------
 def event_full(db, e: Event) -> dict:
-    return {"id": str(e.id), "site_id": str(e.site_id), "no": e.no, **{k: getattr(e, k) for k in EVENT_EDIT},
+    return {"id": str(e.id), "sid": e.sid, "site_id": str(e.site_id), "no": e.no, **{k: getattr(e, k) for k in EVENT_EDIT},
             "live": e.live,
             "pages": [{**p, "image": _image(db, p.get("scene_asset_id"), "scene")} for p in e.pages]}   # + picture
 
@@ -228,9 +286,9 @@ def event_full(db, e: Event) -> dict:
 def _pages_ok(db, pages: list) -> None:
     miss = []                                                        # what is wrong
     kinds = [p["kind"] for p in pages]                               # in order
-    if len(kinds) < 3 or kinds[0] != "time_place" or kinds[-1] != "thief" or \
-            any(k != "history" for k in kinds[1:-1]):                # time_place, ≥1 history, thief
-        miss.append("頁面順序：第 1 頁時間地點、中間至少 1 頁歷史、最後 1 頁竊賊")
+    if len(kinds) < 3 or kinds[0] != "time_place" or kinds[-1] != "rift" or \
+            any(k != "history" for k in kinds[1:-1]):                # time_place, ≥1 history, rift
+        miss.append("頁面順序：第 1 頁時間地點、中間至少 1 頁歷史、最後 1 頁斷紋")
     for p in pages:                                                  # every page
         img = _image(db, p.get("scene_asset_id"), "scene")           # its picture
         if not img or img["status"] != "approved":                   # must be approved
@@ -246,10 +304,16 @@ def _event_ready(db, e: Event) -> None:
         miss.append("勾選「已查證」")
     if not e.prefer:                                                 # 偏好屬性 decides the repair time
         miss.append("偏好屬性")
-    if e.mission_cost is None:                                       # 任務經費
+    if e.mission_fee is None:                                        # 任務經費
         miss.append("任務經費")
     if not e.repair_costs:                                           # 修復金幣
         miss.append("每一級的修復金幣")
+    texts = [("名稱", e.title), ("竄改後的樣子", e.altered)] + \
+        [(f"第 {p['no']} 頁文字", p.get("narrative")) for p in e.pages] + \
+        [(f"第 {i} 級台詞", t) for i, t in enumerate(e.repair_lines or [], start=1)]   # every text players see
+    waiting = [n for n, t in texts if (t or {}).get("status") != "approved"]   # not approved by CC yet
+    if waiting:                                                      # draft / unwritten text
+        miss.append("CC 核准的文字（" + "、".join(waiting) + "）")
     _missing(miss)                                                   # these first
     _pages_ok(db, e.pages)                                           # then the pages
 
@@ -261,9 +325,12 @@ def get_event(db, event_id: uuid.UUID) -> dict:
 def patch_event(db, event_id: uuid.UUID, data: dict) -> dict:
     repo = EraRepo(db)                                               # DB access
     e = _need(repo.get(Event, event_id), "event")                    # 404 if missing
+    unlinked: list = []                                              # risk ids that are not figures
     for k in EVENT_EDIT:                                             # only allowed fields
         if k in data:                                                # only what was sent
-            setattr(e, k, data[k])                                   # change it
+            setattr(e, k, _risks(repo, data[k], unlinked) if k == "risks" else data[k])   # change it
+    if unlinked:                                                     # admin sent an id that is no figure
+        raise AppError(400, "era.no_figure", "風險裡有不存在的人物")
     if e.live:                                                       # live must stay complete
         _event_ready(db, e)                                          # raises; nothing committed
     _save(repo, e)                                                   # commit

@@ -1,0 +1,114 @@
+{
+ "name": {
+  "zh_tw": "選女僕（主從契約）",
+  "zh_cn": "选女仆",
+  "en": "Choose a maid",
+  "ja": "メイド選び"
+ },
+ "tab": "other",
+ "route": "/choose",
+ "status": "planned",
+ "doc": "企劃書「畫面設計（2026/11/25 討論）」",
+ "elements": [
+  {
+   "id": "candidates",
+   "name": {
+    "zh_tw": "4 位候選女僕",
+    "zh_cn": "4 位候選女僕",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "list",
+   "source": "maid candidates",
+   "note": ""
+  },
+  {
+   "id": "name",
+   "name": {
+    "zh_tw": "取名",
+    "zh_cn": "取名",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "input",
+   "source": "",
+   "note": ""
+  },
+  {
+   "id": "contract",
+   "name": {
+    "zh_tw": "主從契約",
+    "zh_cn": "主從契約",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "button",
+   "source": "",
+   "note": ""
+  }
+ ],
+ "texts": [
+  {
+   "key": "contract",
+   "value": {
+    "zh_tw": "主從契約",
+    "zh_cn": "",
+    "en": "",
+    "ja": ""
+   }
+  }
+ ],
+ "assets": [
+  {
+   "slot": "background",
+   "name": {
+    "zh_tw": "背景（霧之館大廳）",
+    "zh_cn": "背景（霧之館大廳）",
+    "en": "",
+    "ja": ""
+   },
+   "scope": "game",
+   "size": "810x1440",
+   "asset_id": ""
+  }
+ ],
+ "settings": [
+  "maid_reroll_max",
+  "maid_name_max_len"
+ ],
+ "layout": [
+  {
+   "id": "background",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "z": 0
+  },
+  {
+   "id": "candidates",
+   "x": 5,
+   "y": 6,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  },
+  {
+   "id": "name",
+   "x": 5,
+   "y": 21,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  },
+  {
+   "id": "contract",
+   "x": 5,
+   "y": 36,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  }
+ ],
+ "references": []
+}

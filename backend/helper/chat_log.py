@@ -1,5 +1,5 @@
 """Each maid's chat with her master as an append-only JSONL file, as Claude Code keeps a session:
-backend/data/maids/{maid_id}/chat.jsonl, one event per line, never rewritten. A maid belongs to one player
+backend/data/figures/maids/{maid_id}/chat.jsonl, one event per line, never rewritten. A maid belongs to one player
 (player_maid.maid_id is unique), so her folder holds that one pair's history."""
 import fcntl                                                         # one writer at a time per file (API + worker)
 import json                                                          # one JSON object per line
@@ -8,7 +8,7 @@ import time                                                          # event tim
 from pathlib import Path                                             # paths
 from uuid import UUID                                                # maid ids are uuid7
 
-MAIDS_DIR = Path(__file__).resolve().parents[1] / "data" / "maids"   # backend/data/maids (git-ignored)
+MAIDS_DIR = Path(__file__).resolve().parents[1] / "data" / "figures" / "maids"   # backend/data/figures/maids (git-ignored)
 
 
 def path(maid_id: UUID) -> Path:

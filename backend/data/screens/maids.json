@@ -1,0 +1,83 @@
+{
+ "name": {
+  "zh_tw": "女僕名單",
+  "zh_cn": "女仆名单",
+  "en": "My maids",
+  "ja": "メイド一覧"
+ },
+ "tab": "maids",
+ "route": "/maids",
+ "status": "planned",
+ "doc": "企劃書「畫面設計（2026/11/25 討論）」",
+ "elements": [
+  {
+   "id": "filters",
+   "name": {
+    "zh_tw": "篩選列",
+    "zh_cn": "篩選列",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "filter",
+   "source": "",
+   "note": ""
+  },
+  {
+   "id": "list",
+   "name": {
+    "zh_tw": "名單（頭像、名字、等級、時代、三項屬性、體力、狀態）",
+    "zh_cn": "名單（頭像、名字、等級、時代、三項屬性、體力、狀態）",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "list",
+   "source": "player.maids",
+   "note": ""
+  }
+ ],
+ "texts": [],
+ "assets": [
+  {
+   "slot": "background",
+   "name": {
+    "zh_tw": "背景",
+    "zh_cn": "背景",
+    "en": "",
+    "ja": ""
+   },
+   "scope": "game",
+   "size": "",
+   "asset_id": ""
+  }
+ ],
+ "settings": [],
+ "layout": [
+  {
+   "id": "background",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "z": 0
+  },
+  {
+   "id": "filters",
+   "x": 5,
+   "y": 6,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  },
+  {
+   "id": "list",
+   "x": 5,
+   "y": 21,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  }
+ ],
+ "references": [
+  "01a22907-3968-7080-a8ac-351ef14eb3f7"
+ ]
+}

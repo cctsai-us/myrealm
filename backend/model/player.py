@@ -4,7 +4,7 @@ religion, politics or IP (CLAUDE.md)."""
 import uuid                                                          # ids
 from typing import Any, Optional                                     # JSONB, nullable columns
 
-from sqlalchemy import BigInteger, Boolean, ForeignKey, Index, SmallInteger, Text, select   # column types, queries
+from sqlalchemy import BigInteger, Boolean, ForeignKey, Index, SmallInteger, Text, func, or_, select   # column types, queries
 from sqlalchemy import text as sql_text                              # server defaults
 from sqlalchemy.dialects.postgresql import JSONB, UUID, insert       # Postgres types, INSERT ... ON CONFLICT
 from sqlalchemy.orm import Mapped, Session, mapped_column            # typed columns, session
@@ -22,6 +22,8 @@ class Player(IdMixin, AuditMixin, Base):
     line_user_id: Mapped[Optional[str]] = mapped_column(Text, unique=True)          # LINE "sub"; empty for Facebook-only
     facebook_user_id: Mapped[Optional[str]] = mapped_column(Text, unique=True)      # Facebook user id; empty for LINE-only
     display_name: Mapped[Optional[str]] = mapped_column(Text)        # name from the sign-in provider
+    nickname: Mapped[Optional[str]] = mapped_column(Text)            # in-game name; else a random xxx9999 (0030, owner 11-29)
+    picture_url: Mapped[Optional[str]] = mapped_column(Text)         # provider profile picture (0030)
     last_seen_at: Mapped[Optional[int]] = mapped_column(BigInteger)  # unix ms of the last request
     status: Mapped[str] = mapped_column(Text, nullable=False, server_default=sql_text("'active'"))   # active/suspended/left
     joined_at: Mapped[int] = mapped_column(BigInteger, nullable=False, server_default=NOW_MS)       # unix ms
@@ -43,10 +45,10 @@ class PlayerConsent(IdMixin, Base):
     at: Mapped[int] = mapped_column(BigInteger, nullable=False, server_default=NOW_MS)   # unix ms
 
 
-class PlayerEvent(IdMixin, Base):
-    __tablename__ = "player_event"                                   # login and behavior log
-    __table_args__ = (Index("ix_player_event_player_id_at", "player_id", "at"),     # one player's log
-                      Index("ix_player_event_kind_at", "kind", "at"), {"schema": SCHEMA})   # by player, by kind
+class PlayerLog(IdMixin, Base):
+    __tablename__ = "player_log"                                     # login and behavior log (0019: was player_event)
+    __table_args__ = (Index("ix_player_log_player_id_at", "player_id", "at"),     # one player's log
+                      Index("ix_player_log_kind_at", "kind", "at"), {"schema": SCHEMA})   # by player, by kind
     player_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey(PLAYER_FK, ondelete="CASCADE"), nullable=False)   # deleted with the player
     kind: Mapped[str] = mapped_column(Text, nullable=False)          # login, page_view ...
     at: Mapped[int] = mapped_column(BigInteger, nullable=False, server_default=NOW_MS)   # unix ms
@@ -54,7 +56,7 @@ class PlayerEvent(IdMixin, Base):
 
 
 class PlayerRepo:
-    """Every read and write of game.player, game.player_consent and game.player_event."""
+    """Every read and write of game.player, game.player_consent and game.player_log."""
 
     def __init__(self, db: Session):
         self.db = db                                                 # the request's session
@@ -62,17 +64,57 @@ class PlayerRepo:
     def get(self, player_id: uuid.UUID) -> Optional[Player]:
         return self.db.get(Player, player_id)                        # None when missing
 
-    def upsert_sign_in(self, line_user_id: str, name: Optional[str], now: int) -> Player:
+    def search(self, q: Optional[str], status: Optional[str], limit: int, offset: int) -> tuple[list[Player], int]:
+        s = select(Player)                                           # every player
+        if q:                                                        # name part, or an exact id / LINE sub / Facebook id
+            conds = [Player.display_name.ilike(f"%{q}%"), Player.line_user_id == q, Player.facebook_user_id == q]
+            try:
+                conds.append(Player.id == uuid.UUID(q))              # a pasted player id
+            except ValueError:
+                pass                                                 # not an id
+            s = s.where(or_(*conds))
+        if status:
+            s = s.where(Player.status == status)                     # active / suspended / left
+        total = self.db.scalar(select(func.count()).select_from(s.subquery()))   # for paging
+        rows = self.db.scalars(s.order_by(Player.joined_at.desc(), Player.id.desc()).limit(limit).offset(offset)).all()   # newest first
+        return list(rows), total
+
+    def last_device(self, player_id: uuid.UUID) -> Optional[str]:
+        """The os of the player's latest logged action that carried one (web, ios, android)."""
+        return self.db.scalar(select(PlayerLog.detail["os"].astext).where(PlayerLog.player_id == player_id,
+                              PlayerLog.detail.has_key("os")).order_by(PlayerLog.at.desc()).limit(1))
+
+    def upsert_sign_in(self, line_user_id: str, name: Optional[str], now: int, picture: Optional[str] = None) -> Player:
         """Create or refresh in one statement (two first requests at once never collide); commit; read back."""
-        stmt = insert(Player).values(id=uuid7(), line_user_id=line_user_id, display_name=name, last_seen_at=now)   # new row
+        stmt = insert(Player).values(id=uuid7(), line_user_id=line_user_id, display_name=name, picture_url=picture, last_seen_at=now)   # new row
         stmt = stmt.on_conflict_do_update(                           # already there: refresh name + last_seen
             index_elements=[Player.line_user_id],                    # matched by the LINE id
-            set_={"last_seen_at": now, "updated_at": now, **({"display_name": name} if name else {})})   # keep old name if none
+            set_={"last_seen_at": now, "updated_at": now, **({"display_name": name} if name else {}), **({"picture_url": picture} if picture else {})})   # keep old name / picture if none
         pid = self.db.execute(stmt.returning(Player.id)).scalar_one()   # race-free
         self.db.commit()                                             # one sign-in per call
         p = self.db.get(Player, pid)                                 # the row
         self.db.refresh(p)                                           # DB values (created_at)
         return p                                                     # signed-in player
+
+    def nickname_taken(self, nick: str) -> bool:
+        return self.db.scalars(select(Player.id).where(Player.nickname == nick)).first() is not None
+
+    def set_nickname(self, p: Player, nick: str) -> None:
+        p.nickname = nick
+        self.db.commit()
+
+    def random_other(self, player_id) -> Optional[Player]:
+        """One active player other than this one, at random."""
+        q = select(Player).where(Player.status == "active")
+        if player_id is not None:
+            q = q.where(Player.id != player_id)
+        return self.db.scalars(q.order_by(func.random()).limit(1)).first()
+
+    def add(self, p: Player) -> Player:
+        self.db.add(p)                                               # new row
+        self.db.commit()                                             # saved
+        self.db.refresh(p)                                           # joined_at / status from the DB
+        return p                                                     # what the DB holds
 
     def update(self, p: Player, changes: dict) -> Player:
         for k, v in changes.items():                                 # only the given fields
@@ -83,10 +125,24 @@ class PlayerRepo:
 
     def log_login(self, p: Player, detail: dict, now: int) -> None:
         p.last_active_at = now                                       # last login
-        self.db.add(PlayerEvent(id=uuid7(), player_id=p.id, kind="login", detail=detail, at=now))   # the event
+        self.db.add(PlayerLog(id=uuid7(), player_id=p.id, kind="login", detail=detail, at=now))   # the event
         self.db.commit()                                             # both at once
 
-    def add_events(self, rows: list[PlayerEvent]) -> None:
+    def logs(self, player_id: uuid.UUID, kind: Optional[str], before: Optional[int], limit: int) -> list[PlayerLog]:
+        """One player's log, newest first; kind = exact kind or a prefix ending in '*'; before = older than this ms."""
+        s = select(PlayerLog).where(PlayerLog.player_id == player_id)
+        if kind:
+            s = s.where(PlayerLog.kind.like(kind[:-1] + "%") if kind.endswith("*") else PlayerLog.kind == kind)
+        if before:
+            s = s.where(PlayerLog.at < before)
+        return list(self.db.scalars(s.order_by(PlayerLog.at.desc(), PlayerLog.id.desc()).limit(min(max(limit, 1), 200))))
+
+    def kinds(self, player_id: uuid.UUID) -> list[tuple[str, int]]:
+        """The log kinds this player has, with counts (for the filter)."""
+        return list(self.db.execute(select(PlayerLog.kind, func.count()).where(PlayerLog.player_id == player_id)
+                                    .group_by(PlayerLog.kind).order_by(PlayerLog.kind)).all())
+
+    def add_logs(self, rows: list[PlayerLog]) -> None:
         self.db.add_all(rows)                                        # all or nothing
         self.db.commit()                                             # one commit
 

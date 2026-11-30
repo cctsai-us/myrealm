@@ -10,6 +10,7 @@ from sqlalchemy import delete, text
 from sqlalchemy.exc import DBAPIError
 
 from core.database import SessionLocal
+from helper import maid_files
 from main import api
 from model.asset import Asset
 from model.player import Player
@@ -130,3 +131,26 @@ def test_player_deleted_assets_kept(players, admin_h, root):
         assert kept.status == "approved" and kept.mansion_id is None and kept.path == str(f)
         assert kept.origin["mansion"] == {"id": m["id"], "full_name": m["full_name"], "seed": kept.origin["mansion"]["seed"]}
     assert client.get(f"/api/v1/assets/{a['id']}").status_code == 200      # still served
+
+
+def test_delete_maid_keeps_assets(players, admin_h, root):
+    """Owner 11-27: an admin can remove a maid nobody holds; her pictures stay, only the link is cleared."""
+    h, pid = players()
+    m = client.post("/api/v1/admin/maids/roll", json={"seed": uuid.uuid4().int % 10**9 + 1, "player_id": str(pid)},
+                    headers=admin_h).json()[0]                       # a new maid of this player, in nobody's set
+    f = _file(root, "del.png")
+    a = client.post("/api/v1/admin/assets", json={"kind": "face", "maid_id": m["id"], "model": "m", "path": str(f)},
+                    headers=admin_h).json()                          # one picture of her
+    assert (maid_files.MAIDS_DIR / m["id"]).is_dir()                 # her folder exists
+    assert client.delete(f"/api/v1/admin/maids/{m['id']}", headers=admin_h).json() == {"deleted": m["id"]}
+    assert client.delete(f"/api/v1/admin/maids/{m['id']}", headers=admin_h).status_code == 404   # gone
+    assert not (maid_files.MAIDS_DIR / m["id"]).exists()             # her folder too
+    with SessionLocal() as db:
+        kept = db.get(Asset, uuid.UUID(a["id"]))                     # the picture row
+        assert kept is not None and kept.maid_id is None and kept.path == str(f)   # kept, link cleared
+    assert f.exists()                                                # the file itself untouched
+
+
+def test_delete_held_maid_refused(players, admin_h):
+    h, pid, cid = _candidate(players)                                # offered to a player
+    assert client.delete(f"/api/v1/admin/maids/{cid}", headers=admin_h).status_code == 409

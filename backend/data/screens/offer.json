@@ -1,0 +1,120 @@
+{
+ "name": {
+  "zh_tw": "優惠覆蓋層",
+  "zh_cn": "优惠覆盖层",
+  "en": "Offer overlay",
+  "ja": "オファー"
+ },
+ "tab": "home",
+ "route": "/offer",
+ "status": "planned",
+ "doc": "企劃書「畫面設計（2026/11/25 討論）」",
+ "elements": [
+  {
+   "id": "offer",
+   "name": {
+    "zh_tw": "優惠內容",
+    "zh_cn": "優惠內容",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "list",
+   "source": "shop",
+   "note": ""
+  },
+  {
+   "id": "close",
+   "name": {
+    "zh_tw": "關閉（不執行原動作）",
+    "zh_cn": "關閉（不執行原動作）",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "button",
+   "source": "",
+   "note": ""
+  },
+  {
+   "id": "buy",
+   "name": {
+    "zh_tw": "購買（買完自動接續原動作）",
+    "zh_cn": "購買（買完自動接續原動作）",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "button",
+   "source": "",
+   "note": ""
+  }
+ ],
+ "texts": [
+  {
+   "key": "close",
+   "value": {
+    "zh_tw": "關閉",
+    "zh_cn": "",
+    "en": "",
+    "ja": ""
+   }
+  },
+  {
+   "key": "buy",
+   "value": {
+    "zh_tw": "購買",
+    "zh_cn": "",
+    "en": "",
+    "ja": ""
+   }
+  }
+ ],
+ "assets": [
+  {
+   "slot": "background",
+   "name": {
+    "zh_tw": "背景",
+    "zh_cn": "背景",
+    "en": "",
+    "ja": ""
+   },
+   "scope": "game",
+   "size": "",
+   "asset_id": ""
+  }
+ ],
+ "settings": [],
+ "layout": [
+  {
+   "id": "background",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "z": 0
+  },
+  {
+   "id": "offer",
+   "x": 5,
+   "y": 6,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  },
+  {
+   "id": "close",
+   "x": 5,
+   "y": 21,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  },
+  {
+   "id": "buy",
+   "x": 5,
+   "y": 36,
+   "w": 90,
+   "h": 14,
+   "z": 1
+  }
+ ],
+ "references": []
+}

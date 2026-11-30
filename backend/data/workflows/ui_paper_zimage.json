@@ -1,0 +1,130 @@
+{
+ "name": {
+  "zh_tw": "介面和紙底紋（Z-Image-Turbo）",
+  "zh_cn": "界面和纸底纹（Z-Image-Turbo）",
+  "en": "UI paper texture (Z-Image-Turbo)",
+  "ja": "UI 和紙テクスチャ（Z-Image-Turbo）"
+ },
+ "step": "ui_paper",
+ "gpu_kind": "comfyui_image",
+ "gpu_id": "ai-02/3",
+ "body3d": false,
+ "status": "draft",
+ "source": "doc/comfyui_howto.md 第 5 節 Z-Image-Turbo 流程圖（8 步）",
+ "proven": {
+  "date": "",
+  "note": "owner 11-29: the card's paper, newly painted (no traces of the design's content)"
+ },
+ "graph": {
+  "graph": {
+   "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "z_image_turbo_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen_3_4b_fp8_mixed.safetensors",
+     "type": "lumina2",
+     "device": "default"
+    }
+   },
+   "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "ae.safetensors"
+    }
+   },
+   "4": {
+    "class_type": "ModelSamplingAuraFlow",
+    "inputs": {
+     "model": [
+      "1",
+      0
+     ],
+     "shift": 3.0
+    }
+   },
+   "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+     "clip": [
+      "2",
+      0
+     ],
+     "text": "__PROMPT__"
+    }
+   },
+   "6": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+     "conditioning": [
+      "5",
+      0
+     ]
+    }
+   },
+   "7": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1024,
+     "batch_size": 1
+    }
+   },
+   "8": {
+    "class_type": "KSampler",
+    "inputs": {
+     "model": [
+      "4",
+      0
+     ],
+     "positive": [
+      "5",
+      0
+     ],
+     "negative": [
+      "6",
+      0
+     ],
+     "latent_image": [
+      "7",
+      0
+     ],
+     "seed": 1,
+     "steps": 8,
+     "cfg": 1.0,
+     "sampler_name": "res_multistep",
+     "scheduler": "simple",
+     "denoise": 1.0
+    }
+   },
+   "9": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "8",
+      0
+     ],
+     "vae": [
+      "3",
+      0
+     ]
+    }
+   },
+   "10": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "9",
+      0
+     ],
+     "filename_prefix": "ui_paper"
+    }
+   }
+  }
+ }
+}

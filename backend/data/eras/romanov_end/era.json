@@ -1,0 +1,51 @@
+{
+  "_comment": "時代（era）。內容只取自企劃書附錄；穿著規範、武器、竊賊典型人物尚未定（null／空），之後補。欄位說明見 ../README.md。",
+  "id": "romanov_end",
+  "no": 26,
+  "region": "russia",
+  "name": {
+    "zh": "羅曼諾夫王朝的終結"
+  },
+  "year": "1917–1918",
+  "summary": {
+    "zh": "革命推翻沙皇，皇室一家被處決"
+  },
+  "women": {
+    "zh": "亞歷山德拉皇后、奧爾加、塔蒂亞娜、瑪麗亞、安娜塔西亞四位女大公"
+  },
+  "sites": [],
+  "race": {
+    "region": "eastern_europe",
+    "allow": {
+      "skin": [
+        "porcelain",
+        "cool_fair",
+        "warm_fair"
+      ],
+      "hair_color": [
+        "dark_brown",
+        "chestnut",
+        "honey_blonde",
+        "platinum"
+      ],
+      "eye_color": [
+        "ice_blue",
+        "dark_gray",
+        "brown",
+        "emerald"
+      ]
+    },
+    "negative": "dyed hair, colored hair"
+  },
+  "outfit": {
+    "normal": [],
+    "battle_suits": [],
+    "dress_code": null
+  },
+  "weapon_pool": [],
+  "special_move_pool": [],
+  "thieves": {
+    "archetypes": null,
+    "outfit_pool": null
+  }
+}

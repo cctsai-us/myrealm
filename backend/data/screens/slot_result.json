@@ -1,0 +1,142 @@
+{
+ "name": {
+  "zh_tw": "拉霸結果彈窗",
+  "zh_cn": "拉霸结果弹窗",
+  "en": "Slot result popup",
+  "ja": "スロット結果ポップアップ"
+ },
+ "tab": "home",
+ "route": "/",
+ "status": "planned",
+ "doc": "企劃書「核心玩法：拉霸機」",
+ "elements": [
+  {
+   "id": "card",
+   "name": {
+    "zh_tw": "和紙彈窗卡片",
+    "zh_cn": "",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "image",
+   "source": "",
+   "note": ""
+  },
+  {
+   "id": "icon",
+   "name": {
+    "zh_tw": "結果圖示（金幣、劍、鑰匙、護符、沙漏、秘傳書、扭蛋…）",
+    "zh_cn": "",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "image",
+   "source": "slot.result",
+   "note": ""
+  },
+  {
+   "id": "amount",
+   "name": {
+    "zh_tw": "數量／說明",
+    "zh_cn": "",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "text",
+   "source": "slot.result",
+   "note": ""
+  },
+  {
+   "id": "ok",
+   "name": {
+    "zh_tw": "確定按鈕",
+    "zh_cn": "",
+    "en": "",
+    "ja": ""
+   },
+   "kind": "button",
+   "source": "",
+   "note": ""
+  }
+ ],
+ "texts": [
+  {
+   "key": "ok",
+   "value": {
+    "zh_tw": "確定",
+    "zh_cn": "确定",
+    "en": "OK",
+    "ja": "OK"
+   }
+  }
+ ],
+ "assets": [
+  {
+   "slot": "card",
+   "name": {
+    "zh_tw": "彈窗卡片",
+    "zh_cn": "弹窗卡片",
+    "en": "Popup card",
+    "ja": "ポップアップカード"
+   },
+   "scope": "theme",
+   "size": "",
+   "asset_id": ""
+  },
+  {
+   "slot": "ok_button",
+   "name": {
+    "zh_tw": "確定按鈕",
+    "zh_cn": "确定按钮",
+    "en": "OK button",
+    "ja": "OKボタン"
+   },
+   "scope": "theme",
+   "size": "",
+   "asset_id": ""
+  }
+ ],
+ "settings": [],
+ "references": [
+  "01a22907-6c94-7a62-a123-c8f27168d0c3",
+  "01a22907-ad99-7050-9cfc-ce002e93020e",
+  "01a22907-fac1-7b53-9a0a-b5dd599b6bc9",
+  "01a22907-d5de-74e3-9692-8ea2714e237d",
+  "01a22906-e7fa-77c0-a03f-39c697a71da6",
+  "01a22907-5f22-7be2-85b3-2e8196fa4f3b"
+ ],
+ "layout": [
+  {
+   "id": "card",
+   "x": 8,
+   "y": 22,
+   "w": 84,
+   "h": 52,
+   "z": 2
+  },
+  {
+   "id": "icon",
+   "x": 28,
+   "y": 30,
+   "w": 44,
+   "h": 25,
+   "z": 3
+  },
+  {
+   "id": "amount",
+   "x": 15,
+   "y": 57,
+   "w": 70,
+   "h": 7,
+   "z": 3
+  },
+  {
+   "id": "ok_button",
+   "x": 30,
+   "y": 66,
+   "w": 40,
+   "h": 7,
+   "z": 3
+  }
+ ]
+}

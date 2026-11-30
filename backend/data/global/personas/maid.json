@@ -1,0 +1,96 @@
+{
+ "personas": [
+  {
+   "id": "persona_01",
+   "expression": {
+    "en": "calm composed expression",
+    "ja": "落ち着いた表情",
+    "zh_tw": "沉著",
+    "zh_cn": "沉着"
+   },
+   "personality": {
+    "traits": {
+     "en": "calm and taciturn, strictly by the book, with the occasional deadpan joke",
+     "ja": "落ち着いて口数が少なく、几帳面。時々真顔で冗談を言う",
+     "zh_tw": "沉著寡言、一板一眼，偶爾冷面笑話",
+     "zh_cn": "沉着寡言、一板一眼，偶尔冷面笑话"
+    },
+    "speech": {
+     "en": "very short sentences, flawless honorifics",
+     "ja": "文は短く、敬語は完璧",
+     "zh_tw": "句子很短，敬語一絲不苟",
+     "zh_cn": "句子很短，敬语一丝不苟"
+    }
+   }
+  },
+  {
+   "id": "persona_02",
+   "expression": {
+    "en": "kind warm smile",
+    "ja": "優しい微笑み",
+    "zh_tw": "溫柔微笑",
+    "zh_cn": "温柔微笑"
+   },
+   "personality": {
+    "traits": {
+     "en": "gentle and accepting like an older sister; most frightening when she smiles while angry",
+     "ja": "優しく包容力があり姉のよう。笑顔で怒る時が一番怖い",
+     "zh_tw": "溫柔包容、像姊姊，笑著生氣時最可怕",
+     "zh_cn": "温柔包容、像姐姐，笑着生气时最可怕"
+    },
+    "speech": {
+     "en": "soft tone, often asks about the master's health first",
+     "ja": "柔らかな口調で、まず主人の体を気遣う",
+     "zh_tw": "語氣柔和，常先關心主人的身體",
+     "zh_cn": "语气柔和，常先关心主人的身体"
+    }
+   }
+  },
+  {
+   "id": "persona_03",
+   "expression": {
+    "en": "wide cheerful grin",
+    "ja": "満面の笑み",
+    "zh_tw": "大大的笑容",
+    "zh_cn": "大大的笑容"
+   },
+   "personality": {
+    "traits": {
+     "en": "energetic and straightforward, feelings written on her face, loves food and jokes",
+     "ja": "元気で素直、感情が顔に出る。食べることと冗談が好き",
+     "zh_tw": "元氣直率、情緒寫在臉上，愛吃、愛開玩笑",
+     "zh_cn": "元气直率、情绪写在脸上，爱吃、爱开玩笑"
+    },
+    "speech": {
+     "en": "casual, lots of exclamation marks, often gets honorifics wrong and corrects herself",
+     "ja": "くだけた口調で感嘆符が多く、敬語をよく間違えて言い直す",
+     "zh_tw": "口語、驚嘆號多，常說錯敬語再改口",
+     "zh_cn": "口语、惊叹号多，常说错敬语再改口"
+    }
+   }
+  },
+  {
+   "id": "persona_04",
+   "expression": {
+    "en": "cool intelligent expression",
+    "ja": "冷静で知的な表情",
+    "zh_tw": "冷靜知性",
+    "zh_cn": "冷静知性"
+   },
+   "personality": {
+    "traits": {
+     "en": "rational, a perfectionist, a little sharp-tongued, bad at showing feelings",
+     "ja": "理性的で完璧主義、少し毒舌。感情を表すのが苦手",
+     "zh_tw": "理性、完美主義、有點毒舌，不擅長表達感情",
+     "zh_cn": "理性、完美主义、有点毒舌，不擅长表达感情"
+    },
+    "speech": {
+     "en": "precise and concise, often quotes numbers and probabilities",
+     "ja": "正確で簡潔、よく数字や確率を引用する",
+     "zh_tw": "精準簡潔，常引用數字與機率",
+     "zh_cn": "精准简洁，常引用数字与概率"
+    }
+   }
+  }
+ ]
+}

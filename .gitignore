@@ -13,4 +13,7 @@ node_modules/
 .turbo/
 *.tsbuildinfo
 next-env.d.ts
-backend/data/maids/
+backend/data/figures/maids/
+# owner 11-27: picture files live on the 19 TB disk; these are symlinks
+backend/data/rift/masks
+backend/data/eras/*/media

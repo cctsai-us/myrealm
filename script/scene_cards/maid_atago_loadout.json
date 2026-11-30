@@ -1,0 +1,20 @@
+{
+  "maid_id": "01a211aa-8d77-77c3-bb92-7e519576e672",
+  "site": "04_atago",
+  "battle_suit": "04_atago_suit",
+  "weapon": {
+    "id": "jitte",
+    "zh": "十手",
+    "en": "a jitte truncheon with a side hook",
+    "stat": "endurance",
+    "users": [
+      "maid",
+      "bandit"
+    ],
+    "weight": 10,
+    "bonus": null,
+    "level": 1,
+    "obtained_reason": "site_assigned"
+  },
+  "special_moves": []
+}

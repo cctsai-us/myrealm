@@ -1,0 +1,53 @@
+{
+  "_comment": "時代（era）。內容只取自企劃書附錄；穿著規範、武器、竊賊典型人物尚未定（null／空），之後補。欄位說明見 ../README.md。",
+  "id": "french_revolution",
+  "no": 18,
+  "region": "france",
+  "name": {
+    "zh": "法國大革命"
+  },
+  "year": "1789–1793",
+  "summary": {
+    "zh": "攻佔巴士底、王室被捕、恐怖統治"
+  },
+  "women": {
+    "zh": "瑪麗・安東尼、朗巴勒親王妃、羅蘭夫人、夏綠蒂・科黛、伊莉莎白夫人"
+  },
+  "sites": [],
+  "race": {
+    "region": "western_europe",
+    "allow": {
+      "skin": [
+        "porcelain",
+        "cool_fair",
+        "warm_fair",
+        "natural"
+      ],
+      "hair_color": [
+        "dark_brown",
+        "chestnut",
+        "auburn",
+        "honey_blonde"
+      ],
+      "eye_color": [
+        "brown",
+        "ice_blue",
+        "emerald",
+        "dark_gray",
+        "amber"
+      ]
+    },
+    "negative": "dyed hair, colored hair"
+  },
+  "outfit": {
+    "normal": [],
+    "battle_suits": [],
+    "dress_code": null
+  },
+  "weapon_pool": [],
+  "special_move_pool": [],
+  "thieves": {
+    "archetypes": null,
+    "outfit_pool": null
+  }
+}

@@ -1,0 +1,80 @@
+{
+ "name": {
+  "zh_tw": "場景放大＋下方壓暗",
+  "zh_cn": "场景放大＋下方压暗",
+  "en": "Scene upscale + bottom darken",
+  "ja": "シーン拡大＋下部減光"
+ },
+ "step": "scene_upscale",
+ "gpu_kind": "comfyui_image",
+ "gpu_id": "ai-02/3",
+ "source": "script/scene_cards/bg/run_crop.py（RealESRGAN_x4plus → lanczos 1440×2560）",
+ "graph": {
+  "1": {
+   "class_type": "LoadImage",
+   "inputs": {
+    "image": "in.png"
+   }
+  },
+  "2": {
+   "class_type": "UpscaleModelLoader",
+   "inputs": {
+    "model_name": "RealESRGAN_x4plus.pth"
+   }
+  },
+  "3": {
+   "class_type": "ImageUpscaleWithModel",
+   "inputs": {
+    "upscale_model": [
+     "2",
+     0
+    ],
+    "image": [
+     "1",
+     0
+    ]
+   }
+  },
+  "4": {
+   "class_type": "ImageScale",
+   "inputs": {
+    "image": [
+     "3",
+     0
+    ],
+    "upscale_method": "lanczos",
+    "width": 1440,
+    "height": 2560,
+    "crop": "center"
+   }
+  },
+  "5": {
+   "class_type": "SaveImage",
+   "inputs": {
+    "images": [
+     "4",
+     0
+    ],
+    "filename_prefix": "scene"
+   }
+  }
+ },
+ "params": "壓暗在放大後做（azuchi_engun.py dk2）",
+ "config": {
+  "size": [
+   1440,
+   2560
+  ],
+  "darken": {
+   "from": 0.6,
+   "to": 0.9,
+   "factor": 0.7
+  }
+ },
+ "status": "approved",
+ "proven": {
+  "date": "2026-11-29",
+  "note": "老闆 11-29 定案場景規則"
+ },
+ "body3d": false
+}

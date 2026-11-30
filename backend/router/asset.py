@@ -1,8 +1,10 @@
-"""Assets: approved files for players (no sign-in: <img> cannot send the LINE token); admin: register and review."""
+"""Assets: approved files for players (no sign-in: <img> cannot send the LINE token); admin: register and review.
+A file in S3 is answered with a redirect to a short-lived CloudFront signed URL; a file only on ai-02 is sent as is."""
 import uuid
+from typing import Literal                                           # outfit_kind values
 
 from fastapi import APIRouter, Depends, Query
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -15,9 +17,14 @@ admin_router = APIRouter(prefix="/admin", tags=["admin"], dependencies=[Depends(
 
 
 @router.get("/assets/{asset_id}")
-def file(asset_id: uuid.UUID, db: Session = Depends(get_db)) -> FileResponse:
-    path = asset.file_for_player(db, asset_id)
-    return FileResponse(path, headers={"Cache-Control": "public, max-age=31536000, immutable"})   # never changes
+def file(asset_id: uuid.UUID, db: Session = Depends(get_db)):
+    return _send(asset.file_for_player(db, asset_id))
+
+
+def _send(where):
+    if isinstance(where, str):                                       # in S3: the signed URL expires, so never cache this
+        return RedirectResponse(where, status_code=302, headers={"Cache-Control": "private, no-store"})
+    return FileResponse(where, headers={"Cache-Control": "public, max-age=31536000, immutable"})   # never changes
 
 
 class AssetIn(BaseModel):
@@ -32,9 +39,12 @@ class AssetIn(BaseModel):
     prompt: str | None = None
     style: str | None = None
     variant: str | None = None
+    outfit_kind: Literal["casual", "uniform", "battle_suit"] | None = None   # clothing class (0032)
+    outfit_code: str | None = Field(None, max_length=40)             # the outfit she wears (0033)
     width: int | None = None
     height: int | None = None
     gpu_job_id: str | None = None
+    team: dict | None = None                                         # kind team: {maid_ids, layout} (0026)
 
 
 class ReviewIn(BaseModel):
@@ -45,6 +55,32 @@ class UploadIn(BaseModel):
     kind: str                                                        # scene / figure
     filename: str = Field("", max_length=200)                        # original name, kept in origin
     data_b64: str = Field(..., max_length=21 * 1024 * 1024)          # ≈15 MB file as base64
+
+
+@admin_router.get("/media/folders")                                   # media pool folders + counts
+def media_folders(db: Session = Depends(get_db)) -> list[dict]:
+    return asset.pool_folders(db)
+
+
+@admin_router.get("/media")                                          # media pool items
+def media_list(folder: str | None = Query(None), kind: str | None = Query(None), q: str | None = Query(None),
+               limit: int = Query(200), offset: int = Query(0), db: Session = Depends(get_db)) -> list[dict]:
+    return asset.pool_list(db, folder, kind, q, limit, offset)
+
+
+@admin_router.post("/media/sync/meshy")                              # start pulling the latest Meshy tasks (files only)
+def media_sync_meshy() -> dict:
+    return asset.meshy_sync_start()
+
+
+@admin_router.get("/media/sync/meshy")                               # how the sync is going: running / new / error
+def media_sync_meshy_status() -> dict:
+    return asset.meshy_sync_status()
+
+
+@admin_router.post("/media/import/meshy")                            # ASSET_ROOT/meshy -> pool folder "meshy"
+def media_import_meshy(db: Session = Depends(get_db)) -> dict:
+    return asset.pool_import_meshy(db)
 
 
 @admin_router.post("/assets/upload")                                 # before /assets/{asset_id}
@@ -64,15 +100,38 @@ def search(status: str | None = Query(None), maid_id: uuid.UUID | None = Query(N
     return [asset.admin_view(a) for a in asset.search(db, status, maid_id, mansion_id, outfit_id, limit, kind)]
 
 
+@admin_router.post("/assets/sync-s3")                                # before /assets/{asset_id}: backfill to S3
+def sync_s3(limit: int = Query(100, ge=1, le=1000), db: Session = Depends(get_db)) -> dict:
+    return asset.sync_s3(db, limit)
+
+
 @admin_router.get("/assets/{asset_id}")
 def get(asset_id: uuid.UUID, db: Session = Depends(get_db)) -> dict:
     return asset.admin_view(asset.get(db, asset_id))
 
 
 @admin_router.get("/assets/{asset_id}/file")
-def file_for_admin(asset_id: uuid.UUID, db: Session = Depends(get_db)) -> FileResponse:
+def file_for_admin(asset_id: uuid.UUID, db: Session = Depends(get_db)):
     """The file of any asset (pending, approved or rejected) for review on the admin site; players still see approved only."""
-    return FileResponse(asset.file_for_admin(db, asset_id))
+    return _send(asset.file_for_admin(db, asset_id))
+
+
+class OutfitKindIn(BaseModel):                                       # PUT /admin/assets/{id}/outfit-kind
+    outfit_kind: Literal["casual", "uniform", "battle_suit"] | None   # None = not known
+
+
+@admin_router.put("/assets/{asset_id}/outfit-kind")                  # tag her clothes on one picture (0032)
+def set_outfit_kind(asset_id: uuid.UUID, body: OutfitKindIn, db: Session = Depends(get_db)) -> dict:
+    return asset.admin_view(asset.set_outfit_kind(db, asset_id, body.outfit_kind))
+
+
+class OutfitCodeIn(BaseModel):                                       # PUT /admin/assets/{id}/outfit-code
+    outfit_code: str | None = Field(None, max_length=40)             # None = not known
+
+
+@admin_router.put("/assets/{asset_id}/outfit-code")                  # tag the outfit she wears on one picture (0033)
+def set_outfit_code(asset_id: uuid.UUID, body: OutfitCodeIn, db: Session = Depends(get_db)) -> dict:
+    return asset.admin_view(asset.set_outfit_code(db, asset_id, body.outfit_code))
 
 
 @admin_router.post("/assets/{asset_id}/approve")

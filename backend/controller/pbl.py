@@ -90,6 +90,76 @@ def award_points(db: Session, player_id: uuid.UUID, kind: str, delta: int, reaso
     return {**txn_view(t), "duplicate": False}
 
 
+def award_many(db: Session, player_id: uuid.UUID, items: list[tuple[str, int, str, str]]) -> dict:
+    """Several ledger rows in ONE transaction (all or nothing), e.g. a slot spin: its cost and its payouts.
+    items = [(kind, delta, reason, idem_key)]; every idem_key is required. The player row is locked, every balance is
+    checked (never negative) before anything is written. If the first idem_key already exists, nothing new is written and
+    the rows stored with that request's keys are returned (a retry gets the original result)."""
+    if not items or any(d == 0 or not k or not 1 <= len(r or "") <= 200 or not 1 <= len(i or "") <= 200 for k, d, r, i in items):
+        raise AppError(400, "points.bad_txn", "每一筆都要有種類、非 0 數量、1–200 字的 reason 與 idem_key")
+    for kind in {k for k, *_ in items}:
+        kk = db.get(PointKind, kind)
+        if kk is None or not kk.active:
+            raise AppError(404, "points.no_kind", f"沒有點數種類 {kind}")
+    if db.scalars(select(Player.id).where(Player.id == player_id).with_for_update()).first() is None:
+        db.rollback()
+        raise AppError(404, "player.not_found", "沒有這位玩家")
+    keys = [i for *_, i in items]
+    old = list(db.scalars(select(PointTxn).where(PointTxn.player_id == player_id, PointTxn.idem_key.in_(keys))))
+    if old:                                                          # this request was already written (a retry)
+        db.rollback()
+        return {"duplicate": True, "rows": [txn_view(x) for x in sorted(old, key=lambda x: keys.index(x.idem_key))]}
+    bal = {k: db.scalar(select(func.coalesce(func.sum(PointTxn.delta), 0)).where(PointTxn.player_id == player_id, PointTxn.kind == k))
+           for k in {k for k, *_ in items}}
+    rows = []
+    for kind, delta, reason, idem in items:                          # in order: the cost first, then payouts
+        bal[kind] += delta
+        if bal[kind] < 0:
+            db.rollback()
+            raise AppError(409, "points.insufficient", f"{db.get(PointKind, kind).name}不足")
+        rows.append(PointTxn(id=uuid7(), player_id=player_id, kind=kind, delta=delta, balance_after=bal[kind],
+                             reason=reason, idem_key=idem, at=now_ms()))
+    db.add_all(rows)
+    try:
+        db.commit()
+    except IntegrityError:                                           # the same request committed meanwhile (unique idem)
+        db.rollback()
+        old = list(db.scalars(select(PointTxn).where(PointTxn.player_id == player_id, PointTxn.idem_key.in_(keys))))
+        return {"duplicate": True, "rows": [txn_view(x) for x in sorted(old, key=lambda x: keys.index(x.idem_key))]}
+    return {"duplicate": False, "rows": [txn_view(x) for x in rows]}
+
+
+def ledger(db: Session, player_id: uuid.UUID, kind: str | None, before: int | None, limit: int) -> dict:
+    """One player's ledger rows, newest first (admin player page); kind filter; before = older than this ms."""
+    s = select(PointTxn).where(PointTxn.player_id == player_id)
+    if kind:
+        s = s.where(PointTxn.kind == kind)
+    if before:
+        s = s.where(PointTxn.at < before)
+    n = min(max(limit, 1), 200)
+    rows = list(db.scalars(s.order_by(PointTxn.at.desc(), PointTxn.id.desc()).limit(n)))
+    return {"rows": [{**txn_view(x), "idem_key": x.idem_key} for x in rows], "next_before": rows[-1].at if len(rows) == n else None}
+
+
+def slot_totals(db: Session, player_id: uuid.UUID) -> dict:
+    """Slot totals of one player from point_txn: cost rows (idem spin:<id>:cost) and payout rows (spin:<id>:pay<n>)."""
+    cost = db.execute(select(func.count(), func.coalesce(func.sum(-PointTxn.delta), 0), func.min(PointTxn.at), func.max(PointTxn.at))
+                      .where(PointTxn.player_id == player_id, PointTxn.idem_key.like("spin:%:cost"))).one()
+    paid = dict(db.execute(select(PointTxn.kind, func.sum(PointTxn.delta)).where(PointTxn.player_id == player_id,
+                                                                                 PointTxn.idem_key.like("spin:%:pay%"))
+                           .group_by(PointTxn.kind)).all())
+    refills = db.scalar(select(func.coalesce(func.sum(PointTxn.delta), 0)).where(PointTxn.player_id == player_id, PointTxn.kind == "spin",
+                                                                                PointTxn.reason.in_(("initial", "refill"))))
+    return {"spins": int(cost[0]), "spins_used": int(cost[1]), "first_at": cost[2], "last_at": cost[3],
+            "paid": {k: int(v) for k, v in paid.items()}, "spins_granted": int(refills or 0)}
+
+
+def last_txn_at(db: Session, player_id: uuid.UUID, kind: str, reasons: tuple[str, ...]) -> int | None:
+    """When the player's latest ledger row of this kind with one of these reasons was written (ms), or None."""
+    return db.scalar(select(func.max(PointTxn.at)).where(PointTxn.player_id == player_id, PointTxn.kind == kind,
+                                                         PointTxn.reason.in_(reasons)))
+
+
 def balances(db: Session, player_id: uuid.UUID) -> dict:
     """Every active kind with the player's balance (0 when none), plus the latest ledger rows."""
     have = dict(db.execute(text("SELECT kind, balance FROM game.point_balance WHERE player_id = CAST(:p AS uuid)"),
