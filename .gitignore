@@ -17,3 +17,10 @@ backend/data/figures/maids/
 # owner 11-27: picture files live on the 19 TB disk; these are symlinks
 backend/data/rift/masks
 backend/data/eras/*/media
+
+# generated media stays on the 19 TB disk and S3, never in git (owner 11-29)
+backend/data/eras/**/sites/**/output/
+backend/data/eras/**/sites/**/original/
+backend/data/eras/**/sites/**/final/
+script/rift_facedetailer_ipadapter_out*/
+*.log
