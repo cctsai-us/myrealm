@@ -8,11 +8,13 @@ import { loadFontCss } from './fonts';
 
 export type ScreenBox = { id: string; x: number; y: number; w: number; h: number; z: number; kind: string; image: string | null; fit: 'cover' | 'contain' | 'stretch'; source: string };
 export type Screen = { code: string; theme?: string | null; boxes: ScreenBox[]; texts: Record<string, string>;
-                       styles?: { font_css?: string; fonts?: Record<string, string>; extend?: { top: number; bottom: number }; alerts?: unknown; blur_under_overlay?: number } };   // fonts set on the admin site
+                       styles?: { font_css?: string; fonts?: Record<string, string>; bg_extra?: { top: number; bottom: number }; alerts?: unknown; blur_under_overlay?: number } };   // fonts set on the admin site
 type Props = { code: string; era?: string; renderBox?: (b: ScreenBox, s: Screen) => ReactNode; overlay?: ReactNode; onReady?: () => void;
-               transparent?: boolean };   // drawn over another screen: no black, taps pass through empty areas
+               transparent?: boolean;   // drawn over another screen: no black, taps pass through empty areas
+               fill?: boolean;   // the stage takes the whole screen height (owner 11-30: the battle screen, no empty bands on tall phones)
+               top?: boolean };   // the stage at the top of the space, not centred (owner 11-30: no empty band above the top bar)
 
-export default function ScreenView({ code, era, renderBox, overlay, onReady, transparent }: Props) {
+export default function ScreenView({ code, era, renderBox, overlay, onReady, transparent, fill, top }: Props) {
   const [s, setS] = useState<Screen | null>(null);
   const [err, setErr] = useState('');
   const [size, setSize] = useState({ w: 0, h: 0 });                  // the space we got
@@ -22,22 +24,18 @@ export default function ScreenView({ code, era, renderBox, overlay, onReady, tra
       .catch((e) => { setErr(e.message); onReady?.(); });
   }, [code, era]);
   const onLayout = (e: LayoutChangeEvent) => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height });
-  const W = Math.min(size.w, (size.h * 9) / 16), H = (W * 16) / 9;  // the 9:16 stage inside it
+  const W = Math.min(size.w, (size.h * 9) / 16), H = fill ? size.h : (W * 16) / 9;  // the 9:16 stage inside it (fill: as tall as the screen)
   return (
-    <View style={[st.root, transparent && { backgroundColor: 'transparent' }]} onLayout={onLayout} pointerEvents={transparent ? 'box-none' : 'auto'}>
+    <View style={[st.root, transparent && { backgroundColor: 'transparent' }, top && { justifyContent: 'flex-start' }]} onLayout={onLayout} pointerEvents={transparent ? 'box-none' : 'auto'}>
       {!s && !err && <ActivityIndicator />}
       {err ? <Text style={st.err}>{t('error')}：{err}</Text> : null}
-      {s && !transparent && W > 0 && s.styles?.extend && (() => {    // tall phones: the background's own edge strips stretched above / below the stage
+      {s && !transparent && W > 0 && s.styles?.bg_extra && (() => {     // tall background: the picture is taller than 9:16 (owner 11-29)
         const bg = s.boxes.find((b) => b.id === 'background' && b.image); if (!bg) return null;
-        const pad = (size.h - H) / 2, left = (size.w - W) / 2, uri = assetUrl(bg.image)!;
-        if (pad <= 0) return null;
-        const kT = pad / (H * s.styles.extend.top / 100), kB = pad / (H * s.styles.extend.bottom / 100);   // stretch factors
-        return <>
-          <View style={{ position: 'absolute', left, top: 0, width: W, height: pad + 1, overflow: 'hidden' }}>
-            <Image source={{ uri }} resizeMode="stretch" style={{ position: 'absolute', left: 0, top: 0, width: W, height: H * kT }} /></View>
-          <View style={{ position: 'absolute', left, bottom: 0, width: W, height: pad + 1, overflow: 'hidden' }}>
-            <Image source={{ uri }} resizeMode="stretch" style={{ position: 'absolute', left: 0, bottom: 0, width: W, height: H * kB }} /></View>
-        </>;
+        const e = s.styles.bg_extra;                                        // {top, bottom}: % of the 9:16 stage the picture adds above / below
+        const y0 = top ? 0 : (size.h - H) / 2;                             // the stage's top edge (top: at the top, else centred)
+        const top0 = y0 - H * e.top / 100;                                  // the picture's top edge on screen
+        return <Image source={{ uri: assetUrl(bg.image)! }} resizeMode="stretch"
+          style={{ position: 'absolute', left: (size.w - W) / 2, top: top0, width: W, height: H * (1 + (e.top + e.bottom) / 100) }} />;
       })()}
       {s && W > 0 && (
         <View style={{ width: W, height: H, overflow: 'hidden' }} pointerEvents={transparent ? 'box-none' : 'auto'}>

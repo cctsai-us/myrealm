@@ -36,6 +36,7 @@ class Asset(IdMixin, AuditMixin, Base):
     variant: Mapped[Optional[str]] = mapped_column(Text)
     outfit_kind: Mapped[Optional[str]] = mapped_column(Text)       # casual / uniform / battle_suit, NULL = not known (0032)
     outfit_code: Mapped[Optional[str]] = mapped_column(Text)       # the outfit she wears ('casual' = her own), NULL = not known (0033)
+    figure_code: Mapped[Optional[str]] = mapped_column(Text)       # era.json universe.figure id on this picture, NULL = not a figure (0034)
     width: Mapped[Optional[int]] = mapped_column(Integer)
     height: Mapped[Optional[int]] = mapped_column(Integer)
     gpu_job_id: Mapped[Optional[str]] = mapped_column(Text)
@@ -124,6 +125,11 @@ class AssetRepo:
     def delete(self, a: Asset) -> None:
         self.db.delete(a)                                            # pending / rejected only (trigger)
         self.db.commit()
+
+    def of_figures(self, codes: list[str]) -> list[Asset]:
+        """Every picture (any status) of these era figures (figure_code, 0034), newest first (era character page, owner 12-01)."""
+        q = select(Asset).where(Asset.figure_code.in_(codes)).order_by(Asset.created_at.desc())   # one query for the whole list
+        return list(self.db.scalars(q))                              # pending, approved, rejected
 
     def of_maid(self, maid_id: uuid.UUID) -> list[Asset]:
         """Every asset of one maid, any status (to delete her)."""

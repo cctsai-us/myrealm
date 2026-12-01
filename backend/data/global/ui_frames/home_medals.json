@@ -1,0 +1,17 @@
+{
+ "screen": "home",
+ "source_asset_id": "01a232d0-424d-7160-90c7-9c81e0b63c16",
+ "note": "owner 12-01: attacks / mystery egg as medallions with two glossy rings, coloured (not gold: they are not coins); one Meshy call",
+ "upscalers": [
+  "4x_foolhardy_Remacri.pth"
+ ],
+ "meshy_sheet": {
+  "ai_model": "gpt-image-2-5-sunburst",
+  "aspect_ratio": "3:4",
+  "remove_background": false,
+  "prompt": "Using the reference slot game screen only as the style guide (bright cel-shaded casual game UI, thick dark outlines), make ONE sprite sheet on a plain solid pure white background, no text, no numbers, two pieces side by side with generous space, EXACTLY the same size and shape: 1) a round medallion icon: two glossy shiny rings around the edge (an outer ring and an inner ring, both with bright highlights), deep crimson red lacquer with a silver inner ring, and in the centre two crossed silver swords; 2) the SAME medallion: two glossy shiny rings, deep violet purple lacquer with a silver inner ring, and in the centre a decorated mystery egg with colourful patterns. No gold anywhere on either piece."
+ },
+ "meshy_slices": {
+  "note": "px boxes on the sheet; filled after the sheet is seen"
+ }
+}

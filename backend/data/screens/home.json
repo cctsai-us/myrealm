@@ -80,6 +80,60 @@
     "zh_cn": "你在 {era}·{site} 的攻击结束了！",
     "zh_tw": "你在 {era}·{site} 的攻擊結束了！"
    }
+  },
+  {
+   "key": "menu_home",
+   "value": {
+    "en": "Home",
+    "ja": "ホーム",
+    "zh_cn": "主画面",
+    "zh_tw": "主畫面"
+   }
+  },
+  {
+   "key": "menu_maids",
+   "value": {
+    "en": "My maids",
+    "ja": "メイド",
+    "zh_cn": "我的女仆",
+    "zh_tw": "我的女僕"
+   }
+  },
+  {
+   "key": "menu_battlefield",
+   "value": {
+    "en": "Battlefield",
+    "ja": "戦場",
+    "zh_cn": "我的战场",
+    "zh_tw": "我的戰場"
+   }
+  },
+  {
+   "key": "menu_agency",
+   "value": {
+    "en": "Agency",
+    "ja": "紹介所",
+    "zh_cn": "介绍所",
+    "zh_tw": "介紹所"
+   }
+  },
+  {
+   "key": "menu_more",
+   "value": {
+    "en": "More",
+    "ja": "その他",
+    "zh_cn": "更多",
+    "zh_tw": "更多"
+   }
+  },
+  {
+   "key": "soon",
+   "value": {
+    "en": "Coming soon",
+    "ja": "近日公開",
+    "zh_cn": "即将推出",
+    "zh_tw": "即將推出"
+   }
   }
  ],
  "assets": [
@@ -406,6 +460,30 @@
    "slot": "icon_result",
    "scope": "theme",
    "asset_id": ""
+  },
+  {
+   "name": {
+    "en": "Top bar: attacks medallion",
+    "ja": "",
+    "zh_cn": "上方列：出擊徽章",
+    "zh_tw": "上方列：出擊徽章"
+   },
+   "size": "",
+   "slot": "hud_attack_icon",
+   "scope": "game",
+   "asset_id": "01a232e3-5c67-75f3-bf59-96a5f2120ca1"
+  },
+  {
+   "name": {
+    "en": "Top bar: mystery egg",
+    "ja": "",
+    "zh_cn": "上方列：神秘蛋",
+    "zh_tw": "上方列：神秘蛋"
+   },
+   "size": "",
+   "slot": "hud_egg_icon",
+   "scope": "game",
+   "asset_id": "01a232e3-612b-7633-8329-9906989bd3a0"
   }
  ],
  "layout": [
@@ -523,8 +601,8 @@
    "id": "fox_r"
   },
   {
-   "h": 6,
-   "w": 22,
+   "h": 0,
+   "w": 0,
    "x": 3,
    "y": 86,
    "z": 2,
@@ -619,12 +697,13 @@
    "id": "symbol_capsule"
   },
   {
-   "h": 3.4,
+   "h": 4.67,
    "w": 38,
    "x": 7,
-   "y": 2.4,
+   "y": 1.76,
    "z": 2,
-   "id": "hud_bar_coin"
+   "id": "hud_bar_coin",
+   "fit": "stretch"
   },
   {
    "h": 5,
@@ -635,12 +714,13 @@
    "id": "hud_coin_icon"
   },
   {
-   "h": 3.4,
+   "h": 4.67,
    "w": 38,
    "x": 7,
-   "y": 8.2,
+   "y": 7.57,
    "z": 2,
-   "id": "hud_bar_gem"
+   "id": "hud_bar_gem",
+   "fit": "stretch"
   },
   {
    "h": 5,
@@ -689,10 +769,50 @@
    "y": 96.1,
    "z": 5,
    "id": "alerts"
+  },
+  {
+   "h": 4.3,
+   "w": 9,
+   "x": 74,
+   "y": 8.1,
+   "z": 3,
+   "id": "hud_attacks"
+  },
+  {
+   "h": 4.3,
+   "w": 9,
+   "x": 87.25,
+   "y": 8.1,
+   "z": 3,
+   "id": "hud_capsules"
+  },
+  {
+   "h": 0,
+   "w": 0,
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "id": "hud_attack_icon"
+  },
+  {
+   "h": 0,
+   "w": 0,
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "id": "hud_egg_icon"
   }
  ],
  "status": "planned",
  "styles": {
+  "fly": {
+   "ms": 700,
+   "note": "owner 12-01: slot rewards fly to the top bar (coins, attacks, eggs)",
+   "gap_ms": 300,
+   "coins_max": 8,
+   "coins_min": 3,
+   "stagger_ms": 60
+  },
   "alerts": {
    "font": "Fredoka_700Bold",
    "note": "owner 11-29: one row of real-time alerts, font a bit bigger; scroll to the next one every interval_ms; direction up / down",
@@ -701,12 +821,21 @@
    "direction": "up",
    "interval_ms": 3500
   },
-  "extend": {
-   "top": 1.5,
-   "note": "owner 11-29: tall phones: the background's own top / bottom strip (% of its height) stretched to fill above / below the 9:16 stage",
-   "bottom": 4
+  "badges": {
+   "egg": "#7c3aed",
+   "note": "owner 12-01: count badge colours on the top bar (attacks blue, eggs purple; the envelope keeps its red dot); 0 = grey",
+   "attack": "#1d4ed8"
   },
-  "blur_under_overlay": 6
+  "bg_extra": {
+   "top": 10.94,
+   "note": "owner 11-29: the background picture is 9:19.5; it adds 10.94 % of the 9:16 stage above and below (336 / 3072) for tall phones",
+   "bottom": 10.94
+  },
+  "blur_under_overlay": 6,
+  "outlines": {
+   "egg": "#3c1a5b",
+   "note": "owner 12-01: the mystery egg is pale on the sky: a thick dark-purple outline"
+  }
  },
  "elements": [
   {
@@ -840,6 +969,30 @@
    },
    "note": "",
    "source": "/api/v1/player/alerts"
+  },
+  {
+   "id": "hud_attacks",
+   "kind": "text",
+   "name": {
+    "en": "⚔ attacks available (top bar)",
+    "ja": "",
+    "zh_cn": "⚔ 可出击次数（上方栏）",
+    "zh_tw": "⚔ 可出擊次數（上方列）"
+   },
+   "note": "owner 12-01",
+   "source": "balances.sortie"
+  },
+  {
+   "id": "hud_capsules",
+   "kind": "text",
+   "name": {
+    "en": "🥚 mystery eggs (player inventory)",
+    "ja": "",
+    "zh_cn": "🥚 扭蛋（玩家持有物）",
+    "zh_tw": "🥚 扭蛋（玩家持有物）"
+   },
+   "note": "owner 12-01",
+   "source": "balances.capsule (until the inventory proposal)"
   }
  ],
  "settings": [],

@@ -147,12 +147,13 @@
  "params": "正面＝mymaid25d＋config.style＋Event scene_prompt.common＋頁 scene.prompt；負面＝config.negative_base＋Event scene_prompt.negative（doc/scene_rules.md 第 10-11 條）",
  "config": {
   "style": "anime background art, 2.5D semi-realistic painted illustration, painterly brush strokes, soft cel shading, realistic lighting and depth, detailed textures",
-  "negative_base": "person, people, human, face, head, girl, woman, maid, child, doll, character, photo, photograph, photorealistic, people, person, human figure, monk, samurai, servant, text, letters, kanji, sign, label, watermark, lowres, blurry, modern, cables, power line, street lamp, stanchion, spotlight, ceiling lamp, fluorescent light, glass case, car, glass window, window frame, window pane, cross, crucifix, christian cross, envelope, wax seal, book, lectern, crenellations, battlements, wall lamp, sconce, lampshade, open book, picture frame, red seal, cabriole legs, western table, cabinet, floor lamp, latin letters, western handwriting, arched windows, sash windows, gothic",
+  "negative_base": "person, people, human, face, head, girl, woman, maid, child, doll, character, dark, underexposed, dim, black shadows, murky, photo, photograph, photorealistic, people, person, human figure, monk, samurai, servant, text, letters, kanji, sign, label, watermark, lowres, blurry, modern, cables, power line, street lamp, stanchion, spotlight, ceiling lamp, fluorescent light, glass case, car, glass window, window frame, window pane, cross, crucifix, christian cross, envelope, wax seal, book, lectern, crenellations, battlements, wall lamp, sconce, lampshade, open book, picture frame, red seal, cabriole legs, western table, cabinet, floor lamp, latin letters, western handwriting, arched windows, sash windows, gothic",
   "denoise": 0.5,
   "size": [
    864,
    1536
-  ]
+  ],
+  "lora_strength": 0
  },
  "status": "approved",
  "proven": {

@@ -1,13 +1,14 @@
 """出擊準備 (owner 11-29): the maids a player can send, for the sortie screen's card and carousel. Each maid: her approved
 main picture, name, strength, intelligence, endurance, stamina with each bar's max (owner 11-29: all four). Count = setting sortie_maids. For now the maids of the
 super player (owner: "just put any"), since players have none yet."""
-from controller import asset, pbl, player, setting
+from controller import asset, era as era_c, pbl, player, setting
 from model.era import EraRepo
 from model.maid import MaidRepo
 from model.player import PlayerRepo
 
 
-def maids(db, p) -> dict:
+def maids(db, p, era: str | None = None, event: str | None = None) -> dict:
+    """era + event (era.json 12-letter id): the sortie of that event (owner 11-29: from its scene's 3rd page)."""
     n = int(setting.get(db, "sortie_maids", 6))                     # how many the carousel shows
     owner = player.get(db, None)                                     # the super player (setting super_player_id)
     out = []
@@ -30,6 +31,13 @@ def maids(db, p) -> dict:
             v["value"] = random.randint(int(v["max"] * 0.25), int(v["max"] * 0.95)); v["demo"] = True
             v["level"] = random.randint(1, 2)                        # owner 11-29: every stat shows its level (all start at 1)
     f = foe(db, p)
+    if f is not None and era and event:                              # this event, not a random one
+        d = era_c.get_data(db, era) or {}
+        for st in d.get("sites") or []:
+            for ev in st.get("events") or []:
+                if ev.get("id") == event:
+                    f.update(era=d.get("name"), site=st.get("name"), event=ev.get("title"), mission_fee=ev.get("mission_fee"),
+                             prefer=ev.get("prefer"))                 # owner 12-01: the scene's preferred stat (strength / intelligence / endurance)
     if f is not None and f.get("mission_fee") is None:
         f["mission_fee"] = random.randint(5, 60) * 1000; f["demo_fee"] = True
     bal = {x["kind"]: x["balance"] for x in pbl.balances(db, p.id)["balances"]} if p else {}   # this player's points

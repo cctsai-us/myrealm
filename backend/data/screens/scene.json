@@ -1,0 +1,270 @@
+{
+ "doc": "owner 11-29: the letter's scene: the event's approved pages (scene.asset_id 9:16 + narrative), swipe / ‹ › between them, × back to the slot",
+ "tab": "home",
+ "name": {
+  "en": "Scene",
+  "ja": "シーン",
+  "zh_cn": "场景",
+  "zh_tw": "場景"
+ },
+ "route": "/scene",
+ "texts": [
+  {
+   "key": "go",
+   "value": {
+    "en": "Go!",
+    "ja": "Go!",
+    "zh_cn": "Go!",
+    "zh_tw": "Go!"
+   }
+  }
+ ],
+ "assets": [
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "關閉鈕（×）"
+   },
+   "size": "",
+   "slot": "close",
+   "scope": "game",
+   "asset_id": "01a22ad1-e3cc-7302-a722-10fd8c04988e"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "左箭頭"
+   },
+   "size": "",
+   "slot": "arrow_left",
+   "scope": "game",
+   "asset_id": "01a22a95-cd81-7602-8154-6ef73ae86951"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "右箭頭"
+   },
+   "size": "",
+   "slot": "arrow_right",
+   "scope": "game",
+   "asset_id": "01a22a95-d252-7022-a95b-cb7c7649ca99"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "出擊鈕（第 3 頁，不含字）"
+   },
+   "size": "",
+   "slot": "go_button",
+   "scope": "game",
+   "asset_id": "01a22a95-f0e0-7973-9d4b-9e7be2231027"
+  }
+ ],
+ "layout": [
+  {
+   "h": 100,
+   "w": 100,
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "id": "picture"
+  },
+  {
+   "h": 4,
+   "w": 80,
+   "x": 4,
+   "y": 13.4,
+   "z": 3,
+   "id": "place"
+  },
+  {
+   "h": 4.8,
+   "w": 10,
+   "x": 86,
+   "y": 13,
+   "z": 5,
+   "id": "close"
+  },
+  {
+   "h": 1.6,
+   "w": 40,
+   "x": 30,
+   "y": 18,
+   "z": 3,
+   "id": "dots"
+  },
+  {
+   "h": 6,
+   "w": 7,
+   "x": 1.5,
+   "y": 46,
+   "z": 3,
+   "id": "arrow_left"
+  },
+  {
+   "h": 6,
+   "w": 7,
+   "x": 1.5,
+   "y": 46,
+   "z": 4,
+   "id": "prev"
+  },
+  {
+   "h": 6,
+   "w": 7,
+   "x": 91.5,
+   "y": 46,
+   "z": 3,
+   "id": "arrow_right"
+  },
+  {
+   "h": 6,
+   "w": 7,
+   "x": 91.5,
+   "y": 46,
+   "z": 4,
+   "id": "next"
+  },
+  {
+   "h": 24,
+   "w": 90,
+   "x": 5,
+   "y": 58,
+   "z": 3,
+   "id": "text"
+  },
+  {
+   "h": 8,
+   "w": 60,
+   "x": 20,
+   "y": 84,
+   "z": 3,
+   "id": "go_button"
+  },
+  {
+   "h": 8,
+   "w": 60,
+   "x": 20,
+   "y": 84,
+   "z": 4,
+   "id": "go"
+  }
+ ],
+ "status": "building",
+ "styles": {
+  "fonts": {
+   "title": "AoyagiReishoTitle",
+   "button": "LuckiestGuy"
+  },
+  "blur_under_overlay": 6
+ },
+ "elements": [
+  {
+   "id": "picture",
+   "kind": "image",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "場景圖（9:16）"
+   },
+   "note": "",
+   "source": "letter.pages[i].image"
+  },
+  {
+   "id": "place",
+   "kind": "text",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "時代·地點·事件"
+   },
+   "note": "",
+   "source": "letter.era / site / event"
+  },
+  {
+   "id": "text",
+   "kind": "text",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "敘述"
+   },
+   "note": "",
+   "source": "letter.pages[i].text"
+  },
+  {
+   "id": "dots",
+   "kind": "list",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "頁數小圓點"
+   },
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "prev",
+   "kind": "button",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "上一頁 ‹"
+   },
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "next",
+   "kind": "button",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "下一頁 ›"
+   },
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "close",
+   "kind": "button",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "關閉"
+   },
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "go",
+   "kind": "button",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "GO!（第 3 頁：打開出擊準備）"
+   },
+   "note": "",
+   "source": ""
+  }
+ ],
+ "settings": [],
+ "references": []
+}

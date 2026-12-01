@@ -18,7 +18,8 @@
     "eras": "時代",
     "screens": "遊戲畫面",
     "media": "素材庫",
-    "slot": "拉霸機"
+    "slot": "拉霸機",
+    "battle": "對戰"
   },
   "assets": {
     "title": "女僕素材",
@@ -117,7 +118,7 @@
     "labelOn": "加上",
     "labelOff": "拿掉",
     "noLabels": "還沒有標籤（在女僕產生建立）",
-    "queueNow": "佇列：女僕 {mq} 位等待、{mr} 位繪製中｜自訂 {cq} 組等待、{cr} 組繪製中",
+    "queueNow": "GPU 目前：女僕圖 繪製中 {mr} 張、排隊 {mq} 張｜姿勢圖與合照 繪製中 {cr} 張、排隊 {cq} 張",
     "jobsBar": "{d}／{n}，前面還有 女僕 {am}、自訂 {ac}，失敗 {f}",
     "jobsDone": "{what}：完成 {n}、失敗 {f}",
     "deleteShotConfirm": "確定要刪除這張圖嗎？",
@@ -137,7 +138,10 @@
       "poses": "姿勢"
     },
     "teamAnyOutfit": "不限服裝",
-    "teamWearers": "穿這套、有核准姿勢圖的女僕 {n} 位（點一下勾選）："
+    "teamWearers": "穿這套、有核准姿勢圖的女僕 {n} 位（點一下勾選）：",
+    "outfitWhat": "換服裝",
+    "outfitBar": "換服裝：共 {n} 張｜已完成 {d}｜繪製中 {r}｜排隊中 {q}｜失敗 {f}",
+    "skippedWho": "略過 {n} 位：{who}（還沒有核准的圖）"
   },
   "maids": {
     "title": "女僕池",
@@ -285,7 +289,8 @@
     "import": "匯入",
     "importing": "匯入中…",
     "edit": "編輯",
-    "imported": "已匯入：{done}；跳過 {skipped} 個（舊格式或 DB 沒有這個時代）"
+    "imported": "已匯入：{done}；跳過 {skipped} 個（舊格式或 DB 沒有這個時代）",
+    "characters": "角色"
   },
   "header": {
     "logout": "登出"
@@ -388,17 +393,40 @@
     "st": {
       "pending": "待審",
       "approved": "已核准",
-      "rejected": "已退回"
+      "rejected": "已退回",
+      "draft": "草稿"
     },
     "stShort": {
       "pending": "待",
       "approved": "核",
-      "rejected": "退"
+      "rejected": "退",
+      "draft": "稿"
     },
     "kind": {
       "time_place": "時間地點",
       "history": "歷史",
       "rift": "斷紋"
+    },
+    "publish": "發布",
+    "unpublish": "下架",
+    "evStatus": "狀態",
+    "evSt": {
+      "draft": "草稿",
+      "published": "已發布",
+      "unpublished": "已下架",
+      "review": "待審"
+    },
+    "content": "內容",
+    "col": {
+      "pic": "圖",
+      "fig": "人物",
+      "rift": "Rift",
+      "letter": "信"
+    },
+    "attr": {
+      "intelligence": "智力",
+      "endurance": "耐力",
+      "strength": "力量"
     }
   },
   "slot": {
@@ -585,5 +613,168 @@
     "ref": "參考圖",
     "activate": "啟用",
     "deactivate": "停用"
+  },
+  "chars": {
+    "title": "角色",
+    "eras": "時代",
+    "tab": {
+      "figure": "人物",
+      "maid": "女僕",
+      "rift": "Rift"
+    },
+    "maidKind": {
+      "fig": "人物女僕",
+      "reg": "一般女僕"
+    },
+    "page": "第 {n} 頁",
+    "name": "名字",
+    "nickname": "綽號",
+    "role": "角色說明",
+    "normal": "一般服",
+    "battleSuit": "戰鬥服",
+    "suit": "套裝",
+    "level": "等級",
+    "weapon": "武器",
+    "expression": "表情",
+    "personality": "性格",
+    "speech": "說話方式",
+    "stats": {
+      "strength": "力量",
+      "intelligence": "智力",
+      "endurance": "耐力",
+      "stamina": "體力"
+    },
+    "look": {
+      "age": "年齡",
+      "height": "身高",
+      "figure": "體型",
+      "body_type": "體型",
+      "face": "臉型",
+      "eye_shape": "眼型",
+      "eye_color": "瞳色",
+      "brows": "眉",
+      "skin": "膚色",
+      "hair_length": "髮長",
+      "hair_texture": "髮質",
+      "hair_color": "髮色",
+      "hair_style": "髮型",
+      "mole": "痣",
+      "features": "特徵",
+      "accessories": "配件",
+      "signature_color": "代表色",
+      "expression": "表情"
+    },
+    "none": "這個時代還沒有角色資料",
+    "genGroup": "產這組 {n} 張",
+    "progress": "產圖中：還剩 {left}／{total}",
+    "approve": "核准",
+    "reject": "退回",
+    "delete": "刪除",
+    "rejectWhy": "退回原因",
+    "deleteConfirm": "確定刪除這張圖？",
+    "grp": {
+      "uniform": "預設制服",
+      "era": "時代服裝",
+      "battle": "戰鬥服",
+      "battle_fight": "戰鬥姿勢",
+      "battle_won": "勝",
+      "battle_lost": "敗"
+    },
+    "pose": {
+      "front": "正面",
+      "l45": "左 45°",
+      "r45": "右 45°",
+      "l": "面向左",
+      "r": "面向右"
+    },
+    "st": {
+      "pending": "待審",
+      "approved": "已核准",
+      "rejected": "已退回"
+    },
+    "mask": "有面具",
+    "nomask": "沒面具",
+    "genAll": "全部產",
+    "genTab": "這一頁全部產（{n} 位）",
+    "genTabConfirm": "確定要把這一頁 {n} 位角色都送去產圖？",
+    "genTabProgress": "產圖中：{done}／{total} 位完成",
+    "skip": {
+      "need_front": "要先核准正面：",
+      "no_api": "還不能產："
+    },
+    "genTabSending": "送出中：{sent}／{total} 位",
+    "eta": "，預估還要 {m} 分鐘",
+    "etaWait": "，預估時間計算中",
+    "genTabDone": "全部完成：{total} 位",
+    "clear": "清除",
+    "close": "關閉",
+    "hPic": "圖",
+    "hStatus": "狀態",
+    "hWhere": "出現在",
+    "hEvent": "事件"
+  },
+  "battle": {
+    "title": "對戰",
+    "tab_rules": "規則",
+    "tab_rewards": "獎勵",
+    "tab_simulate": "模擬器",
+    "tab_list": "對戰紀錄",
+    "saved": "已儲存",
+    "save": "儲存",
+    "rule_rounds": "回合數",
+    "rule_rounds_help": "一場最多幾回合（例：60）",
+    "rule_minutes": "每場分鐘數",
+    "rule_minutes_help": "時鐘走一圈的時間（例：10）",
+    "rule_base_dmg": "基礎傷害",
+    "rule_base_dmg_help": "每次命中的基本傷害（例：7）",
+    "rule_spread": "傷害浮動",
+    "rule_spread_help": "±比例（例：0.15）",
+    "rule_hit_base": "基本命中率",
+    "rule_hit_base_help": "智慧相同時的命中率（例：0.6）",
+    "rule_hit_int": "智慧對命中的影響",
+    "rule_hit_int_help": "例：0.3",
+    "rule_crit": "爆擊係數",
+    "rule_crit_help": "爆擊率 = 係數 × 智慧攻 / 智慧守（例：0.1）",
+    "rule_crit_x": "爆擊倍率",
+    "rule_crit_x_help": "例：1.5",
+    "rule_prefer_bonus": "偏好屬性加成",
+    "rule_prefer_bonus_help": "偏好屬性較高的一方傷害加成（例：0.5）",
+    "rule_skip_gems_per_min": "加速寶石數",
+    "rule_skip_gems_per_min_help": "每剩一分鐘幾顆寶石（例：1）",
+    "win": "勝利",
+    "lose": "撤退",
+    "rw_coin_x": "金幣（× 經費）",
+    "rw_gem": "寶石",
+    "rw_egg": "扭蛋",
+    "pick": "可開包袱數",
+    "tier": "等級",
+    "kind": "種類",
+    "amount": "數量",
+    "weight": "權重",
+    "odds": "機率",
+    "strength": "力量",
+    "intelligence": "智慧",
+    "endurance": "耐力",
+    "stamina": "體力",
+    "prefer": "偏好屬性",
+    "run": "模擬 1,000 場",
+    "win_rate": "勝率",
+    "mean_rounds": "平均回合",
+    "left": "平均剩餘體力",
+    "started": "開始",
+    "me": "我方",
+    "foe": "對手",
+    "event": "事件",
+    "fee": "經費",
+    "result": "結果",
+    "rewards": "獎勵",
+    "skipped": "已加速",
+    "tier_big": "大獎",
+    "tier_mid": "中獎",
+    "tier_small": "小獎",
+    "kind_gem": "寶石",
+    "kind_egg": "扭蛋",
+    "kind_coin_x": "金幣（× 經費）",
+    "kind_coin": "金幣"
   }
 }

@@ -1,12 +1,13 @@
 """Admin API (X-Admin-Key = ADMIN_KEY): settings (prompts, fixed replies, limits) and the maid-name word list.
 Data is seeded here, not in code. Module-specific admin routes live in router/{maid,mansion,member,pbl,asset}.py."""
+import uuid                                                          # player ids (the battle list filter)
 from typing import Any
 
-from fastapi import APIRouter, Body, Depends
+from fastapi import APIRouter, Body, Depends, Query
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-from controller import maid, screen, setting, theme, workflow        # + render workflows, game screens, themes (11-29)
+from controller import battle, maid, screen, setting, theme, workflow        # + render workflows, game screens, themes (11-29)
 from core.database import get_db
 from dependency.admin import admin
 
@@ -114,3 +115,20 @@ def add_words(body: WordsIn, db: Session = Depends(get_db)) -> dict:
 def delete_word(word: str, db: Session = Depends(get_db)) -> dict:
     maid.delete_word(db, word)
     return {"ok": True}
+
+
+class SimIn(BaseModel):                                              # POST /admin/battle/simulate
+    a: dict[str, float]                                              # side A: strength, intelligence, endurance, stamina
+    b: dict[str, float]                                              # side B
+    prefer: str | None = Field(None, max_length=20)                  # the scene's preferred stat
+    n: int = Field(1000, ge=1, le=10000)                             # how many fights
+
+
+@router.post("/battle/simulate")                                     # the admin 對戰 page's simulator
+def battle_simulate(body: SimIn, db: Session = Depends(get_db)) -> dict:
+    return battle.admin_simulate(db, body.a, body.b, body.prefer, body.n)
+
+
+@router.get("/battles")                                              # the admin 對戰 page's list
+def battles(limit: int = Query(50, ge=1, le=500), player_id: uuid.UUID | None = Query(None), db: Session = Depends(get_db)) -> list[dict]:
+    return battle.admin_list(db, limit, player_id)

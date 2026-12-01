@@ -97,7 +97,28 @@ export default function AssetsPage() {                               // the page
       return { maid, pics, head, n, last };                          // the row
     }).sort((x, y) => y.last - x.last);                              // newest activity first
   }, [all]);
-  const rows = useMemo(() => (filter === 'all' ? byMaid : byMaid.filter((r) => r.n[filter])), [byMaid, filter]);   // shown
+  const [sort, setSort] = useState<{ key: string; asc: boolean }>({ key: 'time', asc: false });   // owner 11-29: sortable list (default newest first)
+  const sortVal = (r: Row, key: string): string | number => {        // the value a column sorts by
+    const m = maids[r.maid];
+    if (key === 'registry') return m?.registry_no ?? '';
+    if (key === 'archetype') return m?.archetype ?? '';
+    if (key === 'name') return m?.default_name ?? '';
+    if (key === 'labels') return (m?.labels ?? []).length;
+    if (key === 'outfits') return r.pics.length;
+    if (key === 'status') return r.n.pending || 0;                   // most waiting for review first (descending)
+    if ((CLOTHES as readonly string[]).includes(key)) return r.pics.filter((a) => inGroup(a, key)).length;
+    return r.last;                                                   // time
+  };
+  const rows = useMemo(() => {                                       // shown: filtered, then sorted by the clicked column
+    const xs = filter === 'all' ? byMaid : byMaid.filter((r) => r.n[filter]);
+    return [...xs].sort((a, b) => {
+      const x = sortVal(a, sort.key), y = sortVal(b, sort.key);
+      const c = typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y));
+      return sort.asc ? c : -c;
+    });
+  }, [byMaid, filter, sort, maids]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const sortBy = (key: string) => { setSort((o) => ({ key, asc: o.key === key ? !o.asc : true })); setPage(0); };   // same column again: reverse
+  const arrow = (key: string) => (sort.key === key ? (sort.asc ? ' ▲' : ' ▼') : '');
   const count = (f: Filter) => (f === 'all' ? byMaid.length : byMaid.filter((r) => r.n[f]).length);   // maids per tab
   const allTicked = rows.length > 0 && rows.every((r) => ticked.has(r.maid));   // header box state
   const tickAll = () => setTicked(allTicked ? new Set() : new Set(rows.map((r) => r.maid)));   // all shown on / off
@@ -145,25 +166,32 @@ export default function AssetsPage() {                               // the page
     send(ids, action).then(() => setTicked(new Set()));              // done with these
   };
 
+  const [sending, setSending] = useState(false);                   // between OK and the reply
+  const [skipped, setSkipped] = useState<string[]>([]);              // maids left out (no approved picture)
   const generate = async () => {                                     // OK: new outfit for the ticked maids
     const maidIds = [...ticked];                                     // ticked rows are maids
     if (!maidIds.length) { setError(t('noneTicked')); return; }      // tick first
     const codes = [uniformCode, battleCode].filter(Boolean);         // chosen uniform and / or battle suit (owner 11-29)
     if (!outfit.trim() && !codes.length) { setError(t('noOutfit')); return; }   // words or an outfit needed
-    setError(''); setMsg('');                                        // fresh
+    setError(''); setMsg(''); setSkipped([]); setSending(true);      // fresh; OK off until queued (owner 11-30: no double click)
     try {
-      let n = 0, m = 0;                                              // queued, skipped (summed over the outfits)
+      const ids: string[] = [], sk: string[] = [];                   // queued job ids, skipped maid ids (over the outfits)
       for (const outfit_code of (codes.length ? codes : [null])) {   // one call per chosen outfit; none = the typed words only
         const r = await api<{ queued: string[]; skipped: string[] }>('/maids/render', {   // queue the jobs
           method: 'POST', body: JSON.stringify({ maid_ids: maidIds, outfit_text: outfit.trim(), ref_path: null, outfit_code }) });
-        n += r.queued.length; m = r.skipped.length;
+        ids.push(...r.queued); sk.push(...r.skipped);
       }
-      setMsg(t('queued', { n, m }));                                 // e.g. 已排入 2 張，略過 0 位
+      outfitJobs.start(ids);                                         // progress bar (owner 11-30)
+      setSkipped([...new Set(sk)]);                                  // who was left out, by name
       setTicked(new Set());                                          // done with these
     } catch (e) { setError((e as Error).message); }                  // show it
+    finally { setSending(false); }                                   // OK on again
   };
 
   const done = (k: string) => (n: number, f: number) => setMsg(t('jobsDone', { what: t(k), n, f }));   // 完成 n、失敗 f
+  const outfitJobs = useJobs('outfit', () => load(), done('outfitWhat'));   // 換服裝 (owner 11-30: a bar like the others)
+  const outfitBar = (d: number, n: number, _a: unknown, f: number, b: { runningN?: number; queuedN?: number }) =>
+    t('outfitBar', { n, d, r: b.runningN ?? 0, q: b.queuedN ?? 0, f });   // 換服裝：共 2 張｜已完成 0｜繪製中 1｜排隊中 1
   const genJobs = useJobs('gen', () => load(), done('generate'));    // 產生新女僕
   const poseJobs = useJobs('poses', () => load(), done('poseGo'));   // 產姿勢圖
   const teamJobs = useJobs('team', () => load(), done('teamGo'));    // 合照
@@ -282,7 +310,10 @@ export default function AssetsPage() {                               // the page
               {suits.filter((o) => o.kind === k && o.active).map((o) => <option key={o.code} value={o.code}>{o.names?.[lang] || o.name}</option>)}
             </select>
           </label>))}
-        <button onClick={generate} className="rounded bg-sky-700 px-4 py-1 text-white">OK</button>   {/* queue renders */}
+        <button onClick={generate} disabled={sending} className="rounded bg-sky-700 px-4 py-1 text-white disabled:opacity-40">OK</button>   {/* queue renders */}
+        {outfitJobs.batch && <JobBar b={outfitJobs.batch} label={outfitBar} />}   {/* progress (owner 11-30) */}
+        {skipped.length > 0 && <span className="text-red-700">{t('skippedWho', { n: skipped.length,
+          who: skipped.map((id) => maids[id]?.default_name || maids[id]?.registry_no || id.slice(0, 8)).join('、') })}</span>}
       </div>
       </>)}
       {tab === 'shots' && (                                          /* 選女僕: pop-up list with a search box (owner 11-29) */
@@ -353,12 +384,12 @@ export default function AssetsPage() {                               // the page
             <th className="border-b p-2">#</th>
             <th className="border-b p-2"><input type="checkbox" checked={allTicked} onChange={tickAll} /></th>
             <th className="border-b p-2">{t('headshot')}</th>
-            {['registry', 'archetype', 'name'].map((c) => <th key={c} className="border-b p-2">{tm(c)}</th>)}
-            <th className="border-b p-2">{t('labels')}</th>
-            <th className="border-b p-2">{t('outfitsCol')}</th>
-            {CLOTHES.map((g) => <th key={g} className="border-b p-2">{t(`clothes.${g}`)}</th>)}
-            <th className="border-b p-2">{t('statusCol')}</th>
-            <th className="border-b p-2">{t('time')}</th>
+            {['registry', 'archetype', 'name'].map((c) => <th key={c} onClick={() => sortBy(c)} className="cursor-pointer select-none border-b p-2">{tm(c)}{arrow(c)}</th>)}
+            <th onClick={() => sortBy('labels')} className="cursor-pointer select-none border-b p-2">{t('labels')}{arrow('labels')}</th>
+            <th onClick={() => sortBy('outfits')} className="cursor-pointer select-none border-b p-2">{t('outfitsCol')}{arrow('outfits')}</th>
+            {CLOTHES.map((g) => <th key={g} onClick={() => sortBy(g)} className="cursor-pointer select-none border-b p-2">{t(`clothes.${g}`)}{arrow(g)}</th>)}
+            <th onClick={() => sortBy('status')} className="cursor-pointer select-none border-b p-2">{t('statusCol')}{arrow('status')}</th>
+            <th onClick={() => sortBy('time')} className="cursor-pointer select-none border-b p-2">{t('time')}{arrow('time')}</th>
             <th className="border-b p-2">{t('action')}</th>
           </tr>
         </thead>

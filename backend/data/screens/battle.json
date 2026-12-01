@@ -1,122 +1,633 @@
 {
- "name": {
-  "zh_tw": "裂痕戰鬥",
-  "zh_cn": "裂痕战斗",
-  "en": "Rift battle",
-  "ja": "裂け目バトル"
- },
- "tab": "battlefield",
- "route": "/battle/:id",
- "status": "planned",
  "doc": "企劃書「畫面設計（2026/11/25 討論）」",
- "elements": [
+ "tab": "battlefield",
+ "name": {
+  "en": "Rift battle",
+  "ja": "裂け目バトル",
+  "zh_cn": "裂痕战斗",
+  "zh_tw": "裂痕戰鬥"
+ },
+ "route": "/battle/:id",
+ "texts": [
   {
-   "id": "maid",
-   "name": {
-    "zh_tw": "女僕立繪＋戰鬥姿勢",
-    "zh_cn": "女僕立繪＋戰鬥姿勢",
-    "en": "",
-    "ja": ""
-   },
-   "kind": "image",
-   "source": "maid.media.battle_suit",
-   "note": ""
+   "key": "me",
+   "value": {
+    "en": "My maid",
+    "ja": "味方メイド",
+    "zh_cn": "我方女仆",
+    "zh_tw": "我方女僕"
+   }
   },
   {
-   "id": "rift",
-   "name": {
-    "zh_tw": "斷紋成員立繪＋戰鬥姿勢（面具等級）",
-    "zh_cn": "斷紋成員立繪＋戰鬥姿勢（面具等級）",
-    "en": "",
-    "ja": ""
-   },
-   "kind": "image",
-   "source": "rift.media.battle_suit",
-   "note": ""
+   "key": "foe_maid",
+   "value": {
+    "en": "Rival maid",
+    "ja": "相手メイド",
+    "zh_cn": "对手女仆",
+    "zh_tw": "對手女僕"
+   }
   },
   {
-   "id": "stats",
-   "name": {
-    "zh_tw": "雙方屬性與體力",
-    "zh_cn": "雙方屬性與體力",
-    "en": "",
-    "ja": ""
-   },
-   "kind": "text",
-   "source": "",
-   "note": ""
+   "key": "foe_rift",
+   "value": {
+    "en": "Rift",
+    "ja": "断紋",
+    "zh_cn": "断纹",
+    "zh_tw": "斷紋"
+   }
   },
   {
-   "id": "scenes",
-   "name": {
-    "zh_tw": "打鬥場景",
-    "zh_cn": "打鬥場景",
-    "en": "",
-    "ja": ""
-   },
-   "kind": "image",
-   "source": "",
-   "note": ""
+   "key": "strength",
+   "value": {
+    "en": "Strength",
+    "ja": "力",
+    "zh_cn": "力量",
+    "zh_tw": "力量"
+   }
+  },
+  {
+   "key": "endurance",
+   "value": {
+    "en": "Endurance",
+    "ja": "耐久",
+    "zh_cn": "耐力",
+    "zh_tw": "耐力"
+   }
+  },
+  {
+   "key": "level",
+   "value": {
+    "en": "Lv.",
+    "ja": "Lv.",
+    "zh_cn": "等级",
+    "zh_tw": "等級"
+   }
+  },
+  {
+   "key": "intelligence",
+   "value": {
+    "en": "Intelligence",
+    "ja": "知力",
+    "zh_cn": "智慧",
+    "zh_tw": "智慧"
+   }
+  },
+  {
+   "key": "stamina",
+   "value": {
+    "en": "Stamina",
+    "ja": "体力",
+    "zh_cn": "体力",
+    "zh_tw": "體力"
+   }
+  },
+  {
+   "key": "soon",
+   "value": {
+    "en": "Coming soon",
+    "ja": "近日公開",
+    "zh_cn": "即将推出",
+    "zh_tw": "即將推出"
+   }
   }
  ],
- "texts": [],
  "assets": [
   {
-   "slot": "background",
    "name": {
-    "zh_tw": "背景",
-    "zh_cn": "背景",
     "en": "",
-    "ja": ""
+    "ja": "",
+    "zh_cn": "背景",
+    "zh_tw": "背景"
    },
-   "scope": "era",
    "size": "810x1440",
+   "slot": "background",
+   "scope": "era",
    "asset_id": ""
+  },
+  {
+   "name": {
+    "en": "Clock face",
+    "ja": "",
+    "zh_cn": "時鐘錶盤",
+    "zh_tw": "時鐘錶盤"
+   },
+   "size": "",
+   "slot": "clock",
+   "scope": "game",
+   "asset_id": "01a22e9f-29cf-70b3-8a9d-ffab4403088a"
+  },
+  {
+   "name": {
+    "en": "Clock hand",
+    "ja": "",
+    "zh_cn": "時鐘指針",
+    "zh_tw": "時鐘指針"
+   },
+   "size": "",
+   "slot": "clock_hand",
+   "scope": "game",
+   "asset_id": "01a22e9f-2b91-7193-b37c-69655feafc05"
+  },
+  {
+   "name": {
+    "en": "Countdown ring",
+    "ja": "",
+    "zh_cn": "倒數圓環",
+    "zh_tw": "倒數圓環"
+   },
+   "size": "",
+   "slot": "clock_ring",
+   "scope": "game",
+   "asset_id": "01a22e9f-2dae-7300-8108-f07b25eb8db2"
+  },
+  {
+   "name": {
+    "en": "Speed-up emblem",
+    "ja": "",
+    "zh_cn": "加速圖示",
+    "zh_tw": "加速圖示"
+   },
+   "size": "",
+   "slot": "speedup",
+   "scope": "game",
+   "asset_id": "01a22e9f-2f9d-7273-86f7-06db93207330"
+  },
+  {
+   "name": {
+    "en": "My panel (green)",
+    "ja": "",
+    "zh_cn": "我方面板（綠）",
+    "zh_tw": "我方面板（綠）"
+   },
+   "size": "",
+   "slot": "me_panel",
+   "scope": "game",
+   "asset_id": "01a22e9f-330a-73d1-9098-5f0f6d1e21e3"
+  },
+  {
+   "name": {
+    "en": "Foe panel (red)",
+    "ja": "",
+    "zh_cn": "對手面板（紅）",
+    "zh_tw": "對手面板（紅）"
+   },
+   "size": "",
+   "slot": "foe_panel",
+   "scope": "game",
+   "asset_id": "01a22e9f-3635-7c90-a251-2c02eaa13a14"
+  },
+  {
+   "name": {
+    "en": "Back button",
+    "ja": "",
+    "zh_cn": "返回按鈕",
+    "zh_tw": "返回按鈕"
+   },
+   "size": "",
+   "slot": "back",
+   "scope": "game",
+   "asset_id": "01a22a95-d805-73b1-84d6-281a4dd49f6e"
+  },
+  {
+   "name": {
+    "en": "Gem icon",
+    "ja": "",
+    "zh_cn": "寶石圖示",
+    "zh_tw": "寶石圖示"
+   },
+   "size": "",
+   "slot": "gem",
+   "scope": "game",
+   "asset_id": "01a22b04-b785-7dd0-88ec-a5d95542f9fe"
+  },
+  {
+   "name": {
+    "en": "My fighter (design crop for now)",
+    "ja": "",
+    "zh_cn": "我方戰鬥姿勢（暫用設計圖）",
+    "zh_tw": "我方戰鬥姿勢（暫用設計圖）"
+   },
+   "size": "",
+   "slot": "me",
+   "scope": "game",
+   "asset_id": "01a22eb0-a66a-7d83-9aab-18c1f7716b31"
+  },
+  {
+   "name": {
+    "en": "Foe fighter (design crop for now)",
+    "ja": "",
+    "zh_cn": "對手戰鬥姿勢（暫用設計圖）",
+    "zh_tw": "對手戰鬥姿勢（暫用設計圖）"
+   },
+   "size": "",
+   "slot": "foe",
+   "scope": "game",
+   "asset_id": "01a22eb0-c0fb-77b3-8b32-a28f7b18b448"
+  },
+  {
+   "name": {
+    "en": "Top name plate frame",
+    "ja": "",
+    "zh_cn": "上方名牌框",
+    "zh_tw": "上方名牌框"
+   },
+   "size": "",
+   "slot": "place_frame",
+   "scope": "game",
+   "asset_id": "01a22a95-ed2f-76c2-9638-ca0ca1ebe0dc"
+  },
+  {
+   "name": {
+    "en": "Result title plate",
+    "ja": "",
+    "zh_cn": "結果標題牌（撤退牌；勝利牌待重畫）",
+    "zh_tw": "結果標題牌（撤退牌；勝利牌待重畫）"
+   },
+   "size": "",
+   "slot": "result_title",
+   "scope": "game",
+   "asset_id": "01a232f0-beae-7893-8dcf-d615bb0a1ea5"
+  },
+  {
+   "name": {
+    "en": "Reward panel",
+    "ja": "",
+    "zh_cn": "獎勵面板",
+    "zh_tw": "獎勵面板"
+   },
+   "size": "",
+   "slot": "reward_panel",
+   "scope": "game",
+   "asset_id": "01a232f0-c50a-7ed1-8de4-6310a9b8d8a3"
+  },
+  {
+   "name": {
+    "en": "Bundle closed",
+    "ja": "",
+    "zh_cn": "包袱（合）",
+    "zh_tw": "包袱（合）"
+   },
+   "size": "",
+   "slot": "bundle",
+   "scope": "game",
+   "asset_id": "01a232f0-c940-7072-8d33-7f18295c221b"
+  },
+  {
+   "name": {
+    "en": "Bundle open",
+    "ja": "",
+    "zh_cn": "包袱（開）",
+    "zh_tw": "包袱（開）"
+   },
+   "size": "",
+   "slot": "bundle_open",
+   "scope": "game",
+   "asset_id": "01a232f0-cde9-7192-96c2-28de03884e61"
+  },
+  {
+   "name": {
+    "en": "Reward: coin pile",
+    "ja": "",
+    "zh_cn": "獎勵：金幣堆",
+    "zh_tw": "獎勵：金幣堆"
+   },
+   "size": "",
+   "slot": "reward_coins",
+   "scope": "game",
+   "asset_id": "01a232f0-d188-7492-a349-4e721d703daf"
+  },
+  {
+   "name": {
+    "en": "Reward: mystery egg",
+    "ja": "",
+    "zh_cn": "獎勵：神秘蛋",
+    "zh_tw": "獎勵：神秘蛋"
+   },
+   "size": "",
+   "slot": "reward_egg",
+   "scope": "game",
+   "asset_id": "01a232e3-612b-7633-8329-9906989bd3a0"
+  }
+ ],
+ "layout": [
+  {
+   "h": 100,
+   "w": 100,
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "id": "background"
+  },
+  {
+   "h": 59.62,
+   "w": 80.2,
+   "x": -17,
+   "y": 12.98,
+   "z": 2,
+   "id": "me"
+  },
+  {
+   "h": 59.62,
+   "w": 80.2,
+   "x": 36.8,
+   "y": 12.98,
+   "z": 1,
+   "id": "foe"
+  },
+  {
+   "h": 19,
+   "w": 34,
+   "x": 33,
+   "y": 26,
+   "z": 3,
+   "id": "clock"
+  },
+  {
+   "h": 6.7,
+   "w": 12,
+   "x": 44,
+   "y": 44.87,
+   "z": 6,
+   "id": "speedup"
+  },
+  {
+   "h": 19,
+   "w": 48.5,
+   "x": 1,
+   "y": 74,
+   "z": 7,
+   "id": "me_panel",
+   "fit": "stretch"
+  },
+  {
+   "h": 19,
+   "w": 48.5,
+   "x": 50.5,
+   "y": 74,
+   "z": 7,
+   "id": "foe_panel",
+   "fit": "stretch"
+  },
+  {
+   "h": 6,
+   "w": 22,
+   "x": 3,
+   "y": 93.6,
+   "z": 7,
+   "id": "back"
+  },
+  {
+   "h": 19,
+   "w": 34,
+   "x": 33,
+   "y": 26,
+   "z": 4,
+   "id": "clock_ring"
+  },
+  {
+   "h": 19,
+   "w": 34,
+   "x": 33,
+   "y": 26,
+   "z": 5,
+   "id": "clock_hand"
+  },
+  {
+   "h": 3,
+   "w": 5.5,
+   "x": 43.5,
+   "y": 52.8,
+   "z": 6,
+   "id": "gem"
+  },
+  {
+   "h": 3.4,
+   "w": 30,
+   "x": 35,
+   "y": 52.8,
+   "z": 6,
+   "id": "gem_cost"
+  },
+  {
+   "h": 8.4,
+   "w": 84,
+   "x": 8,
+   "y": 4.3,
+   "z": 8,
+   "id": "place_frame",
+   "fit": "stretch"
+  },
+  {
+   "h": 7.4,
+   "w": 76,
+   "x": 12,
+   "y": 4.8,
+   "z": 9,
+   "id": "place"
+  },
+  {
+   "h": 14,
+   "w": 72,
+   "x": 14,
+   "y": 22.5,
+   "z": 8,
+   "id": "result_title"
+  },
+  {
+   "h": 9,
+   "w": 80,
+   "x": 10,
+   "y": 37.5,
+   "z": 8,
+   "id": "reward_panel",
+   "fit": "stretch"
+  },
+  {
+   "h": 6.8,
+   "w": 72,
+   "x": 14,
+   "y": 38.6,
+   "z": 9,
+   "id": "rewards"
+  },
+  {
+   "h": 9.6,
+   "w": 84,
+   "x": 8,
+   "y": 50.8,
+   "z": 9,
+   "id": "bundles"
+  },
+  {
+   "h": 0,
+   "w": 0,
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "id": "bundle"
+  },
+  {
+   "h": 0,
+   "w": 0,
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "id": "bundle_open"
+  },
+  {
+   "h": 0,
+   "w": 0,
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "id": "reward_coins"
+  },
+  {
+   "h": 0,
+   "w": 0,
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "id": "reward_egg"
+  }
+ ],
+ "status": "draft",
+ "styles": {
+  "note": "owner 11-30 設計圖：計時與數字用 Titan One；名稱用隸書；VS 用 Luckiest Guy",
+  "fonts": {
+   "title": "AoyagiReishoTitle",
+   "button": "LuckiestGuy",
+   "number": "TitanOne_400Regular"
+  },
+  "bg_dim": 0.4,
+  "bg_blur": 3,
+  "panel_top": 0.045,
+  "panel_line": 0.296,
+  "panel_bottom": 0.23
+ },
+ "elements": [
+  {
+   "id": "background",
+   "kind": "image",
+   "name": {
+    "en": "Background: the event's 3rd page",
+    "ja": "",
+    "zh_cn": "背景：事件第 3 頁的場景圖",
+    "zh_tw": "背景：事件第 3 頁的場景圖"
+   },
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "me",
+   "kind": "image",
+   "name": {
+    "en": "My maid (fight pose, facing right)",
+    "ja": "",
+    "zh_cn": "我方女僕（臉朝右的戰鬥姿勢）",
+    "zh_tw": "我方女僕（臉朝右的戰鬥姿勢）"
+   },
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "foe",
+   "kind": "image",
+   "name": {
+    "en": "Foe: maid or rift (fight pose, facing left)",
+    "ja": "",
+    "zh_cn": "對手：女僕或斷紋（臉朝左的戰鬥姿勢）",
+    "zh_tw": "對手：女僕或斷紋（臉朝左的戰鬥姿勢）"
+   },
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "me_panel",
+   "kind": "frame",
+   "name": {
+    "en": "My panel (green)",
+    "ja": "",
+    "zh_cn": "我方面板（綠）",
+    "zh_tw": "我方面板（綠）"
+   },
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "foe_panel",
+   "kind": "frame",
+   "name": {
+    "en": "Foe panel (red)",
+    "ja": "",
+    "zh_cn": "對手面板（紅）",
+    "zh_tw": "對手面板（紅）"
+   },
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "clock",
+   "kind": "frame",
+   "name": {
+    "en": "Clock: hand and ring follow the time left",
+    "ja": "",
+    "zh_cn": "时钟：指针与圆环跟着剩余时间走",
+    "zh_tw": "時鐘：指針與圓環跟著剩餘時間走"
+   },
+   "note": "owner 11-30: replaces VS and the timer",
+   "source": ""
+  },
+  {
+   "id": "speedup",
+   "kind": "frame",
+   "name": {
+    "en": "Speed-up: pay gems to finish now",
+    "ja": "",
+    "zh_cn": "加速：付宝石立即结算",
+    "zh_tw": "加速：付寶石立即結算"
+   },
+   "note": "setting battle_skip_gems",
+   "source": ""
+  },
+  {
+   "id": "gem_cost",
+   "kind": "text",
+   "name": {
+    "en": "Gems to pay",
+    "ja": "",
+    "zh_cn": "加速要付的宝石数",
+    "zh_tw": "加速要付的寶石數"
+   },
+   "note": "",
+   "source": "setting battle_skip_gems"
+  },
+  {
+   "id": "back",
+   "kind": "frame",
+   "name": {
+    "en": "← back to the slot",
+    "ja": "",
+    "zh_cn": "← 回拉霸",
+    "zh_tw": "← 回拉霸"
+   },
+   "note": "owner 11-30: no words",
+   "source": ""
+  },
+  {
+   "id": "place",
+   "kind": "text",
+   "name": {
+    "en": "Top: era · site / event",
+    "ja": "",
+    "zh_cn": "上方：時代·地點／事件",
+    "zh_tw": "上方：時代·地點／事件"
+   },
+   "note": "owner 11-30",
+   "source": "battle API era/site/event"
   }
  ],
  "settings": [],
- "layout": [
-  {
-   "id": "background",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
-   "z": 0
-  },
-  {
-   "id": "maid",
-   "x": 5,
-   "y": 6,
-   "w": 90,
-   "h": 14,
-   "z": 1
-  },
-  {
-   "id": "rift",
-   "x": 5,
-   "y": 21,
-   "w": 90,
-   "h": 14,
-   "z": 1
-  },
-  {
-   "id": "stats",
-   "x": 5,
-   "y": 36,
-   "w": 90,
-   "h": 14,
-   "z": 1
-  },
-  {
-   "id": "scenes",
-   "x": 5,
-   "y": 51,
-   "w": 90,
-   "h": 14,
-   "z": 1
-  }
- ],
  "references": [
   "01a22906-f3cd-76f0-b004-8c69642a1787"
  ]

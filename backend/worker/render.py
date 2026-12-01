@@ -84,7 +84,8 @@ def _png_b64(im) -> str:                                             # PIL pictu
     b = io.BytesIO(); im.convert("RGB").save(b, "PNG"); return base64.b64encode(b.getvalue()).decode()
 
 
-def pose_3d(pic: bytes, body: dict, wf: dict, seed: int, tag: str, extra: str = "", outfit: dict | None = None) -> tuple[bytes, dict]:
+def pose_3d(pic: bytes, body: dict, wf: dict, seed: int, tag: str, extra: str = "", outfit: dict | None = None,
+            prompt: str | None = None, card: str | None = None) -> tuple[bytes, dict]:   # prompt: whole text (figures); card: replaces the model-card text (pose set anypose_prompt, owner 11-30)
     """AnyPose (owner 11-29, every pic must use 3d): image 1 = her picture on a white card, image 2 = the base body render;
     she takes the body's pose and angle. Graph = outfit_edit.json + AnyPose unet + its model-card words + 2511 reference method."""
     import io                                                        # picture bytes
@@ -92,9 +93,10 @@ def pose_3d(pic: bytes, body: dict, wf: dict, seed: int, tag: str, extra: str = 
     g = template("outfit_edit")                                      # the 2511 edit graph
     g["1"]["inputs"]["unet_name"] = gr["unet"]                       # AnyPose merged model
     g["21"]["inputs"]["image"], g["22"]["inputs"]["image"] = "ap_person.png", "ap_pose.png"
-    photo = outfit.get("photo") if outfit else None                  # owner 11-29: her outfit in every step
-    ow = wf["config"]["outfit_words"].format(words=outfit.get("words") or "") if photo else ""   # "wears exactly the outfit in image 3 ..."
-    g["5"]["inputs"]["prompt"] = f"{gr['prompt']} {extra} {ow}".strip()   # model card words (+ the caller's extra words, e.g. no bag) + the outfit
+    photo = outfit.get("photo") if outfit and not outfit.get("worn") else None   # image 3 only when image 1 does not wear it yet
+    words = (outfit or {}).get("words") or ""                        # owner 11-29: her outfit in every step
+    ow = (wf["config"]["outfit_words"] if photo else wf["config"]["outfit_words_worn"]).format(words=words) if words else ""
+    g["5"]["inputs"]["prompt"] = prompt or f"{card or gr['prompt']} {extra} {ow}".strip()   # figures: their own text; maids: model card words (+ extra, e.g. no bag) + the outfit
     g["8"]["inputs"]["seed"] = seed
     for k, src in (("31", "5"), ("32", "6")):                        # 2511 reference method
         g[k] = {"class_type": "FluxKontextMultiReferenceLatentMethod", "inputs": {"conditioning": [src, 0], "reference_latents_method": "index_timestep_zero"}}
@@ -138,12 +140,15 @@ def trim_rim(posed: bytes, fin: bytes, pw: dict, tag: str) -> tuple[bytes, dict]
     return out.getvalue(), {"step": "trim_rim", "gpu_job_id": o.get("job_id"), "mask_grow_px": px}
 
 
-def head_keep_pass(pic: bytes, words: str, neg: str, wf: dict, seed: int, size: tuple, tag: str, outfit: dict | None = None) -> tuple[bytes, list]:
+def head_keep_pass(pic: bytes, words: str, neg: str, wf: dict, seed: int, size: tuple, tag: str, outfit: dict | None = None,
+                   lora: bool = True) -> tuple[bytes, list]:   # lora False: no maid LoRA (figure test B, owner 11-30)
     """2.5D with the head kept (FaceSegment), then hi-res over the whole picture, then RMBG (owner 11-29)."""
     cfg = wf["config"]
     hk = json.loads((TEMPLATES / "pose_edit_probe.json").read_text(encoding="utf-8"))["head_keep"]   # FaceSegment: all but the head
     st = json.loads((TEMPLATES / "style_25d.json").read_text(encoding="utf-8"))   # RMBG
     g = template("new_maid")                                         # Anima + mymaid25d LoRA
+    if not lora:                                                     # figure test B: no maid LoRA in the 2.5D step
+        _no_lora(g)                                                  # before _hires: the hi-res pass copies node 8's model
     ow = (outfit or {}).get("words") or ""                           # owner 11-29: her outfit in every step
     if ow and ow not in words:
         words = words.replace(cfg["outfit_placeholder"], ow) if cfg["outfit_placeholder"] in words else f"{words}, {ow}"
@@ -152,7 +157,14 @@ def head_keep_pass(pic: bytes, words: str, neg: str, wf: dict, seed: int, size: 
     g["20"] = {"class_type": "LoadImage", "inputs": {"image": f"{tag}_posed.png"}}
     g["21"] = {"class_type": "VAEEncode", "inputs": {"pixels": ["20", 0], "vae": ["3", 0]}}
     g["40"] = {"class_type": hk["class_type"], "inputs": {**hk["inputs"], "images": ["20", 0]}}
-    g["41"] = {"class_type": "SetLatentNoiseMask", "inputs": {"samples": ["21", 0], "mask": ["40", 1]}}
+    mask = ["40", 1]                                                 # repaint everything but the head
+    hair = cfg.get("hair_keep")                                      # owner 12-01: long hair outside the face mask was redrawn into streaks
+    if hair:                                                         # full-body parser (e.g. ClothesSegment Hair/Hat/Face): keep those too
+        g["42"] = {"class_type": hair["class_type"], "inputs": {**hair["inputs"], "images": ["20", 0]}}
+        g["43"] = {"class_type": "MaskComposite", "inputs": {"destination": ["40", 1], "source": ["42", 1],
+                                                             "x": 0, "y": 0, "operation": "subtract"}}   # repaint area minus hair
+        mask = ["43", 0]
+    g["41"] = {"class_type": "SetLatentNoiseMask", "inputs": {"samples": ["21", 0], "mask": mask}}
     g["8"]["inputs"].update(latent_image=["41", 0], denoise=cfg["denoise"], seed=seed)
     hs = _hires(g, cfg)                                              # bigger second pass
     if hs:                                                           # repaint the whole bigger picture (not only the body)
@@ -165,6 +177,12 @@ def head_keep_pass(pic: bytes, words: str, neg: str, wf: dict, seed: int, size: 
                      WAIT_S, gpu_id=wf["gpu_id"])                    # Anima card
     steps = [{"step": "pass_25d_head", "gpu_job_id": o.get("job_id"), "seed": seed, "denoise": cfg["denoise"], "workflow": g}]
     return gpu_mgmt.fetch(_first(o)), steps + ([hs] if hs else [])
+
+
+def _no_lora(g: dict) -> dict:                                       # owner 11-30 test B: Anima without the maid LoRA
+    g.pop("4", None)                                                 # LoraLoaderModelOnly (mymaid25d)
+    g["8"]["inputs"]["model"] = ["1", 0]                             # the sampler takes the plain model
+    return g
 
 
 def new_maid_graph(job: dict) -> dict:                               # Anima + LoRA, a new maid's first picture
@@ -294,13 +312,16 @@ def run_poses(job: dict) -> None:                                    # kind "pos
         tag = f"pose_{job['id']}_{ps['code']}_{yaw}"
         body = body3d.render(c["model"].format(gender=job.get("gender", "female")), c["animation"], c["frame"], yaw,
                              c["width"], c["height"])               # raises: unknown body / sha256 -> job failed
-        posed, s1 = pose_3d(src, body, pw, seed, tag, rm.get("pose_words", ""), job.get("outfit"))
-        fin, s2 = head_keep_pass(posed, job["prompt"], neg, hw, seed + 1, (c["width"], c["height"]), tag, job.get("outfit"))
+        yw = (ps.get("yaw_words") or {}).get(str(yaw), "")            # owner 11-30: own pose words per angle (face left / right)
+        posed, s1 = pose_3d(src, body, pw, seed, tag, f"{rm.get('pose_words', '')} {yw}".strip(), job.get("outfit"),
+                            card=ps.get("anypose_prompt"))           # owner 11-30: fight sets drop "keep anything held in the hands"
+        words = f"{job['prompt']}, {yw}" if yw else job["prompt"]    # the 2.5D pass keeps the same pose words
+        fin, s2 = head_keep_pass(posed, words, neg, hw, seed + 1, (c["width"], c["height"]), tag, job.get("outfit"))
         fin, s3 = trim_rim(posed, fin, pw, tag); s2.append(s3)       # no white rim, clean hair gaps (owner 11-29)
         p = d / f"{tag}.png"; p.write_bytes(fin)                     # next to her pictures
         with Image.open(p) as im:
             W, H = im.size
-        variant = f"{ps['code']}_{yaw}"                              # e.g. stand_-35
+        variant = None if job.get("main") else f"{ps['code']}_{yaw}"  # e.g. stand_-35; main: a new main picture (owner 11-29)
         p.with_suffix(".json").write_text(json.dumps({"image": p.name, "render_job_id": job["id"], "kind": "poses",
             "maid_id": job["maid_id"], "src": job["src"], "src_asset_id": job.get("src_asset_id"), "variant": variant,
             "prompt": job["prompt"], "pass_prompt": job["prompt"], "negative": neg, "seed": seed, "width": W, "height": H,
@@ -315,12 +336,87 @@ def run_poses(job: dict) -> None:                                    # kind "pos
         log.info("job %s (poses) maid %s: %s registered", job["id"], job["maid_id"], variant)
 
 
+def by_height(fin: bytes, h: dict) -> tuple[bytes, dict]:          # owner 11-30: figures differ in height (as era_height.py 11-27)
+    """Scale the cut-out person by his height / the era's tallest and stand him on the shared ground line."""
+    import io                                                        # picture bytes
+    im = Image.open(io.BytesIO(fin)).convert("RGBA"); W, H = im.size
+    a = im.getchannel("A"); x0, y0, x1, y1 = a.getbbox()             # the person
+    px = a.load()                                                    # alpha values
+    rows = [sum(1 for x in range(x0, x1, 2) if px[x, y] > 128) * 2 for y in range(y0, y1)]   # opaque width per row
+    top = next((i for i, w in enumerate(rows) if w > W * 0.06), 0) + y0   # head top: first wide row (thin spears skipped)
+    body = im.crop((x0, top, x1, y1))                                # head to feet
+    th = int(H * h["fill"] * h["cm"] / h["tallest_cm"])              # his height on the shared canvas
+    body = body.resize((max(1, int(body.width * th / body.height)), th), Image.LANCZOS)
+    canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))                 # same size, transparent
+    canvas.alpha_composite(body, ((W - body.width) // 2, int(H * h["ground"]) - th))   # feet on the same ground line
+    out = io.BytesIO(); canvas.save(out, "PNG")
+    return out.getvalue(), {"step": "by_height", **h, "scale": round(th / max(1, y1 - top), 4)}
+
+
+def run_figure(job: dict) -> None:                                   # kind "figure" (owner 11-30): one figure, every yaw
+    st = json.loads((TEMPLATES / "style_25d.json").read_text(encoding="utf-8"))   # negative extra
+    pw, hw, ps = job["pose_3d"], job["pass_25d_head"], job["set"]   # AnyPose, head-kept 2.5D, stand set
+    c = {**pw["config"], **ps["pose"]}                               # base_{gender}_idle / Idle_Armature / 1
+    d = asset.root() / "figures" / job["era"] / job["figure_id"]; d.mkdir(parents=True, exist_ok=True)
+    if job.get("src"):                                               # owner 11-30: other angles from his chosen picture
+        base = Path(job["src"]["path"]).read_bytes()                 # image 1 of AnyPose
+        s0 = {"step": "src", "asset_id": job["src"]["asset_id"], "path": job["src"]["path"]}
+    else:                                                            # first picture: from his own words
+        g = new_maid_graph(job)                                      # Anima txt2img with the figure prompt
+        if job["lora"] == "none":                                    # B: no maid LoRA anywhere
+            _no_lora(g)
+        seed = random.randint(1, 2**31 - 1); g["8"]["inputs"]["seed"] = seed
+        hs = _hires(g, job.get("hires"))                             # hi-res second pass (same as a maid's first picture)
+        g["10"]["inputs"]["filename_prefix"] = f"figure_{job['id']}_base"
+        o = gpu_mgmt.run("comfyui_image", {"workflow": g, "images": {}}, WAIT_S)   # same kind as new_maid
+        base = gpu_mgmt.fetch(_first(o))                             # image 1 of AnyPose
+        (d / f"figure_{job['id']}_base.png").write_bytes(base)       # kept, never registered (not 3D-controlled)
+        s0 = {"step": "txt2img", "gpu_job_id": o.get("job_id"), "seed": seed, "lora": job["lora"], "workflow": g,
+              **({"hires": hs} if hs else {})}
+    neg = f"{job['negative']}, {st['negative_extra']}"
+    for yaw in ps["yaws"]:                                           # e.g. [0] or -45, 0, 45
+        s = random.randint(1, 2**31 - 1)
+        tag = f"figure_{job['id']}_{job.get('variant_prefix', '')}{ps['code']}_{yaw}"
+        body = body3d.render(c["model"].format(gender=job["gender"]), c["animation"], c["frame"], yaw,
+                             c["width"], c["height"])               # glb id + sha256 + pose; raises on a wrong sha256
+        yw = (ps.get("yaw_words") or {}).get(str(yaw), "")            # owner 12-01: the set's own words per angle (won / lost)
+        posed, s1 = pose_3d(base, body, pw, s, tag, "", job["outfit"], f"{job['anypose_prompt']} {yw}".strip())   # pose from the 3D body + its words
+        fin, s2 = head_keep_pass(posed, f"{job['prompt']}, {yw}" if yw else job["prompt"], neg, hw, s + 1, (c["width"], c["height"]), tag, job["outfit"],
+                                 lora=job["lora"] == "head_only")   # A: maid LoRA here only; B: none
+        fin, s3 = trim_rim(posed, fin, pw, tag); s2.append(s3)       # no white rim
+        fin, s4 = by_height(fin, job["height"]); s2.append(s4)       # owner 11-30: his own height on the shared canvas
+        p = d / f"{tag}.png"; p.write_bytes(fin)
+        with Image.open(p) as im:
+            W, H = im.size
+        if job.get("variant_outfit"):                                # owner 12-01: <outfit>_<pose>, e.g. era_front, battle_won_l45
+            named = (ps.get("slot_names") or {}).get(str(yaw))          # e.g. fight_b: -30 -> fight_l
+            mid = "" if ps["code"] == "stand" else f"{ps['code']}_"     # stand has no pose word
+            variant = f"{job['variant_outfit']}_{named}" if named else \
+                f"{job['variant_outfit']}_{mid}{ {0: 'front', -45: 'l45', 45: 'r45'}.get(yaw, yaw) }"
+        else:                                                        # jobs queued before 0036: old names, renamed by the migration
+            variant = f"{job.get('variant_prefix', '')}{ps['code']}_{yaw}"
+        p.with_suffix(".json").write_text(json.dumps({"image": p.name, "render_job_id": job["id"], "kind": "figure",
+            "era": job["era"], "figure_id": job["figure_id"], "variant": variant, "prompt": job["prompt"],
+            "negative": neg, "outfit": job["outfit"], "lora": job["lora"], "seed": s, "width": W, "height": H,
+            "body3d": body, "steps": [s0, s1, *s2], "created_at": int(time.time() * 1000)}, ensure_ascii=False, indent=1),
+            encoding="utf-8")                                        # every id and setting of this picture
+        model = "anima" + ("" if job["lora"] == "none" else "+mymaid25d@head") + "+anypose+pose3d+head25d+hires"
+        r = httpx.post(f"{API}/api/v1/admin/assets", headers={"X-Admin-Key": os.environ["ADMIN_KEY"]}, timeout=120,
+                       json={"path": str(p), "kind": "figure", "figure_code": job["figure_id"], "variant": variant,
+                             "prompt": job["prompt"], "model": model, "seed": s, "style": f"figure_{job['lora']}",
+                             "width": W, "height": H, "gpu_job_id": s2[0]["gpu_job_id"]})   # pending; local -> S3 -> DB
+        r.raise_for_status()
+        log.info("job %s (figure) %s: %s registered", job["id"], job["figure_id"], variant)
+
+
 def run_one(job: dict) -> None:                                      # one job, one picture
     kind = job.get("kind", "outfit")                                 # jobs queued before "kind" existed are outfits
     if kind == "team":                                               # several maids -> one picture
         return run_team(job)
     if kind == "poses":                                              # her pose pictures (stand / fight, both sides)
         return run_poses(job)
+    if kind == "figure":                                             # an era figure (owner 11-30)
+        return run_figure(job)
     src = f"outfit_{job['id']}_src{Path(job['src']).suffix}" if kind == "outfit" else None   # her picture's name
     ref = f"outfit_{job['id']}_ref{Path(job['ref']).suffix}" if job.get("ref") else None   # the photo's name
     images = {n: base64.b64encode(Path(job[k]).read_bytes()).decode()   # sent with the job: any machine can run it

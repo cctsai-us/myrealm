@@ -11,11 +11,13 @@
 2. 不再出偏左、偏右版，也不再每頁 4 選 1；老闆在管理站的 Event 頁核准或退回。
 3. 重要內容放在畫面中間；下方約 1/3 要壓暗、構圖簡單，用來疊字。
 4. 不能有人物、文字、標誌、浮水印；全年齡分級，不能有血腥或性暗示。
+   - 老闆 11-30：場景圖裡不能有任何人或動物。人物（figure）不畫進場景圖，由 era.json 記錄後疊在場景上顯示。
+   - 老闆 11-30：火可以有，但一個 Event 最多一頁有火。
 
 ## B. 流程（每頁固定同一套，每一步都走 gpu_mgmt）
 5. 底圖（`scene.base_asset_id`）先從中間裁成 9:16，再縮到 Anima 的輸入大小。
 6. Qwen-Edit：用共用的清理指示，加上這頁的 `scene.edit`，拿掉現代物品和人物，保持構圖。
-7. Anima 加 mymaid25d，img2img 做 2.5D：`denoise` 用這頁的 `scene.denoise`，沒有就用預設值。
+7. Anima img2img 做 2.5D（老闆 11-30：場景圖不用女僕 LoRA mymaid25d，它會畫出人）：`denoise` 用這頁的 `scene.denoise`，沒有就用預設值。
 8. RealESRGAN x4 放大後縮成 1440×2560，再做下方壓暗。
 9. 透過 API（`POST /eras/{code}/pages/{page_id}/scene`）登錄，狀態是「待審」；退回要寫原因；
    按「重新產生」就重跑整個 Event（3 頁）。

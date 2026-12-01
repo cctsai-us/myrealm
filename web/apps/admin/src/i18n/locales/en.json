@@ -18,7 +18,8 @@
     "eras": "Eras",
     "screens": "Game screens",
     "media": "Media pool",
-    "slot": "Slot machine"
+    "slot": "Slot machine",
+    "battle": "Battles"
   },
   "assets": {
     "title": "Maid Assets",
@@ -117,7 +118,7 @@
     "labelOn": "Add",
     "labelOff": "Remove",
     "noLabels": "No labels yet (make them on 女僕產生)",
-    "queueNow": "Queue: maids {mq} waiting, {mr} drawing | custom {cq} waiting, {cr} drawing",
+    "queueNow": "GPU now: maid pictures drawing {mr}, waiting {mq} | poses and team shots drawing {cr}, waiting {cq}",
     "jobsBar": "{d} / {n}, ahead: maids {am}, custom {ac}; {f} failed",
     "jobsDone": "{what}: {n} done, {f} failed",
     "deleteShotConfirm": "Delete this picture?",
@@ -137,7 +138,10 @@
       "poses": "Poses"
     },
     "teamAnyOutfit": "Any outfit",
-    "teamWearers": "{n} maids with approved pose pictures in this outfit (click to tick):"
+    "teamWearers": "{n} maids with approved pose pictures in this outfit (click to tick):",
+    "outfitWhat": "Outfit change",
+    "outfitBar": "Outfit change: {n} total | done {d} | drawing {r} | waiting {q} | failed {f}",
+    "skippedWho": "Skipped {n}: {who} (no approved picture yet)"
   },
   "maids": {
     "title": "Maid pool",
@@ -285,7 +289,8 @@
     "import": "Import",
     "importing": "Importing…",
     "edit": "Edit",
-    "imported": "Imported: {done}; skipped {skipped} (old format or no such era in DB)"
+    "imported": "Imported: {done}; skipped {skipped} (old format or no such era in DB)",
+    "characters": "Characters"
   },
   "header": {
     "logout": "Log out"
@@ -388,17 +393,40 @@
     "st": {
       "pending": "Pending",
       "approved": "Approved",
-      "rejected": "Rejected"
+      "rejected": "Rejected",
+      "draft": "Draft"
     },
     "stShort": {
       "pending": "P",
       "approved": "A",
-      "rejected": "R"
+      "rejected": "R",
+      "draft": "D"
     },
     "kind": {
       "time_place": "Time & place",
       "history": "History",
       "rift": "Rift"
+    },
+    "publish": "Publish",
+    "unpublish": "Unpublish",
+    "evStatus": "Status",
+    "evSt": {
+      "draft": "Draft",
+      "published": "Published",
+      "unpublished": "Unpublished",
+      "review": "To review"
+    },
+    "content": "Content",
+    "col": {
+      "pic": "Picture",
+      "fig": "Figures",
+      "rift": "Rift",
+      "letter": "Letter"
+    },
+    "attr": {
+      "intelligence": "Intelligence",
+      "endurance": "Endurance",
+      "strength": "Strength"
     }
   },
   "slot": {
@@ -585,5 +613,168 @@
     "ref": "reference image",
     "activate": "Activate",
     "deactivate": "Deactivate"
+  },
+  "chars": {
+    "title": "Characters",
+    "eras": "Eras",
+    "tab": {
+      "figure": "Figures",
+      "maid": "Maids",
+      "rift": "Rifts"
+    },
+    "maidKind": {
+      "fig": "Figure maids",
+      "reg": "Regular maids"
+    },
+    "page": "page {n}",
+    "name": "Name",
+    "nickname": "Nickname",
+    "role": "Role",
+    "normal": "Normal outfit",
+    "battleSuit": "Battle suit",
+    "suit": "Suit",
+    "level": "Level",
+    "weapon": "Weapon",
+    "expression": "Expression",
+    "personality": "Personality",
+    "speech": "Speech",
+    "stats": {
+      "strength": "Strength",
+      "intelligence": "Intelligence",
+      "endurance": "Endurance",
+      "stamina": "Stamina"
+    },
+    "look": {
+      "age": "Age",
+      "height": "Height",
+      "figure": "Figure",
+      "body_type": "Body type",
+      "face": "Face",
+      "eye_shape": "Eye shape",
+      "eye_color": "Eye color",
+      "brows": "Brows",
+      "skin": "Skin",
+      "hair_length": "Hair length",
+      "hair_texture": "Hair texture",
+      "hair_color": "Hair color",
+      "hair_style": "Hair style",
+      "mole": "Mole",
+      "features": "Features",
+      "accessories": "Accessories",
+      "signature_color": "Signature color",
+      "expression": "Expression"
+    },
+    "none": "This era has no character data yet",
+    "genGroup": "Generate these {n}",
+    "progress": "Generating: {left} of {total} left",
+    "approve": "Approve",
+    "reject": "Reject",
+    "delete": "Delete",
+    "rejectWhy": "Reason for rejecting",
+    "deleteConfirm": "Delete this picture?",
+    "grp": {
+      "uniform": "Default uniform",
+      "era": "Era outfit",
+      "battle": "Battle suit",
+      "battle_fight": "Fight poses",
+      "battle_won": "Won",
+      "battle_lost": "Lost"
+    },
+    "pose": {
+      "front": "Front",
+      "l45": "Left 45°",
+      "r45": "Right 45°",
+      "l": "Facing left",
+      "r": "Facing right"
+    },
+    "st": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "mask": "With mask",
+    "nomask": "Without mask",
+    "genAll": "Generate all",
+    "genTab": "Generate this whole tab ({n})",
+    "genTabConfirm": "Send all {n} characters on this tab to generation?",
+    "genTabProgress": "Generating: {done} of {total} done",
+    "skip": {
+      "need_front": "Needs an approved front:",
+      "no_api": "Not available yet:"
+    },
+    "genTabSending": "Sending: {sent} of {total}",
+    "eta": ", about {m} min to go",
+    "etaWait": ", estimating time",
+    "genTabDone": "All done: {total}",
+    "clear": "Clear",
+    "close": "Close",
+    "hPic": "Picture",
+    "hStatus": "Status",
+    "hWhere": "Appears in",
+    "hEvent": "Event"
+  },
+  "battle": {
+    "title": "Battles",
+    "tab_rules": "Rules",
+    "tab_rewards": "Rewards",
+    "tab_simulate": "Simulator",
+    "tab_list": "Fights",
+    "saved": "Saved",
+    "save": "Save",
+    "rule_rounds": "Rounds",
+    "rule_rounds_help": "max rounds per fight (e.g. 60)",
+    "rule_minutes": "Minutes per fight",
+    "rule_minutes_help": "one turn of the clock (e.g. 10)",
+    "rule_base_dmg": "Base damage",
+    "rule_base_dmg_help": "damage per hit (e.g. 7)",
+    "rule_spread": "Damage spread",
+    "rule_spread_help": "± share (e.g. 0.15)",
+    "rule_hit_base": "Base hit chance",
+    "rule_hit_base_help": "hit chance at equal intelligence (e.g. 0.6)",
+    "rule_hit_int": "Intelligence on hits",
+    "rule_hit_int_help": "e.g. 0.3",
+    "rule_crit": "Critical factor",
+    "rule_crit_help": "crit chance = factor × I att / I def (e.g. 0.1)",
+    "rule_crit_x": "Critical multiplier",
+    "rule_crit_x_help": "e.g. 1.5",
+    "rule_prefer_bonus": "Preferred stat bonus",
+    "rule_prefer_bonus_help": "damage bonus for the side with more of it (e.g. 0.5)",
+    "rule_skip_gems_per_min": "Speed-up gems",
+    "rule_skip_gems_per_min_help": "gems per minute left (e.g. 1)",
+    "win": "Win",
+    "lose": "Retreat",
+    "rw_coin_x": "Coins (× fee)",
+    "rw_gem": "Gems",
+    "rw_egg": "Mystery eggs",
+    "pick": "Bundles to open",
+    "tier": "Tier",
+    "kind": "Kind",
+    "amount": "Amount",
+    "weight": "Weight",
+    "odds": "Odds",
+    "strength": "Strength",
+    "intelligence": "Intelligence",
+    "endurance": "Endurance",
+    "stamina": "Stamina",
+    "prefer": "Preferred stat",
+    "run": "Simulate 1,000 fights",
+    "win_rate": "Win rate",
+    "mean_rounds": "Mean rounds",
+    "left": "Mean stamina left",
+    "started": "Started",
+    "me": "Mine",
+    "foe": "Foe",
+    "event": "Event",
+    "fee": "Fee",
+    "result": "Result",
+    "rewards": "Rewards",
+    "skipped": "sped up",
+    "tier_big": "Big",
+    "tier_mid": "Mid",
+    "tier_small": "Small",
+    "kind_gem": "Gems",
+    "kind_egg": "Mystery eggs",
+    "kind_coin_x": "Coins (× fee)",
+    "kind_coin": "Coins"
   }
 }

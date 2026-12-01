@@ -1,53 +1,164 @@
 {
-  "pose_sets": [
-    {
-      "code": "stand",
-      "name": {
-        "en": "Standing",
-        "ja": "立ち",
-        "zh_tw": "站姿",
-        "zh_cn": "站姿"
-      },
-      "pose": {
-        "model": "base_{gender}",
-        "animation": "Walking_Armature",
-        "frame": "CLOSE"
-      },
-      "yaws": [
-        -45,
-        0,
-        45
-      ],
-      "remove": {
-        "_comment": "owner 11-29: team shot without accessories like bag or purse",
-        "pose_words": "Remove any bag, purse, handbag or tote bag she carries; her hands are empty.",
-        "negative": "bag, purse, handbag, tote bag, shoulder bag, backpack"
-      }
-    },
-    {
-      "code": "fight",
-      "name": {
-        "en": "Ready to fight",
-        "ja": "構え",
-        "zh_tw": "備戰",
-        "zh_cn": "备战"
-      },
-      "pose": {
-        "model": "base_{gender}_fightidle",
-        "animation": "FightIdle_Armature",
-        "frame": "1"
-      },
-      "yaws": [
-        -45,
-        0,
-        45
-      ],
-      "remove": {
-        "_comment": "owner 11-29: team shot without accessories like bag or purse",
-        "pose_words": "Remove any bag, purse, handbag or tote bag she carries; her hands are empty.",
-        "negative": "bag, purse, handbag, tote bag, shoulder bag, backpack"
-      }
-    }
-  ],
-  "_comment": "owner 11-29: every maid and rift gets these approved pose pictures (both sides); custom shots (team, fight scenes) only compose approved ones. Asset variant = <code>_<yaw>."
+ "pose_sets": [
+  {
+   "code": "stand",
+   "name": {
+    "en": "Standing",
+    "ja": "立ち",
+    "zh_tw": "站姿",
+    "zh_cn": "站姿"
+   },
+   "pose": {
+    "model": "base_{gender}_idle",
+    "animation": "Idle_Armature",
+    "frame": "1"
+   },
+   "yaws": [
+    -45,
+    0,
+    45
+   ],
+   "remove": {
+    "_comment": "owner 11-29: team shot without accessories like bag or purse",
+    "pose_words": "Remove any bag, purse, handbag or tote bag she carries; her hands are empty.",
+    "negative": "bag, purse, handbag, tote bag, shoulder bag, backpack"
+   }
+  },
+  {
+   "code": "fight",
+   "name": {
+    "en": "Ready to fight",
+    "ja": "構え",
+    "zh_tw": "備戰",
+    "zh_cn": "备战"
+   },
+   "pose": {
+    "model": "base_{gender}_fightidle",
+    "animation": "FightIdle_Armature",
+    "frame": "1"
+   },
+   "yaws": [
+    -45,
+    0,
+    45
+   ],
+   "remove": {
+    "_comment": "owner 11-29: team shot without accessories like bag or purse",
+    "pose_words": "Remove any bag, purse, handbag or tote bag she carries; her hands are empty.",
+    "negative": "bag, purse, handbag, tote bag, shoulder bag, backpack"
+   }
+  },
+  {
+   "code": "fight_a",
+   "name": {
+    "en": "Ready to fight A (half side)",
+    "ja": "構え A",
+    "zh_tw": "備戰 A（半側）",
+    "zh_cn": "備戰 A（半側）"
+   },
+   "pose": {
+    "model": "base_{gender}_fightidle",
+    "animation": "FightIdle_Armature",
+    "frame": "1"
+   },
+   "yaws": [
+    0,
+    60
+   ],
+   "remove": {
+    "_comment": "owner 11-30: fighting stance; a weapon in hand is fine (only bags out)",
+    "pose_words": "Remove any bag, purse, handbag or tote bag; she stands in a ready fighting stance, fists or weapon raised in front of her chest, elbows bent, ready to attack.",
+    "negative": "bag, purse, handbag, tote bag, shoulder bag, backpack"
+   },
+   "_comment": "owner 11-30 (via 07, \"let 05 try\"): FightIdle faces yaw 30; first yaw = face left (foe, right side), second = face right (my maid, left side)",
+   "anypose_prompt": "Make the person in image 1 do the exact same pose of the person in image 2. Changing the style and background of the image of the person in image 1 is undesirable, so don't do it. The new pose should be pixel accurate to the pose we are trying to copy. The position of the arms, hands, fingers, head and legs should be the same as the pose we are trying to copy. Head tilt and eye gaze pose should match the person in image 2. Remove the background of image 2, and replace it with the background of image 1. Keep the face, hair and clothes of the person in image 1 the same. Full body. Don't change the identity of the person in image 1, keep their appearance the same."
+  },
+  {
+   "code": "fight_b",
+   "name": {
+    "en": "Ready to fight B (more side)",
+    "ja": "構え B",
+    "zh_tw": "備戰 B（更側）",
+    "zh_cn": "備戰 B（更側）"
+   },
+   "pose": {
+    "model": "base_{gender}_fightidle",
+    "animation": "FightIdle_Armature",
+    "frame": "1"
+   },
+   "yaws": [
+    -30,
+    90
+   ],
+   "remove": {
+    "_comment": "owner 11-30: fighting stance; a weapon in hand is fine (only bags out)",
+    "pose_words": "Remove any bag, purse, handbag or tote bag; she stands in a ready fighting stance, fists or weapon raised in front of her chest, elbows bent, ready to attack.",
+    "negative": "bag, purse, handbag, tote bag, shoulder bag, backpack"
+   },
+   "_comment": "owner 11-30 (via 07, \"let 05 try\"): FightIdle faces yaw 30; first yaw = face left (foe, right side), second = face right (my maid, left side)",
+   "anypose_prompt": "Make the person in image 1 do the exact same pose of the person in image 2. Changing the style and background of the image of the person in image 1 is undesirable, so don't do it. The new pose should be pixel accurate to the pose we are trying to copy. The position of the arms, hands, fingers, head and legs should be the same as the pose we are trying to copy. Head tilt and eye gaze pose should match the person in image 2. Remove the background of image 2, and replace it with the background of image 1. Keep the face, hair and clothes of the person in image 1 the same. Full body. Don't change the identity of the person in image 1, keep their appearance the same.",
+   "yaw_words": {
+    "-30": "The person's body and face are turned toward the LEFT side of the picture (three-quarter view facing left), both fists raised in front of the chin, elbows bent, knees bent, weight forward, a fierce fighting stance ready to attack.",
+    "90": "The person's body and face are turned toward the RIGHT side of the picture (three-quarter view facing right), both fists raised in front of the chin, elbows bent, knees bent, weight forward, a fierce fighting stance ready to attack."
+   },
+   "_comment_yaw_words": "owner 11-30: own pose words per angle; key = yaw (-30 faces left = foe, 90 faces right = own maid)",
+   "slot_names": {
+    "-30": "fight_l",
+    "90": "fight_r"
+   }
+  },
+  {
+   "code": "won",
+   "name": {
+    "en": "Victory",
+    "ja": "勝利",
+    "zh_tw": "勝利",
+    "zh_cn": "胜利"
+   },
+   "pose": {
+    "model": "base_{gender}_victory",
+    "animation": "Victory_Armature",
+    "frame": "100"
+   },
+   "yaws": [
+    -45,
+    0,
+    45
+   ],
+   "anypose_prompt": "Make the person in image 1 do the exact same pose of the person in image 2. Changing the style and background of the image of the person in image 1 is undesirable, so don't do it. The new pose should be pixel accurate to the pose we are trying to copy. The position of the arms, hands, fingers, head and legs should be the same as the pose we are trying to copy. Head tilt and eye gaze pose should match the person in image 2. Remove the background of image 2, and replace it with the background of image 1. Keep the face, hair and clothes of the person in image 1 the same. Full body. Don't change the identity of the person in image 1, keep their appearance the same.",
+   "yaw_words": {
+    "-45": "The person's body and face are turned toward the LEFT side of the picture (three-quarter view facing left), a confident victory pose: one fist raised high above the head, the other hand on the hip, a big proud smile.",
+    "45": "The person's body and face are turned toward the RIGHT side of the picture (three-quarter view facing right), a confident victory pose: one fist raised high above the head, the other hand on the hip, a big proud smile.",
+    "0": "The person faces the viewer (front view), a confident victory pose: one fist raised high above the head, the other hand on the hip, a big proud smile."
+   },
+   "_comment": "owner 12-01: Mixamo 'Victory' frame 100; owner 12-01: front + both 45 degrees; -45 faces left (foe side), 45 faces right (own side)"
+  },
+  {
+   "code": "lost",
+   "name": {
+    "en": "Defeat",
+    "ja": "敗北",
+    "zh_tw": "落敗",
+    "zh_cn": "落败"
+   },
+   "pose": {
+    "model": "base_{gender}_kneelidle",
+    "animation": "KneelIdle_Armature",
+    "frame": "50"
+   },
+   "yaws": [
+    -45,
+    0,
+    45
+   ],
+   "anypose_prompt": "Make the person in image 1 do the exact same pose of the person in image 2. Changing the style and background of the image of the person in image 1 is undesirable, so don't do it. The new pose should be pixel accurate to the pose we are trying to copy. The position of the arms, hands, fingers, head and legs should be the same as the pose we are trying to copy. Head tilt and eye gaze pose should match the person in image 2. Remove the background of image 2, and replace it with the background of image 1. Keep the face, hair and clothes of the person in image 1 the same. Full body. Don't change the identity of the person in image 1, keep their appearance the same.",
+   "yaw_words": {
+    "-45": "The person's body and face are turned toward the LEFT side of the picture (three-quarter view facing left), kneeling on the ground after a lost fight, head slightly lowered, catching her breath, eyes still unyielding; no tears, no wounds.",
+    "45": "The person's body and face are turned toward the RIGHT side of the picture (three-quarter view facing right), kneeling on the ground after a lost fight, head slightly lowered, catching her breath, eyes still unyielding; no tears, no wounds.",
+    "0": "The person faces the viewer (front view), kneeling on the ground after a lost fight, head slightly lowered, catching her breath, eyes still unyielding; no tears, no wounds."
+   },
+   "_comment": "owner 12-01: Mixamo 'Kneeling Idle' frame 50 (hands clean); owner 12-01: front + both 45 degrees; -45 faces left, 45 faces right"
+  }
+ ],
+ "_comment": "owner 11-29: every maid and rift gets these approved pose pictures (both sides); custom shots (team, fight scenes) only compose approved ones. Asset variant = <code>_<yaw>."
 }

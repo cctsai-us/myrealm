@@ -18,7 +18,8 @@
     "eras": "時代",
     "screens": "ゲーム画面",
     "media": "素材プール",
-    "slot": "スロット"
+    "slot": "スロット",
+    "battle": "対戦"
   },
   "assets": {
     "title": "メイド素材",
@@ -117,7 +118,7 @@
     "labelOn": "付ける",
     "labelOff": "外す",
     "noLabels": "ラベルはまだありません（メイド生成で作成）",
-    "queueNow": "キュー：メイド 待ち {mq}・描画中 {mr}｜カスタム 待ち {cq}・描画中 {cr}",
+    "queueNow": "GPU 現在：メイド画像 描画中 {mr} 枚・待機 {mq} 枚｜ポーズ・集合写真 描画中 {cr} 枚・待機 {cq} 枚",
     "jobsBar": "{d}／{n}、前に メイド {am}・カスタム {ac}、失敗 {f}",
     "jobsDone": "{what}：完了 {n}、失敗 {f}",
     "deleteShotConfirm": "この画像を削除しますか？",
@@ -137,7 +138,10 @@
       "poses": "ポーズ"
     },
     "teamAnyOutfit": "衣装を問わない",
-    "teamWearers": "この衣装で承認済みポーズ画像があるメイド {n} 人（クリックで選択）："
+    "teamWearers": "この衣装で承認済みポーズ画像があるメイド {n} 人（クリックで選択）：",
+    "outfitWhat": "衣装替え",
+    "outfitBar": "衣装替え：全 {n} 枚｜完了 {d}｜描画中 {r}｜待機 {q}｜失敗 {f}",
+    "skippedWho": "{n} 人スキップ：{who}（承認済み画像なし）"
   },
   "maids": {
     "title": "メイドプール",
@@ -285,7 +289,8 @@
     "import": "インポート",
     "importing": "インポート中…",
     "edit": "編集",
-    "imported": "インポート済み：{done}；スキップ {skipped} 件（旧形式または DB にない時代）"
+    "imported": "インポート済み：{done}；スキップ {skipped} 件（旧形式または DB にない時代）",
+    "characters": "キャラクター"
   },
   "header": {
     "logout": "ログアウト"
@@ -388,17 +393,40 @@
     "st": {
       "pending": "審査待ち",
       "approved": "承認済み",
-      "rejected": "差し戻し"
+      "rejected": "差し戻し",
+      "draft": "下書き"
     },
     "stShort": {
       "pending": "待",
       "approved": "承",
-      "rejected": "戻"
+      "rejected": "戻",
+      "draft": "下"
     },
     "kind": {
       "time_place": "時と場所",
       "history": "歴史",
       "rift": "断紋"
+    },
+    "publish": "公開",
+    "unpublish": "非公開にする",
+    "evStatus": "状態",
+    "evSt": {
+      "draft": "下書き",
+      "published": "公開中",
+      "unpublished": "非公開",
+      "review": "審査待ち"
+    },
+    "content": "内容",
+    "col": {
+      "pic": "画像",
+      "fig": "人物",
+      "rift": "Rift",
+      "letter": "手紙"
+    },
+    "attr": {
+      "intelligence": "知力",
+      "endurance": "耐久",
+      "strength": "力"
     }
   },
   "slot": {
@@ -585,5 +613,168 @@
     "ref": "参考画像",
     "activate": "有効",
     "deactivate": "無効"
+  },
+  "chars": {
+    "title": "キャラクター",
+    "eras": "時代",
+    "tab": {
+      "figure": "人物",
+      "maid": "メイド",
+      "rift": "Rift"
+    },
+    "maidKind": {
+      "fig": "人物メイド",
+      "reg": "一般メイド"
+    },
+    "page": "{n} ページ目",
+    "name": "名前",
+    "nickname": "あだ名",
+    "role": "役割",
+    "normal": "普段着",
+    "battleSuit": "戦闘服",
+    "suit": "セット",
+    "level": "レベル",
+    "weapon": "武器",
+    "expression": "表情",
+    "personality": "性格",
+    "speech": "話し方",
+    "stats": {
+      "strength": "力",
+      "intelligence": "知力",
+      "endurance": "耐久",
+      "stamina": "体力"
+    },
+    "look": {
+      "age": "年齢",
+      "height": "身長",
+      "figure": "体型",
+      "body_type": "体型",
+      "face": "顔立ち",
+      "eye_shape": "目の形",
+      "eye_color": "瞳の色",
+      "brows": "眉",
+      "skin": "肌",
+      "hair_length": "髪の長さ",
+      "hair_texture": "髪質",
+      "hair_color": "髪色",
+      "hair_style": "髪型",
+      "mole": "ほくろ",
+      "features": "特徴",
+      "accessories": "アクセサリー",
+      "signature_color": "テーマカラー",
+      "expression": "表情"
+    },
+    "none": "この時代にはまだキャラクターのデータがありません",
+    "genGroup": "この {n} 枚を生成",
+    "progress": "生成中：残り {left}／{total}",
+    "approve": "承認",
+    "reject": "差し戻し",
+    "delete": "削除",
+    "rejectWhy": "差し戻しの理由",
+    "deleteConfirm": "この画像を削除しますか？",
+    "grp": {
+      "uniform": "標準制服",
+      "era": "時代の衣装",
+      "battle": "戦闘服",
+      "battle_fight": "戦闘ポーズ",
+      "battle_won": "勝ち",
+      "battle_lost": "負け"
+    },
+    "pose": {
+      "front": "正面",
+      "l45": "左 45°",
+      "r45": "右 45°",
+      "l": "左向き",
+      "r": "右向き"
+    },
+    "st": {
+      "pending": "審査待ち",
+      "approved": "承認済み",
+      "rejected": "差し戻し済み"
+    },
+    "mask": "仮面あり",
+    "nomask": "仮面なし",
+    "genAll": "すべて生成",
+    "genTab": "このページを全部生成（{n} 人）",
+    "genTabConfirm": "このページの {n} 人をすべて生成に回しますか？",
+    "genTabProgress": "生成中：{done}／{total} 人完了",
+    "skip": {
+      "need_front": "正面の承認待ち：",
+      "no_api": "未対応："
+    },
+    "genTabSending": "送信中：{sent}／{total} 人",
+    "eta": "、残り約 {m} 分",
+    "etaWait": "、残り時間を計算中",
+    "genTabDone": "すべて完了：{total} 人",
+    "clear": "消去",
+    "close": "閉じる",
+    "hPic": "画像",
+    "hStatus": "状態",
+    "hWhere": "登場ページ",
+    "hEvent": "イベント"
+  },
+  "battle": {
+    "title": "対戦",
+    "tab_rules": "ルール",
+    "tab_rewards": "報酬",
+    "tab_simulate": "シミュレーター",
+    "tab_list": "対戦履歴",
+    "saved": "保存しました",
+    "save": "保存",
+    "rule_rounds": "ラウンド数",
+    "rule_rounds_help": "1 戦の最大ラウンド（例：60）",
+    "rule_minutes": "1 戦の分数",
+    "rule_minutes_help": "時計が一周する時間（例：10）",
+    "rule_base_dmg": "基本ダメージ",
+    "rule_base_dmg_help": "命中 1 回の基本ダメージ（例：7）",
+    "rule_spread": "ダメージの幅",
+    "rule_spread_help": "±比率（例：0.15）",
+    "rule_hit_base": "基本命中率",
+    "rule_hit_base_help": "知力が同じときの命中率（例：0.6）",
+    "rule_hit_int": "知力の命中への影響",
+    "rule_hit_int_help": "例：0.3",
+    "rule_crit": "会心係数",
+    "rule_crit_help": "会心率 = 係数 × 知力攻 / 知力守（例：0.1）",
+    "rule_crit_x": "会心倍率",
+    "rule_crit_x_help": "例：1.5",
+    "rule_prefer_bonus": "得意属性ボーナス",
+    "rule_prefer_bonus_help": "得意属性が高い側のダメージ増加（例：0.5）",
+    "rule_skip_gems_per_min": "時短の宝石数",
+    "rule_skip_gems_per_min_help": "残り 1 分あたりの宝石（例：1）",
+    "win": "勝利",
+    "lose": "撤退",
+    "rw_coin_x": "金貨（× 経費）",
+    "rw_gem": "宝石",
+    "rw_egg": "ガチャ卵",
+    "pick": "開ける包み数",
+    "tier": "ランク",
+    "kind": "種類",
+    "amount": "数量",
+    "weight": "重み",
+    "odds": "確率",
+    "strength": "力",
+    "intelligence": "知力",
+    "endurance": "耐久",
+    "stamina": "体力",
+    "prefer": "得意属性",
+    "run": "1,000 戦シミュレート",
+    "win_rate": "勝率",
+    "mean_rounds": "平均ラウンド",
+    "left": "平均残り体力",
+    "started": "開始",
+    "me": "味方",
+    "foe": "相手",
+    "event": "イベント",
+    "fee": "経費",
+    "result": "結果",
+    "rewards": "報酬",
+    "skipped": "時短済み",
+    "tier_big": "大当たり",
+    "tier_mid": "中当たり",
+    "tier_small": "小当たり",
+    "kind_gem": "宝石",
+    "kind_egg": "ガチャ卵",
+    "kind_coin_x": "金貨（× 経費）",
+    "kind_coin": "金貨"
   }
 }

@@ -2,17 +2,19 @@
 import { Tabs } from 'expo-router';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { t } from '../src/i18n';
+import TopBar from '../src/TopBar';                                 // owner 11-30: coins, gems, envelope, ☰ on every screen
 
 export default function Layout() {
   return (
     <SafeAreaProvider>
-      <Tabs screenOptions={{ headerShown: false, tabBarActiveTintColor: '#b91c1c' }}>
+      <Tabs screenOptions={{ headerShown: false, tabBarStyle: { display: 'none' } }}>   {/* owner 11-29: the tabs live in the ☰ menu (src/Menu.tsx) */}
         <Tabs.Screen name="index" options={{ title: t('home') }} />
         <Tabs.Screen name="maids" options={{ title: t('maids') }} />
         <Tabs.Screen name="battlefield" options={{ title: t('battlefield') }} />
         <Tabs.Screen name="agency" options={{ title: t('agency') }} />
         <Tabs.Screen name="more" options={{ title: t('more') }} />
       </Tabs>
+      <TopBar />
     </SafeAreaProvider>
   );
 }

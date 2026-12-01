@@ -8,8 +8,8 @@ export default function Outlined({ children, size, font, fill, stroke, width = 2
   const d = [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]];
   return (
     <View>
-      {drop && <Text style={[base, { position: 'absolute', color: drop, left: 0, top: width + 1 }]}>{children}</Text>}
-      {d.map(([x, y], i) => <Text key={i} style={[base, { position: 'absolute', color: stroke, left: x * width, top: y * width }]}>{children}</Text>)}
+      {drop && <Text style={[base, { position: 'absolute', color: drop, left: 0, right: 0, top: width + 1 }]}>{children}</Text>}   {/* left + right: as wide as the text, so a copy never wraps */}
+      {d.map(([x, y], i) => <Text key={i} style={[base, { position: 'absolute', color: stroke, left: x * width, right: -x * width, top: y * width }]}>{children}</Text>)}
       <Text style={[base, { color: fill }]}>{children}</Text>
     </View>
   );

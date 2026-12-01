@@ -152,5 +152,71 @@
   "sha256": "d091fa6faaa5f83d15f1c672f0e22f481e4a2239c3db15f386f98d9b1b3992ef",
   "bytes": 553356,
   "source": "base_male + Mixamo 'Bouncing Fight Idle' (owner 11-29, downloaded on Mixamo with our body) via script/body3d_retarget.py; action FightIdle_Armature"
+ },
+ {
+  "id": "base_female_idle",
+  "kind": "base",
+  "gender": "female",
+  "level": null,
+  "path": "models3d/base/female_idle.glb",
+  "s3_key": "models3d/base/female_idle.glb",
+  "sha256": "9549dd0fa977fce4f1d3aa836afc2826698419b109b2f8c4d9087769e05939be",
+  "bytes": 589932,
+  "source": "base_female + Mixamo 'Standing Idle' (owner 11-29, downloaded on Mixamo with our body; '(1)' = male) via script/body3d_retarget.py; action Idle_Armature"
+ },
+ {
+  "id": "base_male_idle",
+  "kind": "base",
+  "gender": "male",
+  "level": null,
+  "path": "models3d/base/male_idle.glb",
+  "s3_key": "models3d/base/male_idle.glb",
+  "sha256": "8ebdbeac3ce8e82486fcafdf1371b00ffff99253f061a820569f7b85faa5166a",
+  "bytes": 580036,
+  "source": "base_male + Mixamo 'Standing Idle' (owner 11-29, downloaded on Mixamo with our body; '(1)' = male) via script/body3d_retarget.py; action Idle_Armature"
+ },
+ {
+  "id": "base_female_victory",
+  "kind": "base",
+  "gender": "female",
+  "level": null,
+  "path": "models3d/base/female_victory.glb",
+  "s3_key": "models3d/base/female_victory.glb",
+  "sha256": "2e2417ec66ba8ad3e77a4b7549a4dd086403595bf32b5051801a56904a0d1b90",
+  "bytes": 612248,
+  "source": "base_female + Mixamo 'Victory' (owner 12-01, uploaded FBX without skin) via script/body3d_retarget.py; action Victory_Armature"
+ },
+ {
+  "id": "base_female_kneelidle",
+  "kind": "base",
+  "gender": "female",
+  "level": null,
+  "path": "models3d/base/female_kneelidle.glb",
+  "s3_key": "models3d/base/female_kneelidle.glb",
+  "sha256": "30b692b172da40f26932bb2625029a306504c50c2a8e275ae4eeac71d5e3e3ab",
+  "bytes": 572872,
+  "source": "base_female + Mixamo 'Kneeling Idle' (owner 12-01, uploaded FBX without skin) via script/body3d_retarget.py; action KneelIdle_Armature"
+ },
+ {
+  "id": "base_male_victory",
+  "kind": "base",
+  "gender": "male",
+  "level": null,
+  "path": "models3d/base/male_victory.glb",
+  "s3_key": "models3d/base/male_victory.glb",
+  "sha256": "9451d1a7eeb60f8e1d5614540c9a8c1ae6604f97fad273a5e417e6f99c00584e",
+  "bytes": 602200,
+  "source": "base_male + Mixamo 'Victory' (owner 12-01, uploaded FBX without skin) via script/body3d_retarget.py; action Victory_Armature"
+ },
+ {
+  "id": "base_male_kneelidle",
+  "kind": "base",
+  "gender": "male",
+  "level": null,
+  "path": "models3d/base/male_kneelidle.glb",
+  "s3_key": "models3d/base/male_kneelidle.glb",
+  "sha256": "154ae1d332d851dae75a2950863194bc6a6d183af262528c96de74701b8d3d6b",
+  "bytes": 562620,
+  "source": "base_male + Mixamo 'Kneeling Idle' (owner 12-01, uploaded FBX without skin) via script/body3d_retarget.py; action KneelIdle_Armature"
  }
 ]

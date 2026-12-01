@@ -1,0 +1,60 @@
+{
+ "screen": "battle",
+ "source_asset_id": "01a22dd8-ce05-7180-b03b-5464cab8137b",
+ "note": "owner 11-30: battle screen pieces (clock replaces VS, speed-up on the clock, green/red stat panels) + the letter paper; one Meshy call for all of them (owner: pay once). Solid white background: RMBG after the 4x, as home_hud",
+ "upscalers": [
+  "4x_foolhardy_Remacri.pth"
+ ],
+ "meshy_sheet": {
+  "ai_model": "gpt-image-2-5-sunburst",
+  "aspect_ratio": "3:4",
+  "remove_background": false,
+  "prompt": "Using the reference mobile battle screen only as the style guide (Japanese anime mobile game UI, ornate gold frames, dark lacquer), make ONE UI sprite sheet on a plain solid pure white background. Absolutely no text, no letters, no numbers, no characters. Every piece fully opaque, complete, front view, not overlapping, with generous white space between pieces, laid out in a neat grid. Pieces: 1) one ornate round analog clock face with gold rim, EMPTY dial with only tick marks, NO hands; 2) one single ornate gold clock hand alone, pointing straight up; 3) one glowing golden countdown fill ring alone, a full thin circle, same diameter as the clock dial; 4) one round gold fast-forward speed-up emblem button with a double right-pointing triangle symbol; 5) one EMPTY landscape stat panel frame in dark green lacquer with gold trim and gold corner ornaments, like the reference's left panel but empty; 6) the SAME empty panel in dark red lacquer, EXACTLY the same size and shape as piece 5; 7) one blank sheet of old Japanese washi letter paper, portrait, soft cream colour with faint fibers, slightly curled edges.",
+  "task_id": "01a22dd9-3136-77af-b940-da623412868d"
+ },
+ "meshy_slices": {
+  "note": "px boxes on the 1152x1536 sheet (white background: RMBG after the 4x)",
+  "clock_face": [
+   8,
+   58,
+   417,
+   474
+  ],
+  "clock_hand": [
+   451,
+   125,
+   514,
+   409
+  ],
+  "clock_ring": [
+   538,
+   96,
+   899,
+   448
+  ],
+  "speedup": [
+   902,
+   155,
+   1133,
+   406
+  ],
+  "panel_green": [
+   16,
+   493,
+   572,
+   804
+  ],
+  "panel_red": [
+   578,
+   493,
+   1135,
+   804
+  ],
+  "letter_paper": [
+   337,
+   840,
+   819,
+   1500
+  ]
+ }
+}

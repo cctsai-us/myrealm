@@ -8,6 +8,8 @@ import ScreenView, { Screen, ScreenBox } from './ScreenView';
 import { assetUrl, playerApi } from './api';
 import { lang } from './i18n';
 import Store from './Store';
+import Battle from './Battle';
+import { hud } from './TopBar';
 import { useFonts } from 'expo-font';
 
 const STATS = ['strength', 'intelligence', 'endurance', 'stamina'] as const;
@@ -15,9 +17,9 @@ const COLOR = { strength: '#c0392b', intelligence: '#2f6fb5', endurance: '#2e8b5
 type Stat = (typeof STATS)[number];
 type M = { id: string; image: string; name: Record<string, string>; stats: Record<Stat, { value: number | null; max: number; level?: number }> };
 type N4 = Record<string, string | null> | null;
-type Foe = { nickname: string; picture: string | null; era: N4; site: N4; event: N4 } | null;
+type Foe = { nickname: string; picture: string | null; era: N4; site: N4; event: N4; prefer?: string | null } | null;
 type Data = { maids: M[]; foe: Foe; after_spin: string; cost: number | null; balances: { coin: number; gem: number } };
-const FRAMES = new Set(['foe_frame', 'supply_button', 'hud_coin_frame', 'hud_gem_frame', 'envelope', 'cost_box', 'card', 'close', 'portrait', 'member_tray', 'go_button', 'back_button', 'details_button']);
+const FRAMES = new Set(['foe_frame', 'supply_button', 'hud_coin_frame', 'hud_gem_frame', 'envelope', 'cost_box', 'card', 'close', 'portrait', 'member_tray', 'go_button', 'back_button']);
 const STANDIN: Record<string, object> = {                            // until a frame picture is picked (sketchboard)
   hud_coin_frame: { backgroundColor: 'rgba(30,20,10,0.75)', borderColor: '#c9a227', borderWidth: 1.5, borderRadius: 999 },
   hud_gem_frame: { backgroundColor: 'rgba(30,20,10,0.75)', borderColor: '#3fae6a', borderWidth: 1.5, borderRadius: 999 },
@@ -31,23 +33,30 @@ const STANDIN: Record<string, object> = {                            // until a 
   member_tray: { backgroundColor: '#2b2b33', borderColor: '#c9a227', borderWidth: 2, borderRadius: 8 },
   go_button: { backgroundColor: '#9f1d1d', borderColor: '#e3c26a', borderWidth: 2, borderRadius: 999 },
   back_button: { backgroundColor: '#1f1f24', borderColor: '#c9a227', borderWidth: 1.5, borderRadius: 999 },
-  details_button: { backgroundColor: '#1f1f24', borderColor: '#c9a227', borderWidth: 1.5, borderRadius: 999 },
   close: { backgroundColor: '#5a2a1a', borderColor: '#e3c26a', borderWidth: 2, borderRadius: 999 },
 };
 
-export default function Sortie({ onClose }: { onClose: () => void }) {   // drawn over the home tab (no route: static hosting opens index.html)
+export default function Sortie({ onClose, target }: { onClose: () => void; target?: { era: string; event: string } }) {   // target: that event's sortie (its scene's 3rd page)   // drawn over the home tab (no route: static hosting opens index.html)
   useFonts({ AoyagiReishoTitle: require('../assets/fonts/AoyagiReishoTitle.ttf'), LuckiestGuy: require('../assets/fonts/LuckiestGuy.ttf') });   // + Go! button font (owner 11-29: Luckiest Guy, Google Fonts, Apache-2.0)
     // 隸書 title: only the letters of era/site names (script/font_subset.py)
   const [d, setD] = useState<Data | null>(null);
   const [pick, setPick] = useState(0);
-  const [titleW, setTitleW] = useState(0);                           // title box width (px): do all three names fit                               // the maid on the card
   const [msg, setMsg] = useState('');
   const [store, setStore] = useState(false);                         // 商店 over this screen
+  const [fight, setFight] = useState<string | null>(null);           // 對戰中: the maid sent (owner 11-30: Go! opens it)
+  const goFight = async () => {                                       // owner 12-01: Go! pays the fee and one attack; the server decides the fight
+    if (!m) return;
+    try {
+      await playerApi('/api/v1/player/battle', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ maid: m.id, era: target?.era ?? null, event: target?.event ?? null }) });
+      hud.refresh(); setFight(m.id);                                   // coins and ⚔ went down; the battle screen reads /battle/current
+    } catch (e) { setMsg((e as Error).message); }                     // a fight still on / not enough coins or attacks
+  };
   const strip = useRef<any>(null);  // eslint-disable-line @typescript-eslint/no-explicit-any
                                   // the carousel
   const [itemW, setItemW] = useState(0);                             // one carousel item + gap (px)
   const [slots, setSlots] = useState<{ off: string | null; on: string | null }>({ off: null, on: null });   // member frame pictures
-  useEffect(() => { playerApi<Data>('/api/v1/player/sortie').then(setD).catch((e) => setMsg((e as Error).message)); }, []);
+  useEffect(() => { playerApi<Data>(target ? `/api/v1/player/sortie?era=${encodeURIComponent(target.era)}&event=${encodeURIComponent(target.event)}` : '/api/v1/player/sortie').then(setD).catch((e) => setMsg((e as Error).message)); }, []);
   const m = d?.maids[pick];
   const nm = (x: N4) => (x ? x[lang()] || x.zh_tw || x.zh || '' : '');   // era / site / event names
   const name = (x?: M) => (x ? x.name[lang()] || x.name.zh_tw || '' : '');
@@ -73,7 +82,8 @@ export default function Sortie({ onClose }: { onClose: () => void }) {   // draw
       return <Image source={{ uri: assetUrl(pics.go_button_off)! }} resizeMode="contain" style={{ flex: 1 }} />;
     const stat = STATS.find((k) => b.id === k || b.id === `icon_${k}` || b.id === `bar_${k}`);
     if (stat && b.id === `icon_${stat}`)                             // icon frame; no picture yet: its label
-      return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', ...(b.image ? {} : { backgroundColor: '#fffaf0', borderColor: '#c9a227', borderWidth: 1, borderRadius: 4 }) }}>
+      return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', ...(b.image ? {} : { backgroundColor: '#fffaf0', borderColor: '#c9a227', borderWidth: 1, borderRadius: 4 }),
+                            ...(d?.foe?.prefer === stat ? { borderRadius: 6, shadowColor: '#ffb703', shadowOpacity: 1, shadowRadius: 8, borderWidth: 2, borderColor: '#ffd65a' } : {}) }}>   {/* owner 12-01: the scene's preferred stat glows */}
         {b.image && <Image source={{ uri: assetUrl(b.image)! }} resizeMode="stretch" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} />}
         <Text adjustsFontSizeToFit numberOfLines={1} style={{ fontSize: 13, lineHeight: 15, fontWeight: '800', color: '#3a2a1a' }}>{s.texts[stat]}</Text>
         {m?.stats[stat].level != null && <View style={{ position: 'absolute', right: -25, top: '50%', marginTop: -10.5, width: 21, height: 21, borderRadius: 5, backgroundColor: COLOR[stat], borderWidth: 1.5, borderColor: '#3a1a08', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>   {/* the stat's level: a number on a square in the stat's own colour, shaped like the gold's + (owner 11-29) */}
@@ -88,11 +98,10 @@ export default function Sortie({ onClose }: { onClose: () => void }) {   // draw
       </View>;
     }
     switch (b.id) {
-      case 'title': {                                                 // the era (owner 11-29: no site)
-        const px = 26;
+      case 'title': {                                                 // the era, inside the Go! button (owner 11-29: target and Go! look like one thing)
         const t = nm(d?.foe?.era ?? null) || s.texts.title;            // the era only (owner 11-29)
-        return <View style={{ flex: 1 }} onLayout={(e) => setTitleW(e.nativeEvent.layout.width)}>
-          <View style={{ flex: 1, justifyContent: 'center' }}><Text adjustsFontSizeToFit numberOfLines={1} style={{ textAlign: 'center', textAlignVertical: 'center', color: '#8b1a1a', fontSize: px, fontFamily: s.styles?.fonts?.title }}>{t.split('·').map((part, i) => i ? [<Text key={i} style={{ fontFamily: 'sans-serif' }}>·</Text>, part] : part)}</Text></View></View>;   {/* the title font draws no '·' */}   {/* brush (screen styles) */}
+        return <Pressable disabled={short} onPress={goFight} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>   {/* part of the button: same tap */}
+          <Outlined size={24} font={s.styles?.fonts?.title} fill={short ? '#e6e6e6' : '#fff9d2'} stroke="#321404" width={2} drop="#210d02">{t}</Outlined></Pressable>;
       }
       case 'supply': return <Pressable onPress={() => setStore(true)} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>{has('supply_button') ? null : <Text style={{ color: '#fff', fontSize: 18, fontWeight: '900' }}>＋</Text>}</Pressable>;
       case 'coin_plus': case 'gem_plus': return <Pressable onPress={() => setStore(true)} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>{has(b.id === 'coin_plus' ? 'hud_coin_frame' : 'hud_gem_frame') ? null : b.image ? <Image source={{ uri: assetUrl(b.image)! }} resizeMode="contain" style={{ width: '100%', height: '100%' }} /> : <Text style={{ color: '#ffd36a', fontSize: 18, fontWeight: '900' }}>＋</Text>}</Pressable>;
@@ -113,10 +122,9 @@ export default function Sortie({ onClose }: { onClose: () => void }) {   // draw
       case 'mail': return <Pressable onPress={() => setMsg(s.texts.soon)} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>{has('envelope') ? null : <Text style={{ fontSize: 20 }}>✉</Text>}</Pressable>;   // envelope: letters later
       case 'close': return <Pressable onPress={home} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>   {/* its picture is the button */}
         {b.image ? <Image source={{ uri: assetUrl(b.image)! }} resizeMode="contain" style={{ width: '100%', height: '100%' }} /> : <Text style={{ color: '#fff', fontSize: 20, fontWeight: '900' }}>×</Text>}</Pressable>;                                // its picture is drawn; tapping is the box below
-      case 'go': return <Pressable disabled={short} onPress={() => setMsg(s.texts.soon)} style={{ flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 999, backgroundColor: short && !has('go_button_off') ? 'rgba(90,90,90,0.85)' : 'transparent' }}>   {/* grey: not enough coins */}
+      case 'go': return <Pressable disabled={short} onPress={goFight} style={{ flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 999, backgroundColor: short && !has('go_button_off') ? 'rgba(90,90,90,0.85)' : 'transparent' }}>   {/* grey: not enough coins */}
         <Outlined size={30} style={{ transform: [{ translateY: 4 }] }} font={s.styles?.fonts?.button} fill={short ? '#e6e6e6' : '#fff9d2'} stroke="#321404" width={2.5} drop="#210d02">{s.texts.go}</Outlined></Pressable>;   {/* outlined like the gold: readable on the grey button */}
       case 'back': return <Pressable onPress={home} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>{has('back_button') ? null : <Text style={{ color: '#fff', fontSize: 24, fontWeight: '900' }}>←</Text>}</Pressable>;   {/* arrow only (owner 11-29) */}
-      case 'details': return <Pressable onPress={() => setMsg(s.texts.soon)} style={{ flex: 1 }} />;   // the button's own arrow, no words (owner 11-29)
       case 'members': return (                                         // carousel: every maid, tap one to put her on the card
         <ScrollView ref={strip} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ alignItems: 'center', gap: 8, paddingHorizontal: 4 }}>
           {(d?.maids ?? []).map((x, i) => (
@@ -133,11 +141,12 @@ export default function Sortie({ onClose }: { onClose: () => void }) {   // draw
   };
   return (
     <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 100 }} pointerEvents="box-none">   {/* over the slot: its coins / gems / menu stay visible */}
-      <ScreenView code="sortie" transparent renderBox={renderBox}
+      <ScreenView code="sortie" transparent top renderBox={renderBox}
         overlay={<>
           {store && <Store onClose={() => setStore(false)} />}
           {msg ? <Pressable onPress={() => setMsg('')} style={{ position: 'absolute', left: '15%', right: '15%', top: '45%', zIndex: 30, padding: 14, borderRadius: 10, backgroundColor: 'rgba(0,0,0,0.8)' }}><Text style={{ color: '#fff', textAlign: 'center', fontSize: 16 }}>{msg}</Text></Pressable> : null}
         </>} />
+      {fight && <Battle maid={fight} target={target} onClose={() => { setFight(null); onClose(); }} />}   {/* full screen, not inside the card's stage; 先避開: back to the slot */}
     </View>
   );
 }

@@ -27,7 +27,7 @@ HISTORY_KINDS = ("scene", "figure")                                  # owned thr
 POOL_KINDS = ("media", "model3d")                                    # the media pool (0028): no owner, origin.pool
 UPLOAD_MAX = 15 * 1024 * 1024                                        # 15 MB per uploaded image
 FIELDS = ("kind", "maid_id", "outfit_id", "mansion_id", "model", "seed", "prompt", "style", "variant",
-          "width", "height", "gpu_job_id", "outfit_kind", "outfit_code")   # + outfit_kind (0032), outfit_code (0033)
+          "width", "height", "gpu_job_id", "outfit_kind", "outfit_code", "figure_code")   # + outfit_kind (0032), outfit_code (0033), figure_code (0034)
 REVIEW_MOVES = {("pending", "approved"), ("pending", "rejected"),    # first review
                 ("approved", "rejected"), ("rejected", "approved")}   # owner 2026-11-24: review can be changed
 

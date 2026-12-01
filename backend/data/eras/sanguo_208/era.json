@@ -34,7 +34,7 @@
        "id": "bIcxXLxmDGAV",
        "kind": "time_place",
        "scene": {
-        "edit": "Keep the rows of the wheat field and the horizon; remove the modern buildings in the distance. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. The whole foreground wheat field is lit by sunlight; there is no black shadow area anywhere.",
+        "edit": "Keep the rows of the wheat field and the horizon; remove the modern buildings in the distance. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. The whole foreground wheat field is lit by sunlight; there is no black shadow area anywhere. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "flat North China plain, young winter wheat in long rows, line of bare poplar trees on the horizon, pale clear sky, quiet before the storm",
         "source": "p1_wheat_field.jpg",
         "license": "",
@@ -55,21 +55,25 @@
         "zh_tw": "中平元年二月，幽州涿郡，城外的麥田。",
         "status": "draft"
        },
-       "figure_ids": [],
-       "status": "pending",
+       "figure_ids": [
+        "UaRdrUvLinbJ"
+       ],
+       "status": "draft",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796020416265
+        "at": 1796023243195
        }
       },
       {
        "id": "DzginyxNnKmK",
        "kind": "history",
        "scene": {
+        "edit": "Keep the incense burner full of incense sticks; remove the characters on the burner; change the background to a courtyard with earthen walls. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "large bronze incense burner in a dusty temple courtyard, crowded with burning incense sticks, thick smoke, strips of yellow cloth tied around it, uneasy and fervent mood",
         "source": "p2_incense_burner.jpg",
         "license": "",
+        "asset_id": "01a22b2a-7644-7a92-a38c-8a49ce1fd6f7",
         "generated": "",
         "reference": {
          "use": "",
@@ -78,9 +82,7 @@
          "source_url": ""
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:China_Tianjin_5227626.jpg",
-        "base_asset_id": "01a22b1e-5dbc-7cf0-badf-c94b953716b9",
-        "edit": "Keep the incense burner full of incense sticks; remove the characters on the burner; change the background to a courtyard with earthen walls. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see.",
-        "asset_id": "01a22b2a-7644-7a92-a38c-8a49ce1fd6f7"
+        "base_asset_id": "01a22b1e-5dbc-7cf0-badf-c94b953716b9"
        },
        "narrative": {
         "en": "Followers of Zhang Jiao, leader of the Way of Great Peace, filled every province. They chanted \"The Azure Sky is dead, the Yellow Sky shall rise; in the year jiazi, all under heaven will prosper,\" and wrote \"jiazi\" on the walls and gates of Luoyang and the government offices. In the 2nd month of Zhongping 1, they tied on yellow turbans and rose all at once.",
@@ -92,18 +94,18 @@
        "figure_ids": [
         "wNroWEsgjqHo"
        ],
-       "status": "pending",
+       "status": "rejected",
        "review": {
-        "note": "",
-        "by": "service:e2e",
-        "at": 1796020532815
+        "note": "too dark",
+        "by": "cctsai@yoii.ai",
+        "at": 1796064075351
        }
       },
       {
        "id": "ondpuhKkWDTS",
        "kind": "rift",
        "scene": {
-        "edit": "Keep the perspective of the narrow alley; change it to early evening while the sky is still bright, with firelight and smoke deep in the alley. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Any fire lights its surroundings brightly; nothing is murky or black.",
+        "edit": "Keep the perspective of the narrow alley; change it to early evening while the sky is still bright, with firelight and smoke deep in the alley. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Any fire lights its surroundings brightly; nothing is murky or black. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "narrow alley between high rammed-earth walls at early evening while the sky is still bright, orange firelight and smoke at the far end, scattered yellow cloth on the ground, tense and dangerous mood",
         "source": "p3_narrow_alley.jpg",
         "license": "",
@@ -125,11 +127,11 @@
         "status": "draft"
        },
        "figure_ids": [],
-       "status": "pending",
+       "status": "draft",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796020670949
+        "at": 1796023243785
        }
       }
      ],
@@ -222,7 +224,8 @@
       "common": "anime background art, same style as maid LoRA, China 184 AD, late Eastern Han dynasty, Zhuo Commandery in You Province, late winter, no people, no text",
       "negative": "modern buildings, electric wires, street lamps, signboard, Chinese characters, plaque, cars, bicycles, castle, palace, Japanese style",
       "card": "myrealm_scene_cards_zhuojun_huangjin_comfyui_v0.01.md"
-     }
+     },
+     "status": "draft"
     },
     {
      "id": "MDDNzrxxOHFu",
@@ -236,6 +239,7 @@
        "id": "uxJrGMopcfIv",
        "kind": "time_place",
        "scene": {
+        "edit": "Keep the perspective of the main street and the market tower at its end; remove all signboards, red lanterns and modern goods; turn them into Han dynasty market stalls. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "busy market street of a Han dynasty county town, low timber shops with tile roofs, cloth awnings, wooden stalls with goods, a wooden market tower at the far end, daytime",
         "source": "p1_market_street.jpg",
         "license": "",
@@ -247,8 +251,7 @@
          "source_url": ""
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:Market_Tower_(6239314132).jpg",
-        "base_asset_id": "01a22b1e-8deb-7970-a8a6-b572c10cc9a3",
-        "edit": "Keep the perspective of the main street and the market tower at its end; remove all signboards, red lanterns and modern goods; turn them into Han dynasty market stalls. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see."
+        "base_asset_id": "01a22b1e-8deb-7970-a8a6-b572c10cc9a3"
        },
        "narrative": {
         "en": "Zhongping 1. The market of Zhuo County.",
@@ -257,21 +260,25 @@
         "zh_tw": "中平元年，涿縣的市集。",
         "status": "draft"
        },
-       "figure_ids": [],
-       "status": "pending",
+       "figure_ids": [
+        "HzkbacCQTLrK"
+       ],
+       "status": "draft",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796019846724
+        "at": 1796023244174
        }
       },
       {
        "id": "EogLkHEEilcv",
        "kind": "history",
        "scene": {
+        "edit": "Keep the composition of the horse herd crossing the river; remove the riders, only the horses remain. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "herd of horses splashing across a shallow river, forest and grassy bank behind, spray of water, lively and powerful mood, daytime",
         "source": "p2_horse_herd.jpg",
         "license": "",
+        "asset_id": "01a22b3a-f03c-7973-8a90-be0153a64c47",
         "generated": "",
         "reference": {
          "use": "",
@@ -280,9 +287,7 @@
          "source_url": ""
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:Two_brothers_lead_a_herd_of_horses_across_a_river_in_Western_Mongolia.jpg",
-        "base_asset_id": "01a22b1e-9405-7cb2-81be-d3b3af874d75",
-        "edit": "Keep the composition of the horse herd crossing the river; remove the riders, only the horses remain. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see.",
-        "asset_id": "01a22b3a-f03c-7973-8a90-be0153a64c47"
+        "base_asset_id": "01a22b1e-9405-7cb2-81be-d3b3af874d75"
        },
        "narrative": {
         "en": "Liu Bei lost his father young and lived on what his mother earned selling sandals and weaving mats. He cared little for books but loved dogs, horses, music and fine clothes, and he befriended bold men, so the young flocked to him. Zhang Shiping and Su Shuang, wealthy merchants of Zhongshan, often came to Zhuo to trade horses. Seeing something unusual in Liu Bei, they gave him a large sum of money, and with it he gathered a band of followers.",
@@ -292,23 +297,24 @@
         "status": "draft"
        },
        "figure_ids": [
-        "UaRdrUvLinbJ",
-        "HzkbacCQTLrK"
+        "UaRdrUvLinbJ"
        ],
        "status": "pending",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796021612612
+        "at": 1796023244543
        }
       },
       {
        "id": "PhEqEDPrEMFI",
        "kind": "rift",
        "scene": {
+        "edit": "Keep the perspective of the stone road and the woods; remove the railings and utility poles; add an overturned cart and scattered bundles on the road. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "old stone-paved road climbing along a wooded hillside, dense trees and deep shadows on both sides, scattered bundles and an overturned cart, ominous and dangerous mood, dusk",
         "source": "p3_post_road.jpg",
         "license": "",
+        "asset_id": "01a22b3c-f329-7a61-8a76-e7f91ca04c11",
         "generated": "",
         "reference": {
          "use": "",
@@ -317,8 +323,7 @@
          "source_url": ""
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:Ancient_Post_Road_in_Guan_Hill_06_2015-05.jpg",
-        "base_asset_id": "01a22b1e-995e-7653-b969-4b963e365d1f",
-        "edit": "Keep the perspective of the stone road and the woods; remove the railings and utility poles; add an overturned cart and scattered bundles on the road. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see."
+        "base_asset_id": "01a22b1e-995e-7653-b969-4b963e365d1f"
        },
        "narrative": {
         "en": "A Rift member lies in ambush with his men on the mountain road the caravan takes, kills the guards and seizes the horses and money meant for Liu Bei. Without it, Liu Bei cannot gather followers or raise an army. The maid must find the ambush before the caravan enters the hills.",
@@ -332,7 +337,7 @@
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796019846724
+        "at": 1796023244870
        }
       }
      ],
@@ -420,7 +425,8 @@
       "common": "anime background art, same style as maid LoRA, China 184 AD, late Eastern Han dynasty, Zhuo County in You Province, early spring, no people, no text",
       "negative": "modern buildings, signboard, red lanterns, Chinese characters, electric wires, utility pole, metal railing, cars, motorbikes, castle, palace, Japanese style",
       "card": "myrealm_scene_cards_zhuojun_zizhu_comfyui_v0.01.md"
-     }
+     },
+     "status": "draft"
     },
     {
      "id": "HciatQJjXgiB",
@@ -434,9 +440,11 @@
        "id": "swDgKvQKcMUh",
        "kind": "time_place",
        "scene": {
+        "edit": "Keep the composition of the big tree and the houses; change the old cypress to a mulberry tree, the houses to earthen walls with thatched roofs, and add a fence. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "a huge ancient mulberry tree beside a humble rammed-earth farmhouse with a woven fence, its branches spreading wide like a carriage canopy, soft daylight",
         "source": "p1_old_tree.jpg",
         "license": "",
+        "asset_id": "01a22b2e-1db9-7a43-87a3-4479a5dbdc1e",
         "generated": "",
         "reference": {
          "use": "",
@@ -445,9 +453,7 @@
          "source_url": ""
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:%E6%B2%B3%E5%8D%97_%E7%99%BB%E5%B0%81_%E5%B5%A9%E9%98%B3%E4%B9%A6%E9%99%A2_%E8%80%81%E6%A0%91_-_panoramio.jpg",
-        "base_asset_id": "01a22b1e-6623-70c3-b96e-367e756c3b72",
-        "edit": "Keep the composition of the big tree and the houses; change the old cypress to a mulberry tree, the houses to earthen walls with thatched roofs, and add a fence. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see.",
-        "asset_id": "01a22b2e-1db9-7a43-87a3-4479a5dbdc1e"
+        "base_asset_id": "01a22b1e-6623-70c3-b96e-367e756c3b72"
        },
        "narrative": {
         "en": "Zhongping 1. Under the great mulberry tree at Liu Bei's gate, Lousang village, Zhuo County.",
@@ -456,12 +462,14 @@
         "zh_tw": "中平元年，涿縣樓桑村，劉備家門口的大桑樹下。",
         "status": "draft"
        },
-       "figure_ids": [],
+       "figure_ids": [
+        "UaRdrUvLinbJ"
+       ],
        "status": "pending",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796020772339
+        "at": 1796023245295
        }
       },
       {
@@ -490,11 +498,10 @@
         "status": "draft"
        },
        "figure_ids": [
-        "UaRdrUvLinbJ",
         "OpGcSDuJZKMv",
         "QhAVqnPalwOo"
        ],
-       "status": "pending",
+       "status": "draft",
        "review": {
         "note": "",
         "by": "service:e2e",
@@ -505,7 +512,7 @@
        "id": "nKauWuCUVCgF",
        "kind": "rift",
        "scene": {
-        "edit": "Keep the positions of the earthen wall and the bonfire; remove all people and modern equipment; only the bonfire and the earthen wall remain. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Any fire lights its surroundings brightly; nothing is murky or black.",
+        "edit": "Keep the positions of the earthen wall and the bonfire; remove all people and modern equipment; only the bonfire and the earthen wall remain. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Any fire lights its surroundings brightly; nothing is murky or black. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "rammed-earth village wall at early evening while the sky is still bright, a small bonfire against the wall, deep blue sky, flickering firelight and long shadows, tense whispering mood",
         "source": "p3_night_fire.jpg",
         "license": "",
@@ -527,11 +534,11 @@
         "status": "draft"
        },
        "figure_ids": [],
-       "status": "pending",
+       "status": "draft",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796021016895
+        "at": 1796023245549
        }
       }
      ],
@@ -619,7 +626,8 @@
       "common": "anime background art, same style as maid LoRA, China 184 AD, late Eastern Han dynasty, Lousang village in Zhuo County, early spring, no people, no text",
       "negative": "modern buildings, skyscrapers, signboard, Chinese characters, fence railing, soldiers in modern uniform, rifles, helmets, electric lights, castle, palace, Japanese style",
       "card": "myrealm_scene_cards_zhuojun_mubing_comfyui_v0.01.md"
-     }
+     },
+     "status": "draft"
     },
     {
      "id": "gPiNaMURBAPo",
@@ -633,9 +641,11 @@
        "id": "RajWdIgJCINV",
        "kind": "time_place",
        "scene": {
+        "edit": "Keep the composition of the peach orchard and the distant mountains. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "peach orchard in full pink bloom, rows of peach trees on green grass, soft hills behind, gentle spring light, peaceful mood",
         "source": "p1_peach_orchard.jpg",
         "license": "",
+        "asset_id": "01a22b23-1fa0-7471-9312-093a31c7acdb",
         "generated": "",
         "reference": {
          "use": "",
@@ -644,9 +654,7 @@
          "source_url": ""
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:Peach_orchard_in_bloom2.jpg",
-        "base_asset_id": "01a22b1e-4da2-7992-9d03-2a23df0a27f0",
-        "edit": "Keep the composition of the peach orchard and the distant mountains. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see.",
-        "asset_id": "01a22b23-1fa0-7471-9312-093a31c7acdb"
+        "base_asset_id": "01a22b1e-4da2-7992-9d03-2a23df0a27f0"
        },
        "narrative": {
         "en": "Spring, Zhongping 1. The peach orchard outside Zhuo County.",
@@ -655,19 +663,21 @@
         "zh_tw": "中平元年春，涿縣，城外的桃林。",
         "status": "draft"
        },
-       "figure_ids": [],
+       "figure_ids": [
+        "UaRdrUvLinbJ"
+       ],
        "status": "pending",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796020052131
+        "at": 1796023245861
        }
       },
       {
        "id": "BKQNGquhcRBv",
        "kind": "history",
        "scene": {
-        "edit": "Keep the position and shape of the canopy bed; change the walls to earthen walls and the windows to wooden lattice paper windows; remove the painted colours. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Replace the bed with a Han dynasty low wooden platform bed (ta) covered with a woven reed mat and hung with plain cloth curtains. Remove the bedside chest of drawers, the floor lamp, the mattress, the white sheets and the pillow. The ceiling is plain wooden beams, not a painted lattice. Nothing in the room looks modern or Western.",
+        "edit": "Keep the position and shape of the canopy bed; change the walls to earthen walls and the windows to wooden lattice paper windows; remove the painted colours. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Replace the bed with a Han dynasty low wooden platform bed (ta) covered with a woven reed mat and hung with plain cloth curtains. Remove the bedside chest of drawers, the floor lamp, the mattress, the white sheets and the pillow. The ceiling is plain wooden beams, not a painted lattice. Nothing in the room looks modern or Western. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "simple Han dynasty bedroom, a wide wooden bed with a canopy frame and plain curtains, rammed-earth walls, small wooden lattice window with paper, warm lamp light, intimate and quiet mood",
         "source": "p2_canopy_bed.jpg",
         "license": "",
@@ -689,22 +699,21 @@
         "status": "draft"
        },
        "figure_ids": [
-        "UaRdrUvLinbJ",
         "OpGcSDuJZKMv",
         "QhAVqnPalwOo"
        ],
-       "status": "pending",
+       "status": "draft",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796020177170
+        "at": 1796023246138
        }
       },
       {
        "id": "xIKmVHwDzTND",
        "kind": "rift",
        "scene": {
-        "edit": "Keep the perspective of the narrow courtyard; change it to dusk; remove the red lanterns and the plaques. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. The ground is clean paving with no shadows of people and no paper or objects on it; only the shadows of the eaves.",
+        "edit": "Keep the perspective of the narrow courtyard; change it to dusk; remove the red lanterns and the plaques. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. The ground is clean paving with no shadows of people and no paper or objects on it; only the shadows of the eaves. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "narrow courtyard between grey brick side wings at dusk, a hall at the far end, long shadows, a single dropped letter on the stone steps, tense standoff mood",
         "source": "p3_narrow_courtyard.jpg",
         "license": "",
@@ -726,11 +735,11 @@
         "status": "draft"
        },
        "figure_ids": [],
-       "status": "pending",
+       "status": "draft",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796020296646
+        "at": 1796023246411
        }
       }
      ],
@@ -823,7 +832,8 @@
       "common": "anime background art, same style as maid LoRA, China 184 AD, late Eastern Han dynasty, Zhuo County, spring, no people, no text",
       "negative": "modern buildings, painted walls, glass windows, red lanterns, plaque, Chinese characters, signboard, tourists, castle, palace, Japanese style",
       "card": "myrealm_scene_cards_zhuojun_guanzhang_comfyui_v0.01.md"
-     }
+     },
+     "status": "draft"
     },
     {
      "id": "qUqctyLQSyHG",
@@ -837,9 +847,11 @@
        "id": "wdJFoRmzAAIo",
        "kind": "time_place",
        "scene": {
+        "edit": "Keep the composition of the fields and the horizon; change the corn to a wheat field; remove the power lines on the left; add a dirt road through the middle. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "wide flat fields of young wheat stretching to the horizon, a dirt road running through them, a few poplar trees, clear sky, sense of departure",
         "source": "p1_corn_field.jpg",
         "license": "",
+        "asset_id": "01a22b33-a659-7891-97fd-5caebef61839",
         "generated": "",
         "reference": {
          "use": "",
@@ -848,9 +860,7 @@
          "source_url": ""
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:202309_Tongguan_County_Seat_Center_from_Linzhi_Tableland.jpg",
-        "base_asset_id": "01a22b1e-7908-7601-ac9c-6178d520a8c3",
-        "edit": "Keep the composition of the fields and the horizon; change the corn to a wheat field; remove the power lines on the left; add a dirt road through the middle. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see.",
-        "asset_id": "01a22b33-a659-7891-97fd-5caebef61839"
+        "base_asset_id": "01a22b1e-7908-7601-ac9c-6178d520a8c3"
        },
        "narrative": {
         "en": "Zhongping 1. Liu Bei leads his volunteers out under Commandant Zou Jing to fight the Yellow Turbans.",
@@ -859,21 +869,26 @@
         "zh_tw": "中平元年，劉備率領鄉勇出征，跟隨校尉鄒靖南下討伐黃巾。",
         "status": "draft"
        },
-       "figure_ids": [],
-       "status": "pending",
+       "figure_ids": [
+        "OpGcSDuJZKMv",
+        "QhAVqnPalwOo"
+       ],
+       "status": "approved",
        "review": {
         "note": "",
-        "by": "service:e2e",
-        "at": 1796021134994
+        "by": "cctsai@yoii.ai",
+        "at": 1796150011416
        }
       },
       {
        "id": "kIIFmpdzLVsJ",
        "kind": "history",
        "scene": {
+        "edit": "Keep the composition of the loess slope and the trees; add scattered weapons and yellow headscarves on the slope. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "yellow loess hillside with sparse trees and terraced slopes, trampled ground, broken spears and scattered yellow cloth, dust settling after battle, afternoon light",
         "source": "p2_loess_slope.jpg",
         "license": "",
+        "asset_id": "01a22b35-71f4-7742-8869-f72d6dbb2655",
         "generated": "",
         "reference": {
          "use": "",
@@ -882,9 +897,7 @@
          "source_url": ""
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:Shaanxi_landscape_IGP4862.jpg",
-        "base_asset_id": "01a22b1e-8154-7712-9860-f17d2dc87775",
-        "edit": "Keep the composition of the loess slope and the trees; add scattered weapons and yellow headscarves on the slope. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see.",
-        "asset_id": "01a22b35-71f4-7742-8869-f72d6dbb2655"
+        "base_asset_id": "01a22b1e-8154-7712-9860-f17d2dc87775"
        },
        "narrative": {
         "en": "When the Yellow Turbans rose, the provinces and commanderies all raised volunteer forces. Liu Bei led his own men under Commandant Zou Jing against the rebels, distinguished himself, and was appointed Commandant of Anxi County, his first official post.",
@@ -894,24 +907,24 @@
         "status": "draft"
        },
        "figure_ids": [
-        "UaRdrUvLinbJ",
-        "OpGcSDuJZKMv",
-        "QhAVqnPalwOo"
+        "UaRdrUvLinbJ"
        ],
-       "status": "pending",
+       "status": "approved",
        "review": {
         "note": "",
-        "by": "service:e2e",
-        "at": 1796021252605
+        "by": "cctsai@yoii.ai",
+        "at": 1796150012903
        }
       },
       {
        "id": "YrYNbaLIiKLd",
        "kind": "rift",
        "scene": {
+        "edit": "Keep the composition of the steep slopes on both sides of the valley; add a small path along the valley floor. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "narrow loess valley with steep slopes on both sides, shadows on the ridges where ambushers could hide, a single road at the bottom, ominous and tense mood, late afternoon",
         "source": "p3_loess_valley.jpg",
         "license": "",
+        "asset_id": "01a22b37-3e5c-7d20-b463-5d89025d7790",
         "generated": "",
         "reference": {
          "use": "",
@@ -920,9 +933,7 @@
          "source_url": ""
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:Shaanxi_landscape_IGP4863.jpg",
-        "base_asset_id": "01a22b1e-877b-7553-9caf-684e90d2548b",
-        "edit": "Keep the composition of the steep slopes on both sides of the valley; add a small path along the valley floor. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see.",
-        "asset_id": "01a22b37-3e5c-7d20-b463-5d89025d7790"
+        "base_asset_id": "01a22b1e-877b-7553-9caf-684e90d2548b"
        },
        "narrative": {
         "en": "A Rift member leaks the army's marching route to the Yellow Turbans. They lie in wait on both slopes, and Liu Bei's band is cut down by arrows the moment it enters the valley. The maid must find the messenger before the column reaches the valley.",
@@ -932,11 +943,11 @@
         "status": "draft"
        },
        "figure_ids": [],
-       "status": "pending",
+       "status": "approved",
        "review": {
         "note": "",
-        "by": "service:e2e",
-        "at": 1796021370469
+        "by": "cctsai@yoii.ai",
+        "at": 1796150014426
        }
       }
      ],
@@ -1024,7 +1035,8 @@
       "common": "anime background art, same style as maid LoRA, China 184 AD, late Eastern Han dynasty, North China, spring, no people, no text",
       "negative": "corn, modern buildings, electric wires, utility pole, concrete, cars, signboard, castle, palace, Japanese style",
       "card": "myrealm_scene_cards_zhuojun_taohuang_comfyui_v0.01.md"
-     }
+     },
+     "status": "draft"
     }
    ],
    "letter": {
@@ -1066,7 +1078,7 @@
        "id": "FeisnqCsyAKN",
        "kind": "time_place",
        "scene": {
-        "edit": "Keep the composition of the hall and the courtyard. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see.",
+        "edit": "Keep the composition of the hall and the courtyard. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white. The doors and windows are wooden lattice covered with paper, with no glass panes.",
         "prompt": "residence of the General-in-Chief, long timber hall with grey brick walls and dark red lattice doors, stone-paved courtyard, old trees, overcast and uneasy mood",
         "source": "p1_mansion_hall.jpg",
         "license": "",
@@ -1087,18 +1099,22 @@
         "zh_tw": "中平六年八月，洛陽，大將軍何進的府邸。",
         "status": "draft"
        },
-       "figure_ids": [],
-       "status": "pending",
+       "figure_ids": [
+        "dsmvmXrvjZDw",
+        "cyBMgaWPPyOW"
+       ],
+       "status": "draft",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796020667237
+        "at": 1796023255541
        }
       },
       {
        "id": "aKFFfHenhjBe",
        "kind": "history",
        "scene": {
+        "edit": "Keep the composition of the great bend of the Yellow River. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "the Yellow River making a great bend through loess canyons, vast and powerful, dust rising on the riverside road, dusk, ominous sense of an army on the march",
         "source": "p2_yellow_river_bend.jpg",
         "license": "",
@@ -1111,7 +1127,7 @@
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:Qiankun_Bend.jpg",
         "base_asset_id": "01a22b1e-d6a1-7e83-9b33-9217b36afd45",
-        "edit": "Keep the composition of the great bend of the Yellow River. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see."
+        "asset_id": "01a22b55-85a0-7761-b45f-dea700eb0c79"
        },
        "narrative": {
         "en": "After Emperor Ling died, General-in-Chief He Jin and Colonel Director of Retainers Yuan Shao plotted to kill the eunuchs, but Empress Dowager He refused. He Jin secretly summoned Dong Zhuo to bring troops to the capital to pressure her. Dong Zhuo set out at once and sent a memorial declaring that the eunuch Zhang Rang and his clique had thrown the realm into chaos, and that he would march on Luoyang with bells and drums to arrest them. Before Dong Zhuo arrived, He Jin had already fallen.",
@@ -1121,20 +1137,20 @@
         "status": "draft"
        },
        "figure_ids": [
-        "dsmvmXrvjZDw",
         "bBRskcztUXkm"
        ],
-       "status": "pending",
+       "status": "approved",
        "review": {
         "note": "",
-        "by": "service:e2e",
-        "at": 1796019847755
+        "by": "cctsai@yoii.ai",
+        "at": 1796064096954
        }
       },
       {
        "id": "ZbSQVUmMQbOA",
        "kind": "rift",
        "scene": {
+        "edit": "Keep the composition of the village and the river; remove the modern roofs and power lines; add a small path along the hillside. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "riverside village of low tile-roofed houses under heavy grey mist, the Yellow River beyond, a narrow hidden path winding along the hills, oppressive and foreboding mood",
         "source": "p3_qikou_town.jpg",
         "license": "",
@@ -1147,7 +1163,7 @@
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:Qikou.jpg",
         "base_asset_id": "01a22b1e-daed-7160-98c8-ea1012cd6f70",
-        "edit": "Keep the composition of the village and the river; remove the modern roofs and power lines; add a small path along the hillside. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see."
+        "asset_id": "01a22b58-50bc-78d3-93e4-5bc5444d7f33"
        },
        "narrative": {
         "en": "A Rift member guides Dong Zhuo's army down a path no one knows, bringing the Liang troops to Luoyang three days early. Before He Jin can even confront the eunuchs, Luoyang falls into Dong Zhuo's hands. The maid must unmask the guide before the army takes the shortcut.",
@@ -1157,11 +1173,11 @@
         "status": "draft"
        },
        "figure_ids": [],
-       "status": "pending",
+       "status": "approved",
        "review": {
         "note": "",
-        "by": "service:e2e",
-        "at": 1796019847755
+        "by": "cctsai@yoii.ai",
+        "at": 1796064095921
        }
       }
      ],
@@ -1249,7 +1265,8 @@
       "common": "anime background art, same style as maid LoRA, China 189 AD, late Eastern Han dynasty, Luoyang, late summer, no people, no text",
       "negative": "modern buildings, electric wires, concrete, cars, signboard, red lanterns, Chinese characters, castle, palace, Japanese style",
       "card": "myrealm_scene_cards_luoyang_zhaozhuo_comfyui_v0.01.md"
-     }
+     },
+     "status": "draft"
     },
     {
      "id": "vOWqKTVWZjOm",
@@ -1263,7 +1280,7 @@
        "id": "ppESaQamfVCv",
        "kind": "time_place",
        "scene": {
-        "edit": "Keep the composition of the great hall and the stone steps; remove the visitors and coloured flags; change the yellow glazed tiles into grey tiles. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see.",
+        "edit": "Keep the composition of the great hall and the stone steps; remove the visitors and coloured flags; change the yellow glazed tiles into grey tiles. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Any plaque on the hall is a blank board with no characters. The sky is pale blue with soft clouds, not blank white.",
         "prompt": "grand palace hall on a raised stone terrace with broad steps, dark timber pillars, grey tile roof, empty stone courtyard, late afternoon, tense quiet mood",
         "source": "p1_hall_steps.jpg",
         "license": "",
@@ -1284,22 +1301,25 @@
         "zh_tw": "中平六年八月，洛陽南宮，嘉德殿前。",
         "status": "draft"
        },
-       "figure_ids": [],
-       "status": "pending",
+       "figure_ids": [
+        "dsmvmXrvjZDw"
+       ],
+       "status": "draft",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796020667520
+        "at": 1796022761293
        }
       },
       {
        "id": "rJopzvoMViBh",
        "kind": "history",
        "scene": {
-        "edit": "Keep the composition of the red wall and the gateway; remove the painted decoration; the gateway is shaded inside but still clearly visible. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see.",
+        "edit": "Keep the composition of the red wall and the gateway; remove the painted decoration; the gateway is shaded inside but still clearly visible. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "shadowy doorway in a tall vermilion palace wall, deep evening light inside the passage, glint of hidden blades, ominous mood",
         "source": "p2_red_doorway.jpg",
         "license": "",
+        "asset_id": "01a22b50-2d63-7df0-a2d7-a95d7dedb634",
         "generated": "",
         "reference": {
          "use": "",
@@ -1318,21 +1338,20 @@
         "status": "draft"
        },
        "figure_ids": [
-        "dsmvmXrvjZDw",
         "aBriLMFUsysm"
        ],
        "status": "pending",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796020667751
+        "at": 1796023248462
        }
       },
       {
        "id": "PpJnGIpCExLH",
        "kind": "rift",
        "scene": {
-        "edit": "Keep the composition of the lattice doors; change it to early evening while the sky is still bright; add a bar across the doors, with firelight reflected on them. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Any fire lights its surroundings brightly; nothing is murky or black.",
+        "edit": "Keep the composition of the lattice doors; change it to early evening while the sky is still bright; add a bar across the doors, with firelight reflected on them. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Any fire lights its surroundings brightly; nothing is murky or black. No flames are visible in the picture; the doors only show a warm orange glow cast from a fire outside the frame. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "tall closed vermilion palace doors with lattice panels at early evening while the sky is still bright, heavy wooden bar across them, orange firelight and smoke reflected on the doors, desperate mood",
         "source": "p3_closed_doors.jpg",
         "license": "",
@@ -1354,11 +1373,11 @@
         "status": "draft"
        },
        "figure_ids": [],
-       "status": "pending",
+       "status": "draft",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796020667994
+        "at": 1796023248804
        }
       }
      ],
@@ -1451,7 +1470,8 @@
       "common": "anime background art, same style as maid LoRA, China 189 AD, late Eastern Han dynasty, Southern Palace of Luoyang, late summer, no people, no text",
       "negative": "yellow glazed tiles, Qing dynasty style, painted beams, colorful flags, tourists, signboard, plaque, Chinese characters, couplets, castle wall, Japanese style",
       "card": "myrealm_scene_cards_luoyang_hejin_comfyui_v0.01.md"
-     }
+     },
+     "status": "draft"
     },
     {
      "id": "flvoVFwaxsqK",
@@ -1465,7 +1485,7 @@
        "id": "thmFaQrXjbIM",
        "kind": "time_place",
        "scene": {
-        "edit": "Keep the composition of the great hall on the high terrace; change it to early evening while the sky is still bright, with firelight coming from the direction of the palace gate. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Any fire lights its surroundings brightly; nothing is murky or black.",
+        "edit": "Keep the composition of the great hall on the high terrace; change it to early evening while the sky is still bright, with firelight coming from the direction of the palace gate. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Any fire lights its surroundings brightly; nothing is murky or black. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "palace hall on a high stone terrace at early evening while the sky is still bright, red glow of fire behind the gate, smoke drifting across the sky, ominous mood",
         "source": "p1_temple_terrace.jpg",
         "license": "",
@@ -1477,7 +1497,8 @@
          "source_url": ""
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:Lingshi_Jinci_Miao_2013.08.24_16-15-59.jpg",
-        "base_asset_id": "01a22b1e-e00e-7e01-80f5-ee2b0cfeaea2"
+        "base_asset_id": "01a22b1e-e00e-7e01-80f5-ee2b0cfeaea2",
+        "asset_id": "01a22b5c-0b16-7372-b003-ce3a26ce7041"
        },
        "narrative": {
         "en": "The 8th month, Zhongping 6. The night He Jin is killed, outside the gates of the Southern Palace of Luoyang.",
@@ -1486,19 +1507,21 @@
         "zh_tw": "中平六年八月，何進遇害當晚，洛陽南宮的宮門外。",
         "status": "draft"
        },
-       "figure_ids": [],
-       "status": "pending",
+       "figure_ids": [
+        "cyBMgaWPPyOW"
+       ],
+       "status": "approved",
        "review": {
         "note": "",
-        "by": "service:e2e",
-        "at": 1796020668220
+        "by": "cctsai@yoii.ai",
+        "at": 1796064111196
        }
       },
       {
        "id": "oJOIuQBOAjGJ",
        "kind": "history",
        "scene": {
-        "edit": "Keep the gateway framing the courtyard; remove the characters on the stone stele. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Any fire lights its surroundings brightly; nothing is murky or black.",
+        "edit": "Keep the gateway framing the courtyard; remove the characters on the stone stele. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Any fire lights its surroundings brightly; nothing is murky or black. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "palace courtyard seen through a dark gateway at early evening while the sky is still bright, scattered torches and fallen banners on the ground, smoke and embers in the air, chaotic aftermath, no bodies, no blood",
         "source": "p2_courtyard_gate.jpg",
         "license": "",
@@ -1520,20 +1543,21 @@
         "status": "draft"
        },
        "figure_ids": [
-        "cyBMgaWPPyOW"
+        "rEOLXycFIJYT",
+        "PJsKbMnYLcUw"
        ],
-       "status": "pending",
+       "status": "draft",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796020668501
+        "at": 1796023249399
        }
       },
       {
        "id": "zcNBZsCEopGp",
        "kind": "rift",
        "scene": {
-        "edit": "Keep the front view of the great hall; change it to early evening while the sky is still bright, with the eaves and brackets on fire. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Any fire lights its surroundings brightly; nothing is murky or black.",
+        "edit": "Keep the front view of the great hall; change it to early evening while the sky is still bright, with the eaves and brackets on fire. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Any fire lights its surroundings brightly; nothing is murky or black. Where sky is visible it is pale blue with soft clouds, never blank white. No flames anywhere in the picture: the hall is intact, with only a thin trail of grey smoke rising far behind the roof.",
         "prompt": "ancient timber palace hall at early evening while the sky is still bright, flames climbing the eaves and brackets, sparks and thick smoke, a dim light inside the hall, desperate mood",
         "source": "p3_nanchan_hall.jpg",
         "license": "",
@@ -1555,11 +1579,11 @@
         "status": "draft"
        },
        "figure_ids": [],
-       "status": "pending",
+       "status": "draft",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796020668782
+        "at": 1796024082406
        }
       }
      ],
@@ -1647,7 +1671,8 @@
       "common": "anime background art, same style as maid LoRA, China 189 AD, late Eastern Han dynasty, Southern Palace of Luoyang, night, no people, no text",
       "negative": "yellow glazed tiles, Qing dynasty style, modern buildings, signboard, stele inscription, Chinese characters, corpses, blood, gore, castle wall, Japanese style",
       "card": "myrealm_scene_cards_luoyang_zhuhuan_comfyui_v0.01.md"
-     }
+     },
+     "status": "draft"
     },
     {
      "id": "dGcUsbgiFjUO",
@@ -1661,7 +1686,7 @@
        "id": "IMbhANKbpccx",
        "kind": "time_place",
        "scene": {
-        "edit": "Keep the composition looking up at the beams and pillars; change the painted coffered ceiling into plain Han dynasty wooden beams. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see.",
+        "edit": "Keep the composition looking up at the beams and pillars; change the painted coffered ceiling into plain Han dynasty wooden beams. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Remove the railing and barriers at the bottom. The doorway opens onto a palace courtyard and sky. Daylight fills the hall so the beams and pillars are bright and clear. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "looking up at massive timber beams and rows of pillars inside a vast dark hall, oppressive and suffocating mood, faint glint of armor and spears outside the doors",
         "source": "p1_hall_beams.jpg",
         "license": "",
@@ -1685,17 +1710,18 @@
        "figure_ids": [
         "bBRskcztUXkm"
        ],
-       "status": "pending",
+       "status": "draft",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796020669070
+        "at": 1796023249983
        }
       },
       {
        "id": "afKOrwOjaqvP",
        "kind": "history",
        "scene": {
+        "edit": "Keep the throne in the centre with steps in front; change the golden dragon throne into a low Han dynasty dais with a seat mat and a folding screen; remove the plaques and couplets. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Bright daylight fills the hall: the ceiling, the beams and the pillars are clearly lit, nothing is black. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "empty imperial dais at the end of the hall, Han dynasty low platform seat with a folding screen behind it, steps leading up, cold tense atmosphere, the seat of power about to change hands",
         "source": "p2_throne.jpg",
         "license": "",
@@ -1707,8 +1733,7 @@
          "source_url": ""
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:Dračí_trůn_v_Síni_nejvyšší_harmonie_-_Zakázané_město_-_panoramio.jpg",
-        "base_asset_id": "01a22b1e-b051-7a60-ae2d-0dba047c0c8c",
-        "edit": "Keep the throne in the centre with steps in front; change the golden dragon throne into a low Han dynasty dais with a seat mat and a folding screen; remove the plaques and couplets. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see."
+        "base_asset_id": "01a22b1e-b051-7a60-ae2d-0dba047c0c8c"
        },
        "narrative": {
         "en": "Before the assembled court, Dong Zhuo announces that he will depose the young emperor and enthrone the Prince of Chenliu. No one dares speak — except the Imperial Secretary Lu Zhi, who stands up in opposition. Enraged, Dong Zhuo wants him dead, but Cai Yong and Court Gentleman Peng Bo intervene, and Lu Zhi is merely dismissed. Soon the Prince of Chenliu takes the throne as Emperor Xian, aged nine.",
@@ -1718,23 +1743,22 @@
         "status": "draft"
        },
        "figure_ids": [
-        "bBRskcztUXkm",
         "rEOLXycFIJYT",
         "PJsKbMnYLcUw",
         "GEYCNiiBJBev"
        ],
-       "status": "pending",
+       "status": "draft",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796019847260
+        "at": 1796023250240
        }
       },
       {
        "id": "aBHsppAhAeiK",
        "kind": "rift",
        "scene": {
-        "edit": "Keep the empty floor and the depth; change the carpet pattern into Han dynasty cloud patterns; the picture is cold and quiet. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see.",
+        "edit": "Keep the empty floor and the depth; change the carpet pattern into Han dynasty cloud patterns; the picture is cold and quiet. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "wide empty hall floor with a patterned carpet, long shadows cast by pillars, a dark stain spreading on the carpet only as a subtle shadow, eerie silence, ominous mood, no bodies, no blood",
         "source": "p3_hall_carpet.jpg",
         "license": "",
@@ -1755,15 +1779,12 @@
         "zh_tw": "盧植話還沒說完，殿柱的陰影裡就閃出一個身上有斷紋的人，一刀刺倒了他。血滲進地毯，百官全都低下頭。從這天起，朝堂上再也沒有人反對董卓。",
         "status": "draft"
        },
-       "figure_ids": [
-        "bBRskcztUXkm",
-        "GEYCNiiBJBev"
-       ],
-       "status": "pending",
+       "figure_ids": [],
+       "status": "draft",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796020669278
+        "at": 1796023250625
        }
       }
      ],
@@ -1879,7 +1900,8 @@
       "common": "anime background art, same style as maid LoRA, China 189 AD, late Eastern Han dynasty, interior of the great hall of the Southern Palace of Luoyang, dark red lacquered pillars, plain timber beams, dim daylight through lattice doors, no people, no text",
       "negative": "Qing dynasty style, Ming dynasty style, yellow glazed tiles, golden dragon throne, dragon carvings, plaques, couplets, Chinese characters, modern lights, railings, tourists, corpses, blood, gore, castle, Japanese style",
       "card": "myrealm_scene_cards_luoyang_feidi_comfyui_v0.01.md"
-     }
+     },
+     "status": "draft"
     },
     {
      "id": "wwdFUyFyWDoi",
@@ -1893,9 +1915,11 @@
        "id": "XRzfmOXZSPnO",
        "kind": "time_place",
        "scene": {
+        "edit": "Keep the composition of the path through the loess slopes; remove the power lines and modern houses on the slopes; change it to dusk. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "narrow dirt path winding over loess hills at dusk, cave dwellings in the slope, last orange light on the horizon, lonely and secretive mood, a fugitive's road",
         "source": "p1_loess_path.jpg",
         "license": "",
+        "asset_id": "01a22b3e-9e06-7523-b321-86bfd39667a0",
         "generated": "",
         "reference": {
          "use": "",
@@ -1904,8 +1928,7 @@
          "source_url": ""
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:Shaanxi_landscape_IGP4861.jpg",
-        "base_asset_id": "01a22b1e-9e9e-7681-9bf0-5dd66009a5e4",
-        "edit": "Keep the composition of the path through the loess slopes; remove the power lines and modern houses on the slopes; change it to dusk. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see."
+        "base_asset_id": "01a22b1e-9e9e-7681-9bf0-5dd66009a5e4"
        },
        "narrative": {
         "en": "Ninth month, 189. A loess road heading east out of Luoyang. Dong Zhuo tried to win Cao Cao over by naming him Colonel of the Valiant Cavalry, but Cao Cao refused. Under a false name, he slips out of Luoyang by night along back roads, heading home.",
@@ -1915,20 +1938,20 @@
         "status": "draft"
        },
        "figure_ids": [
-        "PvNRBtRlirRV",
         "bBRskcztUXkm"
        ],
-       "status": "pending",
+       "status": "approved",
        "review": {
         "note": "",
-        "by": "service:e2e",
-        "at": 1796019847000
+        "by": "cctsai@yoii.ai",
+        "at": 1796064128459
        }
       },
       {
        "id": "aGUrtzhSNGil",
        "kind": "history",
        "scene": {
+        "edit": "Keep the front view of the main gate and the passage; change the stone archway into a Han dynasty wooden gate tower; remove the potted flowers and the characters on the plaques. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. The plaque on the gate tower is a blank wooden board with no characters. No lanterns. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "gate of a small Han dynasty county office, timber gatehouse with plain tiled roof, stone-paved path leading in, two unlit lanterns, grey overcast daylight, tense and watchful mood",
         "source": "p2_yamen_gate.jpg",
         "license": "",
@@ -1940,8 +1963,7 @@
          "source_url": ""
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:Neixiang_Yamen_01.jpg",
-        "base_asset_id": "01a22b1e-a2f6-7e62-8fa4-c34fe71eadf3",
-        "edit": "Keep the front view of the main gate and the passage; change the stone archway into a Han dynasty wooden gate tower; remove the potted flowers and the characters on the plaques. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see."
+        "base_asset_id": "01a22b1e-a2f6-7e62-8fa4-c34fe71eadf3"
        },
        "narrative": {
         "en": "Passing through Zhongmou, Cao Cao draws the suspicion of the local constable and is hauled to the county office. Dong Zhuo's warrant has already arrived, and only the county's Officer of Merit realizes who he is. Believing that a hero should not be held while the realm falls apart, the officer persuades the magistrate to let him go. Reaching Chenliu, Cao Cao spends his family fortune raising troops and gathers five thousand men.",
@@ -1953,18 +1975,18 @@
        "figure_ids": [
         "PvNRBtRlirRV"
        ],
-       "status": "pending",
+       "status": "draft",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796019847000
+        "at": 1796023251144
        }
       },
       {
        "id": "XHpNhpbNnqtW",
        "kind": "rift",
        "scene": {
-        "edit": "Keep the composition of the cliffs framing the valley mouth; add a Han dynasty wooden pass gate and watchtower at the valley mouth; change it to early evening while the sky is still bright with torches lighting the cliff walls; remove the utility poles. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Any fire lights its surroundings brightly; nothing is murky or black.",
+        "edit": "Keep the composition of the cliffs framing the valley mouth; add a Han dynasty wooden pass gate and watchtower at the valley mouth; change it to early evening while the sky is still bright with torches lighting the cliff walls; remove the utility poles. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Any fire lights its surroundings brightly; nothing is murky or black. Only a few torches on poles beside the gate give warm light; the hillside and the grass are NOT on fire, there is no wildfire. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "narrow pass between loess cliffs at early evening while the sky is still bright, simple Han dynasty wooden checkpoint gate and watchtower in the gap, many torches burning, flickering orange light on the cliff faces, ominous mood",
         "source": "p3_loess_pass.jpg",
         "license": "",
@@ -1985,14 +2007,12 @@
         "zh_tw": "曹操快到關口時，一個身上有斷紋的人先一步向守軍報出他的真名。守軍舉著火把圍上來，在關前把曹操拿下。曹操沒能回到陳留，那支五千人的義兵也就不會出現了。",
         "status": "draft"
        },
-       "figure_ids": [
-        "PvNRBtRlirRV"
-       ],
-       "status": "pending",
+       "figure_ids": [],
+       "status": "draft",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796020669556
+        "at": 1796023251375
        }
       }
      ],
@@ -2103,7 +2123,8 @@
       "common": "anime background art, same style as maid LoRA, China 189 AD, late Eastern Han dynasty, Central Plains countryside, autumn, no people, no text",
       "negative": "stone paifang, Ming dynasty style, Qing dynasty style, yellow glazed tiles, power lines, utility poles, modern buildings, cars, flower pots, signboard, Chinese characters, corpses, blood, gore, castle wall, Japanese style",
       "card": "myrealm_scene_cards_luoyang_caocao_comfyui_v0.01.md"
-     }
+     },
+     "status": "draft"
     }
    ],
    "letter": {
@@ -2145,6 +2166,7 @@
        "id": "PFbgUpAKsURz",
        "kind": "time_place",
        "scene": {
+        "edit": "Keep the composition of the gate tower and the arched gate; remove the visitors, the display boards and the lanterns on the gate tower. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white. Only ancient Han-dynasty buildings: no modern balconies, no glass, no metal railings; every railing is wooden.",
         "prompt": "gatehouse with an arched passage leading into a quiet town lane, cold winter afternoon light, bare trees, a sense of arriving somewhere new after a long escape",
         "source": "p1_town_gate.jpg",
         "license": "",
@@ -2156,8 +2178,7 @@
          "source_url": ""
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:Lingshi_Jingsheng_Wangjia_Dayuan_2013.08.24_13-36-35.jpg",
-        "base_asset_id": "01a22b1f-07d5-7fa0-983a-0126b7c74d8e",
-        "edit": "Keep the composition of the gate tower and the arched gate; remove the visitors, the display boards and the lanterns on the gate tower. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see."
+        "base_asset_id": "01a22b1f-07d5-7fa0-983a-0126b7c74d8e"
        },
        "narrative": {
         "en": "Winter, 189. Chenliu Commandery. Having fled east, Cao Cao arrives in Chenliu. Here he meets Wei Zi, a local man of renown who had even declined summons from the Three Excellencies.",
@@ -2167,20 +2188,20 @@
         "status": "draft"
        },
        "figure_ids": [
-        "PvNRBtRlirRV",
-        "gYxlzfPqiiFp"
+        "PvNRBtRlirRV"
        ],
-       "status": "pending",
+       "status": "draft",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796019848781
+        "at": 1796149886881
        }
       },
       {
        "id": "MvRoYJvRSzXK",
        "kind": "history",
        "scene": {
+        "edit": "Keep the courtyard facing the main hall; remove the plaques and potted plants; add chests of coins and silk under the eaves. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white. The lower storey and the courtyard are brightly lit, with warm wood and white plaster walls; no black or empty areas.",
         "prompt": "inner courtyard of a wealthy household, main hall at the far end with doors open and warm light inside, wooden chests and bundles of silk stacked under the eaves, hopeful mood",
         "source": "p2_wei_courtyard.jpg",
         "license": "",
@@ -2192,8 +2213,7 @@
          "source_url": ""
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:Pingyao_Rishengchang_Jiuzhi_2013.08.25_19-04-36.jpg",
-        "base_asset_id": "01a22b1f-0b91-75c0-81e8-fe5128880b82",
-        "edit": "Keep the courtyard facing the main hall; remove the plaques and potted plants; add chests of coins and silk under the eaves. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see."
+        "base_asset_id": "01a22b1f-0b91-75c0-81e8-fe5128880b82"
        },
        "narrative": {
         "en": "On first meeting Cao Cao, Wei Zi declares: \"The one who will bring peace to the realm is surely this man.\" From then on, Cao Cao often visits the Wei household to discuss great matters. Wei Zi puts up his family fortune to fund Cao Cao's uprising, and Cao Cao raises five thousand men in Chenliu.",
@@ -2203,21 +2223,20 @@
         "status": "draft"
        },
        "figure_ids": [
-        "PvNRBtRlirRV",
         "gYxlzfPqiiFp"
        ],
-       "status": "pending",
+       "status": "draft",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796019848781
+        "at": 1796149886881
        }
       },
       {
        "id": "qVyBJiWPPdRY",
        "kind": "rift",
        "scene": {
-        "edit": "Keep the depth of the narrow yard between the storehouses on both sides; change it to early evening while the sky is still bright with the storehouses on fire; the big jar in the middle can stay as a water jar for fighting the fire. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Any fire lights its surroundings brightly; nothing is murky or black.",
+        "edit": "Keep the depth of the narrow yard between the storehouses on both sides; change it to early evening while the sky is still bright with the storehouses on fire; the big jar in the middle can stay as a water jar for fighting the fire. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Any fire lights its surroundings brightly; nothing is murky or black. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "long narrow lane between storehouses at early evening while the sky is still bright, flames bursting from the storehouse doors and windows, sparks and thick smoke filling the lane, scattered coins and burning grain sacks on the ground, desperate mood",
         "source": "p3_storehouse_lane.jpg",
         "license": "",
@@ -2229,7 +2248,8 @@
          "source_url": ""
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:Pingyao_Rishengchang_Jiuzhi_2013.08.25_19-06-03.jpg",
-        "base_asset_id": "01a22b1f-0f3b-7222-bddc-7c00e87c0c2d"
+        "base_asset_id": "01a22b1f-0f3b-7222-bddc-7c00e87c0c2d",
+        "asset_id": "01a232df-6a8d-7cf1-b489-2f0deba781dd"
        },
        "narrative": {
         "en": "On the very night Wei Zi prepares to hand his fortune to Cao Cao, a figure marked with the Rift slips into the Wei house and sets the storehouse ablaze. Coin and grain turn to ash. With no money to raise troops, the uprising in Chenliu will never happen.",
@@ -2238,15 +2258,12 @@
         "zh_tw": "就在衛茲準備把家財交給曹操的那一夜，一個身上有斷紋的人潛進衛家，放火燒了庫房。錢糧全化成灰燼，曹操沒錢招兵，陳留起兵也就不會發生了。",
         "status": "draft"
        },
-       "figure_ids": [
-        "PvNRBtRlirRV",
-        "gYxlzfPqiiFp"
-       ],
+       "figure_ids": [],
        "status": "pending",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796020669774
+        "at": 1796149832571
        }
       }
      ],
@@ -2362,7 +2379,8 @@
       "common": "anime background art, same style as maid LoRA, China 189 AD, late Eastern Han dynasty, Chenliu commandery, estate of a wealthy local gentry family, rammed earth walls, plain timber structures, grey tiled roofs, winter, no people, no text",
       "negative": "Ming dynasty style, Qing dynasty style, yellow glazed tiles, red lanterns, plaques, couplets, Chinese characters, modern lights, tourists, display boards, potted plants, corpses, blood, gore, castle wall, Japanese style",
       "card": "myrealm_scene_cards_chenliu_weizi_comfyui_v0.01.md"
-     }
+     },
+     "status": "draft"
     },
     {
      "id": "SnagPBrtytwC",
@@ -2376,6 +2394,7 @@
        "id": "mymGhYzCuUkV",
        "kind": "time_place",
        "scene": {
+        "edit": "Keep the composition with a very low horizon and a big sky; remove the monument on the right and the buildings in the distance; add a little frost. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "vast frozen open field under a pale winter sky, frost on dry grass, a distant tree line, a few dirt paths converging toward the center, quiet anticipation",
         "source": "p1_winter_field.jpg",
         "license": "",
@@ -2388,7 +2407,7 @@
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:The_edge_of_loess_plateau_Telečka,_Zakó-monument_and_saline_steppe.jpg",
         "base_asset_id": "01a22b1e-ed51-75b0-bf41-65b58201e800",
-        "edit": "Keep the composition with a very low horizon and a big sky; remove the monument on the right and the buildings in the distance; add a little frost. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see."
+        "asset_id": "01a22b62-5f8f-7610-b709-a527f30679cf"
        },
        "narrative": {
         "en": "Twelfth month, 189. Jiwu County, Chenliu Commandery. Across the frozen fields, volunteers arrive from every direction. Cao Cao has spent his family fortune to gather a righteous army against Dong Zhuo.",
@@ -2404,13 +2423,14 @@
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796019848292
+        "at": 1796024197024
        }
       },
       {
        "id": "ILGwhxcDwTQA",
        "kind": "history",
        "scene": {
+        "edit": "Keep the diagonal composition of the slope; remove the utility poles and wires; add a palisade, tents and banners on the slope. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "broad loess hillside with simple wooden palisade and rows of plain military tents, many red-and-black Han dynasty war banners planted along the slope, cold clear daylight, a newborn army",
         "source": "p2_loess_slope.jpg",
         "license": "",
@@ -2422,8 +2442,7 @@
          "source_url": ""
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:Shaanxi_landscape_IGP4868.jpg",
-        "base_asset_id": "01a22b1e-f216-71b1-8768-f6a9e2334a06",
-        "edit": "Keep the diagonal composition of the slope; remove the utility poles and wires; add a palisade, tents and banners on the slope. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see."
+        "base_asset_id": "01a22b1e-f216-71b1-8768-f6a9e2334a06"
        },
        "narrative": {
         "en": "Backed by Wei Zi's fortune, Cao Cao formally raises his army at Jiwu, gathering five thousand men. It is the first army Cao Cao can call his own — the sixth year of Zhongping.",
@@ -2433,21 +2452,20 @@
         "status": "draft"
        },
        "figure_ids": [
-        "PvNRBtRlirRV",
         "gYxlzfPqiiFp"
        ],
-       "status": "pending",
+       "status": "draft",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796019848292
+        "at": 1796023252537
        }
       },
       {
        "id": "IcGOvdzWVqjm",
        "kind": "rift",
        "scene": {
-        "edit": "Keep the composition of the burning woodpile; add silhouettes of rows of tents in the shaded background. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Any fire lights its surroundings brightly; nothing is murky or black.",
+        "edit": "Keep the composition of the burning woodpile; add silhouettes of rows of tents in the shaded background. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Any fire lights its surroundings brightly; nothing is murky or black. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "military camp at early evening while the sky is still bright, a large blazing campfire in the foreground, rows of tents fading into evening light behind, sparks rising, deep shadows between the tents, tense and ominous mood",
         "source": "p3_campfire.jpg",
         "license": "",
@@ -2468,14 +2486,12 @@
         "zh_tw": "起兵當夜，新兵們圍著營火慶祝。一個身上有斷紋的人混在新兵裡，趁曹操巡營時抽刀刺了過去。義兵還沒出征，就失去了主將。",
         "status": "draft"
        },
-       "figure_ids": [
-        "PvNRBtRlirRV"
-       ],
-       "status": "pending",
+       "figure_ids": [],
+       "status": "draft",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796020670024
+        "at": 1796023252821
        }
       }
      ],
@@ -2586,7 +2602,8 @@
       "common": "anime background art, same style as maid LoRA, China 189 AD, late Eastern Han dynasty, Jiwu county in Chenliu commandery, Central Plains, deep winter, no people, no text",
       "negative": "modern buildings, power lines, utility poles, monuments, signboard, Chinese characters, corpses, blood, gore, castle wall, Japanese style, Ming dynasty style, Qing dynasty style",
       "card": "myrealm_scene_cards_chenliu_qibing_comfyui_v0.01.md"
-     }
+     },
+     "status": "draft"
     },
     {
      "id": "oKDbaRoIMxWd",
@@ -2600,6 +2617,7 @@
        "id": "mBvSoejKiCgf",
        "kind": "time_place",
        "scene": {
+        "edit": "Keep the composition looking down at the plain from a height; replace every city in the distance with tents and cooking smoke. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "vast plain seen from a height, endless rows of military tents and campfire smoke of many allied armies, countless banners of different colors, a river glinting in the distance, grand and hopeful mood",
         "source": "p1_plain_overview.jpg",
         "license": "",
@@ -2611,8 +2629,7 @@
          "source_url": ""
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:202309_Tongguan_Ancient_City_Overview.jpg",
-        "base_asset_id": "01a22b1e-fa15-7352-94eb-5629cf14ca9b",
-        "edit": "Keep the composition looking down at the plain from a height; replace every city in the distance with tents and cooking smoke. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see."
+        "base_asset_id": "01a22b1e-fa15-7352-94eb-5629cf14ca9b"
        },
        "narrative": {
         "en": "First month, 190. Suanzao, Chenliu Commandery. The commanderies east of the passes rise together against Dong Zhuo. The armies of Liu Dai, Inspector of Yan; Zhang Miao, Administrator of Chenliu; Zhang Chao, Administrator of Guangling; Qiao Mao, Administrator of Dong, and others camp at Suanzao, and Cao Cao brings his troops to join them.",
@@ -2624,17 +2641,18 @@
        "figure_ids": [
         "PvNRBtRlirRV"
        ],
-       "status": "pending",
+       "status": "draft",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796019848523
+        "at": 1796023253059
        }
       },
       {
        "id": "DkulznSTBCou",
        "kind": "history",
        "scene": {
+        "edit": "Keep the front view of the altar with the grass in front; add ritual vessels on top of the altar and the lords' banners around it. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "large terraced rammed-earth altar with steps on an open field, banners of the allied lords planted around it, bronze ritual vessels and a dish on the top tier, bright solemn daylight",
         "source": "p2_earthen_altar.jpg",
         "license": "",
@@ -2647,7 +2665,7 @@
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:西安圜丘遗址_05.jpg",
         "base_asset_id": "01a22b1e-fe9d-7102-9f44-4b14eaf4f90c",
-        "edit": "Keep the front view of the altar with the grass in front; add ritual vessels on top of the altar and the lords' banners around it. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see."
+        "asset_id": "01a22b69-b59a-73b0-bbfe-b83d61f83a00"
        },
        "narrative": {
         "en": "The lords raise an altar at Suanzao for a blood oath. Each defers to the others and none dares go first, until all agree on Zang Hong, Officer of Merit of Guangling. Zang Hong mounts the altar, raises the dish, smears the blood, and reads the oath — his voice ringing, tears streaming down his face. Even the common soldiers and servants below are stirred to fervor.",
@@ -2657,20 +2675,20 @@
         "status": "draft"
        },
        "figure_ids": [
-        "pkMIsmUyOypM",
-        "PvNRBtRlirRV"
+        "pkMIsmUyOypM"
        ],
        "status": "pending",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796019848523
+        "at": 1796024677817
        }
       },
       {
        "id": "NEjbjfDYUMny",
        "kind": "rift",
        "scene": {
+        "edit": "Keep the composition facing the steps; remove the railings; change the paving into bare earth; add overturned wine vessels and low tables on the steps; change it to dusk. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white. Banners are plain red cloth with no characters, symbols or writing.",
         "prompt": "steps of a rammed-earth altar at dusk, overturned wine cups and spilled wine on the steps, toppled low wooden tables, fallen banners, cold eerie light, ominous silence, no bodies",
         "source": "p3_altar_steps.jpg",
         "license": "",
@@ -2682,8 +2700,7 @@
          "source_url": ""
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:西安圜丘遗址_02.jpg",
-        "base_asset_id": "01a22b1f-02b7-7221-bc32-085a4fcf4423",
-        "edit": "Keep the composition facing the steps; remove the railings; change the paving into bare earth; add overturned wine vessels and low tables on the steps; change it to dusk. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see."
+        "base_asset_id": "01a22b1f-02b7-7221-bc32-085a4fcf4423"
        },
        "narrative": {
         "en": "Just as Zang Hong passes down the oath wine, a figure marked with the Rift has already poisoned it. The lords drink, and one after another they collapse before the altar. The coalition against Dong Zhuo falls apart at the very moment of its oath.",
@@ -2692,15 +2709,12 @@
         "zh_tw": "臧洪剛把歃血的酒傳下去，一個身上有斷紋的人已經在酒裡下了毒。諸侯喝下酒，一個接一個倒在壇前。討伐董卓的聯軍，在盟誓的那一刻就瓦解了。",
         "status": "draft"
        },
-       "figure_ids": [
-        "pkMIsmUyOypM",
-        "PvNRBtRlirRV"
-       ],
-       "status": "pending",
+       "figure_ids": [],
+       "status": "draft",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796019848523
+        "at": 1796149885966
        }
       }
      ],
@@ -2816,7 +2830,8 @@
       "common": "anime background art, same style as maid LoRA, China 190 AD, late Eastern Han dynasty, Suanzao in Chenliu commandery, early spring, no people, no text",
       "negative": "modern city, skyscrapers, roads, cars, railings, stone stele, paved plaza, Ming dynasty style, Qing dynasty style, white marble, Chinese characters, corpses, blood, gore, castle wall, Japanese style",
       "card": "myrealm_scene_cards_chenliu_suanzao_comfyui_v0.01.md"
-     }
+     },
+     "status": "draft"
     },
     {
      "id": "QTYEpfXsxkCE",
@@ -2848,7 +2863,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "awzjEgbnjXlL",
@@ -2872,7 +2888,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "ICRyWUjSgnBN",
@@ -2896,7 +2913,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -2953,7 +2971,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "XVnrvBKXpXhs",
@@ -2985,7 +3004,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "olYCYGyzGJFX",
@@ -3009,7 +3029,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "yUWVfAaQZqCC",
@@ -3033,7 +3054,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -3090,7 +3112,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     }
    ],
    "letter": {
@@ -3132,6 +3155,7 @@
        "id": "npIPEpWZrSeA",
        "kind": "time_place",
        "scene": {
+        "edit": "Keep the perspective of the main avenue and the eaves on both sides; remove signboards, red lanterns, bicycles and wires; add a few carriages heading toward the palace. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white. The street is empty: no carts, carriages or vehicles.",
         "prompt": "long straight main avenue of Han dynasty Chang'an, low timber houses with grey tile roofs on both sides, a few horse-drawn carriages heading toward the palace, early morning, quiet",
         "source": "p1_pingyao_street.jpg",
         "license": "",
@@ -3143,8 +3167,7 @@
          "source_url": ""
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:2015-01-05_a_street_in_Pingyao.jpg",
-        "base_asset_id": "01a22b1f-14b1-70f1-9a79-a8e42c84f52c",
-        "edit": "Keep the perspective of the main avenue and the eaves on both sides; remove signboards, red lanterns, bicycles and wires; add a few carriages heading toward the palace. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see."
+        "base_asset_id": "01a22b1f-14b1-70f1-9a79-a8e42c84f52c"
        },
        "narrative": {
         "en": "The 4th month, Chuping 3. Chang'an, the avenue to Weiyang Palace.",
@@ -3153,19 +3176,21 @@
         "zh_tw": "初平三年四月，長安，往未央宮的大街。",
         "status": "draft"
        },
-       "figure_ids": [],
-       "status": "pending",
+       "figure_ids": [
+        "bBRskcztUXkm"
+       ],
+       "status": "draft",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796019849035
+        "at": 1796149887278
        }
       },
       {
        "id": "lSjbIcjFtcgq",
        "kind": "history",
        "scene": {
-        "edit": "Keep the raised dais and the throne position inside the hall; change the Qing dynasty golden dragon throne, plaques and painted decoration into a low Han dynasty seat, a folding screen and plain wooden pillars. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see.",
+        "edit": "Keep the raised dais and the throne position inside the hall; change the Qing dynasty golden dragon throne, plaques and painted decoration into a low Han dynasty seat, a folding screen and plain wooden pillars. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white. The ceiling is a solid painted wooden ceiling with beams; no skylight, no glass, no grid of panes, no carved writing.",
         "prompt": "interior of the grand front hall of Weiyang Palace, raised imperial dais with a low throne and screen, massive dark timber pillars, bronze vessels, dim light from high windows, solemn mood",
         "source": "p2_hall_throne.jpg",
         "license": "",
@@ -3187,22 +3212,22 @@
         "status": "draft"
        },
        "figure_ids": [
-        "bBRskcztUXkm",
         "ObfEjdpyHGfY",
-        "PBNaNKNYdpMC"
+        "PBNaNKNYdpMC",
+        "apFTzdbKBGaF"
        ],
-       "status": "pending",
+       "status": "draft",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796020670267
+        "at": 1796149887278
        }
       },
       {
        "id": "JmDdKTYxeVCl",
        "kind": "rift",
        "scene": {
-        "edit": "Keep the perspective of the colonnade; change it to early evening while the sky is still bright; remove the visitors and the painted decoration; leave shaded spaces between the pillars for hidden soldiers. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Any fire lights its surroundings brightly; nothing is murky or black.",
+        "edit": "Keep the perspective of the colonnade; change it to early evening while the sky is still bright; remove the visitors and the painted decoration; leave shaded spaces between the pillars for hidden soldiers. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Any fire lights its surroundings brightly; nothing is murky or black. Where sky is visible it is pale blue with soft clouds, never blank white. The corridor ceiling and beams are clearly lit in warm wood tones, never black.",
         "prompt": "long covered palace corridor at early evening while the sky is still bright, rows of wooden pillars receding into evening light, faint torchlight, deep shadows between pillars for hidden ambushers, ominous mood",
         "source": "p3_long_corridor.jpg",
         "license": "",
@@ -3224,11 +3249,11 @@
         "status": "draft"
        },
        "figure_ids": [],
-       "status": "pending",
+       "status": "draft",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796020670520
+        "at": 1796149887278
        }
       }
      ],
@@ -3321,7 +3346,8 @@
       "common": "anime background art, same style as maid LoRA, China 192 AD, Eastern Han dynasty, Weiyang Palace in Chang'an, rammed-earth walls, dark timber halls with grey tile roofs, early summer, no people, no text",
       "negative": "Ming dynasty style, Qing dynasty style, yellow glazed tiles, golden dragon throne, Qing plaque, red lanterns, painted beams, tourists, bicycles, motorbikes, signboard, electric wires, modern buildings, Japanese castle",
       "card": "myrealm_scene_cards_changan_dongzhuo_comfyui_v0.01.md"
-     }
+     },
+     "status": "draft"
     },
     {
      "id": "yDPYITxvkzFL",
@@ -3353,7 +3379,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "TFJxepOOniQk",
@@ -3377,7 +3404,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "IwZMTpVvtNbl",
@@ -3401,7 +3429,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -3458,7 +3487,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "zJkGqVIrkktf",
@@ -3490,7 +3520,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "VJfxSJrIkNpY",
@@ -3514,7 +3545,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "lMLrYCuITTsc",
@@ -3538,7 +3570,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -3595,7 +3628,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "kZcwnjnchNaA",
@@ -3627,7 +3661,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "skmWQNjzmPky",
@@ -3651,7 +3686,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "sKtHaOridTnq",
@@ -3675,7 +3711,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -3732,7 +3769,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "feiKlVAcDmLJ",
@@ -3764,7 +3802,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "kpIpVistzFDV",
@@ -3788,7 +3827,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "vwjjNXVvyfya",
@@ -3812,7 +3852,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -3869,7 +3910,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     }
    ],
    "letter": {
@@ -3929,7 +3971,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "WbwmPXwQIFxT",
@@ -3953,7 +3996,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "IFrbIOpXiyme",
@@ -3977,7 +4021,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -4034,7 +4079,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "tuDnCrutwuEN",
@@ -4066,7 +4112,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "ukqQoODpCBky",
@@ -4090,7 +4137,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "HcCtTjGgDzRQ",
@@ -4114,7 +4162,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -4171,7 +4220,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "bjbELvdBikaD",
@@ -4203,7 +4253,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "LDoNtDcknQwC",
@@ -4227,7 +4278,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "YpdhkyzgbVfo",
@@ -4251,7 +4303,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -4308,7 +4361,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "YwKgzxunhFEM",
@@ -4340,7 +4394,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "IPEisaQQMxDn",
@@ -4364,7 +4419,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "YXyBduATexum",
@@ -4388,7 +4444,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -4445,7 +4502,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "kUjpxafqpMri",
@@ -4477,7 +4535,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "RzUlJunUnppo",
@@ -4501,7 +4560,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "WIUJkyTzSKwe",
@@ -4525,7 +4585,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -4582,7 +4643,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     }
    ],
    "letter": {
@@ -4642,7 +4704,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "ifSprGswFFYw",
@@ -4666,7 +4729,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "hpLOsuXypxXS",
@@ -4690,7 +4754,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -4747,7 +4812,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "rRdrlOpRJThZ",
@@ -4779,7 +4845,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "rLolSNWLxYlD",
@@ -4803,7 +4870,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "kwuXKliuasDf",
@@ -4827,7 +4895,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -4884,7 +4953,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "PyCrwQXoDujt",
@@ -4916,7 +4986,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "YywQSMCnZIjO",
@@ -4940,7 +5011,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "oHvIljiGsGdb",
@@ -4964,7 +5036,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -5021,7 +5094,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "ouzXKdgMLwnq",
@@ -5053,7 +5127,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "FKVCFJWNxakl",
@@ -5077,7 +5152,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "nUkSxcGwEMDx",
@@ -5101,7 +5177,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -5158,7 +5235,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "cMKCLZhBtxxK",
@@ -5190,7 +5268,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "wozpiqeCWxAb",
@@ -5214,7 +5293,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "BZDysVzCyHqw",
@@ -5238,7 +5318,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -5295,7 +5376,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     }
    ],
    "letter": {
@@ -5355,7 +5437,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "QjgBlRatCfdY",
@@ -5379,7 +5462,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "XsooGPVUrvqs",
@@ -5403,7 +5487,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -5460,7 +5545,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "ttgpFqwLGMOt",
@@ -5492,7 +5578,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "pjGGvrfSiive",
@@ -5516,7 +5603,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "mHRBZFsDmilT",
@@ -5540,7 +5628,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -5597,7 +5686,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "kgmZsLjbZrxi",
@@ -5629,7 +5719,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "jAVUIdGswUxx",
@@ -5653,7 +5744,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "BhKpKhfeTTie",
@@ -5677,7 +5769,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -5734,7 +5827,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "vFAfkAlmYFAM",
@@ -5766,7 +5860,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "ShMPmtucurNg",
@@ -5790,7 +5885,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "iPDIjCANyerK",
@@ -5814,7 +5910,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -5871,7 +5968,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "ZcniVYdhkHnL",
@@ -5903,7 +6001,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "WiOInvZfuvSh",
@@ -5927,7 +6026,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "wjYxEUoLbVmf",
@@ -5951,7 +6051,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -6008,7 +6109,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     }
    ],
    "letter": {
@@ -6068,7 +6170,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "mPCdyQLWRAAC",
@@ -6092,7 +6195,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "PUpmiQYDANLX",
@@ -6116,7 +6220,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -6173,7 +6278,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "OxNmUMvuNkeb",
@@ -6205,7 +6311,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "qUPwjeIfPGFC",
@@ -6229,7 +6336,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "ZuLbxdOeoBzJ",
@@ -6253,7 +6361,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -6310,7 +6419,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "FRuFxskAGOsX",
@@ -6342,7 +6452,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "KADcOPxHQhzA",
@@ -6366,7 +6477,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "ZzPdIdQrTHbt",
@@ -6390,7 +6502,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -6447,7 +6560,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "hJeTWFkHwcew",
@@ -6479,7 +6593,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "KHahscGeLONp",
@@ -6503,7 +6618,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "qwzBJDDnPVwN",
@@ -6527,7 +6643,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -6584,7 +6701,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "tBVfzYbnFUzZ",
@@ -6616,7 +6734,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "FhMJyPJGWQln",
@@ -6640,7 +6759,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "BlTyEFXPkFgO",
@@ -6664,7 +6784,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -6721,7 +6842,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     }
    ],
    "letter": {
@@ -6781,7 +6903,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "sEUcrLjtzCuZ",
@@ -6805,7 +6928,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "sJDqrmJLDobL",
@@ -6829,7 +6953,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -6886,7 +7011,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "EWDVJOhxZViX",
@@ -6918,7 +7044,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "rdSUHyCzyupK",
@@ -6942,7 +7069,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "wmZCyqERZdKX",
@@ -6966,7 +7094,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -7023,7 +7152,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "kyvZitNlvftF",
@@ -7055,7 +7185,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "mFXcpKCIyWOE",
@@ -7079,7 +7210,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "HbKqnonBkdMp",
@@ -7103,7 +7235,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -7160,7 +7293,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "XiqgVeXljbLB",
@@ -7192,7 +7326,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "VxeglKLTOBLJ",
@@ -7216,7 +7351,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "sQKEDkJQfJZO",
@@ -7240,7 +7376,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -7297,7 +7434,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "UbFumoWEviFF",
@@ -7329,7 +7467,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "YIzZXJyONOUh",
@@ -7353,7 +7492,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "QEktuRuplvrV",
@@ -7377,7 +7517,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -7434,7 +7575,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     }
    ],
    "letter": {
@@ -7494,7 +7636,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "SzuOjwhdboUA",
@@ -7518,7 +7661,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "uGgPcCGSVbgY",
@@ -7542,7 +7686,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -7599,7 +7744,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "pawBFkXAgFFk",
@@ -7631,7 +7777,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "ocLKIOoTRYsL",
@@ -7655,7 +7802,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "nspWhyhEiICd",
@@ -7679,7 +7827,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -7736,7 +7885,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "IpRUnpfaLiOv",
@@ -7768,7 +7918,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "tfLaiYhbkfjY",
@@ -7792,7 +7943,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "VFZsANYIUEEh",
@@ -7816,7 +7968,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -7873,7 +8026,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "BhlJXVSuPhVG",
@@ -7905,7 +8059,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "CoVpgkTTtUlV",
@@ -7929,7 +8084,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "lqLQDOFTcclN",
@@ -7953,7 +8109,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -8010,7 +8167,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "ZPKAxfdeAiIu",
@@ -8042,7 +8200,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "BQqXQkhSTYsi",
@@ -8066,7 +8225,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "XxDYljmQXBJT",
@@ -8090,7 +8250,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -8147,7 +8308,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     }
    ],
    "letter": {
@@ -8189,6 +8351,7 @@
        "id": "nfbQfpzdWbEL",
        "kind": "time_place",
        "scene": {
+        "edit": "Keep the composition of the fields and the woods in the distance; the shrubs in the foreground can stay; change them to the dry yellow of autumn. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "wide flat plain with harvested fields, rows of earth, distant line of trees, hazy grey sky, quiet and uneasy mood",
         "source": "p1_plain_fields.jpg",
         "license": "",
@@ -8201,7 +8364,7 @@
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:Hotan_Farmland_(IMG_20170519_120752).jpg",
         "base_asset_id": "01a22b1f-27aa-7bd0-ac22-498327f86d66",
-        "edit": "Keep the composition of the fields and the woods in the distance; the shrubs in the foreground can stay; change them to the dry yellow of autumn. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see."
+        "asset_id": "01a232df-77f5-7741-a5ff-8f5ae5b24625"
        },
        "narrative": {
         "en": "Autumn, Jian'an 13. Changban, Dangyang, Jing Province.",
@@ -8210,18 +8373,22 @@
         "zh_tw": "建安十三年秋，荊州當陽，長坂。",
         "status": "draft"
        },
-       "figure_ids": [],
+       "figure_ids": [
+        "UaRdrUvLinbJ",
+        "PvNRBtRlirRV"
+       ],
        "status": "pending",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796019849309
+        "at": 1796149836328
        }
       },
       {
        "id": "gqADPXODVpmL",
        "kind": "history",
        "scene": {
+        "edit": "Keep the perspective of the muddy road leading into the distance; remove the people and utility poles on the road; add an overturned wooden cart and scattered bundles by the roadside. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "muddy dirt road along a hillside, deep wheel ruts, abandoned wooden carts and scattered bundles, trampled grass, dust in the air, chaotic aftermath",
         "source": "p2_dirt_road.jpg",
         "license": "",
@@ -8234,7 +8401,7 @@
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:Harvest_Festival_in_countryside_-_little_girl%27s_growth.jpg",
         "base_asset_id": "01a22b1f-2c88-72d3-b795-9dcb3b2c6f27",
-        "edit": "Keep the perspective of the muddy road leading into the distance; remove the people and utility poles on the road; add an overturned wooden cart and scattered bundles by the roadside. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see."
+        "asset_id": "01a232df-870b-79e0-a87b-35c9353950ce"
        },
        "narrative": {
         "en": "Liu Biao died and Liu Cong surrendered to Cao Cao. Liu Bei fled south with over a hundred thousand people and thousands of supply carts, covering barely a dozen li a day. Cao Cao caught up with five thousand elite riders and scattered them at Changban. Zhao Yun rode back alone and saved Liu Bei's wife and son; Zhang Fei held the river with twenty riders, broke the bridge and glared, spear levelled, and Cao Cao's men dared not come closer.",
@@ -8244,22 +8411,21 @@
         "status": "draft"
        },
        "figure_ids": [
-        "UaRdrUvLinbJ",
         "CRQuFlBnDomt",
-        "QhAVqnPalwOo",
-        "PvNRBtRlirRV"
+        "QhAVqnPalwOo"
        ],
        "status": "pending",
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796019849309
+        "at": 1796149839990
        }
       },
       {
        "id": "rBtrTFNrkxRa",
        "kind": "rift",
        "scene": {
+        "edit": "Keep the composition of the wooden bridge and the water; change the bridge into a Han dynasty style wooden bridge that is on fire; the water reflects the firelight. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see. Where sky is visible it is pale blue with soft clouds, never blank white.",
         "prompt": "old wooden bridge over a river in mist, the bridge burning, flames and smoke rising, red autumn leaves on the bank, dusk, tense and desperate mood",
         "source": "p3_wooden_bridge.jpg",
         "license": "",
@@ -8272,7 +8438,7 @@
         },
         "source_url": "https://commons.wikimedia.org/wiki/File:Brigge_in_Fairy_Lake_Jiangxi_China.jpg",
         "base_asset_id": "01a22b1f-31e1-7f43-89fb-a59a977afe06",
-        "edit": "Keep the composition of the wooden bridge and the water; change the bridge into a Han dynasty style wooden bridge that is on fire; the water reflects the firelight. Remove every person, every modern object, every signboard and every written character. The picture is bright and clearly lit; every detail is easy to see."
+        "asset_id": "01a232df-94c1-7790-a0f4-eae296b351de"
        },
        "narrative": {
         "en": "Before Zhang Fei can break the bridge, a Rift member sets fire to the way back. Liu Bei's party and the people are trapped by the river as Cao Cao's cavalry pours in. The maid must find the arsonist before the fire takes hold.",
@@ -8286,7 +8452,7 @@
        "review": {
         "note": "",
         "by": "service:e2e",
-        "at": 1796019849309
+        "at": 1796149843206
        }
       }
      ],
@@ -8388,7 +8554,8 @@
       "common": "anime background art, same style as maid LoRA, China 208 AD, late Eastern Han dynasty, Dangyang in Jing Province, autumn, no people, no text",
       "negative": "modern buildings, greenhouse, plastic sheet, utility pole, electric wires, metal railing, concrete, cars, signboard, castle, palace",
       "card": "myrealm_scene_cards_changban_escape_comfyui_v0.01.md"
-     }
+     },
+     "status": "draft"
     },
     {
      "id": "dAJwfpSOMEyV",
@@ -8420,7 +8587,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "yPnOGJdBJeup",
@@ -8444,7 +8612,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "KIpHuypxNLvv",
@@ -8468,7 +8637,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -8525,7 +8695,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "lKPqPbZMiNqA",
@@ -8557,7 +8728,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "AsvVFWeRDtYT",
@@ -8581,7 +8753,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "dCIMRsTGATHe",
@@ -8605,7 +8778,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -8662,7 +8836,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "ajsKDcyarZMI",
@@ -8694,7 +8869,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "HgyTwIfrxeeJ",
@@ -8718,7 +8894,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "tuVvAhXWAOyO",
@@ -8742,7 +8919,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -8799,7 +8977,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "uPoHCAJyhfdY",
@@ -8831,7 +9010,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "hmZjGUWWMQGU",
@@ -8855,7 +9035,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "UEPsxFVDOABi",
@@ -8879,7 +9060,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -8936,7 +9118,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     }
    ],
    "letter": {
@@ -8996,7 +9179,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "xmEZGGgJAlHP",
@@ -9020,7 +9204,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "pKuscQhrhckm",
@@ -9044,7 +9229,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -9101,7 +9287,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "JnRIvqHWMwXf",
@@ -9133,7 +9320,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "rPfiFHJNEMoQ",
@@ -9157,7 +9345,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "WZfRCILwzkwt",
@@ -9181,7 +9370,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -9238,7 +9428,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "CqBjOQXSsAjx",
@@ -9270,7 +9461,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "jEYuYwxJLTsQ",
@@ -9294,7 +9486,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "GsKMATYVmukQ",
@@ -9318,7 +9511,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -9375,7 +9569,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "xlcXllzXAlBT",
@@ -9407,7 +9602,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "rxDAOfvUPaIS",
@@ -9431,7 +9627,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "RfsiBqEuEkwI",
@@ -9455,7 +9652,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -9512,7 +9710,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "idgEEZdgnlvM",
@@ -9544,7 +9743,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "bTkwCuhzQSHM",
@@ -9568,7 +9768,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "DgmSJuGWIiXR",
@@ -9592,7 +9793,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -9649,7 +9851,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     }
    ],
    "letter": {
@@ -9709,7 +9912,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "QLfYrKWumrfp",
@@ -9733,7 +9937,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "vSBZyhlLBWOe",
@@ -9757,7 +9962,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -9814,7 +10020,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "iGqqjpYUPIpl",
@@ -9846,7 +10053,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "xwqkAESiVKPS",
@@ -9870,7 +10078,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "PLTTMsLxRJYY",
@@ -9894,7 +10103,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -9951,7 +10161,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "ODNBfLyNVXtv",
@@ -9983,7 +10194,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "StCzXhbZWNXf",
@@ -10007,7 +10219,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "bddtIQgmFYTI",
@@ -10031,7 +10244,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -10088,7 +10302,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "vaxDcqDmNVhJ",
@@ -10120,7 +10335,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "tXWHgNCcAgrn",
@@ -10144,7 +10360,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "sgTaxnKCYMhq",
@@ -10168,7 +10385,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -10225,7 +10443,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "zWBMIthlDBtk",
@@ -10257,7 +10476,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "beyETHHEnecR",
@@ -10281,7 +10501,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "uIrKkSoGPBbM",
@@ -10305,7 +10526,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -10362,7 +10584,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     }
    ],
    "letter": {
@@ -10422,7 +10645,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "VZmbkaZrcwVT",
@@ -10446,7 +10670,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "ILMcndmOfbiY",
@@ -10470,7 +10695,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -10527,7 +10753,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "KoVOAdiyckQA",
@@ -10559,7 +10786,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "cvPAbDIEVifV",
@@ -10583,7 +10811,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "FKsbpoesvnQv",
@@ -10607,7 +10836,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -10664,7 +10894,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "cMRpLFediEZv",
@@ -10696,7 +10927,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "nTXHNfNqKGZV",
@@ -10720,7 +10952,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "vGwmyWHmEdOU",
@@ -10744,7 +10977,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -10801,7 +11035,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "djjjYkmuwAdi",
@@ -10833,7 +11068,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "fecWITgRtSvw",
@@ -10857,7 +11093,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "mLmqyzBuQyMn",
@@ -10881,7 +11118,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -10938,7 +11176,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "isZmvJGFeigK",
@@ -10970,7 +11209,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "MPOpoZZmdWYg",
@@ -10994,7 +11234,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "EWDMlUttFhrx",
@@ -11018,7 +11259,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -11075,7 +11317,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     }
    ],
    "letter": {
@@ -11135,7 +11378,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "ApFSciqikwLn",
@@ -11159,7 +11403,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "BuXgfmFTKAWK",
@@ -11183,7 +11428,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -11240,7 +11486,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "zGJRcdaMOgcb",
@@ -11272,7 +11519,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "rrMEZVyEaUHa",
@@ -11296,7 +11544,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "jskbHXbdSZQj",
@@ -11320,7 +11569,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -11377,7 +11627,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "fWyllEvPmyLY",
@@ -11409,7 +11660,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "WlpUfiyLgqts",
@@ -11433,7 +11685,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "TlVPVaKennCH",
@@ -11457,7 +11710,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -11514,7 +11768,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "nCbASJzoOzDY",
@@ -11546,7 +11801,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "yiWBablmCzTK",
@@ -11570,7 +11826,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "whqWZPHAPRlK",
@@ -11594,7 +11851,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -11651,7 +11909,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "FMGlXwhAWBIy",
@@ -11683,7 +11942,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "eQmsjEQHdytr",
@@ -11707,7 +11967,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "NRgCYYooxAZT",
@@ -11731,7 +11992,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -11788,7 +12050,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     }
    ],
    "letter": {
@@ -11848,7 +12111,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "pPXwuxZpregg",
@@ -11872,7 +12136,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "FuoCSDKAuLxK",
@@ -11896,7 +12161,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -11953,7 +12219,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "LdBOPntmWIKY",
@@ -11985,7 +12252,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "guozJzhCrpAP",
@@ -12009,7 +12277,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "rVmMfuRJkRkV",
@@ -12033,7 +12302,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -12090,7 +12360,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "cnoDCCzWCnZv",
@@ -12122,7 +12393,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "xCRQWnpkKEoD",
@@ -12146,7 +12418,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "QjGpPEHevcRY",
@@ -12170,7 +12443,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -12227,7 +12501,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "PgDECIvSWAZo",
@@ -12259,7 +12534,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "QPygGcPXbhgp",
@@ -12283,7 +12559,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "iBESJHitGPUy",
@@ -12307,7 +12584,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -12364,7 +12642,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "HlJIAPKnBERU",
@@ -12396,7 +12675,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "mNfHmxitaktM",
@@ -12420,7 +12700,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "lJmBqHDYHjSs",
@@ -12444,7 +12725,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -12501,7 +12783,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     }
    ],
    "letter": {
@@ -12561,7 +12844,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "vWTxAhGxxCyI",
@@ -12585,7 +12869,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "ZvNwXVVUwuOH",
@@ -12609,7 +12894,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -12666,7 +12952,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "FDuFfjorPyrd",
@@ -12698,7 +12985,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "INweUCkIBCCO",
@@ -12722,7 +13010,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "RvsHvtiypqpv",
@@ -12746,7 +13035,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -12803,7 +13093,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "ouLtngYMzKcN",
@@ -12835,7 +13126,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "TBnsgajuCCbH",
@@ -12859,7 +13151,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "EaKhlMQASHoi",
@@ -12883,7 +13176,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -12940,7 +13234,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "gnaPWOwhIWcT",
@@ -12972,7 +13267,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "ltVylyASawdm",
@@ -12996,7 +13292,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "HtPIuLoXcict",
@@ -13020,7 +13317,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -13077,7 +13375,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "xMvIjhPGgYmm",
@@ -13109,7 +13408,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "EWDPlhCRccTL",
@@ -13133,7 +13433,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "UOBlhwuDPCoF",
@@ -13157,7 +13458,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -13214,7 +13516,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     }
    ],
    "letter": {
@@ -13274,7 +13577,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "pbKAhGxhfePF",
@@ -13298,7 +13602,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "LcttCyKQEvyo",
@@ -13322,7 +13627,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -13379,7 +13685,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "FLWVqIBUVosr",
@@ -13411,7 +13718,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "BrUjYxLSxyrg",
@@ -13435,7 +13743,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "OVjBuaLMssIP",
@@ -13459,7 +13768,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -13516,7 +13826,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "QKTIXzIgyllH",
@@ -13548,7 +13859,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "xkiEJdBmqaKf",
@@ -13572,7 +13884,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "fYrUtRqOijvb",
@@ -13596,7 +13909,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -13653,7 +13967,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "dpaKkkEuGIvI",
@@ -13685,7 +14000,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "RvqZAZLzWkNk",
@@ -13709,7 +14025,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "VFICBSZwkYcG",
@@ -13733,7 +14050,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -13790,7 +14108,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "AXqnMNPkWSWJ",
@@ -13822,7 +14141,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "vFCTvcHNHXbG",
@@ -13846,7 +14166,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "WcPFHWJrueWe",
@@ -13870,7 +14191,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -13927,7 +14249,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     }
    ],
    "letter": {
@@ -13987,7 +14310,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "XLoKiZkCYAxy",
@@ -14011,7 +14335,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "hHiAbiFQzjfT",
@@ -14035,7 +14360,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -14092,7 +14418,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "zOWMLNkpSMTn",
@@ -14124,7 +14451,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "srwtlXdjgOrQ",
@@ -14148,7 +14476,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "NAMlhsYNyKBv",
@@ -14172,7 +14501,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -14229,7 +14559,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "IiUivojfAulp",
@@ -14261,7 +14592,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "YZOUokFaJvmX",
@@ -14285,7 +14617,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "cqVzqdZYafkx",
@@ -14309,7 +14642,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -14366,7 +14700,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "JBQDVYVACjYO",
@@ -14398,7 +14733,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "PIvGxzBFOmXt",
@@ -14422,7 +14758,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "wFMAkygxhslL",
@@ -14446,7 +14783,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -14503,7 +14841,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "hlyvLpyYwDSS",
@@ -14535,7 +14874,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "gNWRoglleeJB",
@@ -14559,7 +14899,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "ILGTSbyHXlhU",
@@ -14583,7 +14924,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -14640,7 +14982,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     }
    ],
    "letter": {
@@ -14700,7 +15043,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "LBsbviIRcfOI",
@@ -14724,7 +15068,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "AACjigJvxPPj",
@@ -14748,7 +15093,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -14805,7 +15151,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "jMwBjOeyewuM",
@@ -14837,7 +15184,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "baRWKTyULCTS",
@@ -14861,7 +15209,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "lDOEBiUyaWGz",
@@ -14885,7 +15234,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -14942,7 +15292,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "xYPncMQdIApH",
@@ -14974,7 +15325,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "gsjkkmgfAyNd",
@@ -14998,7 +15350,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "AMSqKFClqZzk",
@@ -15022,7 +15375,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -15079,7 +15433,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "xhMFMVKDzqmP",
@@ -15111,7 +15466,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "UhVCUgceAGNw",
@@ -15135,7 +15491,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "PTpjSyEjtqlq",
@@ -15159,7 +15516,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -15216,7 +15574,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     },
     {
      "id": "TDYxkuOAhSbt",
@@ -15248,7 +15607,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "gSyaSmIVpRFY",
@@ -15272,7 +15632,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       },
       {
        "id": "ErjhBmrEkATa",
@@ -15296,7 +15657,8 @@
         "zh_tw": "",
         "status": ""
        },
-       "figure_ids": []
+       "figure_ids": [],
+       "status": "draft"
       }
      ],
      "risks": [],
@@ -15353,7 +15715,8 @@
        "zh_tw": "",
        "status": ""
       }
-     ]
+     ],
+     "status": "draft"
     }
    ],
    "letter": {
@@ -19617,8 +19980,14 @@
      "zh_tw": "太師，挾持漢獻帝，把持朝政"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -19671,8 +20040,14 @@
      "zh_tw": "董卓的義子與貼身護衛，後來和王允合謀殺了董卓"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -19724,8 +20099,14 @@
      "zh_tw": "司徒，策劃誅殺董卓"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -19776,8 +20157,14 @@
      "zh_tw": "騎都尉，假扮衛士守在掖門"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -19828,8 +20215,14 @@
      "zh_tw": "東漢最後一位皇帝，先後被董卓、李傕、曹操控制"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -19882,8 +20275,14 @@
      "zh_tw": "董卓舊部，董卓死後和郭汜攻進長安"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -19934,8 +20333,14 @@
      "zh_tw": "董卓舊部，和李傕一起攻進長安"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -19986,8 +20391,14 @@
      "zh_tw": "蜀漢的開國君主；長坂之戰帶著百姓南逃"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -20048,8 +20459,14 @@
      "zh_tw": "劉備的部將，長坂單騎救回劉備的妻兒"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -20101,8 +20518,14 @@
      "zh_tw": "劉備的部將，長坂據水斷橋"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -20156,8 +20579,14 @@
      "zh_tw": "劉備的部將，鎮守荊州；水淹七軍後敗走麥城"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -20214,8 +20643,14 @@
      "zh_tw": "劉備的兒子，小名阿斗"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -20268,8 +20703,14 @@
      "zh_tw": "東漢丞相，統一北方後南征荊州"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -20327,8 +20768,14 @@
      "zh_tw": "孫權的都督，赤壁之戰的主帥"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -20380,8 +20827,14 @@
      "zh_tw": "孫權的老將，和周瑜同為左右都督"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -20432,8 +20885,14 @@
      "zh_tw": "孫權的老將，在赤壁詐降、火攻曹軍"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -20484,8 +20943,14 @@
      "zh_tw": "江東之主，和劉備結盟對抗曹操"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -20541,8 +21006,14 @@
      "zh_tw": "孫權的妹妹、劉備的夫人，身邊的侍婢都持刀侍立"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "female",
     "traits": {
@@ -20593,8 +21064,14 @@
      "zh_tw": "《三國演義》中的人物，正史沒有記載"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "female",
     "traits": {
@@ -20645,8 +21122,14 @@
      "zh_tw": "曹操的堂弟，鎮守樊城"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -20697,8 +21180,14 @@
      "zh_tw": "曹操的大將，率七軍援救樊城，被大水沖垮後投降"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -20750,8 +21239,14 @@
      "zh_tw": "于禁的部將，被擒後不肯投降而被斬"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -20802,8 +21297,14 @@
      "zh_tw": "曹操的大將，解了樊城之圍"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -20854,8 +21355,14 @@
      "zh_tw": "孫權的大將，白衣渡江偷襲荊州"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -20907,8 +21414,14 @@
      "zh_tw": "劉備的部將，守江陵，不戰而降"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -20959,8 +21472,14 @@
      "zh_tw": "劉備的部將，守公安，不戰而降"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -21011,8 +21530,14 @@
      "zh_tw": "關羽的兒子，和關羽一起被擒"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -21064,8 +21589,14 @@
      "zh_tw": "孫權的部將，在臨沮截斷關羽的退路"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -21116,8 +21647,14 @@
      "zh_tw": "潘璋的部將，擒住關羽"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -21168,8 +21705,14 @@
      "zh_tw": "蜀漢丞相，北伐時病逝於五丈原"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -21222,8 +21765,14 @@
      "zh_tw": "曹魏的大將，在五丈原堅守不出"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -21274,8 +21823,14 @@
      "zh_tw": "諸葛亮的長史，主持撤軍"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -21326,8 +21881,14 @@
      "zh_tw": "諸葛亮的部將，撤退時反旗鳴鼓，逼退司馬懿"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -21378,8 +21939,14 @@
      "zh_tw": "蜀漢的大將，奉命斷後卻和楊儀起了衝突"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -21430,8 +21997,14 @@
      "zh_tw": "諸葛亮指定的接班人之一，參與撤軍"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -21482,8 +22055,14 @@
      "zh_tw": "河北之主，在官渡被曹操擊敗"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -21536,8 +22115,14 @@
      "zh_tw": "袁紹的大將，在白馬被關羽斬殺"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -21588,8 +22173,14 @@
      "zh_tw": "袁紹的謀士，投奔曹操，獻計夜襲烏巢"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -21640,8 +22231,14 @@
      "zh_tw": "袁紹的部將，鎮守烏巢的糧倉"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -21692,8 +22289,14 @@
      "zh_tw": "江東的開創者，出獵時被許貢的門客刺傷，不久身亡"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -21744,8 +22347,14 @@
      "zh_tw": "孫策託付後事的重臣，輔佐孫權"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -21796,8 +22405,14 @@
      "zh_tw": "孫權的大都督，在夷陵火燒劉備的連營"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -21848,8 +22463,14 @@
      "zh_tw": "太平道的首領，發動黃巾起義"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -21900,8 +22521,14 @@
      "zh_tw": "中山的大商人，資助劉備馬匹和錢財"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -21952,8 +22579,14 @@
      "zh_tw": "大將軍，召董卓入京，被宦官殺害"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -22004,8 +22637,14 @@
      "zh_tw": "被董卓廢黜的皇帝劉辯"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -22056,8 +22695,14 @@
      "zh_tw": "陳留的名士，拿出家財資助曹操起兵"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -22108,8 +22753,14 @@
      "zh_tw": "曹操的堂弟，汴水之戰把馬讓給曹操"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -22160,8 +22811,14 @@
      "zh_tw": "董卓的部將，在汴水擊敗曹操"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -22212,8 +22869,14 @@
      "zh_tw": "呂布的謀士，下邳城破後被處死"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -22264,8 +22927,14 @@
      "zh_tw": "呂布的部將，綁了陳宮開城投降"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -22316,8 +22985,14 @@
      "zh_tw": "車騎將軍，宣稱受獻帝衣帶密詔要誅殺曹操"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -22368,8 +23043,14 @@
      "zh_tw": "曹操的大將，在博望追擊劉備中伏"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -22420,8 +23101,14 @@
      "zh_tw": "曹操的部將，在博望勸夏侯惇不要追"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -22472,8 +23159,14 @@
      "zh_tw": "劉備的謀士，向劉備推薦諸葛亮"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -22524,8 +23217,14 @@
      "zh_tw": "曹操的大將，在逍遙津以八百人衝破孫權十萬大軍"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -22576,8 +23275,14 @@
      "zh_tw": "孫權的近侍，在小師橋鞭馬讓孫權躍過斷橋"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -22628,8 +23333,14 @@
      "zh_tw": "劉備的老將，在定軍山斬殺夏侯淵"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -22680,8 +23391,14 @@
      "zh_tw": "曹操的大將，鎮守漢中，在定軍山陣亡"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -22732,8 +23449,14 @@
      "zh_tw": "劉備的謀士，在定軍山指示黃忠出擊的時機"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -22784,8 +23507,14 @@
      "zh_tw": "和諸葛亮一起在白帝城接受託孤"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -22836,8 +23565,14 @@
      "zh_tw": "中常侍，宦官的首領，設伏殺害何進"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -22888,8 +23623,14 @@
      "zh_tw": "尚書，海內大儒，劉備的老師，唯一當面反對董卓廢立的大臣"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {
@@ -22940,8 +23681,14 @@
      "zh_tw": "廣陵功曹，酸棗會盟時被推舉登壇歃血、宣讀盟誓"
     },
     "media": {
-     "images": [],
-     "videos": []
+     "normal": {
+      "images": [],
+      "videos": []
+     },
+     "battle_suit": {
+      "images": [],
+      "videos": []
+     }
     },
     "gender": "male",
     "traits": {

@@ -43,4 +43,16 @@
 - `wf.pose_anypose.config.mask_grow_px`（設定頁 workflow）：去背取交集時 AnyPose 輪廓往外放的像素，預設 3（保住髮梢）。
 - `team_layouts.json` 的 `seam_px`、`seam_denoise`、`edge_erode_px`：合照接縫重畫的寬度、強度、去背收邊。
 - `wf.pose_anypose.config.outfit_words`（設定頁 workflow）：AnyPose 帶入服裝的指令，`{words}` = 服裝文字；第 3 張圖 = 服裝參考圖（老闆 11-29：每一步都用服裝）。
+- `wf.scene_25d_anima.config.lora_strength`（設定頁 workflow）：場景 2.5D 那一步女僕 LoRA 的強度；老闆 11-30：場景圖不用女僕 LoRA（會畫出人），設 0。
 - `wf.head_keep_25d.config.outfit_placeholder`：2.5D 文字裡要換成服裝文字的那段（`her new outfit`）；沒有就把服裝文字接在後面。
+- `wf.pose_anypose.config.outfit_words_worn`：來源圖已穿這套服裝時，AnyPose 只用文字帶入服裝（不加第 3 張圖）；`model/animation/frame/body_yaw` = 換服裝與新女僕的預設姿勢（老闆 11-29：站姿＋正面）。
+- 拉霸畫面（`home`）的文字 `menu_home`、`menu_maids`、`menu_battlefield`、`menu_agency`、`menu_more`：右上角 ☰ 選單的五行名稱，四種語言（老闆 11-29：分頁收進選單）。
+- 「信」「場景」畫面（`letter`、`scene`）：信封 → 信 → 裂痕 3 頁 → 第 3 頁 GO! 的版面、框圖、`styles.blur_under_overlay`；「場景」的文字 `go`。
+- `figure_prompt`、`figure_negative`（設定頁）：時代人物底圖的文字範本，`{gender}`、`{look}`（look 各欄「欄名: en」）、`{outfit}`（`traits.normal.inner.en`）由 era.json 帶入（老闆 11-30）。
+- `figure_lora`（設定頁）：人物產圖用不用女僕 LoRA：`head_only` = 只在 2.5D 那一步、`none` = 都不用；產圖請求可帶 `lora` 覆蓋（老闆 11-30 A/B 測試）。
+- 設定 `era_image_sets`：每個時代的圖組數 X（老闆 11-30，預設 5）。每位玩家第一次遇到某個時代時抽一個 k（1..X，存在 `game.player_era`），這個時代的女僕和斷紋都用第 k 套圖；斷紋、事件、等級所有玩家一樣（era.json）；可用時代代碼另設。
+- admin「對戰」頁（老闆 12-01，`/battle`，選單在「拉霸機」下面）：
+  - 設定 `battle_rules`：回合數、每場分鐘數、基礎傷害、傷害浮動、基本命中率、智慧對命中的影響、爆擊係數、爆擊倍率、偏好屬性加成（事件 `prefer`）、加速每剩一分鐘的寶石數。勝負由 `controller/battle.py simulate()` 在按 Go! 時決定（有種子，可重算），模擬器用同一份。
+  - 設定 `battle_rewards`：勝利／撤退的金幣（× 任務經費）、寶石、扭蛋；包袱 4 個（大中中小）、可開數、每級內容與權重，頁面顯示公開機率。
+  - 對戰紀錄：`game.battle`（migration 0037）。
+- 上方列（拉霸畫面 `home` 樣式）：`fly`（獎勵飛行時間、間隔、金幣枚數）、`badges`（⚔／🥚 角標顏色）；`hud_attack_icon`、`hud_egg_icon` 兩個圖示。

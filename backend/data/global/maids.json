@@ -2717,84 +2717,6 @@
    }
   },
   {
-   "id": "iwXtTOMOdAMJ",
-   "name": {
-    "en": "Siying",
-    "ja": "思穎",
-    "zh_tw": "思穎",
-    "zh_cn": ""
-   },
-   "nickname": {
-    "en": "",
-    "ja": "",
-    "zh_tw": "",
-    "zh_cn": ""
-   },
-   "persona": {
-    "id": "persona_01",
-    "expression": {
-     "en": "calm composed expression",
-     "ja": "落ち着いた表情",
-     "zh_tw": "沉著",
-     "zh_cn": "沉着"
-    },
-    "personality": {
-     "traits": {
-      "en": "calm and taciturn, strictly by the book, with the occasional deadpan joke",
-      "ja": "落ち着いて口数が少なく、几帳面。時々真顔で冗談を言う",
-      "zh_tw": "沉著寡言、一板一眼，偶爾冷面笑話",
-      "zh_cn": "沉着寡言、一板一眼，偶尔冷面笑话"
-     },
-     "speech": {
-      "en": "very short sentences, flawless honorifics",
-      "ja": "文は短く、敬語は完璧",
-      "zh_tw": "句子很短，敬語一絲不苟",
-      "zh_cn": "句子很短，敬语一丝不苟"
-     }
-    }
-   },
-   "level": 1,
-   "stats": {
-    "strength": 13,
-    "intelligence": 16,
-    "endurance": 17,
-    "stamina": 60
-   },
-   "traits": {
-    "look": {
-     "height": "short",
-     "body_type": "slim",
-     "face": "oval",
-     "eye_shape": "hooded",
-     "eye_color": "ice_blue",
-     "brows": "thin_angled",
-     "skin": "tan",
-     "hair_length": "short",
-     "hair_texture": "wavy",
-     "hair_color": "honey_blonde",
-     "hair_style": "high_pony",
-     "mole": "left_mouth",
-     "features": "none",
-     "accessories": "none",
-     "signature_color": "gold"
-    },
-    "normal": {
-     "suit": true,
-     "id": "tokyo_shibuya_sheer"
-    }
-   },
-   "media": {
-    "normal": {
-     "images": [],
-     "videos": []
-    },
-    "uniform": {
-     "images": [],
-     "videos": []
-    }
-   }
-  },
-  {
    "id": "MLmkgzebFYWQ",
    "name": {
     "en": "Mia",
@@ -3795,6 +3717,1644 @@
     "normal": {
      "suit": true,
      "id": "taipei_zhongshan"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "YahGqPghmGbQ",
+   "name": {
+    "en": "Xi",
+    "ja": "曦",
+    "zh_tw": "曦",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_04",
+    "expression": {
+     "en": "cool intelligent expression",
+     "ja": "冷静で知的な表情",
+     "zh_tw": "冷靜知性",
+     "zh_cn": "冷静知性"
+    },
+    "personality": {
+     "traits": {
+      "en": "rational, a perfectionist, a little sharp-tongued, bad at showing feelings",
+      "ja": "理性的で完璧主義、少し毒舌。感情を表すのが苦手",
+      "zh_tw": "理性、完美主義、有點毒舌，不擅長表達感情",
+      "zh_cn": "理性、完美主义、有点毒舌，不擅长表达感情"
+     },
+     "speech": {
+      "en": "precise and concise, often quotes numbers and probabilities",
+      "ja": "正確で簡潔、よく数字や確率を引用する",
+      "zh_tw": "精準簡潔，常引用數字與機率",
+      "zh_cn": "精准简洁，常引用数字与概率"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 18,
+    "intelligence": 10,
+    "endurance": 6,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "average",
+     "body_type": "balanced",
+     "face": "oval",
+     "eye_shape": "almond",
+     "eye_color": "ruby",
+     "brows": "soft_arch",
+     "skin": "natural",
+     "hair_length": "bob",
+     "hair_texture": "straight",
+     "hair_color": "auburn",
+     "hair_style": "half_up",
+     "mole": "left_under_eye",
+     "features": "none",
+     "accessories": "none",
+     "signature_color": "gold"
+    },
+    "normal": {
+     "suit": true,
+     "id": "taipei_east_gorpcore"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "iDaGWqRaaySG",
+   "name": {
+    "en": "Yuna",
+    "ja": "優奈",
+    "zh_tw": "優奈",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_03",
+    "expression": {
+     "en": "wide cheerful grin",
+     "ja": "満面の笑み",
+     "zh_tw": "大大的笑容",
+     "zh_cn": "大大的笑容"
+    },
+    "personality": {
+     "traits": {
+      "en": "energetic and straightforward, feelings written on her face, loves food and jokes",
+      "ja": "元気で素直、感情が顔に出る。食べることと冗談が好き",
+      "zh_tw": "元氣直率、情緒寫在臉上，愛吃、愛開玩笑",
+      "zh_cn": "元气直率、情绪写在脸上，爱吃、爱开玩笑"
+     },
+     "speech": {
+      "en": "casual, lots of exclamation marks, often gets honorifics wrong and corrects herself",
+      "ja": "くだけた口調で感嘆符が多く、敬語をよく間違えて言い直す",
+      "zh_tw": "口語、驚嘆號多，常說錯敬語再改口",
+      "zh_cn": "口语、惊叹号多，常说错敬语再改口"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 12,
+    "intelligence": 6,
+    "endurance": 0,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "tallish",
+     "body_type": "slender",
+     "face": "round",
+     "eye_shape": "phoenix",
+     "eye_color": "ruby",
+     "brows": "straight_thick",
+     "skin": "porcelain",
+     "hair_length": "short",
+     "hair_texture": "straight",
+     "hair_color": "pink",
+     "hair_style": "half_up",
+     "mole": "right_mouth",
+     "features": "full_lips",
+     "accessories": "ear_cuff",
+     "signature_color": "mint"
+    },
+    "normal": {
+     "suit": true,
+     "id": "taipei_east_gorpcore"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "szLQVEjVjwAI",
+   "name": {
+    "en": "Ava",
+    "ja": "エヴァ",
+    "zh_tw": "Ava",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_02",
+    "expression": {
+     "en": "kind warm smile",
+     "ja": "優しい微笑み",
+     "zh_tw": "溫柔微笑",
+     "zh_cn": "温柔微笑"
+    },
+    "personality": {
+     "traits": {
+      "en": "gentle and accepting like an older sister; most frightening when she smiles while angry",
+      "ja": "優しく包容力があり姉のよう。笑顔で怒る時が一番怖い",
+      "zh_tw": "溫柔包容、像姊姊，笑著生氣時最可怕",
+      "zh_cn": "温柔包容、像姐姐，笑着生气时最可怕"
+     },
+     "speech": {
+      "en": "soft tone, often asks about the master's health first",
+      "ja": "柔らかな口調で、まず主人の体を気遣う",
+      "zh_tw": "語氣柔和，常先關心主人的身體",
+      "zh_cn": "语气柔和，常先关心主人的身体"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 11,
+    "intelligence": 19,
+    "endurance": 8,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "short",
+     "body_type": "slender",
+     "face": "round",
+     "eye_shape": "phoenix",
+     "eye_color": "emerald",
+     "brows": "straight_thick",
+     "skin": "tan",
+     "hair_length": "shoulder",
+     "hair_texture": "wavy",
+     "hair_color": "honey_blonde",
+     "hair_style": "double_buns",
+     "mole": "none",
+     "features": "full_lips",
+     "accessories": "hairpins",
+     "signature_color": "sky"
+    },
+    "normal": {
+     "suit": true,
+     "id": "tokyo_shimokita_vintage"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "LXgQcQxVxnQV",
+   "name": {
+    "en": "Zihan",
+    "ja": "子涵",
+    "zh_tw": "子涵",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_03",
+    "expression": {
+     "en": "wide cheerful grin",
+     "ja": "満面の笑み",
+     "zh_tw": "大大的笑容",
+     "zh_cn": "大大的笑容"
+    },
+    "personality": {
+     "traits": {
+      "en": "energetic and straightforward, feelings written on her face, loves food and jokes",
+      "ja": "元気で素直、感情が顔に出る。食べることと冗談が好き",
+      "zh_tw": "元氣直率、情緒寫在臉上，愛吃、愛開玩笑",
+      "zh_cn": "元气直率、情绪写在脸上，爱吃、爱开玩笑"
+     },
+     "speech": {
+      "en": "casual, lots of exclamation marks, often gets honorifics wrong and corrects herself",
+      "ja": "くだけた口調で感嘆符が多く、敬語をよく間違えて言い直す",
+      "zh_tw": "口語、驚嘆號多，常說錯敬語再改口",
+      "zh_cn": "口语、惊叹号多，常说错敬语再改口"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 16,
+    "intelligence": 1,
+    "endurance": 1,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "tall",
+     "body_type": "slender",
+     "face": "v_shape",
+     "eye_shape": "hooded",
+     "eye_color": "dark_gray",
+     "brows": "thin_angled",
+     "skin": "natural",
+     "hair_length": "short",
+     "hair_texture": "curly",
+     "hair_color": "honey_blonde",
+     "hair_style": "blunt_bangs",
+     "mole": "chin",
+     "features": "none",
+     "accessories": "monocle",
+     "signature_color": "lilac"
+    },
+    "normal": {
+     "suit": true,
+     "id": "taipei_east_gorpcore"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "nWswyyHzvRmK",
+   "name": {
+    "en": "Yurou",
+    "ja": "語柔",
+    "zh_tw": "語柔",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_01",
+    "expression": {
+     "en": "calm composed expression",
+     "ja": "落ち着いた表情",
+     "zh_tw": "沉著",
+     "zh_cn": "沉着"
+    },
+    "personality": {
+     "traits": {
+      "en": "calm and taciturn, strictly by the book, with the occasional deadpan joke",
+      "ja": "落ち着いて口数が少なく、几帳面。時々真顔で冗談を言う",
+      "zh_tw": "沉著寡言、一板一眼，偶爾冷面笑話",
+      "zh_cn": "沉着寡言、一板一眼，偶尔冷面笑话"
+     },
+     "speech": {
+      "en": "very short sentences, flawless honorifics",
+      "ja": "文は短く、敬語は完璧",
+      "zh_tw": "句子很短，敬語一絲不苟",
+      "zh_cn": "句子很短，敬语一丝不苟"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 2,
+    "intelligence": 20,
+    "endurance": 11,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "petite",
+     "body_type": "slender",
+     "face": "long",
+     "eye_shape": "phoenix",
+     "eye_color": "amber",
+     "brows": "soft_arch",
+     "skin": "tan",
+     "hair_length": "waist",
+     "hair_texture": "slight_wave",
+     "hair_color": "silver",
+     "hair_style": "bun",
+     "mole": "chin",
+     "features": "full_lips",
+     "accessories": "none",
+     "signature_color": "lilac"
+    },
+    "normal": {
+     "suit": true,
+     "id": "tokyo_shimokita_vintage"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "gmVAAMgwjNmP",
+   "name": {
+    "en": "Sakura",
+    "ja": "桜",
+    "zh_tw": "桜",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_04",
+    "expression": {
+     "en": "cool intelligent expression",
+     "ja": "冷静で知的な表情",
+     "zh_tw": "冷靜知性",
+     "zh_cn": "冷静知性"
+    },
+    "personality": {
+     "traits": {
+      "en": "rational, a perfectionist, a little sharp-tongued, bad at showing feelings",
+      "ja": "理性的で完璧主義、少し毒舌。感情を表すのが苦手",
+      "zh_tw": "理性、完美主義、有點毒舌，不擅長表達感情",
+      "zh_cn": "理性、完美主义、有点毒舌，不擅长表达感情"
+     },
+     "speech": {
+      "en": "precise and concise, often quotes numbers and probabilities",
+      "ja": "正確で簡潔、よく数字や確率を引用する",
+      "zh_tw": "精準簡潔，常引用數字與機率",
+      "zh_cn": "精准简洁，常引用数字与概率"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 19,
+    "intelligence": 4,
+    "endurance": 6,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "tall",
+     "body_type": "slim",
+     "face": "round",
+     "eye_shape": "almond",
+     "eye_color": "ice_blue",
+     "brows": "soft_arch",
+     "skin": "cool_fair",
+     "hair_length": "bob",
+     "hair_texture": "wavy",
+     "hair_color": "pink",
+     "hair_style": "half_up",
+     "mole": "right_under_eye",
+     "features": "fang",
+     "accessories": "none",
+     "signature_color": "amber"
+    },
+    "normal": {
+     "suit": true,
+     "id": "taipei_zhongshan"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "LvmIJyckUmdo",
+   "name": {
+    "en": "Holly",
+    "ja": "ホリー",
+    "zh_tw": "Holly",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_03",
+    "expression": {
+     "en": "wide cheerful grin",
+     "ja": "満面の笑み",
+     "zh_tw": "大大的笑容",
+     "zh_cn": "大大的笑容"
+    },
+    "personality": {
+     "traits": {
+      "en": "energetic and straightforward, feelings written on her face, loves food and jokes",
+      "ja": "元気で素直、感情が顔に出る。食べることと冗談が好き",
+      "zh_tw": "元氣直率、情緒寫在臉上，愛吃、愛開玩笑",
+      "zh_cn": "元气直率、情绪写在脸上，爱吃、爱开玩笑"
+     },
+     "speech": {
+      "en": "casual, lots of exclamation marks, often gets honorifics wrong and corrects herself",
+      "ja": "くだけた口調で感嘆符が多く、敬語をよく間違えて言い直す",
+      "zh_tw": "口語、驚嘆號多，常說錯敬語再改口",
+      "zh_cn": "口语、惊叹号多，常说错敬语再改口"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 17,
+    "intelligence": 16,
+    "endurance": 1,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "tallish",
+     "body_type": "slim",
+     "face": "oval",
+     "eye_shape": "hooded",
+     "eye_color": "amber",
+     "brows": "straight_thick",
+     "skin": "warm_fair",
+     "hair_length": "waist",
+     "hair_texture": "curly",
+     "hair_color": "blue_black",
+     "hair_style": "asym_bob",
+     "mole": "left_under_eye",
+     "features": "freckles",
+     "accessories": "none",
+     "signature_color": "navy"
+    },
+    "normal": {
+     "suit": true,
+     "id": "tokyo_shimokita_vintage"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "ORFqdLsVfJRV",
+   "name": {
+    "en": "Haruka",
+    "ja": "春香",
+    "zh_tw": "春香",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_01",
+    "expression": {
+     "en": "calm composed expression",
+     "ja": "落ち着いた表情",
+     "zh_tw": "沉著",
+     "zh_cn": "沉着"
+    },
+    "personality": {
+     "traits": {
+      "en": "calm and taciturn, strictly by the book, with the occasional deadpan joke",
+      "ja": "落ち着いて口数が少なく、几帳面。時々真顔で冗談を言う",
+      "zh_tw": "沉著寡言、一板一眼，偶爾冷面笑話",
+      "zh_cn": "沉着寡言、一板一眼，偶尔冷面笑话"
+     },
+     "speech": {
+      "en": "very short sentences, flawless honorifics",
+      "ja": "文は短く、敬語は完璧",
+      "zh_tw": "句子很短，敬語一絲不苟",
+      "zh_cn": "句子很短，敬语一丝不苟"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 2,
+    "intelligence": 10,
+    "endurance": 20,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "short",
+     "body_type": "curvy",
+     "face": "baby",
+     "eye_shape": "cat",
+     "eye_color": "heterochromia",
+     "brows": "thin_angled",
+     "skin": "warm_fair",
+     "hair_length": "shoulder",
+     "hair_texture": "slight_wave",
+     "hair_color": "blue_black",
+     "hair_style": "double_buns",
+     "mole": "right_under_eye",
+     "features": "full_lips",
+     "accessories": "none",
+     "signature_color": "navy"
+    },
+    "normal": {
+     "suit": true,
+     "id": "tokyo_shibuya_sheer"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "tERnghlRRHRB",
+   "name": {
+    "en": "Riko",
+    "ja": "莉子",
+    "zh_tw": "莉子",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_01",
+    "expression": {
+     "en": "calm composed expression",
+     "ja": "落ち着いた表情",
+     "zh_tw": "沉著",
+     "zh_cn": "沉着"
+    },
+    "personality": {
+     "traits": {
+      "en": "calm and taciturn, strictly by the book, with the occasional deadpan joke",
+      "ja": "落ち着いて口数が少なく、几帳面。時々真顔で冗談を言う",
+      "zh_tw": "沉著寡言、一板一眼，偶爾冷面笑話",
+      "zh_cn": "沉着寡言、一板一眼，偶尔冷面笑话"
+     },
+     "speech": {
+      "en": "very short sentences, flawless honorifics",
+      "ja": "文は短く、敬語は完璧",
+      "zh_tw": "句子很短，敬語一絲不苟",
+      "zh_cn": "句子很短，敬语一丝不苟"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 4,
+    "intelligence": 4,
+    "endurance": 7,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "tallish",
+     "body_type": "balanced",
+     "face": "baby",
+     "eye_shape": "round",
+     "eye_color": "black",
+     "brows": "worried",
+     "skin": "natural",
+     "hair_length": "bob",
+     "hair_texture": "slight_wave",
+     "hair_color": "honey_blonde",
+     "hair_style": "side_braid",
+     "mole": "none",
+     "features": "fang",
+     "accessories": "hairpins",
+     "signature_color": "sky"
+    },
+    "normal": {
+     "suit": true,
+     "id": "taipei_east_gorpcore"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "fLNgckHFSsBG",
+   "name": {
+    "en": "Yibei",
+    "ja": "依蓓",
+    "zh_tw": "依蓓",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_03",
+    "expression": {
+     "en": "wide cheerful grin",
+     "ja": "満面の笑み",
+     "zh_tw": "大大的笑容",
+     "zh_cn": "大大的笑容"
+    },
+    "personality": {
+     "traits": {
+      "en": "energetic and straightforward, feelings written on her face, loves food and jokes",
+      "ja": "元気で素直、感情が顔に出る。食べることと冗談が好き",
+      "zh_tw": "元氣直率、情緒寫在臉上，愛吃、愛開玩笑",
+      "zh_cn": "元气直率、情绪写在脸上，爱吃、爱开玩笑"
+     },
+     "speech": {
+      "en": "casual, lots of exclamation marks, often gets honorifics wrong and corrects herself",
+      "ja": "くだけた口調で感嘆符が多く、敬語をよく間違えて言い直す",
+      "zh_tw": "口語、驚嘆號多，常說錯敬語再改口",
+      "zh_cn": "口语、惊叹号多，常说错敬语再改口"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 12,
+    "intelligence": 10,
+    "endurance": 20,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "tallish",
+     "body_type": "curvy",
+     "face": "long",
+     "eye_shape": "hooded",
+     "eye_color": "dark_gray",
+     "brows": "straight_thick",
+     "skin": "warm_fair",
+     "hair_length": "short",
+     "hair_texture": "straight",
+     "hair_color": "dark_brown",
+     "hair_style": "low_pony",
+     "mole": "none",
+     "features": "fang",
+     "accessories": "none",
+     "signature_color": "lilac"
+    },
+    "normal": {
+     "suit": true,
+     "id": "taipei_east_gorpcore"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "NdwwpvPHlCnf",
+   "name": {
+    "en": "Kotone",
+    "ja": "琴音",
+    "zh_tw": "琴音",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_04",
+    "expression": {
+     "en": "cool intelligent expression",
+     "ja": "冷静で知的な表情",
+     "zh_tw": "冷靜知性",
+     "zh_cn": "冷静知性"
+    },
+    "personality": {
+     "traits": {
+      "en": "rational, a perfectionist, a little sharp-tongued, bad at showing feelings",
+      "ja": "理性的で完璧主義、少し毒舌。感情を表すのが苦手",
+      "zh_tw": "理性、完美主義、有點毒舌，不擅長表達感情",
+      "zh_cn": "理性、完美主义、有点毒舌，不擅长表达感情"
+     },
+     "speech": {
+      "en": "precise and concise, often quotes numbers and probabilities",
+      "ja": "正確で簡潔、よく数字や確率を引用する",
+      "zh_tw": "精準簡潔，常引用數字與機率",
+      "zh_cn": "精准简洁，常引用数字与概率"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 8,
+    "intelligence": 2,
+    "endurance": 13,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "tall",
+     "body_type": "slim",
+     "face": "round",
+     "eye_shape": "phoenix",
+     "eye_color": "emerald",
+     "brows": "short_thick",
+     "skin": "cool_fair",
+     "hair_length": "short",
+     "hair_texture": "slight_wave",
+     "hair_color": "silver",
+     "hair_style": "bun",
+     "mole": "right_mouth",
+     "features": "fang",
+     "accessories": "none",
+     "signature_color": "amber"
+    },
+    "normal": {
+     "suit": true,
+     "id": "taipei_east_gorpcore"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "CjmMyknQxHLU",
+   "name": {
+    "en": "Wei",
+    "ja": "薇",
+    "zh_tw": "薇",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_04",
+    "expression": {
+     "en": "cool intelligent expression",
+     "ja": "冷静で知的な表情",
+     "zh_tw": "冷靜知性",
+     "zh_cn": "冷静知性"
+    },
+    "personality": {
+     "traits": {
+      "en": "rational, a perfectionist, a little sharp-tongued, bad at showing feelings",
+      "ja": "理性的で完璧主義、少し毒舌。感情を表すのが苦手",
+      "zh_tw": "理性、完美主義、有點毒舌，不擅長表達感情",
+      "zh_cn": "理性、完美主义、有点毒舌，不擅长表达感情"
+     },
+     "speech": {
+      "en": "precise and concise, often quotes numbers and probabilities",
+      "ja": "正確で簡潔、よく数字や確率を引用する",
+      "zh_tw": "精準簡潔，常引用數字與機率",
+      "zh_cn": "精准简洁，常引用数字与概率"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 2,
+    "intelligence": 15,
+    "endurance": 20,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "tall",
+     "body_type": "slim",
+     "face": "baby",
+     "eye_shape": "phoenix",
+     "eye_color": "brown",
+     "brows": "straight_thick",
+     "skin": "natural",
+     "hair_length": "bob",
+     "hair_texture": "curly",
+     "hair_color": "auburn",
+     "hair_style": "side_braid",
+     "mole": "chin",
+     "features": "none",
+     "accessories": "glasses_round",
+     "signature_color": "lilac"
+    },
+    "normal": {
+     "suit": true,
+     "id": "tokyo_shibuya_sheer"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "cXvJdrGWweXZ",
+   "name": {
+    "en": "Moli",
+    "ja": "茉莉",
+    "zh_tw": "茉莉",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_02",
+    "expression": {
+     "en": "kind warm smile",
+     "ja": "優しい微笑み",
+     "zh_tw": "溫柔微笑",
+     "zh_cn": "温柔微笑"
+    },
+    "personality": {
+     "traits": {
+      "en": "gentle and accepting like an older sister; most frightening when she smiles while angry",
+      "ja": "優しく包容力があり姉のよう。笑顔で怒る時が一番怖い",
+      "zh_tw": "溫柔包容、像姊姊，笑著生氣時最可怕",
+      "zh_cn": "温柔包容、像姐姐，笑着生气时最可怕"
+     },
+     "speech": {
+      "en": "soft tone, often asks about the master's health first",
+      "ja": "柔らかな口調で、まず主人の体を気遣う",
+      "zh_tw": "語氣柔和，常先關心主人的身體",
+      "zh_cn": "语气柔和，常先关心主人的身体"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 11,
+    "intelligence": 0,
+    "endurance": 18,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "average",
+     "body_type": "slender",
+     "face": "baby",
+     "eye_shape": "almond",
+     "eye_color": "ice_blue",
+     "brows": "worried",
+     "skin": "natural",
+     "hair_length": "short",
+     "hair_texture": "wavy",
+     "hair_color": "jet_black",
+     "hair_style": "asym_bob",
+     "mole": "left_neck",
+     "features": "freckles",
+     "accessories": "ear_cuff",
+     "signature_color": "amber"
+    },
+    "normal": {
+     "suit": true,
+     "id": "taipei_east_gorpcore"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "sTSVkHPWByqy",
+   "name": {
+    "en": "Misaki",
+    "ja": "美咲",
+    "zh_tw": "美咲",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_01",
+    "expression": {
+     "en": "calm composed expression",
+     "ja": "落ち着いた表情",
+     "zh_tw": "沉著",
+     "zh_cn": "沉着"
+    },
+    "personality": {
+     "traits": {
+      "en": "calm and taciturn, strictly by the book, with the occasional deadpan joke",
+      "ja": "落ち着いて口数が少なく、几帳面。時々真顔で冗談を言う",
+      "zh_tw": "沉著寡言、一板一眼，偶爾冷面笑話",
+      "zh_cn": "沉着寡言、一板一眼，偶尔冷面笑话"
+     },
+     "speech": {
+      "en": "very short sentences, flawless honorifics",
+      "ja": "文は短く、敬語は完璧",
+      "zh_tw": "句子很短，敬語一絲不苟",
+      "zh_cn": "句子很短，敬语一丝不苟"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 15,
+    "intelligence": 4,
+    "endurance": 20,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "tall",
+     "body_type": "balanced",
+     "face": "round",
+     "eye_shape": "cat",
+     "eye_color": "emerald",
+     "brows": "straight_thick",
+     "skin": "cool_fair",
+     "hair_length": "waist",
+     "hair_texture": "slight_wave",
+     "hair_color": "pink",
+     "hair_style": "low_pony",
+     "mole": "left_neck",
+     "features": "none",
+     "accessories": "glasses_rimless",
+     "signature_color": "crimson"
+    },
+    "normal": {
+     "suit": true,
+     "id": "tokyo_shimokita_vintage"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "tMdZxlPRHjGH",
+   "name": {
+    "en": "Mina",
+    "ja": "ミナ",
+    "zh_tw": "Mina",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_02",
+    "expression": {
+     "en": "kind warm smile",
+     "ja": "優しい微笑み",
+     "zh_tw": "溫柔微笑",
+     "zh_cn": "温柔微笑"
+    },
+    "personality": {
+     "traits": {
+      "en": "gentle and accepting like an older sister; most frightening when she smiles while angry",
+      "ja": "優しく包容力があり姉のよう。笑顔で怒る時が一番怖い",
+      "zh_tw": "溫柔包容、像姊姊，笑著生氣時最可怕",
+      "zh_cn": "温柔包容、像姐姐，笑着生气时最可怕"
+     },
+     "speech": {
+      "en": "soft tone, often asks about the master's health first",
+      "ja": "柔らかな口調で、まず主人の体を気遣う",
+      "zh_tw": "語氣柔和，常先關心主人的身體",
+      "zh_cn": "语气柔和，常先关心主人的身体"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 10,
+    "intelligence": 17,
+    "endurance": 18,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "average",
+     "body_type": "slim",
+     "face": "long",
+     "eye_shape": "cat",
+     "eye_color": "ruby",
+     "brows": "soft_arch",
+     "skin": "porcelain",
+     "hair_length": "chest",
+     "hair_texture": "wavy",
+     "hair_color": "silver",
+     "hair_style": "low_pony",
+     "mole": "left_neck",
+     "features": "none",
+     "accessories": "none",
+     "signature_color": "sky"
+    },
+    "normal": {
+     "suit": true,
+     "id": "taipei_east_gorpcore"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "MuBjdHQDzRKB",
+   "name": {
+    "en": "Zixuan",
+    "ja": "紫萱",
+    "zh_tw": "紫萱",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_04",
+    "expression": {
+     "en": "cool intelligent expression",
+     "ja": "冷静で知的な表情",
+     "zh_tw": "冷靜知性",
+     "zh_cn": "冷静知性"
+    },
+    "personality": {
+     "traits": {
+      "en": "rational, a perfectionist, a little sharp-tongued, bad at showing feelings",
+      "ja": "理性的で完璧主義、少し毒舌。感情を表すのが苦手",
+      "zh_tw": "理性、完美主義、有點毒舌，不擅長表達感情",
+      "zh_cn": "理性、完美主义、有点毒舌，不擅长表达感情"
+     },
+     "speech": {
+      "en": "precise and concise, often quotes numbers and probabilities",
+      "ja": "正確で簡潔、よく数字や確率を引用する",
+      "zh_tw": "精準簡潔，常引用數字與機率",
+      "zh_cn": "精准简洁，常引用数字与概率"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 8,
+    "intelligence": 17,
+    "endurance": 19,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "tallish",
+     "body_type": "athletic",
+     "face": "soft_square",
+     "eye_shape": "almond",
+     "eye_color": "dark_gray",
+     "brows": "worried",
+     "skin": "natural",
+     "hair_length": "waist",
+     "hair_texture": "wavy",
+     "hair_color": "silver",
+     "hair_style": "half_up",
+     "mole": "none",
+     "features": "full_lips",
+     "accessories": "none",
+     "signature_color": "amber"
+    },
+    "normal": {
+     "suit": true,
+     "id": "taipei_east_gorpcore"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "qpCKQIMTGtKB",
+   "name": {
+    "en": "Xuan",
+    "ja": "萱",
+    "zh_tw": "萱",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_01",
+    "expression": {
+     "en": "calm composed expression",
+     "ja": "落ち着いた表情",
+     "zh_tw": "沉著",
+     "zh_cn": "沉着"
+    },
+    "personality": {
+     "traits": {
+      "en": "calm and taciturn, strictly by the book, with the occasional deadpan joke",
+      "ja": "落ち着いて口数が少なく、几帳面。時々真顔で冗談を言う",
+      "zh_tw": "沉著寡言、一板一眼，偶爾冷面笑話",
+      "zh_cn": "沉着寡言、一板一眼，偶尔冷面笑话"
+     },
+     "speech": {
+      "en": "very short sentences, flawless honorifics",
+      "ja": "文は短く、敬語は完璧",
+      "zh_tw": "句子很短，敬語一絲不苟",
+      "zh_cn": "句子很短，敬语一丝不苟"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 19,
+    "intelligence": 5,
+    "endurance": 2,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "short",
+     "body_type": "balanced",
+     "face": "oval",
+     "eye_shape": "hooded",
+     "eye_color": "ice_blue",
+     "brows": "thin_angled",
+     "skin": "porcelain",
+     "hair_length": "chest",
+     "hair_texture": "slight_wave",
+     "hair_color": "chestnut",
+     "hair_style": "asym_bob",
+     "mole": "right_mouth",
+     "features": "freckles",
+     "accessories": "none",
+     "signature_color": "mint"
+    },
+    "normal": {
+     "suit": true,
+     "id": "tokyo_shimokita_vintage"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "BksyHPdJbxmQ",
+   "name": {
+    "en": "Nuannuan",
+    "ja": "暖暖",
+    "zh_tw": "暖暖",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_03",
+    "expression": {
+     "en": "wide cheerful grin",
+     "ja": "満面の笑み",
+     "zh_tw": "大大的笑容",
+     "zh_cn": "大大的笑容"
+    },
+    "personality": {
+     "traits": {
+      "en": "energetic and straightforward, feelings written on her face, loves food and jokes",
+      "ja": "元気で素直、感情が顔に出る。食べることと冗談が好き",
+      "zh_tw": "元氣直率、情緒寫在臉上，愛吃、愛開玩笑",
+      "zh_cn": "元气直率、情绪写在脸上，爱吃、爱开玩笑"
+     },
+     "speech": {
+      "en": "casual, lots of exclamation marks, often gets honorifics wrong and corrects herself",
+      "ja": "くだけた口調で感嘆符が多く、敬語をよく間違えて言い直す",
+      "zh_tw": "口語、驚嘆號多，常說錯敬語再改口",
+      "zh_cn": "口语、惊叹号多，常说错敬语再改口"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 3,
+    "intelligence": 13,
+    "endurance": 16,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "average",
+     "body_type": "curvy",
+     "face": "long",
+     "eye_shape": "cat",
+     "eye_color": "black",
+     "brows": "short_thick",
+     "skin": "cool_fair",
+     "hair_length": "waist",
+     "hair_texture": "wavy",
+     "hair_color": "pink",
+     "hair_style": "bun",
+     "mole": "left_neck",
+     "features": "fang",
+     "accessories": "glasses_rimless",
+     "signature_color": "navy"
+    },
+    "normal": {
+     "suit": true,
+     "id": "tokyo_shimokita_vintage"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "NxFyoUJQIoqe",
+   "name": {
+    "en": "Xinyi",
+    "ja": "心怡",
+    "zh_tw": "心怡",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_01",
+    "expression": {
+     "en": "calm composed expression",
+     "ja": "落ち着いた表情",
+     "zh_tw": "沉著",
+     "zh_cn": "沉着"
+    },
+    "personality": {
+     "traits": {
+      "en": "calm and taciturn, strictly by the book, with the occasional deadpan joke",
+      "ja": "落ち着いて口数が少なく、几帳面。時々真顔で冗談を言う",
+      "zh_tw": "沉著寡言、一板一眼，偶爾冷面笑話",
+      "zh_cn": "沉着寡言、一板一眼，偶尔冷面笑话"
+     },
+     "speech": {
+      "en": "very short sentences, flawless honorifics",
+      "ja": "文は短く、敬語は完璧",
+      "zh_tw": "句子很短，敬語一絲不苟",
+      "zh_cn": "句子很短，敬语一丝不苟"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 20,
+    "intelligence": 6,
+    "endurance": 15,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "average",
+     "body_type": "slim",
+     "face": "baby",
+     "eye_shape": "cat",
+     "eye_color": "emerald",
+     "brows": "soft_arch",
+     "skin": "tan",
+     "hair_length": "waist",
+     "hair_texture": "straight",
+     "hair_color": "honey_blonde",
+     "hair_style": "high_pony",
+     "mole": "right_under_eye",
+     "features": "full_lips",
+     "accessories": "none",
+     "signature_color": "gold"
+    },
+    "normal": {
+     "suit": true,
+     "id": "taipei_east_gorpcore"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "aEeELOdjGTML",
+   "name": {
+    "en": "Dora",
+    "ja": "ドーラ",
+    "zh_tw": "Dora",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_01",
+    "expression": {
+     "en": "calm composed expression",
+     "ja": "落ち着いた表情",
+     "zh_tw": "沉著",
+     "zh_cn": "沉着"
+    },
+    "personality": {
+     "traits": {
+      "en": "calm and taciturn, strictly by the book, with the occasional deadpan joke",
+      "ja": "落ち着いて口数が少なく、几帳面。時々真顔で冗談を言う",
+      "zh_tw": "沉著寡言、一板一眼，偶爾冷面笑話",
+      "zh_cn": "沉着寡言、一板一眼，偶尔冷面笑话"
+     },
+     "speech": {
+      "en": "very short sentences, flawless honorifics",
+      "ja": "文は短く、敬語は完璧",
+      "zh_tw": "句子很短，敬語一絲不苟",
+      "zh_cn": "句子很短，敬语一丝不苟"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 5,
+    "intelligence": 5,
+    "endurance": 18,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "tallish",
+     "body_type": "athletic",
+     "face": "baby",
+     "eye_shape": "round",
+     "eye_color": "emerald",
+     "brows": "worried",
+     "skin": "porcelain",
+     "hair_length": "waist",
+     "hair_texture": "wavy",
+     "hair_color": "blue_black",
+     "hair_style": "half_up",
+     "mole": "right_mouth",
+     "features": "freckles",
+     "accessories": "none",
+     "signature_color": "lilac"
+    },
+    "normal": {
+     "suit": true,
+     "id": "tokyo_shibuya_sheer"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "qPnLJqtJzaPd",
+   "name": {
+    "en": "Xiaoman",
+    "ja": "小滿",
+    "zh_tw": "小滿",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_04",
+    "expression": {
+     "en": "cool intelligent expression",
+     "ja": "冷静で知的な表情",
+     "zh_tw": "冷靜知性",
+     "zh_cn": "冷静知性"
+    },
+    "personality": {
+     "traits": {
+      "en": "rational, a perfectionist, a little sharp-tongued, bad at showing feelings",
+      "ja": "理性的で完璧主義、少し毒舌。感情を表すのが苦手",
+      "zh_tw": "理性、完美主義、有點毒舌，不擅長表達感情",
+      "zh_cn": "理性、完美主义、有点毒舌，不擅长表达感情"
+     },
+     "speech": {
+      "en": "precise and concise, often quotes numbers and probabilities",
+      "ja": "正確で簡潔、よく数字や確率を引用する",
+      "zh_tw": "精準簡潔，常引用數字與機率",
+      "zh_cn": "精准简洁，常引用数字与概率"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 14,
+    "intelligence": 5,
+    "endurance": 0,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "short",
+     "body_type": "slender",
+     "face": "v_shape",
+     "eye_shape": "almond",
+     "eye_color": "dark_gray",
+     "brows": "worried",
+     "skin": "cool_fair",
+     "hair_length": "chest",
+     "hair_texture": "straight",
+     "hair_color": "dark_brown",
+     "hair_style": "double_buns",
+     "mole": "none",
+     "features": "fang",
+     "accessories": "hairpins",
+     "signature_color": "lilac"
+    },
+    "normal": {
+     "suit": true,
+     "id": "tokyo_shibuya_sheer"
     }
    },
    "media": {

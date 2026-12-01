@@ -4,10 +4,11 @@ import Link from 'next/link';                                        // edit lin
 import { useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { api } from '@/lib/api';                                    // same-origin admin API
+import { loc, type Name } from '@/lib/loc';                          // 4-language names
 import Breadcrumbs from '@/components/Breadcrumbs';
 import Pager, { pageOf, usePageSize } from '@/components/Pager';                  // 後台 › 時代
 
-type T = { zh?: string | null };
+type T = { zh?: string | null } & Name;                              // old {zh} names + 4-language names
 type Counts = { sites: number; events: number; maids: number; figures: number; rifts: number; weapons: number };
 type Era = { id: string; code: string; no: number; region_zh: string; name: T; years: string; counts: Counts | null };
 type Result = { imported: { code: string }[]; skipped: { code: string; why: string }[] };
@@ -50,12 +51,14 @@ export default function ErasPage() {
           {pageOf(eras, page, size).map((e) => (
             <tr key={e.id} className="border-b">
               <td className="p-2">{e.no}</td>
-              <td className="p-2">{e.name.zh}</td>
+              <td className="p-2">{/* 4 languages first, old {zh} as fallback */}{loc(e.name, locale) || String(e.name.zh ?? '')}</td>
               <td className="p-2">{e.years}</td>
               <td className="p-2">{e.region_zh}</td>
               <td className="p-2">{e.counts ? t('counts', e.counts) : t('notImported')}</td>
               <td className="p-2"><Link href={`/${locale}/eras/${e.code}`}
-                  className="rounded border px-3 py-1 hover:bg-slate-100">{t('edit')}</Link></td>
+                  className="rounded border px-3 py-1 hover:bg-slate-100">{t('edit')}</Link>
+                <Link href={`/${locale}/eras/${e.code}/characters`}                  // owner 12-01: this era's characters
+                  className="ml-2 rounded border px-3 py-1 hover:bg-slate-100">{t('characters')}</Link></td>
             </tr>))}
         </tbody>
       </table>

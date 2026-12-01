@@ -7,7 +7,7 @@ from fastapi import APIRouter, Body, Depends, Path, Query            # routes
 from pydantic import BaseModel, Field                                # body checks
 from sqlalchemy.orm import Session                                   # DB session
 
-from controller import era, era_review                              # the logic; page / media review (11-29)
+from controller import era, era_figure, era_review                  # the logic; figure pictures (11-30); page / media review (11-29)
 from core.database import get_db                                     # session per request
 from dependency.admin import admin                                   # X-Admin-Key or Access
 from helper.errors import AppError                                   # {"code","message"} errors
@@ -263,6 +263,24 @@ def review_page(code: str, page_id: str, body: ReviewIn, who: str = Depends(admi
     return era_review.review_page(db, code, page_id, body.status, body.note, who)
 
 
+class NewFigureIn(BaseModel):                                        # owner 12-01: one new era figure (template fields, no id)
+    figure: dict[str, Any]                                           # name, role, gender, site_ids, traits
+
+
+@admin_router.post("/eras/{code}/figures")                           # add one figure to universe.figure
+def add_era_figure(code: str, body: NewFigureIn, who: str = Depends(admin), db: Session = Depends(get_db)) -> dict:
+    return era_review.add_figure(db, code, body.figure, who)         # one controller call
+
+
+class PublishIn(BaseModel):                                          # owner 11-30: publish / unpublish one Event
+    published: bool
+
+
+@admin_router.put("/eras/{code}/events/{event_id}/publish")          # publish only when the letter and every scene are approved
+def publish_event(code: str, event_id: str, body: PublishIn, who: str = Depends(admin), db: Session = Depends(get_db)) -> dict:
+    return era_review.publish_event(db, code, event_id, body.published, who)
+
+
 @admin_router.put("/eras/{code}/media/{asset_id}/review")            # approve / reject one media item
 def review_media(code: str, asset_id: str, body: ReviewIn, who: str = Depends(admin), db: Session = Depends(get_db)) -> dict:
     return era_review.review_media(db, code, asset_id, body.status, body.note, who)
@@ -291,3 +309,37 @@ def pick_era_screen(code: str, slot: str, asset_id: str = Body("", embed=True), 
 @admin_router.post("/eras/{code}/pages/{page_id}/base")              # register one page's real-photo base picture
 def scene_base(code: str, page_id: str, body: SceneIn, who: str = Depends(admin), db: Session = Depends(get_db)) -> dict:
     return era_review.register_base(db, code, page_id, body.path, who)
+
+
+class FigureRenderIn(BaseModel):                                     # figures of one era to draw (owner 11-30)
+    figure_ids: list[str] = Field(..., min_length=1, max_length=20)  # era.json universe.figure ids
+    yaws: list[int] | None = None                                    # None = every angle of the stand set
+    lora: Literal["head_only", "none"] | None = None                 # None = setting figure_lora
+    src_asset_id: uuid.UUID | None = None                            # draw these angles from his chosen picture (owner 11-30)
+    as_maid: bool = False                                            # her figure-maid version (figure.maid.traits.normal), variant maid_*
+    suit: Literal["normal", "battle_suit"] = "normal"                # which outfit (owner 12-01: battle suit too), variant *bs_*
+    pose: str = Field("stand", max_length=40)                        # pose set code: stand / won / lost (owner 12-01)
+
+
+@admin_router.post("/eras/{code}/figures/render")                    # 3D-controlled pictures of these figures, pending
+def figures_render(code: str, body: FigureRenderIn, db: Session = Depends(get_db)) -> dict:
+    return era_figure.render(db, code, body.figure_ids, body.yaws, body.lora, body.src_asset_id, body.as_maid, body.suit, body.pose)   # HTTP only
+
+
+@admin_router.get("/eras/{code}/figures/assets")                     # pictures of many era figures at once (owner 12-01)
+def figures_assets(code: str, ids: str = Query(..., max_length=4000), db: Session = Depends(get_db)) -> dict:
+    return era_figure.assets(db, code, [i for i in ids.split(",") if i])   # ?ids=a,b,c; HTTP only
+
+
+class SlotsIn(BaseModel):                                            # POST /admin/eras/{code}/characters/{id}/render
+    slots: list[str] = Field(..., min_length=1, max_length=40)       # e.g. ["battle_won_l45"] or ["all"]
+
+
+@admin_router.post("/eras/{code}/characters/{char_id}/render")       # owner 12-01: the backend works out each slot
+def character_render(code: str, char_id: str, body: SlotsIn, db: Session = Depends(get_db)) -> dict:
+    return era_figure.render_slots(db, code, char_id, body.slots)    # {queued, skipped}
+
+
+@admin_router.get("/eras/{code}/characters/assets")                  # owner 12-01: pictures of any era characters by era.json id
+def characters_assets(code: str, ids: str = Query(..., max_length=4000), db: Session = Depends(get_db)) -> dict:
+    return era_figure.assets(db, code, [i for i in ids.split(",") if i])   # same reply as /figures/assets

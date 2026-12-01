@@ -76,9 +76,32 @@
       "features": "str",
       "expression": "str"
      }
+    },
+    "normal": {
+     "suit": "bool",
+     "id": "str（選填：suit=true 才有）",
+     "inner": {
+      "en": "str（選填：suit=false 才有）",
+      "ja": "str（選填：suit=false 才有）",
+      "zh_tw": "str（選填：suit=false 才有）",
+      "zh_cn": "str（選填：suit=false 才有）"
+     }
+    },
+    "battle_suit": {
+     "suit": "bool",
+     "id": "str（選填：suit=true 才有）",
+     "inner": {
+      "en": "str（選填：suit=false 才有）",
+      "ja": "str（選填：suit=false 才有）",
+      "zh_tw": "str（選填：suit=false 才有）",
+      "zh_cn": "str（選填：suit=false 才有）"
+     }
     }
    },
-   "media": "templates/global/media.json",
+   "media": {
+    "normal": "templates/global/media.json",
+    "battle_suit": "templates/global/media.json"
+   },
    "maid": {
     "level": "int",
     "stats": {

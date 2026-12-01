@@ -1,0 +1,66 @@
+{
+ "screen": "battle",
+ "source_asset_id": "01a232d0-4e0e-7750-bb5d-442e4d91e84f",
+ "note": "owner 12-01: the battle RESULT pieces (the battle screen is reused for the result); one Meshy call",
+ "upscalers": [
+  "4x_foolhardy_Remacri.pth"
+ ],
+ "meshy_sheet": {
+  "ai_model": "gpt-image-2-5-sunburst",
+  "aspect_ratio": "3:4",
+  "remove_background": false,
+  "prompt": "Using the reference mobile battle screen only as the style guide (Japanese anime mobile game UI, ornate gold frames, dark lacquer, cherry blossoms, same as its stat panels, clock and name plate), make ONE UI sprite sheet. Absolutely no text, no letters, no numbers. Every piece fully opaque, complete, front view, not overlapping, with generous white space between pieces, laid out in a neat grid on a plain solid pure white background. Pieces: 1) a large ornate VICTORY title plate in gold and crimson with rays of light behind it, empty centre, landscape about 2.5:1; 2) the SAME plate for RETREAT, EXACTLY the same size and shape, in dark indigo and grey with cracked gold, no rays; 3) an EMPTY wide landscape reward panel frame in dark lacquer with gold trim and corner cherry blossoms, wider than the reference's stat panels; 4) a closed cloth bundle (furoshiki) tied on top, purple with a gold crest, square; 5) the SAME bundle opened with golden light coming out, EXACTLY the same size; 6) a pile of gold coins, square; 7) a round golden light burst with rays, its centre empty, square; 8) a small round gold button with a two-arrow swap symbol, like the reference's speed-up button.",
+  "task_id": "01a232d1-8643-7481-b109-178cdfa3c508"
+ },
+ "meshy_slices": {
+  "note": "px boxes on the 1152x1536 sheet (white background: RMBG after the 4x)",
+  "title_win": [
+   11,
+   0,
+   1140,
+   392
+  ],
+  "title_lose": [
+   11,
+   405,
+   1139,
+   720
+  ],
+  "reward_panel": [
+   17,
+   739,
+   1135,
+   1025
+  ],
+  "bundle": [
+   25,
+   1067,
+   282,
+   1306
+  ],
+  "bundle_open": [
+   288,
+   1040,
+   573,
+   1306
+  ],
+  "coins": [
+   571,
+   1113,
+   856,
+   1306
+  ],
+  "glow": [
+   844,
+   1039,
+   1143,
+   1352
+  ],
+  "swap": [
+   500,
+   1364,
+   650,
+   1506
+  ]
+ }
+}

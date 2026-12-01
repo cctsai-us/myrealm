@@ -22,6 +22,14 @@
     "status": "str"
    },
    "prefer": "str",
+   "status": "str（draft、published、unpublished；信和每一頁的圖都核准才會 published，老闆可手動下架）",
+   "letter": {
+    "en": "str",
+    "ja": "str",
+    "zh_tw": "str",
+    "zh_cn": "str",
+    "status": "str（這個事件給玩家的信：拉霸開信封，讀完進這個事件的頁）"
+   },
    "pages": [
     {
      "id": "str",

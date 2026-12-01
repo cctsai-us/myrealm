@@ -104,7 +104,7 @@ def enqueue(db, maid_ids: list[uuid.UUID], outfit_text: str, ref_path: str | Non
                            "pass_prompt": pass_prompt.format(look=look, uniform=text or "her new outfit"),   # 2.5D pass
                            "pass_negative": pass_neg,
                            "outfit_code": outfit.code if outfit else None, "outfit_kind": outfit.kind if outfit else None,   # which outfit (record)
-                           "outfit": _outfit_info(outfit),           # every step gets it (owner 11-29)
+                           "outfit": _outfit_info(outfit, True),     # every step gets it (owner 11-29); AnyPose starts from the edited picture
                            "pass_hires": workflow.active(db, "pass_25d").get("config"), **_three_d(db)}))   # one job; hi-res of the 2.5D pass (owner 11-29)
     return {"queued": jobs, "skipped": skipped}                      # what happened
 
@@ -293,7 +293,7 @@ def era_maids(db, era_code: str, player_id: uuid.UUID | None, site: str | None =
     return {"maids": made, "queued": jobs, "pools": pools, "skipped_no_outfit": lacking}   # + each maid's pools
 
 
-GROUPS = {"maid": ("new_maid", "outfit"), "custom": ("poses", "team")}   # which admin tab each job kind belongs to
+GROUPS = {"maid": ("new_maid", "outfit"), "custom": ("poses", "team", "figure")}   # which admin tab each job kind belongs to
 
 
 def _running(r) -> list[dict]:                                       # every job being drawn now (one per worker loop)
@@ -324,7 +324,8 @@ def status_of(ids: list[str]) -> dict:                              # progress o
     first = next((k for k, i in enumerate(queued) if i in want), None)
     before = [] if (want & run_ids) or first is None else jobs[:first] + [j.get("kind", "outfit") for j in run if j.get("id") not in want]   # others' jobs before our first
     ahead = {g: sum(k in ks for k in before) for g, ks in GROUPS.items()}   # 前面還有 女僕 x、自訂 y
-    return {"total": len(want), "left": left, "ahead": ahead, "running": bool(want & run_ids), "failed": len(want & failed)}
+    return {"total": len(want), "left": left, "ahead": ahead, "running": bool(want & run_ids), "failed": len(want & failed),
+            "running_n": len(want & run_ids), "queued_n": sum(i in want for i in queued)}   # owner 11-30: 繪製中 / 排隊中 counts
 
 
 TEAM = GLOBAL / "poses" / "team_layouts.json"                        # team layouts + turn words (owner 11-29)
@@ -336,8 +337,9 @@ def team_layouts() -> dict:                                          # for the a
             "turns": [{"code": t["code"], "name": t["name"]} for t in d["team_turns"]]}   # no prompts on the page
 
 
-def _outfit_info(o) -> dict | None:                                   # owner 11-29: every step gets her outfit (photo + words)
-    return {"code": o.code, "words": o.description or "", "photo": o.reference_path} if o is not None else None
+def _outfit_info(o, worn: bool) -> dict | None:                       # owner 11-29: every step gets her outfit (photo + words)
+    """worn: the picture AnyPose starts from already wears it, so no extra outfit photo (it pulled her back to that pose)."""
+    return {"code": o.code, "words": o.description or "", "photo": o.reference_path, "worn": worn} if o is not None else None
 
 
 def _her_words(src) -> str:                                          # the words her picture was drawn with (its .json record)
@@ -402,12 +404,15 @@ def pose_sets() -> list[dict]:                                       # for the a
     return [{"code": p["code"], "name": p["name"], "yaws": p["yaws"]} for p in json.loads(POSES.read_text(encoding="utf-8"))["pose_sets"]]
 
 
-def poses(db, maid_ids: list[uuid.UUID], set_code: str, player_id: uuid.UUID | None = None, outfit_code: str | None = None) -> dict:
+def poses(db, maid_ids: list[uuid.UUID], set_code: str, player_id: uuid.UUID | None = None, outfit_code: str | None = None,
+          main: bool = False) -> dict:
     """A maid's pose pictures (owner 11-29: every maid gets them, both sides): from her newest approved picture, one per
     yaw of the set, through the 3D base body; each registered pending with variant <set>_<yaw> for the owner to approve."""
     ps = next((p for p in json.loads(POSES.read_text(encoding="utf-8"))["pose_sets"] if p["code"] == set_code), None)
     if ps is None:
         raise AppError(404, "pose.no_set", "沒有這個姿勢組")
+    if main:                                                         # owner 11-29: a new main picture = the set's front view only
+        ps = {**ps, "yaws": [0]}
     if not 1 <= len(maid_ids) <= MAX_MAIDS:
         raise AppError(400, "render.bad_count", f"請勾選 1 到 {MAX_MAIDS} 位女僕")
     pid = player.get(db, player_id, active=True).id
@@ -425,6 +430,7 @@ def poses(db, maid_ids: list[uuid.UUID], set_code: str, player_id: uuid.UUID | N
                            "set": ps, "prompt": _her_words(src), "negative": setting.get(db, "new_maid_negative"),
                            "src_outfit_kind": src.outfit_kind,           # pose pictures wear her source picture's clothes (0032)
                            "src_outfit_code": src.outfit_code,           # and its outfit (0033)
-                           "outfit": _outfit_info(MaidRepo(db).outfit(src.outfit_code) if src.outfit_code else None),   # every step gets it ('casual': none)
+                           "main": main,                                 # registered as a main picture (no variant)
+                           "outfit": _outfit_info(MaidRepo(db).outfit(src.outfit_code) if src.outfit_code else None, True),   # her source wears it ('casual': none)
                            **_three_d(db)}))                         # AnyPose + head-kept 2.5D settings
     return {"queued": jobs, "skipped": skipped}

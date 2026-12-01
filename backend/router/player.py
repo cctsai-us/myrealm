@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, Header, Query                # routes, i
 from pydantic import BaseModel, Field                                # request bodies
 from sqlalchemy.orm import Session                                   # type of the injected session only
 
-from controller import pbl, player, slot, sortie                     # everything goes through the controllers
+from controller import battle, letter, pbl, player, slot, sortie                    # everything goes through the controllers
 from core.database import get_db                                     # session per request
 from dependency.admin import admin                                   # admin key / Cloudflare Access
 from dependency.line import current_player                           # LINE token -> player
@@ -78,8 +78,44 @@ def alerts(p: Player = Depends(current_player), db: Session = Depends(get_db)) -
 
 
 @router.get("/sortie")                                               # 出擊準備: maids to send (picture, name, strength, endurance)
-def sortie_maids(p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
-    return sortie.maids(db, p)
+def sortie_maids(era: str | None = Query(None, max_length=64), event: str | None = Query(None, max_length=32),
+                 p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return sortie.maids(db, p, era, event)                           # era + event: that event's sortie (from its scene)
+
+
+class BattleIn(BaseModel):                                           # POST /player/battle: Go!
+    maid: str = Field(..., max_length=64)                            # the maid sent (uuid)
+    era: str | None = Field(None, max_length=64)                     # the event's era (None: from the slot)
+    event: str | None = Field(None, max_length=32)                   # era.json event id
+
+
+class OpenIn(BaseModel):                                             # POST /player/battle/{id}/open
+    i: int = Field(..., ge=0, le=9)                                  # which bundle
+
+
+@router.post("/battle")                                              # Go!: pay, decide, store (owner 12-01)
+def start_battle(body: BattleIn, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return battle.start(db, p, body.maid, body.era, body.event)
+
+
+@router.get("/battle/current")                                       # the running fight, or the ended one to show
+def current_battle(p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return {"battle": battle.current(db, p)}                         # {"battle": null} when there is none
+
+
+@router.post("/battle/{battle_id}/skip")                             # pay gems: finish now
+def skip_battle(battle_id: uuid.UUID, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return battle.skip(db, p, battle_id)
+
+
+@router.post("/battle/{battle_id}/open")                             # open one bundle
+def open_bundle(battle_id: uuid.UUID, body: OpenIn, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return battle.open_bundle(db, p, battle_id, body.i)
+
+
+@router.get("/letter")                                               # the envelope (owner 11-29): a letter and its scene, at random
+def get_letter(p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return letter.letter(db, p)
 
 
 @router.post("/slot/spin")                                           # one spin (server draws and pays; logged)

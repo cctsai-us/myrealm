@@ -10,7 +10,8 @@ import TextField, { type T4 } from '@/components/TextField';         // 4-langua
 import PageReview, { type Pg } from '@/components/PageReview';       // picture + approve / reject
 
 type Page = Pg & { narrative: T4; figure_ids?: string[] };           // one Event page
-type Ev = { id: string; title: T4; altered: T4; date?: { from?: string; to?: string }; prefer?: string; mission_fee?: number; pages: Page[] };
+type Ev = { id: string; title: T4; altered: T4; letter?: T4; status?: string; date?: { from?: string; to?: string }; prefer?: string; mission_fee?: number; pages: Page[] };
+const ATTRS = ['intelligence', 'endurance', 'strength'] as const;    // owner 12-01: one of these per Event (maid stats)
 type Era = { name: Name; year: number; sites: { id: string; name: Name; events: Ev[] }[]; universe?: { figure?: { id: string; name: Name }[] } };
 
 export default function EventPage() {
@@ -29,6 +30,11 @@ export default function EventPage() {
     .then(() => { setErr(''); load(); }).catch((x) => setErr(x.message));   // one node's fields, then read back
   const regen = () => confirm(t('regenConfirm')) && api(`/eras/${code}/events/${e.id}/regen`, { method: 'POST' })
     .then(() => { setMsg(t('regenSent')); load(); }).catch((x) => setErr(x.message));   // queue it; 3 pages -> pending
+  const ready = !!(e.letter?.zh_tw as string) && e.pages.length > 0 && e.pages.every((p) => p.status === 'approved' && p.scene?.asset_id);   // owner 11-30: letter + every scene approved
+  const st = e.status ?? 'draft';                                    // draft / published / unpublished
+  const publish = (on: boolean) => api(`/eras/${code}/events/${e.id}/publish`, { method: 'PUT', body: JSON.stringify({ published: on }) })
+    .then(() => { setErr(''); load(); }).catch((x) => setErr(x.message));   // then read back
+  const btn = (off: boolean, on: string) => `rounded px-3 py-1 text-sm ${off ? 'cursor-not-allowed bg-slate-300 text-slate-500' : `${on} text-white`}`;   // greyed when not usable
   const fig = (id: string) => loc(d.universe?.figure?.find((f) => f.id === id)?.name, locale) || id;   // figure name
   return (
     <div className="space-y-3 p-4">
@@ -36,10 +42,21 @@ export default function EventPage() {
                            { label: loc(s.name, locale), href: `/eras/${code}/${s.id}` }, { label: loc(e.title, locale) }]} />
       {err && <div className="rounded bg-red-50 p-2 text-red-700">{err}</div>}
       {msg && <div className="rounded bg-slate-100 p-2 text-sm">{msg}</div>}
+      <div className="flex items-center gap-2">                    {/* owner 11-30: Event status + publish / unpublish */}
+        <span className={`rounded px-2 py-0.5 text-xs text-white ${st === 'published' ? 'bg-green-700' : st === 'unpublished' ? 'bg-red-700' : 'bg-slate-500'}`}>{t(`evSt.${st}`)}</span>
+        <button onClick={() => publish(true)} disabled={st === 'published' || !ready} className={btn(st === 'published' || !ready, 'bg-green-700')}>{t('publish')}</button>
+        <button onClick={() => publish(false)} disabled={st !== 'published'} className={btn(st !== 'published', 'bg-red-700')}>{t('unpublish')}</button>
+        <label className="ml-4 text-sm">{t('prefer')}                  {/* owner 12-01: the stat this Event favors */}
+          <select value={e.prefer ?? ''} onChange={(x) => save(e.id, { prefer: x.target.value })} className="ml-2 rounded border px-2 py-1">
+            {!e.prefer && <option value="">—</option>}
+            {ATTRS.map((a) => <option key={a} value={a}>{t(`attr.${a}`)}</option>)}
+          </select>
+        </label>
+        <span className="ml-4 text-sm text-slate-600">{t('date')}：{e.date?.from}{e.date?.to && e.date.to !== e.date.from ? ` – ${e.date.to}` : ''}</span>
+      </div>
       <section className="grid max-w-5xl gap-3 rounded border bg-white p-3 md:grid-cols-2">
         <TextField label={t('title')} value={e.title} onSave={(v) => save(e.id, { title: v })} />
         <TextField label={t('altered')} value={e.altered} onSave={(v) => save(e.id, { altered: v })} area />
-        <div className="text-sm text-slate-600">{t('date')}：{e.date?.from} – {e.date?.to}　{t('prefer')}：{e.prefer}</div>   {/* shown only */}
         <label className="text-sm">{t('missionFee')}
           <input type="number" min={0} defaultValue={e.mission_fee ?? ''} className="ml-2 w-32 rounded border px-2 py-1"
                  onBlur={(x) => Number(x.target.value) !== e.mission_fee && save(e.id, { mission_fee: x.target.value === '' ? null : Number(x.target.value) })} />

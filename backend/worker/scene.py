@@ -52,6 +52,8 @@ def page(job: dict, ev: dict, pg: dict, seed: int) -> str:           # one page 
     neg = ", ".join(x for x in (an["config"]["negative_base"], sp.get("negative")) if x)   # rule 11
     den = s.get("denoise") or an["config"]["denoise"]                # rule 7
     g = graph(an); g["5"]["inputs"]["text"], g["6"]["inputs"]["text"] = pos, neg; g["20"]["inputs"]["image"] = "in.png"
+    if "lora_strength" in an["config"]:                              # owner 11-30: scenes use no maid LoRA (it paints people) -> 0
+        g["4"]["inputs"]["strength_model"] = an["config"]["lora_strength"]
     g["8"]["inputs"].update(denoise=den, seed=seed + 1)              # img2img on the cleaned photo
     g["10"]["inputs"]["filename_prefix"] = "scene"                   # 25d graph: same
     p25, j2 = gpu(an, g, clean.resize(small.size))

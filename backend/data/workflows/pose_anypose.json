@@ -17,15 +17,16 @@
  },
  "params": "image 1 = her picture on a card of config.card_color (edit_scale; grey since 11-29, white made a checkerboard), image 2 = the base body render (helper/body3d.py); AnyPose model card words",
  "config": {
-  "model": "base_{gender}_fightidle",
-  "animation": "FightIdle_Armature",
+  "model": "base_{gender}_idle",
+  "animation": "Idle_Armature",
   "frame": "1",
   "body_yaw": 0,
   "width": 832,
   "height": 1216,
   "card_color": "#808080",
   "mask_grow_px": 3,
-  "outfit_words": "The person in image 1 wears exactly the outfit shown in image 3, the same design, colors, details and shoes: {words}"
+  "outfit_words": "The person in image 1 wears exactly the outfit shown in image 3, the same design, colors, details and shoes: {words}",
+  "outfit_words_worn": "Keep exactly the outfit the person in image 1 wears, the same design, colors, details and shoes: {words}"
  },
  "proven": {
   "date": "2026-11-29",

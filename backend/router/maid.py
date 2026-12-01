@@ -185,6 +185,7 @@ class PosesIn(BaseModel):                                            # POST /adm
     set: str = Field(..., max_length=40)                             # global/poses/pose_sets.json code (stand / fight)
     player_id: uuid.UUID | None = None                               # None: the super player
     outfit_code: str | None = Field(None, max_length=40)             # from her main picture in this outfit; None = newest any
+    main: bool = False                                               # owner 11-29: front (yaw 0) only, registered as a new main picture
 
 
 @admin_router.get("/pose-sets")                                      # pose sets for the page
@@ -194,7 +195,7 @@ def pose_sets() -> list[dict]:
 
 @admin_router.post("/maids/poses")                                   # a maid's pose pictures (every yaw of the set), pending
 def poses(body: PosesIn, db: Session = Depends(get_db)) -> dict:
-    return outfit_render.poses(db, body.maid_ids, body.set, body.player_id, body.outfit_code)   # {queued, skipped}
+    return outfit_render.poses(db, body.maid_ids, body.set, body.player_id, body.outfit_code, body.main)   # {queued, skipped}
 
 
 class JobIds(BaseModel):

@@ -1,111 +1,180 @@
 {
+ "doc": "owner 11-29: tap the slot's envelope -> a letter (the site's letter in era.json) -> the arrow opens its scene; a random scene; drawn over the slot (transparent); frames reused from 出擊準備 until a Meshy batch",
+ "tab": "home",
  "name": {
-  "zh_tw": "上一任主人的信",
-  "zh_cn": "上一任主人的信",
   "en": "Letter",
-  "ja": "先代の手紙"
+  "ja": "手紙",
+  "zh_cn": "信",
+  "zh_tw": "信"
  },
- "tab": "battlefield",
- "route": "/battlefield/letter",
- "status": "planned",
- "doc": "企劃書「畫面設計（2026/11/25 討論）」",
+ "route": "/letter",
+ "texts": [],
+ "assets": [
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "信紙（暫用出擊準備大卡片框）"
+   },
+   "size": "",
+   "slot": "card",
+   "scope": "game",
+   "asset_id": "01a22aa1-f911-7ff2-a00c-c5efa4ba4e7e"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "關閉鈕（×）"
+   },
+   "size": "",
+   "slot": "close",
+   "scope": "game",
+   "asset_id": "01a22ad1-e3cc-7302-a722-10fd8c04988e"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "往場景鈕（只有箭頭）"
+   },
+   "size": "",
+   "slot": "go_button",
+   "scope": "game",
+   "asset_id": "01a22a95-e782-7bb0-85b3-6777672ecf3e"
+  },
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "信頭框（時代·地點）"
+   },
+   "size": "",
+   "slot": "head_frame",
+   "scope": "game",
+   "asset_id": "01a22a95-ed2f-76c2-9638-ca0ca1ebe0dc"
+  }
+ ],
+ "layout": [
+  {
+   "h": 66,
+   "w": 84,
+   "x": 8,
+   "y": 15,
+   "z": 1,
+   "id": "card",
+   "fit": "stretch"
+  },
+  {
+   "h": 4.8,
+   "w": 10,
+   "x": 82.5,
+   "y": 13.8,
+   "z": 5,
+   "id": "close"
+  },
+  {
+   "h": 4.2,
+   "w": 60,
+   "x": 20,
+   "y": 20.3,
+   "z": 2,
+   "id": "head_frame"
+  },
+  {
+   "h": 3.8,
+   "w": 56,
+   "x": 22,
+   "y": 20.5,
+   "z": 3,
+   "id": "head"
+  },
+  {
+   "h": 44,
+   "w": 69,
+   "x": 15.5,
+   "y": 26,
+   "z": 3,
+   "id": "body"
+  },
+  {
+   "h": 6.4,
+   "w": 26,
+   "x": 37,
+   "y": 71.6,
+   "z": 3,
+   "id": "go_button"
+  },
+  {
+   "h": 6.4,
+   "w": 26,
+   "x": 37,
+   "y": 71.6,
+   "z": 4,
+   "id": "go"
+  }
+ ],
+ "status": "building",
+ "styles": {
+  "fonts": {
+   "title": "AoyagiReishoTitle"
+  },
+  "blur_under_overlay": 6
+ },
  "elements": [
   {
-   "id": "letter",
-   "name": {
-    "zh_tw": "信（site.letter）",
-    "zh_cn": "信（site.letter）",
-    "en": "",
-    "ja": ""
-   },
+   "id": "head",
    "kind": "text",
-   "source": "era.sites[].letter",
-   "note": ""
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "信頭：時代·地點"
+   },
+   "note": "",
+   "source": "letter.era / letter.site"
+  },
+  {
+   "id": "body",
+   "kind": "text",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "信的內容（可捲動）"
+   },
+   "note": "",
+   "source": "letter.letter"
+  },
+  {
+   "id": "go",
+   "kind": "button",
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "",
+    "zh_tw": "往場景（只有箭頭）"
+   },
+   "note": "",
+   "source": ""
   },
   {
    "id": "close",
-   "name": {
-    "zh_tw": "關閉",
-    "zh_cn": "關閉",
-    "en": "",
-    "ja": ""
-   },
    "kind": "button",
-   "source": "",
-   "note": ""
-  }
- ],
- "texts": [
-  {
-   "key": "close",
-   "value": {
-    "zh_tw": "關閉",
+   "name": {
+    "en": "",
+    "ja": "",
     "zh_cn": "",
-    "en": "",
-    "ja": ""
-   }
-  }
- ],
- "assets": [
-  {
-   "slot": "paper",
-   "name": {
-    "zh_tw": "信紙",
-    "zh_cn": "信紙",
-    "en": "",
-    "ja": ""
+    "zh_tw": "關閉"
    },
-   "scope": "game",
-   "size": "",
-   "asset_id": ""
-  },
-  {
-   "slot": "background",
-   "name": {
-    "zh_tw": "背景",
-    "zh_cn": "背景",
-    "en": "",
-    "ja": ""
-   },
-   "scope": "era",
-   "size": "810x1440",
-   "asset_id": ""
+   "note": "",
+   "source": ""
   }
  ],
  "settings": [],
- "layout": [
-  {
-   "id": "background",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
-   "z": 0
-  },
-  {
-   "id": "paper",
-   "x": 5,
-   "y": 6,
-   "w": 90,
-   "h": 14,
-   "z": 1
-  },
-  {
-   "id": "letter",
-   "x": 5,
-   "y": 21,
-   "w": 90,
-   "h": 14,
-   "z": 1
-  },
-  {
-   "id": "close",
-   "x": 5,
-   "y": 36,
-   "w": 90,
-   "h": 14,
-   "z": 1
-  }
- ],
  "references": []
 }

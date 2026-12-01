@@ -19,8 +19,8 @@
   "denoise": 0.55,
   "hires_scale": 2.0,
   "hires_denoise": 0.45,
-  "hires_upscale_method": "bislerp",
-  "outfit_placeholder": "her new outfit"
+  "outfit_placeholder": "her new outfit",
+  "hires_upscale_method": "bislerp"
  },
  "proven": {
   "date": "2026-11-29",

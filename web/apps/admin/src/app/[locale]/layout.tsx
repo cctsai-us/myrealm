@@ -13,6 +13,7 @@ const MENU = [
   { key: 'eras', href: '/eras', ready: true },
   { key: 'screens', href: '/screens', ready: true },
   { key: 'slot', href: '/slot', ready: true },                       // 拉霸機: symbols, paytable, spins, odds (11-29)
+  { key: 'battle', href: '/battle', ready: true },                   // 對戰: rules, rewards and odds, simulator, fights (12-01)
   { key: 'media', href: '/media', ready: true },                     // 素材庫: media pool (11-29)                 // 遊戲畫面: every game screen (11-29)                       // 時代: the only era menu (list, import, edit)
   { key: 'players', href: '/players', ready: true },                 // 玩家: list, then details (11-29)
   { key: 'mansions', href: null, ready: false },

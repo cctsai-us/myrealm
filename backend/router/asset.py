@@ -41,6 +41,7 @@ class AssetIn(BaseModel):
     variant: str | None = None
     outfit_kind: Literal["casual", "uniform", "battle_suit"] | None = None   # clothing class (0032)
     outfit_code: str | None = Field(None, max_length=40)             # the outfit she wears (0033)
+    figure_code: str | None = Field(None, pattern=r"^[A-Za-z]{12}$")   # kind figure: the era.json figure id (0034)
     width: int | None = None
     height: int | None = None
     gpu_job_id: str | None = None

@@ -17,7 +17,7 @@ export default function PageReview({ code, page, onDone }: { code: string; page:
   const [err, setErr] = useState('');                                // API error (e.g. 退回要填原因)
   const id = page.scene?.asset_id;                                   // the processed picture, if any
   const src = id ? `/api/v1/admin/assets/${id}/file` : '';           // served by the API
-  const st = page.status ?? 'pending';                               // pending when not set
+  const st = page.status ?? 'pending';                               // draft (no picture) / pending / approved / rejected
   const send = (status: string, note = '') =>                        // one review call
     api(`/eras/${code}/pages/${page.id}/review`, { method: 'PUT', body: JSON.stringify({ status, note }) })
       .then(() => { setOpen(false); setReason(''); setErr(''); onDone(); })   // reload the page data
