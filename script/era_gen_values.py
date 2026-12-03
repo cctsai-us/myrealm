@@ -99,7 +99,8 @@ REGION = next((x["region"] for x in eras if x["code"] == ERA.parent.name), None)
 if REGION is None:
     sys.exit(f"DB 沒有時代 {ERA.parent.name}")
 FIG_NAMES = [f["name"][k] for f in U["figure"] for k in LANGS if f["name"].get(k)]   # every figure's full name
-used = {n[k] for c in U["maid"]["list"] + U["figure"] + U["rift"]["list"] for n in (c.get("name") or {},)
+U.setdefault("starter", {}).setdefault("list", [])                  # owner 12-01: non-event maids (new players draw 5)
+used = {n[k] for c in U["maid"]["list"] + U["figure"] + U["rift"]["list"] + U["starter"]["list"] for n in (c.get("name") or {},)
         for k in LANGS if n.get(k)}                                  # every name already in this era
 weapons = [w["id"] for w in U["weapon"]]                             # this era's weapons
 if not weapons:
@@ -127,6 +128,26 @@ for m in U["maid"]["list"]:                                          # regular m
     t["look"] = look(mp["look"], allow, t.get("look", {}))           # race override + missing keys
     t.setdefault("normal", outfit(mp["normal"]))                     # everyday clothes
     t.setdefault("battle_suit", outfit(mp["battle_suit"]))           # battle suit
+
+sets = setting("era_starter_maids")                                  # owner 12-01: {"default": 20, <era code>: n}
+want = int(sets.get(ERA.parent.name, sets["default"]))               # how many non-event maids this era has
+if len(U["starter"]["list"]) > want:                                 # never more than the setting
+    sys.exit(f"非時代女僕 {len(U['starter']['list'])} 位，多於設定 {want}")
+while len(U["starter"]["list"]) < want:                              # new ones up to the setting; same shape as a regular maid, no site / event
+    U["starter"]["list"].append({"id": new_id(taken), "name": dict(E4), "nickname": dict(E4), "level": level["reg_maid"],
+                                 "stats": {}, "weapon": [], "traits": {"look": {}}, "media": {"normal": dict(MEDIA), "battle_suit": dict(MEDIA)}})
+nameless = [m for m in U["starter"]["list"] if not all(m["name"].get(k) for k in LANGS)]   # still without a name
+for m, n in zip(nameless, names("female", len(nameless), used)):     # names of that time and place
+    m["name"] = n
+for m in U["starter"]["list"]:                                       # the same draws as a regular maid
+    m.setdefault("persona", RNG.choice(personas))
+    m["level"] = m.get("level") or level["reg_maid"]
+    m["stats"] = stats(m.get("stats", {}), rng_stat, stamina)
+    m["weapon"] = m.get("weapon") or [RNG.choice(weapons)]
+    t = m.setdefault("traits", {})
+    t["look"] = look(mp["look"], allow, t.get("look", {}))
+    t.setdefault("normal", outfit(mp["normal"]))
+    t.setdefault("battle_suit", outfit(mp["battle_suit"]))
 
 for f in U["figure"]:                                                # figures (fixed for every player, 11-28 #30)
     f.setdefault("persona", RNG.choice(personas))                    # 11-27 #22
@@ -156,7 +177,7 @@ for r in U["rift"]["list"]:                                          # every rif
     lk = r["traits"].setdefault("look", {"female": {}, "male": {}})  # {female: {}, male: {}}
     lk[g] = look(rp[g]["look"], allow, lk.get(g, {}))                # his / her look, race override
     r["traits"]["normal"] = r["traits"].get("normal") or outfit(rp[g]["normal"])   # disguise clothes
-    r["traits"]["battle_suit"] = {}                                  # 11-27 #16: mask only
+    r["traits"]["battle_suit"] = r["traits"].get("battle_suit") or {}   # owner 12-01: by role (pool suits), kept; empty until assigned
     bs = r["media"].get("battle_suit")                               # one picture set per mask level (11-28)
     if not isinstance(bs, dict) or set(bs) != {"1", "2", "3", "4", "5"}:
         r["media"]["battle_suit"] = {str(n): dict(MEDIA) for n in range(1, 6)}   # level known only when assigned
@@ -165,6 +186,26 @@ for g in ("female", "male"):                                         # names fro
     for r, n in zip(nameless, names(g, len(nameless), used)):        # names of that time and place (11-28 #42)
         r["name"] = n
 
+# owner 12-01: every regular maid and every rift goes to one Event at random, so nobody assigns by hand; kept when set
+ev_site = {e["id"]: s["id"] for s in era["sites"] for e in s["events"]}   # Event -> its site
+for kind in ("maid", "rift"):
+    people = U[kind]["list"]
+    free = [e for e in ev_site if e not in {x.get("event_id") for x in people}]   # Events without one yet
+    RNG.shuffle(free)                                                # random order
+    for x in people:
+        if not x.get("event_id") and free:                           # not assigned yet
+            x["event_id"] = free.pop(); x["site_id"] = ev_site[x["event_id"]]
+dist = setting("rift_level_dist")                                    # 11-27: {"default": {"1": 25, ...}, <era code>: ...}
+counts = {int(k): v for k, v in dist.get(ERA.parent.name, dist["default"]).items()}   # how many rifts per level
+for r in U["rift"]["list"]:
+    if r.get("level") in counts:
+        counts[r["level"]] -= 1                                      # levels already given are kept
+left = [lv for lv, n in sorted(counts.items()) for _ in range(max(n, 0))]   # the levels still to give
+RNG.shuffle(left)
+for r in U["rift"]["list"]:
+    if not r.get("level") and left:                                  # 11-28 #33: level when assigned
+        r["level"] = left.pop()
+
 ERA.write_text(json.dumps(era, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")   # back into the same file
-print(f"一般女僕 {len(U['maid']['list'])}、人物 {len(U['figure'])}（人物女僕 {sum('maid' in f for f in U['figure'])}）、"
+print(f"一般女僕 {len(U['maid']['list'])}、非時代女僕 {len(U['starter']['list'])}、人物 {len(U['figure'])}（人物女僕 {sum('maid' in f for f in U['figure'])}）、"
       f"Rift {len(U['rift']['list'])} → {ERA}")

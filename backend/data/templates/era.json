@@ -18,6 +18,9 @@
    "traits_pool": "templates/global/traits.json",
    "list": "templates/era/rift.json"
   },
+  "starter": {
+   "list": "templates/era/maid.json（非時代女僕：不配事件，新玩家從中抽 5 位；人數＝設定 era_starter_maids）"
+  },
   "figure": "templates/era/figure.json",
   "weapon": "templates/era/weapon.json"
  },

@@ -134,6 +134,51 @@
     "zh_cn": "即将推出",
     "zh_tw": "即將推出"
    }
+  },
+  {
+   "key": "alert_robbed",
+   "value": {
+    "en": "{name} took {coins} of your coins",
+    "ja": "{name} があなたの金貨 {coins} を持ち去った",
+    "zh_cn": "{name} 带走了你 {coins} 金币",
+    "zh_tw": "{name} 帶走了你 {coins} 金幣"
+   }
+  },
+  {
+   "key": "menu_friends",
+   "value": {
+    "en": "Friends",
+    "ja": "フレンド",
+    "zh_cn": "好友",
+    "zh_tw": "好友"
+   }
+  },
+  {
+   "key": "alert_friend_request",
+   "value": {
+    "en": "{name} wants to be friends",
+    "ja": "{name} からフレンド申請",
+    "zh_cn": "{name} 想加你为好友",
+    "zh_tw": "{name} 想加你為好友"
+   }
+  },
+  {
+   "key": "menu_estate",
+   "value": {
+    "en": "My Estate",
+    "ja": "マイ荘園",
+    "zh_cn": "我的庄园",
+    "zh_tw": "我的莊園"
+   }
+  },
+  {
+   "key": "alert_raided",
+   "value": {
+    "zh_tw": "搜寶：從 {name} 拿到 {coins} 金幣",
+    "zh_cn": "搜宝：从 {name} 拿到 {coins} 金币",
+    "ja": "探索：{name} から金貨 {coins} を獲得",
+    "en": "Raid: got {coins} coins from {name}"
+   }
   }
  ],
  "assets": [
@@ -801,6 +846,14 @@
    "y": 0,
    "z": 0,
    "id": "hud_egg_icon"
+  },
+  {
+   "h": 4.3,
+   "w": 9,
+   "x": 60.75,
+   "y": 8.1,
+   "z": 3,
+   "id": "hud_raids"
   }
  ],
  "status": "planned",
@@ -824,6 +877,7 @@
   "badges": {
    "egg": "#7c3aed",
    "note": "owner 12-01: count badge colours on the top bar (attacks blue, eggs purple; the envelope keeps its red dot); 0 = grey",
+   "raid": "#0f766e",
    "attack": "#1d4ed8"
   },
   "bg_extra": {
@@ -831,11 +885,11 @@
    "note": "owner 11-29: the background picture is 9:19.5; it adds 10.94 % of the 9:16 stage above and below (336 / 3072) for tall phones",
    "bottom": 10.94
   },
-  "blur_under_overlay": 6,
   "outlines": {
    "egg": "#3c1a5b",
    "note": "owner 12-01: the mystery egg is pale on the sky: a thick dark-purple outline"
-  }
+  },
+  "blur_under_overlay": 6
  },
  "elements": [
   {
@@ -993,6 +1047,18 @@
    },
    "note": "owner 12-01",
    "source": "balances.capsule (until the inventory proposal)"
+  },
+  {
+   "id": "hud_raids",
+   "kind": "text",
+   "name": {
+    "en": "🗝 raids stored (top bar)",
+    "ja": "",
+    "zh_cn": "🗝 搜宝次数（上方栏）",
+    "zh_tw": "🗝 搜寶次數（上方列）"
+   },
+   "note": "owner 12-01",
+   "source": "balances.raid"
   }
  ],
  "settings": [],

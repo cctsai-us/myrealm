@@ -12,4 +12,13 @@ services:
     ports:
       - "127.0.0.1:5434:5432"          # local only
     volumes:
-      - /media/cctsai/ai-data-02/cctsai/myrealm/pgdata:/var/lib/postgresql/data   # data on the 19 TB disk
+      - ${PGDATA_DIR:-/media/cctsai/ai-data-02/cctsai/myrealm/pgdata}:/var/lib/postgresql/data   # 19 TB disk; ai-02 default, QA (ai-01) sets PGDATA_DIR in envs/.env.qa
+  redis:                                   # QA only (ai-01): its own Redis; ai-01's system Redis has every db in use (yoii_01 12-01)
+    image: redis:7
+    restart: unless-stopped
+    profiles: ["qa"]                       # starts only with --profile qa: ai-02 keeps its system Redis, unchanged
+    command: ["redis-server", "--appendonly", "yes"]   # data kept across restarts
+    ports:
+      - "127.0.0.1:6380:6379"              # local only; 6380 is free on ai-01
+    volumes:
+      - ${REDIS_DIR:-/media/cctsai/ai-01-data/cctsai/myrealm/redis}:/data   # QA path on ai-01 (only used with --profile qa)

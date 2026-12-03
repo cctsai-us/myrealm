@@ -133,3 +133,19 @@ def chat(kind: str, messages: list[dict], wait_s: float) -> str:
     if not text:                                                     # an empty answer is useless to the player
         raise GpuUnavailable(f"{kind}: empty answer", "bad_answer")
     return text
+
+
+def status(limit: int = 100) -> dict:
+    """The whole GPU picture (owner 12-01, GPU status page): GET <GPU_MGMT_URL>/status — hosts, every card with the
+    job(s) it runs, the queue in dispatch order (first `limit`), counts. Read only; every client's jobs (codes only)."""
+    try:
+        base, key = config.need("GPU_MGMT_URL").rstrip("/"), config.need("GPU_MGMT_KEY")   # same settings as run()
+        r = httpx.get(f"{base}/status", params={"limit": limit}, headers={"X-Api-Key": key}, timeout=15)
+        r.raise_for_status()
+        return r.json()
+    except RuntimeError as e:                                      # not set up here
+        raise GpuUnavailable(str(e), "unreachable") from e
+    except httpx.HTTPStatusError as e:
+        raise GpuUnavailable(f"gpu_mgmt status: HTTP {e.response.status_code}", "unreachable") from e
+    except httpx.HTTPError as e:                                   # connection refused, timeout ...
+        raise GpuUnavailable(f"gpu_mgmt status: {type(e).__name__}", "unreachable") from e

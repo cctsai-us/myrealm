@@ -4,7 +4,7 @@ import uuid
 from typing import Literal                                           # outfit_kind values
 
 from fastapi import APIRouter, Depends, Query
-from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.responses import FileResponse, RedirectResponse, Response
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -17,13 +17,20 @@ admin_router = APIRouter(prefix="/admin", tags=["admin"], dependencies=[Depends(
 
 
 @router.get("/assets/{asset_id}")
-def file(asset_id: uuid.UUID, db: Session = Depends(get_db)):
-    return _send(asset.file_for_player(db, asset_id))
+def file(asset_id: uuid.UUID, w: int | None = Query(None, ge=0, le=4096), db: Session = Depends(get_db)):
+    return _send(asset.file_for_player(db, asset_id, w))             # w=0: the original; none: the default width (owner 12-01)
+
+
+@router.get("/assets/{asset_id}/crop")                               # owner 12-02: 出擊準備 frame (upper) / carousel (head)
+def crop(asset_id: uuid.UUID, part: Literal["upper", "head"] = Query(...), size: int = Query(1024, ge=64, le=1024),
+         db: Session = Depends(get_db)):
+    return Response(asset.crop(db, asset_id, part, size), media_type="image/png",
+                    headers={"Cache-Control": "public, max-age=31536000, immutable"})   # an approved picture never changes
 
 
 def _send(where):
-    if isinstance(where, str):                                       # in S3: the signed URL expires, so never cache this
-        return RedirectResponse(where, status_code=302, headers={"Cache-Control": "private, no-store"})
+    if isinstance(where, str):                                       # in S3: the same URL until its window ends (owner 12-01)
+        return RedirectResponse(where, status_code=302, headers={"Cache-Control": f"private, max-age={asset.url_cache_s()}"})
     return FileResponse(where, headers={"Cache-Control": "public, max-age=31536000, immutable"})   # never changes
 
 
@@ -109,6 +116,12 @@ def sync_s3(limit: int = Query(100, ge=1, le=1000), db: Session = Depends(get_db
 @admin_router.get("/assets/{asset_id}")
 def get(asset_id: uuid.UUID, db: Session = Depends(get_db)) -> dict:
     return asset.admin_view(asset.get(db, asset_id))
+
+
+@admin_router.get("/assets/{asset_id}/thumb")                       # owner 12-01: a few KB for the admin lists; the file only when opened
+def thumb_for_admin(asset_id: uuid.UUID, size: int = Query(160), crop: str = Query("fit"), db: Session = Depends(get_db)):
+    return Response(asset.thumb(db, asset_id, size, crop), media_type="image/jpeg",
+                    headers={"Cache-Control": "private, max-age=604800"})   # pixels never change
 
 
 @admin_router.get("/assets/{asset_id}/file")

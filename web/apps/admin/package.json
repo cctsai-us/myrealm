@@ -8,16 +8,21 @@
     "start": "next start -H localhost -p 5000"
   },
   "dependencies": {
+    "d3-geo": "3.1.2",
     "embla-carousel-react": "8.6.0",
     "next": "^16.4.6",
     "next-intl": "^4.14.10",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
   },
   "devDependencies": {
+    "@types/d3-geo": "3.1.1",
     "@types/node": "^20.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "@types/topojson-client": "3.1.5",
     "autoprefixer": "^10.4.0",
     "postcss": "^8.4.0",
     "tailwindcss": "^3.4.0",

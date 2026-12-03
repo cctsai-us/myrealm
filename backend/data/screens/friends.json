@@ -1,0 +1,292 @@
+{
+ "doc": "owner 12-02 遊戲內好友",
+ "tab": "home",
+ "name": {
+  "zh_tw": "好友",
+  "zh_cn": "好友",
+  "ja": "フレンド",
+  "en": "Friends"
+ },
+ "route": "/friends",
+ "status": "draft",
+ "texts": [
+  {
+   "key": "title",
+   "value": {
+    "zh_tw": "好友",
+    "zh_cn": "好友",
+    "ja": "フレンド",
+    "en": "Friends"
+   }
+  },
+  {
+   "key": "incoming",
+   "value": {
+    "zh_tw": "想加你為好友",
+    "zh_cn": "想加你为好友",
+    "ja": "フレンド申請",
+    "en": "Friend requests"
+   }
+  },
+  {
+   "key": "accept",
+   "value": {
+    "zh_tw": "接受",
+    "zh_cn": "接受",
+    "ja": "承認",
+    "en": "Accept"
+   }
+  },
+  {
+   "key": "decline",
+   "value": {
+    "zh_tw": "拒絕",
+    "zh_cn": "拒绝",
+    "ja": "拒否",
+    "en": "Decline"
+   }
+  },
+  {
+   "key": "count",
+   "value": {
+    "zh_tw": "好友 {n} 人",
+    "zh_cn": "好友 {n} 人",
+    "ja": "フレンド {n} 人",
+    "en": "Friends: {n}"
+   }
+  },
+  {
+   "key": "count_max",
+   "value": {
+    "zh_tw": "好友 {n}/{max} 人",
+    "zh_cn": "好友 {n}/{max} 人",
+    "ja": "フレンド {n}/{max} 人",
+    "en": "Friends: {n}/{max}"
+   }
+  },
+  {
+   "key": "empty",
+   "value": {
+    "zh_tw": "還沒有好友。在搜寶清單按「＋好友」，或輸入好友碼。",
+    "zh_cn": "还没有好友。在搜宝清单按「＋好友」，或输入好友码。",
+    "ja": "まだフレンドがいません。お宝探しの一覧で「＋フレンド」を押すか、フレンドコードを入力してください。",
+    "en": "No friends yet. Tap \"+ Friend\" in the raid list, or enter a friend code."
+   }
+  },
+  {
+   "key": "raidable",
+   "value": {
+    "zh_tw": "可以搜寶",
+    "zh_cn": "可以搜宝",
+    "ja": "お宝探しできる",
+    "en": "Can raid"
+   }
+  },
+  {
+   "key": "not_raidable",
+   "value": {
+    "zh_tw": "現在不能搜",
+    "zh_cn": "现在不能搜",
+    "ja": "今は探せない",
+    "en": "Not now"
+   }
+  },
+  {
+   "key": "remove",
+   "value": {
+    "zh_tw": "刪除",
+    "zh_cn": "删除",
+    "ja": "削除",
+    "en": "Remove"
+   }
+  },
+  {
+   "key": "remove_sure",
+   "value": {
+    "zh_tw": "再按一次刪除",
+    "zh_cn": "再按一次删除",
+    "ja": "もう一度押して削除",
+    "en": "Tap again to remove"
+   }
+  },
+  {
+   "key": "my_code",
+   "value": {
+    "zh_tw": "我的好友碼",
+    "zh_cn": "我的好友码",
+    "ja": "私のフレンドコード",
+    "en": "My friend code"
+   }
+  },
+  {
+   "key": "copy",
+   "value": {
+    "zh_tw": "複製",
+    "zh_cn": "复制",
+    "ja": "コピー",
+    "en": "Copy"
+   }
+  },
+  {
+   "key": "copied",
+   "value": {
+    "zh_tw": "已複製",
+    "zh_cn": "已复制",
+    "ja": "コピーしました",
+    "en": "Copied"
+   }
+  },
+  {
+   "key": "enter_code",
+   "value": {
+    "zh_tw": "輸入好友碼",
+    "zh_cn": "输入好友码",
+    "ja": "フレンドコードを入力",
+    "en": "Enter a friend code"
+   }
+  },
+  {
+   "key": "add",
+   "value": {
+    "zh_tw": "＋好友",
+    "zh_cn": "＋好友",
+    "ja": "＋フレンド",
+    "en": "+ Friend"
+   }
+  },
+  {
+   "key": "asked",
+   "value": {
+    "zh_tw": "已邀請",
+    "zh_cn": "已邀请",
+    "ja": "申請済み",
+    "en": "Asked"
+   }
+  },
+  {
+   "key": "sent",
+   "value": {
+    "zh_tw": "已送出邀請",
+    "zh_cn": "已送出邀请",
+    "ja": "申請を送りました",
+    "en": "Request sent"
+   }
+  },
+  {
+   "key": "now_friends",
+   "value": {
+    "zh_tw": "你們已經是好友了",
+    "zh_cn": "你们已经是好友了",
+    "ja": "フレンドになりました",
+    "en": "You are friends now"
+   }
+  },
+  {
+   "key": "just_now",
+   "value": {
+    "zh_tw": "剛剛上線",
+    "zh_cn": "刚刚上线",
+    "ja": "たった今",
+    "en": "Just now"
+   }
+  },
+  {
+   "key": "min_ago",
+   "value": {
+    "zh_tw": "{n} 分鐘前上線",
+    "zh_cn": "{n} 分钟前上线",
+    "ja": "{n} 分前",
+    "en": "{n} min ago"
+   }
+  },
+  {
+   "key": "hour_ago",
+   "value": {
+    "zh_tw": "{n} 小時前上線",
+    "zh_cn": "{n} 小时前上线",
+    "ja": "{n} 時間前",
+    "en": "{n} h ago"
+   }
+  },
+  {
+   "key": "day_ago",
+   "value": {
+    "zh_tw": "{n} 天前上線",
+    "zh_cn": "{n} 天前上线",
+    "ja": "{n} 日前",
+    "en": "{n} d ago"
+   }
+  },
+  {
+   "key": "err_friend_no_code",
+   "value": {
+    "zh_tw": "找不到這個好友碼",
+    "zh_cn": "找不到这个好友码",
+    "ja": "このコードは見つかりません",
+    "en": "No such code"
+   }
+  },
+  {
+   "key": "err_friend_no_player",
+   "value": {
+    "zh_tw": "找不到這位玩家",
+    "zh_cn": "找不到这位玩家",
+    "ja": "プレイヤーが見つかりません",
+    "en": "Player not found"
+   }
+  },
+  {
+   "key": "err_friend_self",
+   "value": {
+    "zh_tw": "不能加自己",
+    "zh_cn": "不能加自己",
+    "ja": "自分は追加できません",
+    "en": "That's your own code"
+   }
+  },
+  {
+   "key": "err_friend_already",
+   "value": {
+    "zh_tw": "已經是好友",
+    "zh_cn": "已经是好友",
+    "ja": "すでにフレンドです",
+    "en": "Already friends"
+   }
+  },
+  {
+   "key": "err_friend_full",
+   "value": {
+    "zh_tw": "好友已滿",
+    "zh_cn": "好友已满",
+    "ja": "フレンドがいっぱいです",
+    "en": "Your friend list is full"
+   }
+  },
+  {
+   "key": "err_friend_their_full",
+   "value": {
+    "zh_tw": "對方的好友已滿",
+    "zh_cn": "对方的好友已满",
+    "ja": "相手のフレンドがいっぱいです",
+    "en": "Their friend list is full"
+   }
+  },
+  {
+   "key": "err_friend_pending_full",
+   "value": {
+    "zh_tw": "送出的邀請太多了",
+    "zh_cn": "送出的邀请太多了",
+    "ja": "申請が多すぎます",
+    "en": "Too many open requests"
+   }
+  }
+ ],
+ "assets": [],
+ "layout": [],
+ "styles": {},
+ "elements": [],
+ "settings": [
+  "friend_rules"
+ ],
+ "references": []
+}

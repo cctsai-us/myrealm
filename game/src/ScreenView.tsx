@@ -3,6 +3,7 @@
 import { ReactNode, useEffect, useState } from 'react';
 import { ActivityIndicator, Image, LayoutChangeEvent, StyleSheet, Text, View } from 'react-native';
 import { assetUrl, publicApi } from './api';
+import { listen } from './live';                                    // 即時推播 (owner 12-02): admin changed this screen / the theme
 import { lang, t } from './i18n';
 import { loadFontCss } from './fonts';
 
@@ -19,9 +20,12 @@ export default function ScreenView({ code, era, renderBox, overlay, onReady, tra
   const [err, setErr] = useState('');
   const [size, setSize] = useState({ w: 0, h: 0 });                  // the space we got
   useEffect(() => {
-    publicApi<Screen>(`/api/v1/screens/${code}?lang=${lang()}${era ? `&era=${era}` : ''}`)
+    const get = () => publicApi<Screen>(`/api/v1/screens/${code}?lang=${lang()}${era ? `&era=${era}` : ''}`)
       .then((x) => { loadFontCss(x.styles?.font_css); setS(x); if (!x.boxes.some((b) => b.id === 'background' && b.image)) onReady?.(); })   // nothing to wait for
       .catch((e) => { setErr(e.message); onReady?.(); });
+    get();
+    return listen('setting', (x) => { const k = String(x.key ?? '');   // reconnect: {} -> read again too
+      if (!k || k === `screen.${code}` || k === 'theme_active' || k.startsWith('theme.')) get(); });
   }, [code, era]);
   const onLayout = (e: LayoutChangeEvent) => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height });
   const W = Math.min(size.w, (size.h * 9) / 16), H = fill ? size.h : (W * 16) / 9;  // the 9:16 stage inside it (fill: as tall as the screen)

@@ -68,7 +68,7 @@ export default function MaidPage() {
         <h2 className="mb-2 font-bold">{t('pictures', { n: d.assets.length })}</h2>
         <div className="flex flex-wrap gap-2">{d.assets.map((a) => (   /* every picture: click = enlarge; green = activate, red = deactivate */
           <div key={a.id} className="w-32 rounded border p-1 text-xs">
-            <img src={`/api/v1/admin/assets/${a.id}/file`} alt="" loading="lazy" onClick={() => setBig(a)} className="h-44 w-full cursor-zoom-in object-contain" />
+            <img src={`/api/v1/admin/assets/${a.id}/thumb?size=320&crop=fit`} alt="" loading="lazy" onClick={() => setBig(a)} className="h-44 w-full cursor-zoom-in object-contain" />
             <div>{t(`st.${a.status}`)}{a.variant ? ` · ${a.variant}` : ''}</div><div className="text-slate-500">{new Date(a.created_at).toLocaleString()}</div>
             <div className="mt-1 flex gap-1">
               <button onClick={() => review(a, 'approve')} disabled={a.status === 'approved'} title={t('activate')}

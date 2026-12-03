@@ -107,7 +107,11 @@ def pose_3d(pic: bytes, body: dict, wf: dict, seed: int, tag: str, extra: str = 
     sc = gr["edit_scale"]; sm = im.resize((int(im.width * sc), int(im.height * sc)), Image.LANCZOS)
     card.alpha_composite(sm, ((im.width - sm.width) // 2, im.height - sm.height - (im.height - sm.height) // 5))
     bp = Image.open(body["render"]["file"]).convert("RGBA")          # the base body render
-    bw = Image.new("RGBA", bp.size, wf["config"]["card_color"]); bw.alpha_composite(bp)   # same card colour
+    bw = Image.new("RGBA", bp.size, wf["config"]["card_color"])      # same card colour
+    mg = float(wf["config"].get("pose_margin", 0))                   # owner 12-01: room around the body (feet were cut at the edge)
+    if mg > 0:
+        bp = bp.resize((int(bp.width * (1 - 2 * mg)), int(bp.height * (1 - 2 * mg))), Image.LANCZOS)
+    bw.alpha_composite(bp, ((bw.width - bp.width) // 2, (bw.height - bp.height) // 2))   # centred on the card
     images = {"ap_person.png": _png_b64(card), "ap_pose.png": _png_b64(bw)}
     if photo:                                                        # image 3 = the outfit (same card colour)
         op = Image.open(photo).convert("RGBA"); oc = Image.new("RGBA", op.size, wf["config"]["card_color"]); oc.alpha_composite(op)
@@ -135,7 +139,12 @@ def trim_rim(posed: bytes, fin: bytes, pw: dict, tag: str) -> tuple[bytes, dict]
     px = int(pw["config"]["mask_grow_px"])
     if px > 0:
         m = m.filter(ImageFilter.MaxFilter(2 * px + 1))              # a little bigger: keeps hair tips
-    im.putalpha(ImageChops.darker(im.getchannel("A"), m))            # inside both outlines only
+    a = im.getchannel("A")                                           # the final picture's own cut-out
+    kept = ImageChops.darker(a, m)                                   # inside both outlines (cleans white rims)
+    out_side = ImageChops.subtract(a, m)                             # what the outline would cut away
+    r = int(pw["config"]["keep_blob_px"])                            # owner 12-01: parts thicker than 2r survive
+    blobs = out_side.filter(ImageFilter.MinFilter(2 * r + 1)).filter(ImageFilter.MaxFilter(2 * r + 1))   # opening: thin rims vanish, moved hands / hair caps stay
+    im.putalpha(ImageChops.lighter(kept, ImageChops.darker(a, blobs)))   # the clean cut + the thick parts it wrongly cut
     out = io.BytesIO(); im.save(out, "PNG")
     return out.getvalue(), {"step": "trim_rim", "gpu_job_id": o.get("job_id"), "mask_grow_px": px}
 
@@ -344,19 +353,20 @@ def by_height(fin: bytes, h: dict) -> tuple[bytes, dict]:          # owner 11-30
     px = a.load()                                                    # alpha values
     rows = [sum(1 for x in range(x0, x1, 2) if px[x, y] > 128) * 2 for y in range(y0, y1)]   # opaque width per row
     top = next((i for i, w in enumerate(rows) if w > W * 0.06), 0) + y0   # head top: first wide row (thin spears skipped)
-    body = im.crop((x0, top, x1, y1))                                # head to feet
+    body = im.crop((x0, y0, x1, y1))                                 # keep everything: head top and raised weapons (owner 12-01)
     th = int(H * h["fill"] * h["cm"] / h["tallest_cm"])              # his height on the shared canvas
-    body = body.resize((max(1, int(body.width * th / body.height)), th), Image.LANCZOS)
+    k = th / max(1, y1 - top)                                        # scale from his measured height (thin spears skipped)
+    body = body.resize((max(1, int(body.width * k)), max(1, int(body.height * k))), Image.LANCZOS)
     canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))                 # same size, transparent
-    canvas.alpha_composite(body, ((W - body.width) // 2, int(H * h["ground"]) - th))   # feet on the same ground line
+    canvas.alpha_composite(body, ((W - body.width) // 2, int(H * h["ground"]) - body.height))   # feet on the same ground line
     out = io.BytesIO(); canvas.save(out, "PNG")
-    return out.getvalue(), {"step": "by_height", **h, "scale": round(th / max(1, y1 - top), 4)}
+    return out.getvalue(), {"step": "by_height", **h, "scale": round(k, 4)}
 
 
 def run_figure(job: dict) -> None:                                   # kind "figure" (owner 11-30): one figure, every yaw
     st = json.loads((TEMPLATES / "style_25d.json").read_text(encoding="utf-8"))   # negative extra
     pw, hw, ps = job["pose_3d"], job["pass_25d_head"], job["set"]   # AnyPose, head-kept 2.5D, stand set
-    c = {**pw["config"], **ps["pose"]}                               # base_{gender}_idle / Idle_Armature / 1
+    c = {**pw["config"], **ps["pose"], **(job.get("model3d") or {})}   # base_{gender}_idle / Idle_Armature / 1; rifts: mask glb (owner 12-01)
     d = asset.root() / "figures" / job["era"] / job["figure_id"]; d.mkdir(parents=True, exist_ok=True)
     if job.get("src"):                                               # owner 11-30: other angles from his chosen picture
         base = Path(job["src"]["path"]).read_bytes()                 # image 1 of AnyPose
@@ -374,6 +384,18 @@ def run_figure(job: dict) -> None:                                   # kind "fig
         s0 = {"step": "txt2img", "gpu_job_id": o.get("job_id"), "seed": seed, "lora": job["lora"], "workflow": g,
               **({"hires": hs} if hs else {})}
     neg = f"{job['negative']}, {st['negative_extra']}"
+    mk = job.get("mask_keep")                                        # owner 12-02 (probe 6)
+    if mk and job.get("src"):                                        # describe the mask of image 1, put it in both prompts
+        import io                                                    # picture bytes
+        from helper import face                                      # Gemma (PNG, same helper as the head-shot maid)
+        im = Image.open(io.BytesIO(base)).convert("RGBA"); bb = im.getbbox()
+        hd = im.crop((bb[0], bb[1], bb[2], bb[1] + int((bb[3] - bb[1]) * mk["head_share"])))   # his head (share from the setting)
+        w = Image.new("RGBA", hd.size, "white"); w.alpha_composite(hd); b = io.BytesIO(); w.convert("RGB").save(b, "PNG")
+        desc = face.ask(mk["ask"], b.getvalue()).rstrip(".")         # e.g. "White, porcelain, angular, cracked, golden lines ..."
+        job = {**job, "prompt": job["prompt"].replace(mk["text"], mk["words"].format(desc=desc)),
+               "anypose_prompt": job["anypose_prompt"].replace(mk["text"], mk["anypose"].format(desc=desc))}
+        neg = f"{neg}, {mk['negative']}"                             # 2.5D: no open mouth / teeth / other mask
+        s0["mask_desc"] = desc                                       # recorded in the picture's .json
     for yaw in ps["yaws"]:                                           # e.g. [0] or -45, 0, 45
         s = random.randint(1, 2**31 - 1)
         tag = f"figure_{job['id']}_{job.get('variant_prefix', '')}{ps['code']}_{yaw}"
@@ -383,7 +405,14 @@ def run_figure(job: dict) -> None:                                   # kind "fig
         posed, s1 = pose_3d(base, body, pw, s, tag, "", job["outfit"], f"{job['anypose_prompt']} {yw}".strip())   # pose from the 3D body + its words
         fin, s2 = head_keep_pass(posed, f"{job['prompt']}, {yw}" if yw else job["prompt"], neg, hw, s + 1, (c["width"], c["height"]), tag, job["outfit"],
                                  lora=job["lora"] == "head_only")   # A: maid LoRA here only; B: none
-        fin, s3 = trim_rim(posed, fin, pw, tag); s2.append(s3)       # no white rim
+        if pw["config"].get("figure_trim_rim", True):              # owner 12-01: off for era characters (grey card, the 2.5D cut-out is clean)
+            fin, s3 = trim_rim(posed, fin, pw, tag); s2.append(s3)   # no white rim
+        ep = int(pw["config"].get("edge_erode_px", 0))               # owner 12-01: pull the cut-out edge in (white rim), no outline from the pose step
+        if ep > 0:
+            import io                                                # picture bytes
+            from PIL import ImageFilter                              # min filter = erode
+            ei = Image.open(io.BytesIO(fin)).convert("RGBA"); ei.putalpha(ei.getchannel("A").filter(ImageFilter.MinFilter(2 * ep + 1)))
+            eb = io.BytesIO(); ei.save(eb, "PNG"); fin = eb.getvalue(); s2.append({"step": "edge_erode", "px": ep})
         fin, s4 = by_height(fin, job["height"]); s2.append(s4)       # owner 11-30: his own height on the shared canvas
         p = d / f"{tag}.png"; p.write_bytes(fin)
         with Image.open(p) as im:
@@ -494,6 +523,47 @@ def run_one(job: dict) -> None:                                      # one job, 
                          "gpu_job_id": out.get("job_id")})       # pending; the API copies it (and the .json) to S3
     r.raise_for_status()                                         # registered
     log.info("job %s (%s) maid %s: registered", job["id"], kind, job["maid_id"])   # ids only
+    if kind == "new_maid" and job.get("headshot"):               # owner 12-02: then put the photo's face + hair on this picture
+        run_headshot(job, p)
+
+
+def run_headshot(job: dict, base: Path) -> None:                     # v4 flow steps 3-6 on a new maid's first picture (owner 12-02)
+    import io                                                        # picture bytes
+    from helper import face                                          # Gemma (same helper as the photo check)
+    h = job["headshot"]                                              # photo, head crop, prompts from the settings
+    look = face.ask(h["headshot_look_prompt"], Path(h["photo"]).read_bytes())   # her face + hair as tags
+    m = Image.open(base).convert("RGBA")                             # the new maid's first picture (cut out)
+    w = Image.alpha_composite(Image.new("RGBA", m.size, "white"), m).convert("RGB")   # on white, as the v4 probe
+    bw = io.BytesIO(); w.save(bw, "PNG")                             # image 1 bytes
+    seed = random.randint(1, 2**31 - 1)                              # a new picture each time
+    t = f"hs_{job['id']}"                                            # file name stem in ComfyUI
+    g = outfit_graph({"prompt": h["headshot_edit_prompt"]}, f"{t}_maid.png", f"{t}_head.png")   # image 1 = maid, image 2 = face
+    g["8"]["inputs"]["seed"] = seed                                  # KSampler
+    g["10"]["inputs"]["filename_prefix"] = f"{t}_edit"               # traceable
+    o = gpu_mgmt.run("comfyui_edit", {"workflow": g, "images": {f"{t}_maid.png": face.b64(bw.getvalue()),
+                     f"{t}_head.png": face.b64(Path(h["head"]).read_bytes())}}, WAIT_S, gpu_id="ai-02/0")   # face + hair
+    edit = gpu_mgmt.fetch(_first(o))                                 # the edited picture
+    outfit = face.ask(h["headshot_outfit_prompt"], edit)             # the clothes she wears now
+    words = h["headshot_pass_prompt"].format(head=job["prompt"].split("1girl, solo, ", 1)[0], look=look, outfit=outfit)   # 2.5D words
+    neg = f"{job['negative']}, {h['headshot_negative_extra']}"       # her negative + no hair accessories
+    with Image.open(io.BytesIO(edit)) as im:
+        size = im.size                                               # the edit's size
+    fin, s2 = head_keep_pass(edit, words, neg, job["pass_25d_head"], seed + 1, size, t)   # head-kept 2.5D (as v4)
+    p = base.with_name(f"headshot_{job['id']}.png")                  # next to her first picture
+    p.write_bytes(fin)
+    with Image.open(p) as im:
+        W, H = im.size                                               # the real size
+    p.with_suffix(".json").write_text(json.dumps({"image": p.name, "render_job_id": job["id"], "kind": "headshot",
+        "maid_id": job["maid_id"], "photo": h["photo"], "head": h["head"], "base": str(base), "look": look, "outfit": outfit,
+        "prompt": words, "negative": neg, "seed": seed, "steps": [{"step": "edit", "gpu_job_id": o.get("job_id"), "seed": seed}, *s2],
+        "created_at": int(time.time() * 1000)}, ensure_ascii=False, indent=1), encoding="utf-8")   # how it was made
+    r = httpx.post(f"{API}/api/v1/admin/assets", headers={"X-Admin-Key": os.environ["ADMIN_KEY"]}, timeout=120,
+                   json={"path": str(p), "kind": "full_body", "maid_id": job["maid_id"], "variant": "headshot",
+                         "prompt": words, "model": "qwen_edit_2511+head25d+hires", "seed": seed, "style": "mymaid25d",
+                         "outfit_kind": "casual", "outfit_code": "casual", "width": W, "height": H,
+                         "gpu_job_id": o.get("job_id")})              # pending, on the new maid
+    r.raise_for_status()                                             # registered
+    log.info("job %s (headshot) maid %s: registered", job["id"], job["maid_id"])   # ids only
 
 
 def _loop(n: int, once: bool) -> None:                               # one worker loop: take a job, draw it, repeat

@@ -1,0 +1,166 @@
+{
+ "doc": "owner 12-02 搜寶：選目標",
+ "tab": "home",
+ "name": {
+  "en": "Raid: pick a target",
+  "ja": "お宝探し：目標選び",
+  "zh_cn": "搜宝：选目标",
+  "zh_tw": "搜寶：選目標"
+ },
+ "route": "/raid",
+ "texts": [
+  {
+   "key": "title",
+   "value": {
+    "en": "Raid",
+    "ja": "お宝探し",
+    "zh_cn": "搜宝",
+    "zh_tw": "搜寶"
+   }
+  },
+  {
+   "key": "mine",
+   "value": {
+    "en": "I pick",
+    "ja": "自分で選ぶ",
+    "zh_cn": "我自己挑",
+    "zh_tw": "我自己挑"
+   }
+  },
+  {
+   "key": "auto",
+   "value": {
+    "en": "Let the game pick",
+    "ja": "ゲームに任せる",
+    "zh_cn": "交给游戏挑",
+    "zh_tw": "交給遊戲挑"
+   }
+  },
+  {
+   "key": "vault_of",
+   "value": {
+    "en": "{name}'s vault",
+    "ja": "{name}の金庫",
+    "zh_cn": "{name}的金库",
+    "zh_tw": "{name}的金庫"
+   }
+  },
+  {
+   "key": "prefer",
+   "value": {
+    "en": "Prefers",
+    "ja": "得意",
+    "zh_cn": "偏好",
+    "zh_tw": "偏好"
+   }
+  },
+  {
+   "key": "size",
+   "value": {
+    "en": "Vault",
+    "ja": "金庫",
+    "zh_cn": "金库",
+    "zh_tw": "金庫"
+   }
+  },
+  {
+   "key": "small",
+   "value": {
+    "en": "Small",
+    "ja": "少",
+    "zh_cn": "少",
+    "zh_tw": "少"
+   }
+  },
+  {
+   "key": "mid",
+   "value": {
+    "en": "Medium",
+    "ja": "中",
+    "zh_cn": "中",
+    "zh_tw": "中"
+   }
+  },
+  {
+   "key": "big",
+   "value": {
+    "en": "Big",
+    "ja": "多",
+    "zh_cn": "多",
+    "zh_tw": "多"
+   }
+  },
+  {
+   "key": "start",
+   "value": {
+    "en": "Start",
+    "ja": "開始",
+    "zh_cn": "开始",
+    "zh_tw": "開始"
+   }
+  },
+  {
+   "key": "none",
+   "value": {
+    "en": "Nowhere to raid right now",
+    "ja": "今お宝探しできる場所はありません",
+    "zh_cn": "现在没有可以搜宝的地方",
+    "zh_tw": "現在沒有可以搜寶的地方"
+   }
+  },
+  {
+   "key": "auto_note",
+   "value": {
+    "en": "The game picks the vault your maid can take the most from",
+    "ja": "このメイドが一番多く取れる金庫をゲームが選びます",
+    "zh_cn": "游戏会替你挑这位女仆能偷最多的金库",
+    "zh_tw": "遊戲會替你挑這位女僕能偷最多的金庫"
+   }
+  },
+  {
+   "key": "strength",
+   "value": {
+    "en": "Strength",
+    "ja": "力",
+    "zh_cn": "力量",
+    "zh_tw": "力量"
+   }
+  },
+  {
+   "key": "intelligence",
+   "value": {
+    "en": "Intelligence",
+    "ja": "知恵",
+    "zh_cn": "智慧",
+    "zh_tw": "智慧"
+   }
+  },
+  {
+   "key": "endurance",
+   "value": {
+    "en": "Endurance",
+    "ja": "耐久",
+    "zh_cn": "耐力",
+    "zh_tw": "耐力"
+   }
+  },
+  {
+   "key": "stamina",
+   "value": {
+    "en": "Stamina",
+    "ja": "体力",
+    "zh_cn": "体力",
+    "zh_tw": "體力"
+   }
+  }
+ ],
+ "assets": [],
+ "layout": [],
+ "status": "draft",
+ "styles": {},
+ "elements": [],
+ "settings": [
+  "raid_rules"
+ ],
+ "references": []
+}

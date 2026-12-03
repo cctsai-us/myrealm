@@ -1,0 +1,10 @@
+[Unit]
+Description=myrealm admin site QA (Next.js production build on 127.0.0.1:5000)
+
+[Service]
+WorkingDirectory=/home/cctsai/dev/myrealm/web/apps/admin
+ExecStart=/bin/bash -c 'exec env PATH=/home/cctsai/miniconda3/envs/myrealm/bin:$PATH npm run start'
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

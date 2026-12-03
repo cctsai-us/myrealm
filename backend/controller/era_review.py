@@ -184,6 +184,17 @@ def add_figure(db, code: str, fig: dict, who: str) -> dict:
     return figs[-1]                                                  # what is stored
 
 
+def put_pool(db, code: str, kind: str, gender: str, part: str, items: list[dict], who: str = "") -> dict:
+    """Replace universe.<kind>.traits_pool.<gender>.<part> (suits: {suit, id, inner}); repo era.json first, then the DB."""
+    if any(not (x.get("id") and x.get("inner")) for x in items):     # every suit needs an id and its words
+        raise AppError(400, "pool.bad_item", "每一套都要有 id 和 inner")
+    f, d = _load(code)                                               # the repo era.json
+    pool = d.setdefault("universe", {}).setdefault(kind, {}).setdefault("traits_pool", {}).setdefault(gender, {})
+    pool[part] = [{"suit": True, "id": x["id"], "inner": x["inner"]} for x in items]   # same shape as the maid pool
+    _store(db, code, f, d)                                           # file first, then the DB
+    return {"kind": kind, "gender": gender, part: pool[part]}
+
+
 def edit_node(db, code: str, node_id: str, fields: dict, who: str) -> dict:
     """Change some fields of one site / Event / page (found by its 12-letter id); only the keys of EDITABLE for that
     node; the repo era.json first, then the DB. A page whose narrative or scene changes goes back to pending."""
@@ -216,7 +227,8 @@ def edit_node(db, code: str, node_id: str, fields: dict, who: str) -> dict:
         rf.update(fields)                                            # write them
         _store(db, code, f, d)                                       # repo era.json first, then the DB
         return {"kind": "rift", "id": node_id, **{k: rf[k] for k in fields}}   # what is stored now
-    for mt in ((d.get("universe") or {}).get("maid") or {}).get("list") or []:   # regular maids (12-letter ids)
+    u = d.get("universe") or {}
+    for mt in ((u.get("maid") or {}).get("list") or []) + ((u.get("starter") or {}).get("list") or []):   # regular + non-event maids (owner 12-01)
         if mt.get("id") != node_id:                                  # not this one
             continue
         bad = [k for k in fields if k not in EDITABLE["maid"]]       # only the characters page fields
@@ -259,7 +271,7 @@ def register_base(db, code: str, page_id: str, path: str, who: str) -> dict:
     p = Path(path)
     if not p.is_file():
         raise AppError(400, "asset.no_file", "找不到檔案")
-    _, w, h = asset._image_size(p.read_bytes()[:65536])
+    _, w, h = asset._image_size(p.read_bytes())                      # whole file: a camera JPEG's EXIF can push the size past 64 KB (owner 12-01)
     f, d = _load(code)
     page = _page(d, page_id)
     a, _ = asset._pool_add(db, p, "media", {"folder": f"scene_base/{code}", "source": "scene_base", "page_id": page_id},

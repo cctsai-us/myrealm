@@ -80,6 +80,24 @@
     "zh_cn": "体力",
     "zh_tw": "體力"
    }
+  },
+  {
+   "key": "raid_title",
+   "value": {
+    "en": "Raid",
+    "ja": "お宝探し",
+    "zh_cn": "搜宝",
+    "zh_tw": "搜寶"
+   }
+  },
+  {
+   "key": "no_attacks",
+   "value": {
+    "en": "No attacks left",
+    "ja": "出撃回数がありません",
+    "zh_cn": "没有出击次数",
+    "zh_tw": "沒有出擊次數"
+   }
   }
  ],
  "assets": [
@@ -528,11 +546,11 @@
    "id": "title"
   },
   {
-   "h": 29.26,
-   "w": 30.69,
-   "x": 19.05,
-   "y": 24.17,
-   "z": 3,
+   "h": 29.54,
+   "w": 35.93,
+   "x": 16.4,
+   "y": 23.95,
+   "z": 1,
    "id": "maid_image"
   },
   {
@@ -751,7 +769,8 @@
    "title": "AoyagiReishoTitle",
    "button": "LuckiestGuy",
    "number": "TitanOne_400Regular"
-  }
+  },
+  "bg_dim": 0.4
  },
  "elements": [
   {

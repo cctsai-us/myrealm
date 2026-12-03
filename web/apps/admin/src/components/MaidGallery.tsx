@@ -59,7 +59,7 @@ export default function MaidGallery({ items, start, title, labels, onReview, onC
           {items.map((a, i) => (
             <button key={a.id} type="button" onClick={() => api?.scrollTo(i)}   // jump to it
                     className={`relative h-24 w-16 shrink-0 overflow-hidden rounded border-2 ${i === at ? 'border-sky-600' : 'border-transparent'}`}>
-              <img src={src(a.id)} alt="" loading="lazy" className="h-full w-full object-cover object-top" />   {/* small */}
+              <img src={`/api/v1/admin/assets/${a.id}/thumb?size=320&crop=fit`} alt="" loading="lazy" className="h-full w-full object-cover object-top" />   {/* small */}
               <span className={`absolute bottom-0 left-0 right-0 text-[10px] text-white ${a.status === 'approved' ? 'bg-emerald-600' : a.status === 'rejected' ? 'bg-rose-600' : 'bg-slate-500'}`}>
                 {a.status}                                           {/* approved / rejected / pending */}
               </span>

@@ -1,4 +1,5 @@
-"""Scene base photos (owner 11-30): download each page's Commons original listed in <event>/pages.json, one at a time
+"""Scene base photos (owner 11-30): download each page's Commons original listed in <event>/pages.json (bigger than needed:
+a Commons thumbnail at least 3840 wide and 2600 tall, owner 12-01), one at a time
 (0050tech: 2 s apart, honor Retry-After, 60 s if absent), keep only real JPEG/PNG files at least 2000 px tall."""
 import argparse, glob, json, os, time, urllib.error, urllib.parse, urllib.request   # CLI, files, JSON, paths, pacing, HTTP, quoting
 from PIL import Image                                                # check each downloaded file
@@ -11,7 +12,7 @@ a = ap.parse_args()
 def size(path: str):                                                 # (w, h) of a real JPEG/PNG, else None
     try:
         with Image.open(path) as im:
-            return im.size if im.format in ("JPEG", "PNG") else None
+            return im.size if im.format in ("JPEG", "MPO", "PNG") else None   # MPO = a camera JPEG with an extra picture inside (owner 12-01)
     except Exception:                                                # missing, HTML error page, broken file
         return None
 
@@ -35,6 +36,11 @@ def todo() -> list:                                                  # pages who
 for f, p in todo():                                                  # one at a time, in folder order
     os.makedirs(os.path.dirname(f), exist_ok=True)                   # original/ of that event
     url = urllib.parse.quote(p["original_url"], safe=":/%")         # non-ASCII file names (彦根城_...) -> %XX
+    W, H = p.get("width") or 0, p.get("height") or 1                 # the original's size (pages.json)
+    tw = max(3840, -(-2600 * W // H))                                # thumbnail width that keeps the height >= 2600 (wide photos need more)
+    if W > tw and "/wikipedia/commons/" in url:                      # owner 12-01: Commons' cached thumbnail, not the original
+        head, name = url.rsplit("/", 1)                              # .../commons/a/ab + File.jpg
+        url = head.replace("/wikipedia/commons/", "/wikipedia/commons/thumb/") + f"/{name}/{tw}px-{name}"   # far fewer 429s
     tries = 0                                                        # non-HTTP errors on this file
     while True:                                                      # retry the same file after a 429
         try:

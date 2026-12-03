@@ -8,20 +8,22 @@ import { useTranslations } from 'next-intl';                         // labels
 import { api } from '@/lib/api';                                     // same-origin admin API
 import { useJobs } from '@/components/useJobs';                      // progress of the jobs one click queued (every 10 s)
 
-export type Pic = { id: string; variant: string; status: string; url: string; width: number; height: number; created_at: number };
-export type Group = { key: string; poses: string[]; steps: string[][] };   // e.g. battle: poses front/l45/r45, steps [[front], [l45, r45]]
+export type Pic = { id: string; variant: string; status: string; url: string; width: number; height: number; created_at: number; head?: { x: number; y: number; w: number; h: number } | null };   // head: 07's head box (shares)
+export type Group = { key: string; poses: string[]; steps: string[][]; title?: string };   // title: a label not in the i18n file (a uniform's name)   // e.g. battle: poses front/l45/r45, steps [[front], [l45, r45]]
 type Skip = { slot: string; code: string; message: string };         // a slot the backend did not queue, and why
 
-export default function CharPics({ code, charId, prefix, groups, pics, reload, all }: {
+export default function CharPics({ code, charId, prefix, groups, pics, reload, all, set }: {
   code: string; charId: string; prefix: string;                      // era, era.json id, '' or 'nomask_' / 'lv3_mask_'
+  set?: number;                                                      // regular maids / rifts: picture set k (variant s{k}_…), owner 11-30
   groups: Group[]; pics: Pic[]; reload: () => void; all?: boolean }) {   // slots; pictures (newest first); read again; show "all"
   const t = useTranslations('chars');                                // labels
   const [skip, setSkip] = useState<Skip[]>([]);                      // why the last click skipped some slots
   const [big, setBig] = useState<Pic | null>(null);                  // owner 12-01: click a picture to see it large, then approve / reject there
-  const jobs = useJobs(`char.${code}.${charId}.${prefix}`, reload, () => reload());   // one progress line per character + mask set
+  const sp = set ? `s${set}_` : '';                                  // the set part of every shown variant
+  const jobs = useJobs(`char.${code}.${charId}.${sp}${prefix}`, reload, () => reload());   // one progress line per character + mask set
   const pic = (v: string) => pics.find((p) => p.variant === v && p.status === 'approved') ?? pics.find((p) => p.variant === v);   // approved first, else newest
   const render = (slots: string[]) => api<{ queued: string[]; skipped: Skip[] }>(`/eras/${code}/characters/${charId}/render`, {
-    method: 'POST', body: JSON.stringify({ slots }) })               // the backend works out each slot
+    method: 'POST', body: JSON.stringify(set ? { slots, set } : { slots }) })               // the backend works out each slot
     .then((r) => { setSkip(r.skipped ?? []); jobs.start(r.queued); });   // follow the queued jobs; show the skipped ones
   const review = (p: Pic, ok: boolean) => {
     const note = ok ? '' : prompt(t('rejectWhy')) ?? '';             // a reason to reject
@@ -41,19 +43,20 @@ export default function CharPics({ code, charId, prefix, groups, pics, reload, a
       <div className="flex items-center gap-2 text-xs">
         {all && <button disabled={busy} onClick={() => render(['all'])} className={btn}>{t('genAll')}</button>}   {/* every slot it can draw now */}
         {jobs.batch && <span className="text-slate-600">{t('progress', { left: jobs.batch.left, total: jobs.batch.ids.length })}</span>}
+        {[...new Set(skip.filter((k) => !groups.some((g) => g.poses.some((pose) => [`${prefix}${g.key}_${pose}`, `${sp}${prefix}${g.key}_${pose}`].includes(k.slot)))).map((k) => k.message))]
+          .map((m) => <span key={m} className="text-amber-700">{m}</span>)}                {/* reasons not tied to one slot, e.g. "all" */}
       </div>
       <div className="flex flex-wrap gap-x-6 gap-y-3">{groups.map((g) => (   /* groups side by side, wrapping */
         <div key={g.key} className="space-y-1">
-          <div className="flex items-center gap-2 text-sm font-semibold">{t(`grp.${g.key}`)}
-            {g.steps.map((step) => (
-              <button key={step.join()} disabled={busy} onClick={() => render(step.map((s) => `${prefix}${g.key}_${s}`))}
-                      className={btn}>{label(step, g)}</button>))}
+          <div className="flex items-center gap-2 text-sm font-semibold">{g.title ?? t(`grp.${g.key}`)}
+            <button disabled={busy} onClick={() => render(g.poses.map((s) => `${sp}${prefix}${g.key}_${s}`))}   // owner 12-02: the whole group;
+                    className={btn}>{label(g.poses, g)}</button>   {/* the backend skips approved / pending slots and draws the rest */}
           </div>
           <div className="flex flex-wrap gap-2">{g.poses.map((pose) => {
-            const v = `${prefix}${g.key}_${pose}`; const p = pic(v); const w = why(v);   // this slot, its picture, a skip reason
+            const v = `${sp}${prefix}${g.key}_${pose}`; const p = pic(v); const w = why(v) ?? why(`${prefix}${g.key}_${pose}`);   // this slot, its picture, a skip reason
             return (
               <div key={v} className="w-32 space-y-1 rounded border bg-white p-1">
-                {p ? <img src={p.url} alt={v} onClick={() => setBig(p)} className="h-44 w-full cursor-zoom-in object-contain" />
+                {p ? <img src={`/api/v1/admin/assets/${p.id}/thumb?size=256&crop=fit`} alt={v} loading="lazy" onClick={() => setBig(p)} className="h-44 w-full cursor-zoom-in object-contain" />
                    : <div className="flex h-44 items-center justify-center bg-slate-100 text-xs text-slate-400">—</div>}
                 <div className="flex items-center justify-between text-xs">
                   <span>{t(`pose.${pose}`)}</span>

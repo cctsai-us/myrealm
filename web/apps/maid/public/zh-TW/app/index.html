@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <title>MyM8</title>
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
@@ -24,14 +24,23 @@
       }
     </style>
     <link rel="preconnect" href="https://static.line-scdn.net" crossorigin />
-    <link rel="preconnect" href="https://mymaid-media-dev1.yoii.ai" crossorigin />
     <script src="https://static.line-scdn.net/liff/edge/2/sdk.js" async></script>
     <style>
       #splash { position: fixed; inset: 0; background: #0f1016; display: flex; flex-direction: column; align-items: center; justify-content: center; }
       #splash b { font: 900 30px system-ui, sans-serif; color: #ffe066; letter-spacing: 2px; -webkit-text-stroke: 2px #5a2a00; paint-order: stroke; }
       #splash i { margin-top: 16px; width: 28px; height: 28px; border: 3px solid #ffe06655; border-top-color: #ffe066; border-radius: 50%; animation: s 0.8s linear infinite; }
       @keyframes s { to { transform: rotate(360deg); } }
+      html, body, #root { height: 100dvh; }   /* owner 12-02: iPhone LINE — the visible screen, not the shorter 100% (overlays reached short of the bottom) */
+      html, body, #root { touch-action: pan-x pan-y; }   /* owner 12-02: iPhone ignores user-scalable=no: allow scrolling only, no pinch or double-tap zoom */
     </style>
+    <script>
+      ['gesturestart', 'gesturechange'].forEach(function (t) {        // iPhone pinch events: cancel them (owner 12-02)
+        document.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false });
+      });
+      document.addEventListener('touchmove', function (e) {           // any 2-finger move: no zoom
+        if (e.touches.length > 1) e.preventDefault();
+      }, { passive: false });
+    </script>
   </head>
 
   <body>
@@ -39,6 +48,6 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"><div id="splash"><b>MyM8</b><i></i></div></div>
-  <script src="/zh-TW/app/_expo/static/js/web/__expo-metro-runtime-b6df207378fad70f7d5676de945fdb11.js" defer></script><script src="/zh-TW/app/_expo/static/js/web/__common-88b32a0b69524c684c83ce459bed960c.js" defer></script><script src="/zh-TW/app/_expo/static/js/web/entry-64ca13ec244ad15fb07d88f238e8fe11.js" defer></script>
+  <script src="/zh-TW/app/_expo/static/js/web/__expo-metro-runtime-b6df207378fad70f7d5676de945fdb11.js" defer></script><script src="/zh-TW/app/_expo/static/js/web/__common-329467bd0c5b7f13cdfef5d10a3c418c.js" defer></script><script src="/zh-TW/app/_expo/static/js/web/entry-203f88dbf74282f19b487fffa0f30b2d.js" defer></script>
 </body>
 </html>

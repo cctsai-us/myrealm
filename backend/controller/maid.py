@@ -266,13 +266,13 @@ def delete(db, maid_id: uuid.UUID) -> dict:
     if r.is_taken(maid_id):                                          # in a player's open candidate set
         raise AppError(409, "maid.taken", "這位女僕在玩家的候選裡，不能刪")
     rows = AssetRepo(db).of_maid(maid_id)                            # every picture of hers
-    files = [(a.path, a.s3_key) for a in rows]                       # kept before the rows go
+    files = [(a.path, a.s3_key, list(a.sizes or [])) for a in rows]                       # kept before the rows go
     cid, in_era = (m.data or {}).get("id"), m.era_id is not None     # her 12-letter id; era maid or not
     AssetRepo(db).purge(rows)                                        # asset rows (approved too, 0027)
     r.delete(m); r.commit()                                          # her row; one transaction with the assets
     n = {"files": 0, "s3": 0}                                        # files removed
-    for p, k in files:                                               # only after the DB said yes
-        for x, v in asset.drop_files(p, k).items():
+    for p, k, z in files:                                               # only after the DB said yes
+        for x, v in asset.drop_files(p, k, z).items():
             n[x] += v
     maid_files.remove(maid_id)                                       # her folder
     for d in {Path(p).parent for p, _ in files}:                     # her picture folders on ai-02
@@ -508,7 +508,10 @@ def detail(db, maid_id: uuid.UUID) -> dict:
     if m.era_id is None:                                             # not in an era: global/maids.json
         g = _json.loads((data_dir / "maids.json").read_text(encoding="utf-8"))["traits_pool"]["female"]
         n = (d.get("traits") or {}).get("normal") or {}
-        outfits["normal"] = {**n, "inner": next((x["inner"] for x in g["normal"] if x["id"] == n.get("id")), n.get("inner"))}
+        where = {x["id"]: (s, x) for s, cities in g["normal"].items() for c in cities.values() for x in c}   # suit id -> (season, suit)
+        mine = {s: x for s, x in n.items() if isinstance(x, dict)} if "id" not in n else {where.get(n["id"], ("normal", {}))[0]: n}   # {season: {id}}; older maids: one suit
+        for s, x in mine.items():                                    # owner 12-01: one outfit per season
+            outfits[s] = {**x, "inner": (where.get(x.get("id")) or (None, {}))[1].get("inner", x.get("inner"))}
         outfits["uniform"] = {"ref_path": (g.get("uniform") or {}).get("ref_path"), "inner": (g.get("uniform") or {}).get("inner")}
     else:
         outfits = {k: v for k, v in (d.get("traits") or {}).items() if k != "look"}

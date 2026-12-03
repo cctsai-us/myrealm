@@ -14,7 +14,7 @@ type Row = { id: string; match: string; symbol: string; reward: string; amount: 
 type Slot = { mode: string; random_coin: number[]; symbols: Sym[]; paytable: Row[]; spins: { initial: number; per_hour: number; max: number }; bets: { x: number; min_spins: number }[] };
 type Odds = { cells: { id: string; p: number[] }[]; rows: { id: string; p: number }[]; hit: number; per_spin: Record<string, number> };
 type Theme = { code: string; name: L4; assets: Record<string, string> };
-const TABS = ['symbols', 'paytable', 'spins', 'odds'] as const;
+const TABS = ['symbols', 'paytable', 'spins', 'odds'] as const;   // 指定結果 moved to 對戰 › 測試 (owner 12-03)
 const inp = 'rounded border px-2 py-1';
 const pct = (p: number) => `${(p * 100).toFixed(p < 0.01 ? 3 : 2)}%`;
 const oneIn = (p: number) => (p > 0 ? `1 / ${Math.round(1 / p).toLocaleString()}` : '—');
@@ -87,7 +87,7 @@ export default function SlotPage() {
               <td className="p-1 text-center"><input type="checkbox" checked={s.active} onChange={(e) => sym(i, { active: e.target.checked })} /></td>
               {themes.map((th) => { const aid = th.assets[`home.symbol_${s.id}`]; return (
                 <td key={th.code} className="p-1"><button onClick={() => setPick({ theme: th.code, sym: s.id })} className="h-12 w-12 rounded border border-dashed">
-                  {aid ? <img src={`/api/v1/admin/assets/${aid}/file`} alt="" className="h-full w-full object-contain" /> : '＋'}</button></td>); })}
+                  {aid ? <img src={`/api/v1/admin/assets/${aid}/thumb?size=160&crop=fit`} alt="" className="h-full w-full object-contain" /> : '＋'}</button></td>); })}
               <td><button onClick={() => set({ symbols: d.symbols.filter((_, j) => j !== i) })} className="px-2 text-rose-600">✕</button></td>
             </tr>))}</tbody>
           <tfoot><tr><td className="p-2" colSpan={4}><button onClick={() => set({ symbols: [...d.symbols, { id: '', name: { en: '', ja: '', zh_tw: '', zh_cn: '' }, weights: [10, 10, 10], active: true }] })} className="rounded border px-2">{t('add')}</button>

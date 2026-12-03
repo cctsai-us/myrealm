@@ -127,9 +127,9 @@
    ],
    "anypose_prompt": "Make the person in image 1 do the exact same pose of the person in image 2. Changing the style and background of the image of the person in image 1 is undesirable, so don't do it. The new pose should be pixel accurate to the pose we are trying to copy. The position of the arms, hands, fingers, head and legs should be the same as the pose we are trying to copy. Head tilt and eye gaze pose should match the person in image 2. Remove the background of image 2, and replace it with the background of image 1. Keep the face, hair and clothes of the person in image 1 the same. Full body. Don't change the identity of the person in image 1, keep their appearance the same.",
    "yaw_words": {
-    "-45": "The person's body and face are turned toward the LEFT side of the picture (three-quarter view facing left), a confident victory pose: one fist raised high above the head, the other hand on the hip, a big proud smile.",
-    "45": "The person's body and face are turned toward the RIGHT side of the picture (three-quarter view facing right), a confident victory pose: one fist raised high above the head, the other hand on the hip, a big proud smile.",
-    "0": "The person faces the viewer (front view), a confident victory pose: one fist raised high above the head, the other hand on the hip, a big proud smile."
+    "-45": "The person's body and face are turned toward the LEFT side of the picture (three-quarter view facing left), a confident victory pose: one fist raised high above the head, the other hand on the hip, a big proud smile., kimono hem fully closed, legs and knees completely covered by the fabric, no slit",
+    "45": "The person's body and face are turned toward the RIGHT side of the picture (three-quarter view facing right), a confident victory pose: one fist raised high above the head, the other hand on the hip, a big proud smile., kimono hem fully closed, legs and knees completely covered by the fabric, no slit",
+    "0": "The person faces the viewer (front view), a confident victory pose: one fist raised high above the head, the other hand on the hip, a big proud smile., kimono hem fully closed, legs and knees completely covered by the fabric, no slit"
    },
    "_comment": "owner 12-01: Mixamo 'Victory' frame 100; owner 12-01: front + both 45 degrees; -45 faces left (foe side), 45 faces right (own side)"
   },
@@ -153,9 +153,9 @@
    ],
    "anypose_prompt": "Make the person in image 1 do the exact same pose of the person in image 2. Changing the style and background of the image of the person in image 1 is undesirable, so don't do it. The new pose should be pixel accurate to the pose we are trying to copy. The position of the arms, hands, fingers, head and legs should be the same as the pose we are trying to copy. Head tilt and eye gaze pose should match the person in image 2. Remove the background of image 2, and replace it with the background of image 1. Keep the face, hair and clothes of the person in image 1 the same. Full body. Don't change the identity of the person in image 1, keep their appearance the same.",
    "yaw_words": {
-    "-45": "The person's body and face are turned toward the LEFT side of the picture (three-quarter view facing left), kneeling on the ground after a lost fight, head slightly lowered, catching her breath, eyes still unyielding; no tears, no wounds.",
-    "45": "The person's body and face are turned toward the RIGHT side of the picture (three-quarter view facing right), kneeling on the ground after a lost fight, head slightly lowered, catching her breath, eyes still unyielding; no tears, no wounds.",
-    "0": "The person faces the viewer (front view), kneeling on the ground after a lost fight, head slightly lowered, catching her breath, eyes still unyielding; no tears, no wounds."
+    "-45": "The person's body and face are turned toward the LEFT side of the picture (three-quarter view facing left), kneeling on the ground after a lost fight, head slightly lowered, catching her breath, eyes still unyielding; no tears, no wounds., kimono hem fully closed, legs and knees completely covered by the fabric, no slit",
+    "45": "The person's body and face are turned toward the RIGHT side of the picture (three-quarter view facing right), kneeling on the ground after a lost fight, head slightly lowered, catching her breath, eyes still unyielding; no tears, no wounds., kimono hem fully closed, legs and knees completely covered by the fabric, no slit",
+    "0": "The person faces the viewer (front view), kneeling on the ground after a lost fight, head slightly lowered, catching her breath, eyes still unyielding; no tears, no wounds., kimono hem fully closed, legs and knees completely covered by the fabric, no slit"
    },
    "_comment": "owner 12-01: Mixamo 'Kneeling Idle' frame 50 (hands clean); owner 12-01: front + both 45 degrees; -45 faces left, 45 faces right"
   }

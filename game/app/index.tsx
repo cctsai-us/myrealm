@@ -116,7 +116,8 @@ export default function Home() {
         if (coin > 0 && st) { const lo = f.coins_min ?? 3, hi = f.coins_max ?? 8;
           hud.fly({ kind: 'coin', from, pieces: lo + Math.round((hi - lo) * Math.min(1, coin / (st.max_win * bet))), total: r.balances.coin, delay }); delay += f.gap_ms ?? 300; }
         if (got('sortie') > 0) { hud.fly({ kind: 'attack', from, pieces: got('sortie'), total: r.balances.sortie, delay }); delay += f.gap_ms ?? 300; }
-        if (got('capsule') > 0) hud.fly({ kind: 'egg', from, pieces: got('capsule'), total: r.balances.capsule, delay });
+        if (got('capsule') > 0) { hud.fly({ kind: 'egg', from, pieces: got('capsule'), total: r.balances.capsule, delay }); delay += f.gap_ms ?? 300; }
+        if (got('raid') > 0) hud.fly({ kind: 'raid', from, pieces: got('raid'), total: r.balances.raid, delay });   // owner 12-01: three keys = one raid
       });
       setSt((x) => (x ? { ...x, balances: r.balances } : x));
       if (afterSpin === 'all' || (afterSpin === 'sword' && r.rewards.some((w) => w.kind === 'sortie'))) setTimeout(() => setSortieOpen(true), 1000);   // 出擊準備, a second after the result
@@ -133,7 +134,7 @@ export default function Home() {
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
           <Outlined size={30} font={F('Bungee_400Regular')} fill="#ffd34d" stroke="#3a1a03" width={2} drop="#1c0a01">{st ? fmt(st.max_win * bet) : ''}</Outlined>
         </View>);
-      case 'gem': case 'gem_plus': case 'menu': case 'envelope': case 'coin_plus': case 'coins': case 'hud_bar_coin': case 'hud_coin_icon': case 'hud_bar_gem': case 'hud_gem_icon': case 'hud_attacks': case 'hud_capsules':
+      case 'gem': case 'gem_plus': case 'menu': case 'envelope': case 'coin_plus': case 'coins': case 'hud_bar_coin': case 'hud_coin_icon': case 'hud_bar_gem': case 'hud_gem_icon': case 'hud_attacks': case 'hud_capsules': case 'hud_raids':
         return null;                                                  // owner 11-30: the shared top bar (src/TopBar.tsx) draws these on every screen
       case 'alerts': return s.styles?.alerts ? (
         <Alerts cfg={s.styles.alerts as any} texts={s.texts}             // eslint-disable-line @typescript-eslint/no-explicit-any

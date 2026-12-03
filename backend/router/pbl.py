@@ -91,6 +91,12 @@ def put_point_kind(key: str, body: PointKindIn, db: Session = Depends(get_db)) -
     return pbl.kind_view(pbl.put_point_kind(db, key, body.model_dump(exclude_unset=True)))   # only sent fields
 
 
+@admin_router.delete("/point-kinds/{key}")                           # owner 12-01: remove a kind nobody used
+def delete_point_kind(key: str, db: Session = Depends(get_db)) -> dict:
+    pbl.delete_point_kind(db, key)
+    return {"deleted": key}
+
+
 @admin_router.post("/points")                                        # award or take points
 def award_points(body: AwardPointsIn, db: Session = Depends(get_db)) -> dict:
     return pbl.award_points(db, body.player_id, body.kind, body.delta, body.reason, body.idem_key)   # new balance

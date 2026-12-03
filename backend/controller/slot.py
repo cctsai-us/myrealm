@@ -49,10 +49,18 @@ def _refill(db, pid, c: dict) -> dict:
 
 
 def pay(c: dict, reels: list[str], bet: int) -> list[tuple[str, int, str]]:
-    """What a draw pays: [(reward kind, amount, paytable row id)]. random mode: a random coin amount."""
-    if c.get("mode") == "random":                                    # until the paytable is set (owner 11-29)
+    """What a draw pays: [(reward kind, amount, paytable row id)]. Owner 12-02: every payout is a combo — gold, plus
+    whatever the paytable gives for the symbols drawn (3 swords -> sortie +1, 3 keys -> raid +1 ...).
+    random mode: the gold is a random amount (random_coin x bet); paytable mode: the gold is the paytable's coin rows."""
+    rows = _paytable(c, reels, bet)                                  # the symbols' prizes by the paytable
+    if c.get("mode") == "random":                                    # until the paytable's gold is set (owner 11-29)
         lo, hi = c["random_coin"]
-        return [("coin", (lo + secrets.randbelow(hi - lo + 1)) * bet, "random")]
+        return [("coin", (lo + secrets.randbelow(hi - lo + 1)) * bet, "random")] + [r for r in rows if r[0] != "coin"]
+    return rows                                                      # paytable mode: gold and prizes as listed
+
+
+def _paytable(c: dict, reels: list[str], bet: int) -> list[tuple[str, int, str]]:
+    """The paytable rows a draw hits: three alike pay alone; else two / each."""
     rows = [r for r in c["paytable"] if r.get("active", True)]
     out = []
     for r in rows:                                                   # three alike first: they pay alone
@@ -134,8 +142,10 @@ def spin(db, pid, bet: int, spin_id: str) -> dict:
     if _bal(db, pid)["spin"] < int(b.get("min_spins", 0)):
         raise AppError(409, "slot.bet_locked", "轉數不夠開這個倍率")
     syms = [s for s in c["symbols"] if s.get("active", True)]
-    reels = []
-    for i in range(3):                                               # each reel its own weights
+    n = pbl.slot_spins_since(db, pid, player.tester_since(db, pid) or 0) + 1   # her n-th spin (測試員: since ticked)
+    fixed = next((x["reels"] for x in setting.for_player(db, "slot_fixed_spins", pid, None) or [] if x["n"] == n), None)   # 指定結果
+    reels = list(fixed) if fixed else []                             # the fixed result, else the normal draw
+    for i in range(0 if fixed else 3):                               # each reel its own weights
         pool = [s["id"] for s in syms for _ in range(int(s["weights"][i]))]
         reels.append(secrets.choice(pool))
     paid = pay(c, reels, bet)
@@ -151,6 +161,22 @@ def spin(db, pid, bet: int, spin_id: str) -> dict:
 
 
 # ---------- admin (拉霸機 page) ----------
+
+def check_fixed(db, value) -> None:
+    """指定結果 (setting slot_fixed_spins, owner 12-02): [{n, reels}], n = a distinct spin number >= 1, reels = exactly
+    3 symbol ids of slot.json. A bad list is refused, never stored."""
+    ids = {s["id"] for s in cfg(db)["symbols"]}                      # every symbol of the slot
+    if not isinstance(value, list):
+        raise AppError(400, "slot.bad_fixed", "指定結果要是清單")
+    seen = set()
+    for x in value:
+        n, reels = (x or {}).get("n"), (x or {}).get("reels")
+        if not isinstance(n, int) or isinstance(n, bool) or n < 1 or n in seen:
+            raise AppError(400, "slot.bad_fixed", f"轉次要是不重複的正整數：{n}")
+        if not isinstance(reels, list) or len(reels) != 3 or any(r not in ids for r in reels):
+            raise AppError(400, "slot.bad_fixed", f"第 {n} 轉要剛好 3 個拉霸機裡有的符號")
+        seen.add(n)
+
 
 INT_MAX = 2**31 - 1                                                  # game.point_txn.delta is a 32-bit integer
 

@@ -5,7 +5,7 @@ from typing import Any, Optional
 from sqlalchemy import BigInteger, Boolean, ForeignKey, Index, Integer, SmallInteger, Text, UniqueConstraint
 from sqlalchemy import text as sql_text
 from sqlalchemy.dialects.postgresql import JSONB, UUID
-from sqlalchemy import case, exists, func, select                    # queries (Repo only): pool state, free maids, random, word match
+from sqlalchemy import case, exists, func, select, update                    # queries (Repo only): pool state, free maids, random, word match
 from sqlalchemy.dialects.postgresql import insert                    # upserts
 from sqlalchemy.exc import IntegrityError                            # unique clashes -> Clash
 from sqlalchemy.orm import Mapped, Session, mapped_column            # typed columns, the request's session
@@ -55,6 +55,31 @@ class Maid(IdMixin, AuditMixin, Base):
     site_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("game.site.id", ondelete="RESTRICT"))   # set when assigned
     status: Mapped[str] = mapped_column(Text, nullable=False, server_default=sql_text("'pending'"))   # ck_maid_status values
     data: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=sql_text("'{}'::jsonb"))   # the whole maid (0020)
+    source_id: Mapped[Optional[str]] = mapped_column(Text)            # era.json id she was copied from (0039)
+    era_site: Mapped[Optional[str]] = mapped_column(Text)             # reg-maid: era.json site id (0040)
+    era_event: Mapped[Optional[str]] = mapped_column(Text)            # reg-maid: era.json event id (0040)
+    hired_at: Mapped[Optional[int]] = mapped_column(BigInteger)       # joined this player
+    paid_day: Mapped[Optional[int]] = mapped_column(Integer)          # yyyymmdd (Taiwan) of the last wage day settled
+    unpaid_days: Mapped[int] = mapped_column(SmallInteger, nullable=False, server_default=sql_text("0"))   # days in a row unpaid
+    training_to: Mapped[Optional[int]] = mapped_column(SmallInteger)  # level in class for; NULL = free
+    training_until: Mapped[Optional[int]] = mapped_column(BigInteger) # the class ends
+    left_at: Mapped[Optional[int]] = mapped_column(BigInteger)        # she left; NULL = still here
+    left_reason: Mapped[Optional[str]] = mapped_column(Text)          # unpaid / recruited
+
+
+class MaidOffer(IdMixin, Base):
+    """A maid asking to be hired after a won event (0039, owner 12-01)."""
+    __tablename__ = "maid_offer"
+    __table_args__ = {"schema": SCHEMA}
+    player_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey(PLAYER_FK, ondelete="CASCADE"), nullable=False)
+    battle_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("game.battle.id", ondelete="CASCADE"), nullable=False)
+    era_code: Mapped[str] = mapped_column(Text, nullable=False)       # her era
+    kind: Mapped[str] = mapped_column(Text, nullable=False)           # commoner (event maid) / famous (figure maid)
+    source_id: Mapped[str] = mapped_column(Text, nullable=False)      # her era.json id
+    expires_at: Mapped[int] = mapped_column(BigInteger, nullable=False)   # the offer ends
+    status: Mapped[str] = mapped_column(Text, nullable=False, server_default=sql_text("'open'"))   # open/hired/declined/expired
+    maid_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("game.maid.id", ondelete="SET NULL"))   # made when hired
+    created_at: Mapped[int] = mapped_column(BigInteger, nullable=False, server_default=NOW_MS)
 
 
 class MaidCandidate(IdMixin, Base):
@@ -132,6 +157,10 @@ class MaidRepo:
     def get(self, maid_id: uuid.UUID) -> Optional[Maid]:
         return self.db.get(Maid, maid_id)                            # None when missing
 
+    def by_ids(self, ids: list[uuid.UUID]) -> list[Maid]:
+        """These maids in one query (renders page: who is on each picture)."""
+        return list(self.db.scalars(select(Maid).where(Maid.id.in_(ids)))) if ids else []
+
     def by_data_id(self, cid: str) -> Optional[Maid]:
         """The maid whose data.id (her 12-letter id) is cid."""
         return self.db.scalars(select(Maid).where(Maid.data["id"].astext == cid)).first()
@@ -149,6 +178,80 @@ class MaidRepo:
         """This player already has this figure's maid in this era (uq_maid_player_id_era_id_figure_id)."""
         return self.db.scalars(select(Maid.id).where(Maid.player_id == player_id, Maid.era_id == era_id,
                                                      Maid.figure_id == figure_id)).first() is not None   # one per player + era + figure
+
+    def staff(self, player_id: uuid.UUID) -> list[Maid]:
+        """This player's maids still with her (left_at NULL), oldest hire first (0039)."""
+        return list(self.db.scalars(select(Maid).where(Maid.player_id == player_id, Maid.left_at.is_(None))
+                                    .order_by(Maid.hired_at, Maid.created_at)))
+
+    def offered_ids(self, player_id: uuid.UUID) -> set[str]:
+        """Every maid ever offered to this player (any status): the picks so far (owner 12-01)."""
+        return set(self.db.scalars(select(MaidOffer.source_id).where(MaidOffer.player_id == player_id)))
+
+    def source_ids(self, player_id: uuid.UUID) -> set[str]:
+        """The era.json ids this player has now (no second copy of the same maid)."""
+        return set(self.db.scalars(select(Maid.source_id).where(Maid.player_id == player_id, Maid.left_at.is_(None),
+                                                                Maid.source_id.is_not(None))))
+
+    def personas(self, player_id: uuid.UUID) -> list[Maid]:
+        """This player's non-era maids now held (kind persona, not left), every era."""
+        return list(self.db.scalars(select(Maid).where(Maid.player_id == player_id, Maid.kind == "persona", Maid.left_at.is_(None))))
+
+    def used(self, maid_id: uuid.UUID) -> bool:
+        """Owner 12-02: 'used in the game' = sent out (any battle: sortie or raid), or in a class / trained (training_to
+        set or level above her start level, checked by the caller). The main maid (player_maid) was archived in 0022."""
+        from model.battle import Battle                              # local: battle imports maid
+        return self.db.scalars(select(Battle.id).where(Battle.maid_id == maid_id).limit(1)).first() is not None   # sent out at least once
+
+    def ever_had(self, player_id: uuid.UUID, source_ids: list[str]) -> bool:
+        """This player has or had one of these maids (start maids are given once per era, even after they left)."""
+        return self.db.scalars(select(Maid.id).where(Maid.player_id == player_id, Maid.source_id.in_(source_ids))).first() is not None
+
+    def lock(self, maid_id: uuid.UUID) -> Optional[Maid]:
+        """Her row, locked until the commit (wage day, class, stamina: no double change)."""
+        return self.db.scalars(select(Maid).where(Maid.id == maid_id).with_for_update().execution_options(populate_existing=True)).first()
+
+    def save_stats(self, m: Maid, stats: dict, now: int) -> None:
+        """Her stats and the stamina clock; nothing else in data changes. Committed."""
+        m.data = {**(m.data or {}), "stats": stats, "stamina_at": now}   # a new dict: SQLAlchemy sees the JSONB change
+        self.db.commit()
+
+    def set_data(self, m: Maid, data: dict) -> None:
+        """Replace her data (level up); committed with the caller's other staged rows."""
+        m.data = data
+
+    def rollback(self) -> None:
+        self.db.rollback()                                           # drop locks and staged rows
+
+    def offer_add(self, o: MaidOffer) -> Optional[MaidOffer]:
+        """Store an offer; None when this fight already has one (uq_maid_offer_battle_id)."""
+        self.db.add(o)
+        try:
+            self.db.commit()
+        except IntegrityError:
+            self.db.rollback()
+            return None
+        return o
+
+    def offer(self, offer_id: uuid.UUID, player_id: uuid.UUID) -> Optional[MaidOffer]:
+        """One of this player's offers, locked (accept / decline once)."""
+        return self.db.scalars(select(MaidOffer).where(MaidOffer.id == offer_id, MaidOffer.player_id == player_id)
+                               .with_for_update()).first()
+
+    def offer_of_battle(self, battle_id: uuid.UUID) -> Optional[MaidOffer]:
+        return self.db.scalars(select(MaidOffer).where(MaidOffer.battle_id == battle_id)).first()
+
+    def offers_open(self, player_id: uuid.UUID, now: int) -> list[MaidOffer]:
+        """Open offers not expired, newest first (result screen, 我的女僕)."""
+        return list(self.db.scalars(select(MaidOffer).where(MaidOffer.player_id == player_id, MaidOffer.status == "open",
+                                                            MaidOffer.expires_at > now).order_by(MaidOffer.created_at.desc())))
+
+    def offers_expire(self, now: int) -> int:
+        """Open offers past their time -> expired (the daily run); how many."""
+        n = self.db.execute(update(MaidOffer).where(MaidOffer.status == "open", MaidOffer.expires_at <= now)
+                            .values(status="expired")).rowcount
+        self.db.commit()
+        return n
 
     # ---------- writes inside one transaction (the controller decides when it ends) ----------
     def add(self, *rows) -> None:

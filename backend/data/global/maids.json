@@ -1127,28 +1127,948 @@
      }
     ]
    },
-   "normal": [
-    {
-     "suit": true,
-     "id": "taipei_zhongshan",
-     "inner": "cropped ribbed white tank top under an oversized beige linen short-sleeve shirt worn open, high-waisted dusty sage pleated wide-leg trousers, chunky gray New Balance sneakers, canvas tote bag, silver minimalist pendant"
+   "normal": {
+    "spring": {
+     "tokyo": [
+      {
+       "suit": true,
+       "id": "tokyo_spring_gorpcore_layering",
+       "name": {
+        "en": "Tech-Casual Utility Layering",
+        "ja": "テックカジュアル・レイヤードスタイル",
+        "zh_tw": "機能休閒多層次穿搭",
+        "zh_cn": "户外机能多层次叠穿"
+       },
+       "vibe": "A relaxed, creative streetwear look popular around Shimokitazawa for cafe hopping and vintage shopping.",
+       "inner": "Light sage green oversized nylon anorak pullover, high-neck white cotton long-sleeve base layer, relaxed charcoal utility parachute cargo pants down to the sneakers, chunky gray trail running shoes, black cross-body nylon sling bag, and silver metal ear cuff."
+      },
+      {
+       "suit": true,
+       "id": "tokyo_spring_oversized_tailored_preppy",
+       "name": {
+        "en": "Oversized Soft Tailored Look",
+        "ja": "オーバーサイズ・ソフトテーラード",
+        "zh_tw": "寬版柔和西裝穿搭",
+        "zh_cn": "宽松柔和西装穿搭"
+       },
+       "vibe": "A polished yet youthfully relaxed outfit frequently seen among art students in Omotesando.",
+       "inner": "Dusty beige boxy single-breasted blazer, pale blue crisp cotton collared button-down shirt buttoned to the neck, high-waisted wide-leg navy pleated trousers, dark brown leather penny loafers, off-white structured canvas tote bag, and thin gold wire-frame glasses."
+      },
+      {
+       "suit": true,
+       "id": "tokyo_spring_romantic_midi_street",
+       "name": {
+        "en": "Tokyo Feminine Tiered Casual",
+        "ja": "フェミニン・ティアードカジュアル",
+        "zh_tw": "溫柔層次休閒裙裝",
+        "zh_cn": "温柔层次休闲裙装"
+       },
+       "vibe": "Sweet and modest harajuku-influenced styling worn for weekend walks around Daikanyama.",
+       "inner": "Oatmeal ribbed knit crewneck sweater, ivory layered cotton maxi skirt reaching the ankles, slouchy cream socks, beige suede platform sneakers, lavender padded puffy quilted shoulder bag, and a beige cotton bucket hat."
+      },
+      {
+       "suit": true,
+       "id": "tokyo_shibuya_sheer",
+       "inner": "white baby tee under a delicate black sheer tulle ruffle slip vest, ultra wide-leg vintage washed denim jeans with pooled hems, metallic silver ballet flats with strap, quilted metallic silver shoulder bag"
+      }
+     ],
+     "taipei": [
+      {
+       "suit": true,
+       "id": "taipei_spring_denim_cargo_chill",
+       "name": {
+        "en": "Light Denim Jacket & Cargo Casual",
+        "ja": "デニムジャケット・カーゴカジュアル",
+        "zh_tw": "淺色丹寧配工裝寬褲",
+        "zh_cn": "浅色牛仔配工装阔腿裤"
+       },
+       "vibe": "Comfortable casual look for hanging out around Zhongshan MRT linear park.",
+       "inner": "Washed light-blue oversized denim trucker jacket, relaxed white cotton crewneck long-sleeve tee, army green wide-leg drawstring cargo pants, gray retro running sneakers, beige canvas tote bag with graphic typography, and a charcoal cotton baseball cap."
+      },
+      {
+       "suit": true,
+       "id": "taipei_spring_windbreaker_athleisure",
+       "name": {
+        "en": "Urban Windbreaker Athleisure",
+        "ja": "アーバンウインドブレーカー・アスレジャー",
+        "zh_tw": "都會防風運動休閒風",
+        "zh_cn": "都市防风运动休闲风"
+       },
+       "vibe": "Practical humid-spring transitional wear for college students in Gongguan.",
+       "inner": "Color-block beige and navy nylon lightweight windbreaker jacket, gray melange crewneck long-sleeve shirt, black relaxed-fit track pants with white side piping, black and white platform sneakers, black mini nylon waist pack worn crossbody, and stainless steel link chain bracelet."
+      },
+      {
+       "suit": true,
+       "id": "taipei_spring_cityboy_stripe_layer",
+       "name": {
+        "en": "Relaxed Striped City-Boy Style",
+        "ja": "リラックス・ストライプシティボーイ",
+        "zh_tw": "寬鬆條紋日系 City Boy 風",
+        "zh_cn": "宽松条纹日系City Boy风"
+       },
+       "vibe": "Laid-back artistic look suited for Huashan 1914 Creative Park exhibitions.",
+       "inner": "Navy and white horizontal striped heavy cotton long-sleeve T-shirt, loose olive drab pleated fatigue trousers, chunky dark brown deck shoes with lug soles, mustard yellow canvas crossbody satchel bag, and dark tortoiseshell round spectacles."
+      },
+      {
+       "suit": true,
+       "id": "taipei_east_gorpcore",
+       "inner": "dark navy fitted athletic zip-up jacket over a black crop top, light gray technical nylon midi cargo skirt with drawstring toggle cords, silver Salomon XT-6 trail running sneakers, puffy dumpling crossbody bag, over-ear wireless headphones resting around neck"
+      }
+     ],
+     "seoul": [
+      {
+       "suit": true,
+       "id": "seoul_spring_boxy_blazer_denim",
+       "name": {
+        "en": "Sharp Boxy Blazer & Wide Denim",
+        "ja": "ボクシーブレザー・ワイドデニム",
+        "zh_tw": "俐落墊肩西裝配寬版牛仔",
+        "zh_cn": "廓形垫肩西装配阔腿牛仔"
+       },
+       "vibe": "The quintessential Seongsu-dong modern chic look for gallery visits.",
+       "inner": "Dark charcoal oversized structured blazer with sharp shoulders, fitted white cotton round-neck long-sleeve top, high-waisted washed vintage-blue wide-leg denim jeans grazing the floor, silver-tipped black pointy-toe leather flats, glossy black leather minimalist shoulder bag, and silver statement ear clips."
+      },
+      {
+       "suit": true,
+       "id": "seoul_spring_cropped_leather_track",
+       "name": {
+        "en": "Faux-Leather Zip Jacket & Sweats",
+        "ja": "レザージャケット・スウェットパンツ",
+        "zh_tw": "皮衣夾克配休閒縮口褲",
+        "zh_cn": "皮衣夹克配束脚运动裤"
+       },
+       "vibe": "Casual high-low street style around Hongdae shopping alleys.",
+       "inner": "Matte black distressed faux-leather zip-up blouson jacket, light heather gray long-sleeve jersey top, creamy off-white heavy fleece wide sweatpants, chunky platform metallic-silver running sneakers, puffy black cloud tote bag, and black oval acetate sunglasses."
+      },
+      {
+       "suit": true,
+       "id": "seoul_spring_trench_hoodie_commute",
+       "name": {
+        "en": "Modern Classic Trench & Hoodie",
+        "ja": "トレンチコート・フーディーミックス",
+        "zh_tw": "現代風衣混搭連帽衛衣",
+        "zh_cn": "现代风衣混搭连帽卫衣"
+       },
+       "vibe": "Effortlessly stylish university student fashion around Sinchon.",
+       "inner": "Oversized sandy-beige long raglan-sleeve trench coat, washed navy blue cotton hooded sweatshirt, dark gray tailored straight-leg wool trousers, retro white court sneakers with green heel accents, large brown nylon messenger bag, and a navy twill cap."
+      }
+     ],
+     "paris": [
+      {
+       "suit": true,
+       "id": "paris_spring_tailored_trench_denim",
+       "name": {
+        "en": "Classic Fluid Trench & Straight Jeans",
+        "ja": "フルイドトレンチ・ストレートデニム",
+        "zh_tw": "垂墜風衣配直筒復古牛仔",
+        "zh_cn": "垂顺风衣配经典直筒牛仔"
+       },
+       "vibe": "Effortless, iconic French girl spring stroll around Le Marais.",
+       "inner": "Fluid honey-beige cotton-twill long trench coat, Breton-striped navy and ecru boatneck long-sleeve knit top, high-rise medium-wash rigid straight denim jeans, black leather square-toe ballet flats, woven chestnut leather basket tote bag, and vintage tortoiseshell sunglasses."
+      },
+      {
+       "suit": true,
+       "id": "paris_spring_boucle_jacket_slacks",
+       "name": {
+        "en": "Cropped Tweed Jacket & Slacks",
+        "ja": "ツイードジャケット・スラックス",
+        "zh_tw": "短版毛呢外套配寬鬆西褲",
+        "zh_cn": "小香风粗花呢外套配西裤"
+       },
+       "vibe": "Elegant modern chic for an art student visiting the Palais de Tokyo.",
+       "inner": "Navy blue textured bouclé-tweed collarless jacket with gold buttons, crisp white cotton collared shirt buttoned high, high-waisted wide-leg beige pleated wool trousers, black patent-leather penny loafers, dark burgundy leather shoulder flap bag, and delicate gold hoop earrings."
+      },
+      {
+       "suit": true,
+       "id": "paris_spring_leather_blazer_chinos",
+       "name": {
+        "en": "Minimalist Leather Blazer Look",
+        "ja": "レザーブレザー・チノパン",
+        "zh_tw": "皮質西裝外套配復古直筒褲",
+        "zh_cn": "皮质西装外套配复古休闲裤"
+       },
+       "vibe": "Contemporary cool seen outside Saint-Germain-des-Prés bookshops.",
+       "inner": "Relaxed black lambskin leather single-breasted blazer, fine-gauge cream crewneck cotton knit sweater, dark olive relaxed-fit straight cotton chinos, white vintage-style leather court sneakers, structured black leather crossbody bag, and thin gold necklace."
+      }
+     ],
+     "milan": [
+      {
+       "suit": true,
+       "id": "milan_spring_oversized_linen_tailoring",
+       "name": {
+        "en": "Sartorial Linen Suit Set",
+        "ja": "サルトリア・リネンスーツ",
+        "zh_tw": "義式剪裁亞麻西裝套裝",
+        "zh_cn": "意式剪裁亚麻西装套装"
+       },
+       "vibe": "Sharp, elegant fashion student styling outside the Pinacoteca di Brera.",
+       "inner": "Relaxed sand-colored linen-blend double-breasted blazer, white fine-knit cotton crewneck sweater, matching sand-colored high-waisted pleated wide trousers grazing shoes, tan leather horsebit loafers, structured tan leather top-handle bag, and tortoiseshell sunglasses."
+      },
+      {
+       "suit": true,
+       "id": "milan_spring_knit_polo_wide_denim",
+       "name": {
+        "en": "Retro Knit Polo & Wide Leg Denim",
+        "ja": "ニットポロ・ワイドデニム",
+        "zh_tw": "復古針織 Polo 配落色長褲",
+        "zh_cn": "复古针织Polo配宽腿牛仔"
+       },
+       "vibe": "Casual luxury espresso morning in Corso Como.",
+       "inner": "Terracotta and cream striped fine-gauge knit polo shirt with open collar, high-waisted dark rinse wide-leg flare jeans, dark brown leather pointed-toe kitten heel mules, cognac brown woven leather shoulder bag, and gold curb chain necklace."
+      },
+      {
+       "suit": true,
+       "id": "milan_spring_leather_shaket_trousers",
+       "name": {
+        "en": "Soft Leather Shacket & Trousers",
+        "ja": "レザーシャツジャケット・スラックス",
+        "zh_tw": "軟質皮革襯衫外套配西褲",
+        "zh_cn": "软皮革衬衫外套配垂感西裤"
+       },
+       "vibe": "Sleek, bold street look around Fondazione Prada.",
+       "inner": "Dark chocolate brown supple vegan leather button-down shirt jacket, off-white ribbed long-sleeve tee, relaxed charcoal gray tailored trousers, minimalist black leather sneakers, sleek black leather geometric clutch bag, and bold gold ear cuffs."
+      }
+     ],
+     "new_york": [
+      {
+       "suit": true,
+       "id": "ny_spring_oversized_trench_hoodie",
+       "name": {
+        "en": "Downtown Slouchy Trench & Hoodie",
+        "ja": "ダウンタウン・トレンチ＆フーディー",
+        "zh_tw": "下城鬆弛風衣混搭連帽衛衣",
+        "zh_cn": "下城慵懒风衣混搭连帽卫衣"
+       },
+       "vibe": "Fast-paced Soho sidewalk commute between gallery openings and coffee runs.",
+       "inner": "Floor-grazing fluid beige gabardine trench coat worn open, washed faded-black heavyweight cotton hoodie, high-waisted baggy vintage stonewash denim jeans, chunky white and gray retro running sneakers, large black leather slouchy tote bag, and slim black rectangular sunglasses."
+      },
+      {
+       "suit": true,
+       "id": "ny_spring_leather_blazer_straight_leg",
+       "name": {
+        "en": "Minimalist 90s Leather Blazer Look",
+        "ja": "90sレザーブレザー・ミニマル",
+        "zh_tw": "90年代極簡皮質西裝直筒褲",
+        "zh_cn": "90年代极简皮质西装直筒裤"
+       },
+       "vibe": "Effortless Lower East Side vintage-chic for evening drinks and indie cinema.",
+       "inner": "Boxy black vintage-wash faux-leather single-breasted blazer, high-neck ribbed ivory long-sleeve knit top, classic dark indigo straight-leg rigid denim jeans, black pointed-toe leather kitten heel boots, burgundy structured leather baguette shoulder bag, and chunky silver hoop earrings."
+      },
+      {
+       "suit": true,
+       "id": "ny_spring_prep_bomber_trouser",
+       "name": {
+        "en": "Nylon Bomber & Pleated Slacks",
+        "ja": "ナイロンボンバー・プリーツスラックス",
+        "zh_tw": "尼龍飛行夾克配打摺落地西褲",
+        "zh_cn": "尼龙飞行夹克配打褶阔腿西裤"
+       },
+       "vibe": "Casual NYU student campus attire wandering around Washington Square Park.",
+       "inner": "Olive green lightweight satin nylon bomber jacket with ribbed collar, heather gray crewneck long-sleeve cotton tee, high-rise charcoal gray wide-leg pleated suit trousers, classic black-and-white low-top skate sneakers, natural heavy canvas tote bag with bold green typography, and a dark navy cotton baseball cap."
+      }
+     ]
     },
-    {
-     "suit": true,
-     "id": "taipei_east_gorpcore",
-     "inner": "dark navy fitted athletic zip-up jacket over a black crop top, light gray technical nylon midi cargo skirt with drawstring toggle cords, silver Salomon XT-6 trail running sneakers, puffy dumpling crossbody bag, over-ear wireless headphones resting around neck"
+    "summer": {
+     "tokyo": [
+      {
+       "suit": true,
+       "id": "tokyo_summer_airy_city_linen",
+       "name": {
+        "en": "Breezy City Linen Minimalist",
+        "ja": "エアリー・シティリネン",
+        "zh_tw": "輕透透氣亞麻都會風",
+        "zh_cn": "透气轻盈都市亚麻风"
+       },
+       "vibe": "Clean, heat-beating sun-protection look worn in Shibuya during humid summer afternoons.",
+       "inner": "Oversized pale olive linen long-sleeve open-collar shirt worn loose, ecru crewneck cotton T-shirt, loose-fitting ecru wide-leg linen trousers falling to shoes, black leather fisherman sandals, woven beige straw paper tote bag, and tortoiseshell sunglasses."
+      },
+      {
+       "suit": true,
+       "id": "tokyo_summer_sheer_knit_modest_layer",
+       "name": {
+        "en": "High-Gauge Knit & Denim Relaxed",
+        "ja": "サマーニット・ルーズデニム",
+        "zh_tw": "針織上衣配寬版牛仔",
+        "zh_cn": "针织上衣配宽松牛仔"
+       },
+       "vibe": "Effortless Harajuku youth street mood for browsing record shops.",
+       "inner": "Muted butter-yellow loose knit short-sleeve polo shirt buttoned to collar, ankle-length vintage-wash light-blue baggy denim jeans, white canvas low-top sneakers, olive green nylon drawstring crossbody pouch, and a dark green cotton baseball cap."
+      },
+      {
+       "suit": true,
+       "id": "tokyo_summer_monochrome_cargo_dress",
+       "name": {
+        "en": "Monochromatic Utility Maxi Look",
+        "ja": "モノトーン・ユーティリティマキシ",
+        "zh_tw": "單色系機能長裙風",
+        "zh_cn": "单色系机能长裙风"
+       },
+       "vibe": "A contemporary and cool monochrome aesthetic around Roppongi galleries.",
+       "inner": "Boxy matte black heavyweight cotton crewneck T-shirt, ankle-length charcoal technical cargo maxi skirt with drawstring hem, black chunky strap trekking sandals, small black reflective nylon messenger bag, and minimalist silver ring band."
+      }
+     ],
+     "taipei": [
+      {
+       "suit": true,
+       "id": "taipei_summer_breathable_linen_skirt",
+       "name": {
+        "en": "Airy Camp Shirt & Maxi Skirt",
+        "ja": "開襟シャツ・リネンマキシスカート",
+        "zh_tw": "開襟短袖襯衫配亞麻長裙",
+        "zh_cn": "开襟短袖衬衫配亚麻长裙"
+       },
+       "vibe": "Keeping cool and shaded while drinking bubble tea in Daan district alleys.",
+       "inner": "Boxy pale beige Tencel-linen short-sleeve camp collar shirt, plain white high-neck ribbed tank top underneath, dusty sage green gathered A-line cotton maxi skirt down to ankles, woven strap flat comfort sandals, natural raffia shoulder bag, and oversized brown gradient sunglasses."
+      },
+      {
+       "suit": true,
+       "id": "taipei_summer_graphic_tee_wide_jeans",
+       "name": {
+        "en": "Baggy Skate Tee & Loose Denim",
+        "ja": "ビッググラフィックT・ルーズデニム",
+        "zh_tw": "寬版圖騰踢恤配落色寬褲",
+        "zh_cn": "宽松印花T恤配肥腿牛仔裤"
+       },
+       "vibe": "Classic high-heat street look around Ximending skate spots and cinemas.",
+       "inner": "Charcoal oversized heavyweight cotton drop-shoulder T-shirt with small muted graphic, light vintage stone-wash wide-leg denim jeans touching shoes, black-and-white canvas skate sneakers, olive drab cordura neck pouch, and black cotton bucket hat."
+      },
+      {
+       "suit": true,
+       "id": "taipei_summer_sunproof_hoodie_outdoor",
+       "name": {
+        "en": "UV-Protection Technical Urban",
+        "ja": "UVカット・アーバンテック",
+        "zh_tw": "防曬抗 UV 輕機能穿搭",
+        "zh_cn": "防晒抗UV轻机能穿搭"
+       },
+       "vibe": "Scooter-riding friendly sun-block outfit throughout busy Taipei streets.",
+       "inner": "Thin ice-blue moisture-wicking sun-hoodie with full zip and thumbholes, white breathable cotton tee, light khaki loose parachute trousers with elastic ankles, all-black breathable mesh trail sneakers, white nylon sling bag, and black sunglasses."
+      },
+      {
+       "suit": true,
+       "id": "taipei_zhongshan",
+       "inner": "cropped ribbed white tank top under an oversized beige linen short-sleeve shirt worn open, high-waisted dusty sage pleated wide-leg trousers, chunky gray New Balance sneakers, canvas tote bag, silver minimalist pendant"
+      }
+     ],
+     "seoul": [
+      {
+       "suit": true,
+       "id": "seoul_summer_striped_poplin_trouser",
+       "name": {
+        "en": "Striped Poplin Shirt & Slacks",
+        "ja": "ストライプポプリン・スラックス",
+        "zh_tw": "條紋府綢襯衫配垂墜西褲",
+        "zh_cn": "条纹府绸衬衫配垂坠西裤"
+       },
+       "vibe": "Ultra-clean minimalist styling seen in Sinsa-dong Garosu-gil boutique cafes.",
+       "inner": "Loose sky-blue and white fine-striped cotton poplin long-sleeve button-up shirt with sleeves neatly cuffed, white ribbed high-neck base top, flowy high-waist ivory pleated dress trousers, black leather thong slide sandals with square toes, small ivory leather shoulder bag, and a sleek silver wristwatch."
+      },
+      {
+       "suit": true,
+       "id": "seoul_summer_sporty_track_jacket",
+       "name": {
+        "en": "Y2K Sporty Track & Parachute",
+        "ja": "スポーティトラック・パラシュートパンツ",
+        "zh_tw": "運動風立領夾克配降落傘褲",
+        "zh_cn": "运动风立领夹克配降落伞裤"
+       },
+       "vibe": "K-pop influenced trendy youth street style around Apgujeong Rodeo.",
+       "inner": "White and navy color-blocked lightweight nylon zip track jacket with stand collar, light gray fitted cotton base layer, black baggy technical parachute pants with bungee hem cords, chunky white designer dad sneakers, metallic silver hobo shoulder bag, and futuristic wraparound shades."
+      },
+      {
+       "suit": true,
+       "id": "seoul_summer_boxy_linen_monochrome",
+       "name": {
+        "en": "Minimalist Monochrome Short-Sleeve Set",
+        "ja": "モノトーン・リネンセットアップ風",
+        "zh_tw": "極簡黑白短袖襯衫長褲",
+        "zh_cn": "极简黑白短袖衬衫阔腿裤"
+       },
+       "vibe": "Polished, contemporary art scene attire in Hannam-dong.",
+       "inner": "Structured matte black short-sleeve boxy camp collar shirt, white crewneck cotton undershirt, relaxed straight-cut off-white linen-blend trousers, black leather mule slippers with closed toes, black structured leather crossbody pouch, and a silver snake chain necklace."
+      }
+     ],
+     "paris": [
+      {
+       "suit": true,
+       "id": "paris_summer_linen_shirt_pleated_pant",
+       "name": {
+        "en": "Relaxed Linen Shirt & Flowy Trousers",
+        "ja": "リネンシャツ・フルレングスパンツ",
+        "zh_tw": "亞麻長袖襯衫配飄逸長褲",
+        "zh_cn": "亚麻长袖衬衫配飘逸阔腿裤"
+       },
+       "vibe": "Relaxed warm afternoon along Canal Saint-Martin with friends.",
+       "inner": "Loose-fitting crisp white linen long-sleeve shirt with rolled cuffs, high-neck beige cotton base camisole, high-waisted wide-leg fluid terracotta-brown pleated trousers, tan woven leather flat slide sandals, traditional French straw market basket tote, and retro cat-eye sunglasses."
+      },
+      {
+       "suit": true,
+       "id": "paris_summer_monochrome_vest_tailoring",
+       "name": {
+        "en": "Tailored Waistcoat & Trousers Set",
+        "ja": "ジレ・ワイドスラックススタイル",
+        "zh_tw": "紳士背心套裝搭寬腿長褲",
+        "zh_cn": "西装马甲套装配阔腿拖地裤"
+       },
+       "vibe": "Tailored minimalist summer chic in the Tuileries Garden.",
+       "inner": "Natural ecru linen-blend buttoned tailored waistcoat worn over a plain white crewneck t-shirt, matching ecru high-waisted pleated wide trousers falling over shoes, minimalist black leather thong sandals, smooth black leather crescent bag, and a thin brown leather belt."
+      },
+      {
+       "suit": true,
+       "id": "paris_summer_striped_shirt_cotton_skirt",
+       "name": {
+        "en": "Poplin Shirt & Tiered Maxi Skirt",
+        "ja": "ストライプシャツ・コットンマキシ",
+        "zh_tw": "條紋襯衫配棉質抓褶長裙",
+        "zh_cn": "条纹衬衫配棉质抽褶长裙"
+       },
+       "vibe": "Bohemian yet polished weekend gallery hopping around Montmartre.",
+       "inner": "Blue and white oversized thin-striped cotton poplin shirt worn loose, full-length black tiered A-line poplin maxi skirt reaching ankles, black leather fisherman flat sandals, braided natural jute shoulder bag, and gold signet ring."
+      }
+     ],
+     "milan": [
+      {
+       "suit": true,
+       "id": "milan_summer_monochrome_silk_cotton",
+       "name": {
+        "en": "Flowing Cotton-Silk Poplin Set",
+        "ja": "シルクコットン・モノトーンスタイル",
+        "zh_tw": "絲棉混紡純白長襯衫長褲",
+        "zh_cn": "丝棉混纺白色长衬衫阔腿裤"
+       },
+       "vibe": "Breezy high-fashion summer simplicity near Porta Nuova.",
+       "inner": "Crisp oversized white cotton-silk button-down shirt worn open with long sleeves, high-neck beige seamless tank top base, airy matching white wide-leg trousers, tan leather slide sandals with woven bands, large natural woven straw tote bag with black leather straps, and black squared sunglasses."
+      },
+      {
+       "suit": true,
+       "id": "milan_summer_sleeveless_knit_maxi",
+       "name": {
+        "en": "High-Neck Knit Top & Maxi Skirt",
+        "ja": "ハイネックサマーニット・マキシスカート",
+        "zh_tw": "高領針織上衣配 A 字長裙",
+        "zh_cn": "削肩高领针织配A字长裙"
+       },
+       "vibe": "Understated Mediterranean summer glamour walking through Duomo squares.",
+       "inner": "High-neck chocolate brown compact-rib knit sleeveless top, ankle-length olive green pleated cotton poplin A-line skirt, black leather flat strappy gladiator sandals, mini raffia basket bag, and polished gold cuff bracelet."
+      },
+      {
+       "suit": true,
+       "id": "milan_summer_striped_oversized_chic",
+       "name": {
+        "en": "Oversized Striped Shirt & Chinos",
+        "ja": "ボールドストライプ・チノスタイル",
+        "zh_tw": "撞色條紋襯衫搭休閒寬褲",
+        "zh_cn": "撞色宽条纹衬衫配休闲裤"
+       },
+       "vibe": "Youthful relaxed aperitivo hour at Navigli canal.",
+       "inner": "Bold navy and orange wide-striped oversized poplin long-sleeve shirt with rolled sleeves, high-rise beige relaxed linen-cotton trousers, dark brown leather crossover slide sandals, ivory canvas shoulder tote bag, and dark tortoiseshell sunglasses."
+      }
+     ],
+     "new_york": [
+      {
+       "suit": true,
+       "id": "ny_summer_oversized_poplin_cargo",
+       "name": {
+        "en": "Crisp Poplin Shirt & Parachute Pants",
+        "ja": "ポプリンシャツ・パラシュートパンツ",
+        "zh_tw": "俐落府綢襯衫配寬鬆降落傘褲",
+        "zh_cn": "挺括府绸衬衫配宽松降落伞裤"
+       },
+       "vibe": "Breezy high-heat survival look walking the High Line in Chelsea.",
+       "inner": "Oversized crisp sky-blue cotton poplin button-down shirt worn completely loose, fitted high-neck white rib-knit tank top underneath, baggy light-khaki technical parachute cargo pants with bungee ankle cords, black multi-strap trekking platform sandals, black nylon cross-body sling pouch, and sleek tortoiseshell shades."
+      },
+      {
+       "suit": true,
+       "id": "ny_summer_cotton_camp_maxi_skirt",
+       "name": {
+        "en": "Relaxed Linen Camp Shirt & Maxi Skirt",
+        "ja": "キャンプシャツ・コットンマキシ",
+        "zh_tw": "亞麻開襟短袖配純白抓褶長裙",
+        "zh_cn": "亚麻开襟短袖配纯白抽褶长裙"
+       },
+       "vibe": "Weekend brunch and vintage flea market stroll through Williamsburg, Brooklyn.",
+       "inner": "Boxy olive-brown linen short-sleeve camp collar shirt buttoned loose, high-waisted tiered white cotton poplin A-line maxi skirt reaching the ankles, tan woven leather fisherman flat slide sandals, natural woven raffia shoulder bucket bag, and a thin gold chain necklace."
+      },
+      {
+       "suit": true,
+       "id": "ny_summer_graphic_tee_wide_trouser",
+       "name": {
+        "en": "Boxy Skate Tee & Pinstripe Slacks",
+        "ja": "ボクシーT・ピンストライプスラックス",
+        "zh_tw": "寬版滑板短踢配細條紋西褲",
+        "zh_cn": "宽松滑板短T配细条纹西裤"
+       },
+       "vibe": "Dimes Square creative downtown energy on hot sunny afternoons.",
+       "inner": "Heavyweight washed-charcoal drop-shoulder graphic T-shirt with high crewneck, high-waisted navy and white fine-pinstripe wide-leg trousers skimming the shoes, black leather square-toe mule flats, metallic silver padded crescent shoulder bag, and small silver ear cuffs."
+      }
+     ]
     },
-    {
-     "suit": true,
-     "id": "tokyo_shibuya_sheer",
-     "inner": "white baby tee under a delicate black sheer tulle ruffle slip vest, ultra wide-leg vintage washed denim jeans with pooled hems, metallic silver ballet flats with strap, quilted metallic silver shoulder bag"
+    "autumn": {
+     "tokyo": [
+      {
+       "suit": true,
+       "id": "tokyo_autumn_trench_street_mix",
+       "name": {
+        "en": "Slouchy Trench & Sweatpants Mix",
+        "ja": "ルーズトレンチ・スウェットミックス",
+        "zh_tw": "寬鬆風衣配衛褲混搭",
+        "zh_cn": "宽松风衣配卫裤混搭"
+       },
+       "vibe": "Modern stylish contrast worn while commuting around Shinjuku station.",
+       "inner": "Oversized light khaki long double-breasted trench coat, heather gray fleece hooded sweatshirt, matching heather gray loose-fit sweatpants cinched at ankles, chunky white and green retro basketball sneakers, black corduroy tote bag, and dark navy knit beanie."
+      },
+      {
+       "suit": true,
+       "id": "tokyo_autumn_workwear_jacket_denim",
+       "name": {
+        "en": "Vintage Workwear Chore Combo",
+        "ja": "ワークジャケット・ヴィンテージデニム",
+        "zh_tw": "復古工裝外套丹寧風",
+        "zh_cn": "复古工装外套牛仔风"
+       },
+       "vibe": "Classic thrift-inspired streetwear seen around Koenji secondhand alleys.",
+       "inner": "Washed duck-canvas tobacco brown chore jacket with dark brown corduroy collar, cream waffle-knit thermal long-sleeve top, dark indigo wide-cuff straight denim jeans, dark cherry-red leather moc-toe work boots, and heavy olive canvas messenger bag."
+      },
+      {
+       "suit": true,
+       "id": "tokyo_autumn_subtle_grunge_knit",
+       "name": {
+        "en": "Distressed Texture City Grunge",
+        "ja": "テクスチャード・グランジニット",
+        "zh_tw": "紋理毛衣街頭油漬風",
+        "zh_cn": "纹理毛衣街头微颓风"
+       },
+       "vibe": "Moody Shibuya club-district style on breezy autumn evenings.",
+       "inner": "Oversized fuzzy mohair striped sweater in forest green and black, high-waisted black wide pleated wool trousers, black platform lug-sole loafers, slouchy silver-metallic metallic leather shoulder bag, and matte black acetate sunglasses."
+      },
+      {
+       "suit": true,
+       "id": "tokyo_shimokita_vintage",
+       "inner": "oversized faded navy knit polo sweater, flowy olive green tiered maxi skirt, chunky black leather platform loafers with white crew socks, vintage brown leather satchel bag"
+      }
+     ],
+     "taipei": [
+      {
+       "suit": true,
+       "id": "taipei_autumn_flannel_overshirt_street",
+       "name": {
+        "en": "Plaid Flannel Overshirt Streetwear",
+        "ja": "フランネルシャツ・ストリート",
+        "zh_tw": "格紋法蘭絨襯衫外套風",
+        "zh_cn": "格纹法兰绒衬衫外套风"
+       },
+       "vibe": "Cool breezy evening hangout style around Songshan Cultural and Creative Park.",
+       "inner": "Heavyweight brown and cream shadow-plaid flannel long-sleeve overshirt worn open, off-white waffle thermal long-sleeve tee, relaxed-fit black twill chinos, wheat-colored nubuck work boots, olive nylon side-bag, and dark gray beanie."
+      },
+      {
+       "suit": true,
+       "id": "taipei_autumn_coach_jacket_vintage",
+       "name": {
+        "en": "Retro Coach Jacket Casual",
+        "ja": "レトロ・コーチジャケット",
+        "zh_tw": "復古教練外套街頭風",
+        "zh_cn": "复古教练夹克街头风"
+       },
+       "vibe": "Everyday chill vibes for browsing bookstores in Eslite Xinyi.",
+       "inner": "Forest green nylon coach jacket with brass snap buttons, ash-gray crewneck cotton sweatshirt, beige wide-leg corduroy trousers, cream suede retro basketball sneakers, deep brown corduroy tote bag, and thin metal-rimmed aviator glasses."
+      },
+      {
+       "suit": true,
+       "id": "taipei_autumn_cardigan_wide_trouser",
+       "name": {
+        "en": "Chunky Knit Cardigan & Trousers",
+        "ja": "ローゲージカーディガン・ワイドパンツ",
+        "zh_tw": "粗針織開襟衫配落地長褲",
+        "zh_cn": "粗针织开衫配拖地长裤"
+       },
+       "vibe": "Warm, cozy aesthetic for hip cafes in Chifeng Street.",
+       "inner": "Charcoal chunky knit V-neck cardigan buttoned over a high-neck white long-sleeve cotton top, high-waisted taupe wide-leg pleated suit trousers, chunky black leather loafers, burgundy faux-leather shoulder bag, and silver hoop earrings."
+      }
+     ],
+     "seoul": [
+      {
+       "suit": true,
+       "id": "seoul_autumn_distressed_leather_bomber",
+       "name": {
+        "en": "Vintage Washed Leather Bomber",
+        "ja": "ヴィンテージレザーボンバー",
+        "zh_tw": "復古刷舊皮質飛行外套",
+        "zh_cn": "复古做旧皮质飞行夹克"
+       },
+       "vibe": "Grungy, confident street aesthetic around Euljiro rooftop bars.",
+       "inner": "Oversized faded-brown distressed vegan leather zip bomber jacket, waffle-knit oatmeal long-sleeve crewneck, wide-leg raw indigo denim jeans, chunky black lug-sole derby shoes, distressed dark brown leather tote bag, and a faded navy ball cap."
+      },
+      {
+       "suit": true,
+       "id": "seoul_autumn_tailored_overcoat_knit",
+       "name": {
+        "en": "Wool Crombie & Cable Knit",
+        "ja": "ウールチェスター・ケーブルニット",
+        "zh_tw": "羊毛大衣配麻花針織衫",
+        "zh_cn": "毛呢大衣配麻花针织衫"
+       },
+       "vibe": "Refined autumn romance aesthetic in Bukchon Hanok Village.",
+       "inner": "Tailored charcoal herringbone wool long coat, cream chunky cable-knit crewneck sweater, beige straight corduroy trousers, dark brown polished leather penny loafers, structured dark brown leather handbag, and brass-rimmed spectacles."
+      },
+      {
+       "suit": true,
+       "id": "seoul_autumn_padded_vest_hoodie",
+       "name": {
+        "en": "Utility Puffer Vest & Sweatset",
+        "ja": "パファードベスト・セットアップ",
+        "zh_tw": "羽絨背心配同色衛衣套裝",
+        "zh_cn": "绗缝马甲配同色卫衣卫裤"
+       },
+       "vibe": "Casual weekend walking style along the Han River parks.",
+       "inner": "Matte black oversized down-filled puffer vest, forest green heavy cotton fleece hoodie, matching forest green relaxed sweatpants, chunky light gray trail sneakers, beige canvas shoulder shopper bag, and a black rib-knit beanie."
+      }
+     ],
+     "paris": [
+      {
+       "suit": true,
+       "id": "paris_autumn_wool_overshirt_denim",
+       "name": {
+        "en": "Heavy Wool Overshirt & Denim",
+        "ja": "ウールCPO・ヴィンテージデニム",
+        "zh_tw": "厚羊毛襯衫外套配原色牛仔",
+        "zh_cn": "厚羊毛衬衫外套配原色牛仔"
+       },
+       "vibe": "Casual student atmosphere around the Latin Quarter cafes.",
+       "inner": "Heavyweight rust-brown wool overshirt with chest flap pockets, off-white fine-ribbed cotton turtleneck top, dark raw indigo straight-leg denim jeans, deep burgundy leather ankle boots, dark green suede slouchy tote bag, and small gold huggie earrings."
+      },
+      {
+       "suit": true,
+       "id": "paris_autumn_houndstooth_blazer_chic",
+       "name": {
+        "en": "Houndstooth Blazer & Black Slacks",
+        "ja": "千鳥格子ブレザー・シックスラックス",
+        "zh_tw": "千鳥格紋西裝配修長黑西褲",
+        "zh_cn": "千鸟格西装外套配黑色修长西裤"
+       },
+       "vibe": "Intellectual aesthetic around the Musée d'Orsay.",
+       "inner": "Tailored brown and beige houndstooth tweed blazer, charcoal cashmere crewneck sweater, high-waisted fluid black straight trousers, black polished leather lace-up brogues, dark chocolate structured leather bag, and black wool beret."
+      },
+      {
+       "suit": true,
+       "id": "paris_autumn_suede_jacket_corduroy",
+       "name": {
+        "en": "70s Suede Jacket & Corduroy",
+        "ja": "スエードジャケット・コーデュロイ",
+        "zh_tw": "麂皮夾克配棕色燈芯絨長褲",
+        "zh_cn": "麂皮夹克配棕色灯芯绒长裤"
+       },
+       "vibe": "Retro bohemian autumn look for flea markets in Saint-Ouen.",
+       "inner": "Warm tan suede button-up jacket with pointed collar, cream waffle-knit long-sleeve tee, chestnut brown wide-leg corduroy trousers, dark brown leather Chelsea boots, vintage leather satchel bag with brass buckle, and a silk printed neck scarf."
+      }
+     ],
+     "milan": [
+      {
+       "suit": true,
+       "id": "milan_autumn_leather_trench_drama",
+       "name": {
+        "en": "Glossy Faux-Leather Trench Coat",
+        "ja": "レザートレンチ・モードストリート",
+        "zh_tw": "亮面仿皮長風衣摩登穿搭",
+        "zh_cn": "仿皮长风衣摩登街头穿搭"
+       },
+       "vibe": "Statement fashion week street-snap energy outside modern showrooms.",
+       "inner": "Long glossy deep burgundy faux-leather double-breasted trench coat with tie belt, black fine-gauge turtleneck knit top, dark gray tailored straight trousers, chunky black pointed-toe Chelsea boots, black structured leather baguette bag, and sleek gold sculptural earrings."
+      },
+      {
+       "suit": true,
+       "id": "milan_autumn_check_oversized_wool_blazer",
+       "name": {
+        "en": "Heritage Check Wool Jacket",
+        "ja": "チェックブレザー・ワイドデニム",
+        "zh_tw": "英倫格紋羊毛西裝配長牛仔",
+        "zh_cn": "复古格纹羊毛西装配阔腿牛仔"
+       },
+       "vibe": "Creative and cosmopolitan mood in Isola design neighborhood.",
+       "inner": "Oversized brown and ochre windowpane check wool blazer, ivory fine merino wool crewneck sweater, medium-blue high-waisted baggy denim jeans, dark chocolate leather penny loafers, dark green polished leather shoulder bag, and gold watch."
+      },
+      {
+       "suit": true,
+       "id": "milan_autumn_monochrome_ribbed_knit_set",
+       "name": {
+        "en": "Ribbed Knit Sweater & Pleated Wool",
+        "ja": "リブニット・プリーツスラックス",
+        "zh_tw": "羅紋高領毛衣配細摺羊毛褲",
+        "zh_cn": "罗纹高领毛衣配压褶羊毛裤"
+       },
+       "vibe": "Warm monochromatic elegance for visiting art galleries in Tortona.",
+       "inner": "Chunky camel-brown ribbed wool turtleneck sweater, matching warm camel wide-leg pleated wool trousers, dark brown leather ankle boots with block heel, smooth cognac brown leather tote bag, and amber-tinted acetate sunglasses."
+      }
+     ],
+     "new_york": [
+      {
+       "suit": true,
+       "id": "ny_autumn_barn_jacket_corduroy",
+       "name": {
+        "en": "Heritage Barn Jacket & Corduroy",
+        "ja": "バーンジャケット・コーデュロイ",
+        "zh_tw": "復古工裝獵裝外套配燈芯絨褲",
+        "zh_cn": "复古工装猎装夹克配灯芯绒裤"
+       },
+       "vibe": "Cozy autumn foliage walks and hot cider in Central Park.",
+       "inner": "Oversized tobacco-tan waxed cotton canvas barn coat with dark brown corduroy turn-down collar, cream waffle-knit thermal crewneck sweater, rich chocolate brown wide-leg corduroy trousers, dark brown leather lace-up combat boots, hunter green heavy canvas tote bag, and thin gold wire-rimmed glasses."
+      },
+      {
+       "suit": true,
+       "id": "ny_autumn_leather_bomber_baggy_jeans",
+       "name": {
+        "en": "Distressed Leather Bomber & Baggy Denim",
+        "ja": "ヴィンテージレザー・バギーデニム",
+        "zh_tw": "做舊刷色皮衣配寬版拖地牛仔",
+        "zh_cn": "做旧质感皮夹克配阔腿拖地牛仔"
+       },
+       "vibe": "Edgy nighttime music venue and bar-hopping in Bushwick.",
+       "inner": "Faded dark brown distressed faux-leather oversized zip bomber jacket, jet-black fine merino wool mock-neck top, extreme wide-leg light vintage-wash denim jeans touching the floor, chunky black lug-sole leather loafers, black distressed leather messenger bag with silver hardware, and a charcoal knit beanie."
+      },
+      {
+       "suit": true,
+       "id": "ny_autumn_wool_blazer_chunky_knit",
+       "name": {
+        "en": "Tweed Oversized Blazer & Knit Turtleneck",
+        "ja": "ツイードブレザー・タートルニット",
+        "zh_tw": "粗花呢寬版西裝配厚高領毛衣",
+        "zh_cn": "粗花呢宽松西装配厚高领毛衣"
+       },
+       "vibe": "Polished yet relaxed metropolitan art stroll around the Upper East Side.",
+       "inner": "Heavyweight black and white herringbone wool oversized blazer, chunky oatmeal-beige ribbed knit turtleneck sweater, straight-cut black cotton twill trousers down to ankles, dark cherry leather Chelsea boots, structured brown leather crossbody box bag, and matte tortoiseshell sunglasses."
+      }
+     ]
     },
-    {
-     "suit": true,
-     "id": "tokyo_shimokita_vintage",
-     "inner": "oversized faded navy knit polo sweater, flowy olive green tiered maxi skirt, chunky black leather platform loafers with white crew socks, vintage brown leather satchel bag"
+    "winter": {
+     "tokyo": [
+      {
+       "suit": true,
+       "id": "tokyo_winter_puffer_straight_casual",
+       "name": {
+        "en": "Cropped Puffer & Straight Trousers",
+        "ja": "ボリュームダウン・ストレートパンツ",
+        "zh_tw": "蓬鬆羽絨配直筒長褲",
+        "zh_cn": "蓬松羽绒服配直筒裤"
+       },
+       "vibe": "Cozy, practical winter look seen around Ginza and Yurakucho during illuminations.",
+       "inner": "Voluminous matte cream down puffer jacket with high stand-up collar, charcoal merino wool mock-neck knit sweater, warm dark taupe tailored straight wool trousers, chunky black leather zip-up ankle boots, structured brown leather shoulder bag, and a beige wool rib-knit scarf wrapped tightly."
+      },
+      {
+       "suit": true,
+       "id": "tokyo_winter_balmacaan_classic_chic",
+       "name": {
+        "en": "Long Wool Balmacaan Chic",
+        "ja": "ロングステンカラーコート・シック",
+        "zh_tw": "長版長大衣簡約風格",
+        "zh_cn": "经典长款单排扣毛呢大衣"
+       },
+       "vibe": "Sophisticated young professional and university style in Aoyama.",
+       "inner": "Heavyweight dark navy wool balmacaan coat reaching mid-calf, crimson-red fine-knit turtleneck sweater, off-white corduroy wide-leg trousers, black leather Chelsea boots, dark brown structured leather baguette bag, and a dark tartan plaid wool scarf."
+      },
+      {
+       "suit": true,
+       "id": "tokyo_winter_fleece_tech_outdoor",
+       "name": {
+        "en": "Sherpa Fleece Urban Outdoor",
+        "ja": "ボアフリース・アーバンアウトドア",
+        "zh_tw": "羊羔毛搖粒絨戶外風",
+        "zh_cn": "羊羔绒抓绒城市户外风"
+       },
+       "vibe": "Casual weekend outing style in Kichijoji Inokashira Park.",
+       "inner": "Ivory textured sherpa fleece zip jacket with purple nylon contrast chest pocket, black jersey mock-neck top, dark olive water-repellent wide technical trousers, brown waterproof hiking shoes, black padded mini crossbody camera bag, and charcoal ribbed beanie."
+      }
+     ],
+     "taipei": [
+      {
+       "suit": true,
+       "id": "taipei_winter_fleece_corduroy_cozy",
+       "name": {
+        "en": "Warm Fleece & Corduroy Combo",
+        "ja": "ボアフリース・コーデュロイ",
+        "zh_tw": "絨毛外套配燈芯絨長褲",
+        "zh_cn": "摇粒绒外套配灯芯绒长裤"
+       },
+       "vibe": "Essential damp-cold winter street warmth at Shilin Night Market.",
+       "inner": "Cream plush zip-up fleece jacket with navy blue collar trim, maroon cotton thermal long-sleeve top, dark brown loose-fit corduroy trousers, waterproof black hiking shoes, olive green ripstop crossbody bag, and black knit ribbed beanie."
+      },
+      {
+       "suit": true,
+       "id": "taipei_winter_padded_bomber_street",
+       "name": {
+        "en": "Quilted MA-1 Bomber Casual",
+        "ja": "MA-1・ストリートカジュアル",
+        "zh_tw": "鋪棉飛行外套街頭穿搭",
+        "zh_cn": "夹棉飞行夹克街头穿搭"
+       },
+       "vibe": "Edgy streetwear for midnight hotpot gatherings in East District.",
+       "inner": "Sage green oversized quilted MA-1 bomber jacket with orange lining accents, black cotton pullover hoodie, washed dark gray baggy skater jeans, high-top black canvas sneakers, black nylon utility chest rig bag, and silver ring accessories."
+      },
+      {
+       "suit": true,
+       "id": "taipei_winter_minimal_wool_coat",
+       "name": {
+        "en": "City Minimalist Wool Coat",
+        "ja": "ミニマル・ウールコートスタイル",
+        "zh_tw": "極簡羊毛大衣都會風",
+        "zh_cn": "极简羊毛大衣都市风"
+       },
+       "vibe": "Clean, smart styling for office-worker commutes in Xinyi Financial District.",
+       "inner": "Oatmeal double-faced wool single-breasted long coat, charcoal gray fine-knit turtleneck sweater, straight-cut off-white denim jeans, dark chocolate leather Chelsea boots, tan structured leather bucket bag, and a beige cashmere woven scarf."
+      }
+     ],
+     "seoul": [
+      {
+       "suit": true,
+       "id": "seoul_winter_long_down_padded_bench",
+       "name": {
+        "en": "Signature Long Down Puffer Coat",
+        "ja": "ロングペディン・ストリート",
+        "zh_tw": "經典韓系長版羽絨長外套",
+        "zh_cn": "经典韩系长款羽绒服"
+       },
+       "vibe": "Surviving sub-zero Seoul winter temperatures in Gangnam streets.",
+       "inner": "Full-length black quilted duck-down puffer coat with high storm collar, black cashmere turtleneck sweater, warm fleece-lined dark gray wide denim jeans, chunky black waterproof snow sneakers, off-white sherpa fleece tote bag, and a thick gray knit beanie."
+      },
+      {
+       "suit": true,
+       "id": "seoul_winter_oversized_shearling_jacket",
+       "name": {
+        "en": "Oversized B-3 Shearling Jacket",
+        "ja": "ムートンジャケット・ヴィンテージ",
+        "zh_tw": "寬版皮毛一體飛行夾克",
+        "zh_cn": "宽松皮毛一体飞行夹克"
+       },
+       "vibe": "Edgy, luxurious vintage winter street styling in Itaewon.",
+       "inner": "Dark brown aviator jacket with thick cream faux-shearling lining and lapels, ivory thermal mock-neck sweater, high-waisted black straight-leg wool trousers, dark brown platform lace-up combat boots, black leather shoulder pouch, and leather gloves."
+      },
+      {
+       "suit": true,
+       "id": "seoul_winter_belted_robe_coat",
+       "name": {
+        "en": "Elegant Belted Wool Robe Coat",
+        "ja": "ガウンコート・シックルック",
+        "zh_tw": "綁帶浴袍式長版羊毛大衣",
+        "zh_cn": "系带浴袍式长款羊毛大衣"
+       },
+       "vibe": "Sleek upscale style for dinner dates around Yeouido The Hyundai.",
+       "inner": "Heavyweight camel-colored double-faced wool wrap coat cinched with self-fabric belt, jet-black fine merino wool turtleneck, cream wide-leg tailored trousers touching ankles, sleek black pointed-toe leather ankle boots, structured black box leather handbag, and a soft ivory cashmere scarf."
+      }
+     ],
+     "paris": [
+      {
+       "suit": true,
+       "id": "paris_winter_classic_navy_peacoat",
+       "name": {
+        "en": "Double-Breasted Wool Peacoat",
+        "ja": "ピーコート・クラシックスタイル",
+        "zh_tw": "雙排扣海軍呢大衣",
+        "zh_cn": "双排扣海军呢大衣配阔腿裤"
+       },
+       "vibe": "Brisk, windswept walks along the Pont des Arts in December.",
+       "inner": "Heavy dark navy wool double-breasted peacoat with anchor buttons, chunky cream cable-knit turtleneck sweater, wide-leg charcoal flannel trousers, black leather block-heel ankle boots, structured burgundy box leather bag, and a thick gray cashmere scarf."
+      },
+      {
+       "suit": true,
+       "id": "paris_winter_camel_coat_layering",
+       "name": {
+        "en": "Camel Overcoat & Cardigan Mix",
+        "ja": "キャメルコート・ニットレイヤード",
+        "zh_tw": "經典駝色大衣配毛衣混搭",
+        "zh_cn": "经典驼色大衣配针织混搭"
+       },
+       "vibe": "Upscale shopping day along Rue Saint-Honoré during the holidays.",
+       "inner": "Long tailored camel wool straight-cut overcoat, forest green V-neck buttoned cardigan, crisp white collared shirt underneath, dark blue ankle-length rigid straight jeans, black patent leather loafers, dark brown leather handbag, and black leather gloves."
+      },
+      {
+       "suit": true,
+       "id": "paris_winter_puffer_straight_minimal",
+       "name": {
+        "en": "Matte Duvet Puffer & Chinos",
+        "ja": "マットダウン・ストレートパンツ",
+        "zh_tw": "啞光蓬鬆羽絨配直筒褲",
+        "zh_cn": "哑光蓬松羽绒配直筒裤"
+       },
+       "vibe": "Modern youthful Parisienne winter comfort around Bastille.",
+       "inner": "Short matte khaki-green down puffer jacket with high funnel collar, black merino wool mock-neck top, relaxed off-white twill trousers, dark brown leather hiking-style city boots, black canvas padded tote bag, and a chunky ribbed beige knit beanie."
+      }
+     ],
+     "milan": [
+      {
+       "suit": true,
+       "id": "milan_winter_structured_cashmere_overcoat",
+       "name": {
+        "en": "Sartorial Cashmere Tailored Coat",
+        "ja": "カシミア・チェスターコートスタイル",
+        "zh_tw": "奢華羊絨剪裁長版大衣",
+        "zh_cn": "羊绒剪裁长款毛呢大衣"
+       },
+       "vibe": "Sophisticated luxury street style across Galleria Vittorio Emanuele II.",
+       "inner": "Heavyweight charcoal gray double-breasted tailored cashmere overcoat with wide peak lapels, black fine-knit turtleneck top, creamy off-white tailored wide-leg flannel trousers, polished black leather square-toe boots, structured black leather Kelly-style handbag, and an ivory cashmere fringed scarf."
+      },
+      {
+       "suit": true,
+       "id": "milan_winter_aviator_shearling_casual",
+       "name": {
+        "en": "Shearling Aviator & Relaxed Pants",
+        "ja": "シアリングジャケット・ストリート",
+        "zh_tw": "羊羔毛皮夾克配休閒落地褲",
+        "zh_cn": "羊羔毛皮夹克配休闲阔腿裤"
+       },
+       "vibe": "Trendy winter evening styling for dinner near Porta Romana.",
+       "inner": "Black crackled-leather aviator jacket with plush white shearling collar and lining, charcoal gray heavyweight hoodie, black loose-fitting straight corduroy trousers, heavy black lug-sole leather boots, metallic-accented black leather shoulder bag, and leather winter gloves."
+      },
+      {
+       "suit": true,
+       "id": "milan_winter_quilted_wrap_puffer",
+       "name": {
+        "en": "Minimalist Belted Cocoon Puffer",
+        "ja": "パファード・ベルトコート",
+        "zh_tw": "極簡綁帶蠶繭形羽絨外套",
+        "zh_cn": "极简系带茧型羽绒大衣"
+       },
+       "vibe": "Cozy modern silhouette for foggy northern Italian winter afternoons.",
+       "inner": "Matte beige long quilted down wrap coat cinched with soft fabric belt, mocha brown ribbed mock-neck sweater, chocolate brown straight-leg knit trousers touching ankle, chunky off-white leather platform boots, caramel brown leather hobo bag, and a thick ribbed knit alpaca scarf."
+      }
+     ],
+     "new_york": [
+      {
+       "suit": true,
+       "id": "ny_winter_black_puffer_straight_pant",
+       "name": {
+        "en": "The Quintessential Black Down Puffer",
+        "ja": "オールブラック・ボリュームパファー",
+        "zh_tw": "經典紐約客純黑羽絨長褲穿搭",
+        "zh_cn": "经典纽约客纯黑厚羽绒长裤穿搭"
+       },
+       "vibe": "The battle-tested all-black city survival uniform for windy midtown avenues in January.",
+       "inner": "Glossy black voluminous goose-down puffer jacket with oversized storm stand collar, thick black cashmere crewneck sweater, relaxed-fit charcoal fleece-lined straight trousers, heavy black waterproof lug-sole leather winter boots, large black nylon padded shoulder tote bag, and a black ribbed merino wool beanie."
+      },
+      {
+       "suit": true,
+       "id": "ny_winter_maxi_wool_tailored_coat",
+       "name": {
+        "en": "Floor-Length Wool Overcoat & Hoodie",
+        "ja": "マキシウールコート・フーディー",
+        "zh_tw": "長版過膝羊毛大衣混搭衛衣",
+        "zh_cn": "超长款过膝毛呢大衣混搭连帽衫"
+       },
+       "vibe": "Sophisticated street-chic layer seen crossing the Brooklyn Bridge.",
+       "inner": "Heavyweight deep charcoal double-breasted wool coat reaching the mid-calves, cream-colored heavy cotton fleece hoodie, off-white straight-cut corduroy trousers, retro green-and-white leather basketball sneakers, structured cognac brown leather shoulder bag, and a thick fringed charcoal wool scarf wrapped twice."
+      },
+      {
+       "suit": true,
+       "id": "ny_winter_aviator_shearling_track",
+       "name": {
+        "en": "B-3 Faux-Shearling Aviator & Sweats",
+        "ja": "B-3シアリング・スウェットストリート",
+        "zh_tw": "羊羔毛復古飛行皮衣配寬衛褲",
+        "zh_cn": "羊羔毛复古飞行皮衣配宽松卫裤"
+       },
+       "vibe": "Cozy downtown coffee run on freezing snowy mornings in Nolita.",
+       "inner": "Oversized matte black aviator jacket with thick ivory shearling collar and plush interior lining, heather oatmeal waffle long-sleeve base layer, heavyweight heather gray relaxed-fit sweatpants cinched at ankles, high-top dark brown suede winter trekking boots with fleece lining, olive green quilted nylon crossbody pouch, and black leather gloves."
+      }
+     ]
     }
-   ],
+   },
    "uniform": {
     "ref_path": "/media/cctsai/ai-data-02/cctsai/myrealm/assets/uploads/01a22811-7634-7e40-8c99-5039083edfce.jpg",
     "inner": ""
@@ -5355,6 +6275,742 @@
     "normal": {
      "suit": true,
      "id": "tokyo_shibuya_sheer"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "jaxfvejcQlwQ",
+   "name": {
+    "en": "Suzu",
+    "ja": "鈴",
+    "zh_tw": "鈴",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_03",
+    "expression": {
+     "en": "wide cheerful grin",
+     "ja": "満面の笑み",
+     "zh_tw": "大大的笑容",
+     "zh_cn": "大大的笑容"
+    },
+    "personality": {
+     "traits": {
+      "en": "energetic and straightforward, feelings written on her face, loves food and jokes",
+      "ja": "元気で素直、感情が顔に出る。食べることと冗談が好き",
+      "zh_tw": "元氣直率、情緒寫在臉上，愛吃、愛開玩笑",
+      "zh_cn": "元气直率、情绪写在脸上，爱吃、爱开玩笑"
+     },
+     "speech": {
+      "en": "casual, lots of exclamation marks, often gets honorifics wrong and corrects herself",
+      "ja": "くだけた口調で感嘆符が多く、敬語をよく間違えて言い直す",
+      "zh_tw": "口語、驚嘆號多，常說錯敬語再改口",
+      "zh_cn": "口语、惊叹号多，常说错敬语再改口"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 5,
+    "intelligence": 9,
+    "endurance": 6,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "tallish",
+     "body_type": "slender",
+     "face": "soft_square",
+     "eye_shape": "hooded",
+     "eye_color": "ruby",
+     "brows": "soft_arch",
+     "skin": "porcelain",
+     "hair_length": "chest",
+     "hair_texture": "straight",
+     "hair_color": "blue_black",
+     "hair_style": "twin_tails",
+     "mole": "chin",
+     "features": "freckles",
+     "accessories": "none",
+     "signature_color": "sky"
+    },
+    "normal": {
+     "spring": {
+      "suit": true,
+      "id": "taipei_spring_windbreaker_athleisure"
+     },
+     "summer": {
+      "suit": true,
+      "id": "milan_summer_monochrome_silk_cotton"
+     },
+     "autumn": {
+      "suit": true,
+      "id": "tokyo_autumn_subtle_grunge_knit"
+     },
+     "winter": {
+      "suit": true,
+      "id": "seoul_winter_oversized_shearling_jacket"
+     }
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "gXqLMbKAMdAS",
+   "name": {
+    "en": "Mai",
+    "ja": "麻衣",
+    "zh_tw": "麻衣",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_03",
+    "expression": {
+     "en": "wide cheerful grin",
+     "ja": "満面の笑み",
+     "zh_tw": "大大的笑容",
+     "zh_cn": "大大的笑容"
+    },
+    "personality": {
+     "traits": {
+      "en": "energetic and straightforward, feelings written on her face, loves food and jokes",
+      "ja": "元気で素直、感情が顔に出る。食べることと冗談が好き",
+      "zh_tw": "元氣直率、情緒寫在臉上，愛吃、愛開玩笑",
+      "zh_cn": "元气直率、情绪写在脸上，爱吃、爱开玩笑"
+     },
+     "speech": {
+      "en": "casual, lots of exclamation marks, often gets honorifics wrong and corrects herself",
+      "ja": "くだけた口調で感嘆符が多く、敬語をよく間違えて言い直す",
+      "zh_tw": "口語、驚嘆號多，常說錯敬語再改口",
+      "zh_cn": "口语、惊叹号多，常说错敬语再改口"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 19,
+    "intelligence": 11,
+    "endurance": 0,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "tall",
+     "body_type": "slender",
+     "face": "round",
+     "eye_shape": "cat",
+     "eye_color": "amber",
+     "brows": "short_thick",
+     "skin": "tan",
+     "hair_length": "shoulder",
+     "hair_texture": "slight_wave",
+     "hair_color": "pink",
+     "hair_style": "down",
+     "mole": "left_mouth",
+     "features": "none",
+     "accessories": "glasses_cat_eye",
+     "signature_color": "amber"
+    },
+    "normal": {
+     "spring": {
+      "suit": true,
+      "id": "taipei_east_gorpcore"
+     },
+     "summer": {
+      "suit": true,
+      "id": "taipei_zhongshan"
+     },
+     "autumn": {
+      "suit": true,
+      "id": "paris_autumn_wool_overshirt_denim"
+     },
+     "winter": {
+      "suit": true,
+      "id": "taipei_winter_padded_bomber_street"
+     }
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "MwKufVLWqAHF",
+   "name": {
+    "en": "Nora",
+    "ja": "ノラ",
+    "zh_tw": "Nora",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_03",
+    "expression": {
+     "en": "wide cheerful grin",
+     "ja": "満面の笑み",
+     "zh_tw": "大大的笑容",
+     "zh_cn": "大大的笑容"
+    },
+    "personality": {
+     "traits": {
+      "en": "energetic and straightforward, feelings written on her face, loves food and jokes",
+      "ja": "元気で素直、感情が顔に出る。食べることと冗談が好き",
+      "zh_tw": "元氣直率、情緒寫在臉上，愛吃、愛開玩笑",
+      "zh_cn": "元气直率、情绪写在脸上，爱吃、爱开玩笑"
+     },
+     "speech": {
+      "en": "casual, lots of exclamation marks, often gets honorifics wrong and corrects herself",
+      "ja": "くだけた口調で感嘆符が多く、敬語をよく間違えて言い直す",
+      "zh_tw": "口語、驚嘆號多，常說錯敬語再改口",
+      "zh_cn": "口语、惊叹号多，常说错敬语再改口"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 2,
+    "intelligence": 4,
+    "endurance": 20,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "short",
+     "body_type": "balanced",
+     "face": "long",
+     "eye_shape": "phoenix",
+     "eye_color": "black",
+     "brows": "short_thick",
+     "skin": "cool_fair",
+     "hair_length": "waist",
+     "hair_texture": "curly",
+     "hair_color": "platinum",
+     "hair_style": "bun",
+     "mole": "left_neck",
+     "features": "full_lips",
+     "accessories": "hairpins",
+     "signature_color": "rose"
+    },
+    "normal": {
+     "spring": {
+      "suit": true,
+      "id": "taipei_spring_denim_cargo_chill"
+     },
+     "summer": {
+      "suit": true,
+      "id": "milan_summer_sleeveless_knit_maxi"
+     },
+     "autumn": {
+      "suit": true,
+      "id": "milan_autumn_monochrome_ribbed_knit_set"
+     },
+     "winter": {
+      "suit": true,
+      "id": "milan_winter_quilted_wrap_puffer"
+     }
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "nUMQwVjTfjfU",
+   "name": {
+    "en": "Eliza",
+    "ja": "イライザ",
+    "zh_tw": "Eliza",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_01",
+    "expression": {
+     "en": "calm composed expression",
+     "ja": "落ち着いた表情",
+     "zh_tw": "沉著",
+     "zh_cn": "沉着"
+    },
+    "personality": {
+     "traits": {
+      "en": "calm and taciturn, strictly by the book, with the occasional deadpan joke",
+      "ja": "落ち着いて口数が少なく、几帳面。時々真顔で冗談を言う",
+      "zh_tw": "沉著寡言、一板一眼，偶爾冷面笑話",
+      "zh_cn": "沉着寡言、一板一眼，偶尔冷面笑话"
+     },
+     "speech": {
+      "en": "very short sentences, flawless honorifics",
+      "ja": "文は短く、敬語は完璧",
+      "zh_tw": "句子很短，敬語一絲不苟",
+      "zh_cn": "句子很短，敬语一丝不苟"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 6,
+    "intelligence": 12,
+    "endurance": 0,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "short",
+     "body_type": "athletic",
+     "face": "round",
+     "eye_shape": "round",
+     "eye_color": "ice_blue",
+     "brows": "straight_thick",
+     "skin": "cool_fair",
+     "hair_length": "shoulder",
+     "hair_texture": "straight",
+     "hair_color": "auburn",
+     "hair_style": "double_buns",
+     "mole": "left_neck",
+     "features": "fang",
+     "accessories": "hairpins",
+     "signature_color": "lilac"
+    },
+    "normal": {
+     "spring": {
+      "suit": true,
+      "id": "paris_spring_boucle_jacket_slacks"
+     },
+     "summer": {
+      "suit": true,
+      "id": "seoul_summer_striped_poplin_trouser"
+     },
+     "autumn": {
+      "suit": true,
+      "id": "ny_autumn_wool_blazer_chunky_knit"
+     },
+     "winter": {
+      "suit": true,
+      "id": "seoul_winter_long_down_padded_bench"
+     }
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "uVXrpSXXBQxO",
+   "name": {
+    "en": "Iris",
+    "ja": "アイリス",
+    "zh_tw": "Iris",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_03",
+    "expression": {
+     "en": "wide cheerful grin",
+     "ja": "満面の笑み",
+     "zh_tw": "大大的笑容",
+     "zh_cn": "大大的笑容"
+    },
+    "personality": {
+     "traits": {
+      "en": "energetic and straightforward, feelings written on her face, loves food and jokes",
+      "ja": "元気で素直、感情が顔に出る。食べることと冗談が好き",
+      "zh_tw": "元氣直率、情緒寫在臉上，愛吃、愛開玩笑",
+      "zh_cn": "元气直率、情绪写在脸上，爱吃、爱开玩笑"
+     },
+     "speech": {
+      "en": "casual, lots of exclamation marks, often gets honorifics wrong and corrects herself",
+      "ja": "くだけた口調で感嘆符が多く、敬語をよく間違えて言い直す",
+      "zh_tw": "口語、驚嘆號多，常說錯敬語再改口",
+      "zh_cn": "口语、惊叹号多，常说错敬语再改口"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 3,
+    "intelligence": 4,
+    "endurance": 16,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "petite",
+     "body_type": "curvy",
+     "face": "soft_square",
+     "eye_shape": "almond",
+     "eye_color": "ruby",
+     "brows": "worried",
+     "skin": "porcelain",
+     "hair_length": "short",
+     "hair_texture": "slight_wave",
+     "hair_color": "jet_black",
+     "hair_style": "low_pony",
+     "mole": "right_under_eye",
+     "features": "dimples",
+     "accessories": "none",
+     "signature_color": "crimson"
+    },
+    "normal": {
+     "spring": {
+      "suit": true,
+      "id": "tokyo_shibuya_sheer"
+     },
+     "summer": {
+      "suit": true,
+      "id": "taipei_zhongshan"
+     },
+     "autumn": {
+      "suit": true,
+      "id": "tokyo_autumn_trench_street_mix"
+     },
+     "winter": {
+      "suit": true,
+      "id": "ny_winter_aviator_shearling_track"
+     }
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "JXbNgtJNxIhg",
+   "name": {
+    "en": "Haruka",
+    "ja": "遥",
+    "zh_tw": "遥",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_03",
+    "expression": {
+     "en": "wide cheerful grin",
+     "ja": "満面の笑み",
+     "zh_tw": "大大的笑容",
+     "zh_cn": "大大的笑容"
+    },
+    "personality": {
+     "traits": {
+      "en": "energetic and straightforward, feelings written on her face, loves food and jokes",
+      "ja": "元気で素直、感情が顔に出る。食べることと冗談が好き",
+      "zh_tw": "元氣直率、情緒寫在臉上，愛吃、愛開玩笑",
+      "zh_cn": "元气直率、情绪写在脸上，爱吃、爱开玩笑"
+     },
+     "speech": {
+      "en": "casual, lots of exclamation marks, often gets honorifics wrong and corrects herself",
+      "ja": "くだけた口調で感嘆符が多く、敬語をよく間違えて言い直す",
+      "zh_tw": "口語、驚嘆號多，常說錯敬語再改口",
+      "zh_cn": "口语、惊叹号多，常说错敬语再改口"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 10,
+    "intelligence": 9,
+    "endurance": 5,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "short",
+     "body_type": "balanced",
+     "face": "oval",
+     "eye_shape": "phoenix",
+     "eye_color": "emerald",
+     "brows": "soft_arch",
+     "skin": "warm_fair",
+     "hair_length": "shoulder",
+     "hair_texture": "straight",
+     "hair_color": "blue_black",
+     "hair_style": "double_buns",
+     "mole": "chin",
+     "features": "dimples",
+     "accessories": "none",
+     "signature_color": "rose"
+    },
+    "normal": {
+     "spring": {
+      "suit": true,
+      "id": "ny_spring_prep_bomber_trouser"
+     },
+     "summer": {
+      "suit": true,
+      "id": "tokyo_summer_monochrome_cargo_dress"
+     },
+     "autumn": {
+      "suit": true,
+      "id": "tokyo_autumn_subtle_grunge_knit"
+     },
+     "winter": {
+      "suit": true,
+      "id": "tokyo_winter_balmacaan_classic_chic"
+     }
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "KsIPBPaqEBsz",
+   "name": {
+    "en": "Dongxue",
+    "ja": "冬雪",
+    "zh_tw": "冬雪",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_02",
+    "expression": {
+     "en": "kind warm smile",
+     "ja": "優しい微笑み",
+     "zh_tw": "溫柔微笑",
+     "zh_cn": "温柔微笑"
+    },
+    "personality": {
+     "traits": {
+      "en": "gentle and accepting like an older sister; most frightening when she smiles while angry",
+      "ja": "優しく包容力があり姉のよう。笑顔で怒る時が一番怖い",
+      "zh_tw": "溫柔包容、像姊姊，笑著生氣時最可怕",
+      "zh_cn": "温柔包容、像姐姐，笑着生气时最可怕"
+     },
+     "speech": {
+      "en": "soft tone, often asks about the master's health first",
+      "ja": "柔らかな口調で、まず主人の体を気遣う",
+      "zh_tw": "語氣柔和，常先關心主人的身體",
+      "zh_cn": "语气柔和，常先关心主人的身体"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 5,
+    "intelligence": 12,
+    "endurance": 19,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "tall",
+     "body_type": "curvy",
+     "face": "soft_square",
+     "eye_shape": "round",
+     "eye_color": "brown",
+     "brows": "soft_arch",
+     "skin": "cool_fair",
+     "hair_length": "waist",
+     "hair_texture": "slight_wave",
+     "hair_color": "lavender",
+     "hair_style": "blunt_bangs",
+     "mole": "left_mouth",
+     "features": "fang",
+     "accessories": "none",
+     "signature_color": "amber"
+    },
+    "normal": {
+     "spring": {
+      "suit": true,
+      "id": "taipei_east_gorpcore"
+     },
+     "summer": {
+      "suit": true,
+      "id": "paris_summer_monochrome_vest_tailoring"
+     },
+     "autumn": {
+      "suit": true,
+      "id": "ny_autumn_leather_bomber_baggy_jeans"
+     },
+     "winter": {
+      "suit": true,
+      "id": "taipei_winter_padded_bomber_street"
+     }
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "BSvXBFGHNkof",
+   "name": {
+    "en": "Kaede",
+    "ja": "楓",
+    "zh_tw": "楓",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_03",
+    "expression": {
+     "en": "wide cheerful grin",
+     "ja": "満面の笑み",
+     "zh_tw": "大大的笑容",
+     "zh_cn": "大大的笑容"
+    },
+    "personality": {
+     "traits": {
+      "en": "energetic and straightforward, feelings written on her face, loves food and jokes",
+      "ja": "元気で素直、感情が顔に出る。食べることと冗談が好き",
+      "zh_tw": "元氣直率、情緒寫在臉上，愛吃、愛開玩笑",
+      "zh_cn": "元气直率、情绪写在脸上，爱吃、爱开玩笑"
+     },
+     "speech": {
+      "en": "casual, lots of exclamation marks, often gets honorifics wrong and corrects herself",
+      "ja": "くだけた口調で感嘆符が多く、敬語をよく間違えて言い直す",
+      "zh_tw": "口語、驚嘆號多，常說錯敬語再改口",
+      "zh_cn": "口语、惊叹号多，常说错敬语再改口"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 14,
+    "intelligence": 5,
+    "endurance": 20,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "short",
+     "body_type": "balanced",
+     "face": "oval",
+     "eye_shape": "almond",
+     "eye_color": "dark_gray",
+     "brows": "thin_angled",
+     "skin": "tan",
+     "hair_length": "chest",
+     "hair_texture": "straight",
+     "hair_color": "platinum",
+     "hair_style": "asym_bob",
+     "mole": "right_mouth",
+     "features": "dimples",
+     "accessories": "none",
+     "signature_color": "mint"
+    },
+    "normal": {
+     "spring": {
+      "suit": true,
+      "id": "tokyo_spring_romantic_midi_street"
+     },
+     "summer": {
+      "suit": true,
+      "id": "taipei_summer_sunproof_hoodie_outdoor"
+     },
+     "autumn": {
+      "suit": true,
+      "id": "tokyo_autumn_workwear_jacket_denim"
+     },
+     "winter": {
+      "suit": true,
+      "id": "seoul_winter_long_down_padded_bench"
+     }
     }
    },
    "media": {

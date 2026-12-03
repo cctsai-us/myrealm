@@ -2,11 +2,11 @@
 import uuid                                                          # path ids
 from typing import Any                                               # event detail
 
-from fastapi import APIRouter, Depends, Header, Query                # routes, injection, headers, query params
+from fastapi import APIRouter, Depends, Header, Query, WebSocket                # routes, injection, headers, query params
 from pydantic import BaseModel, Field                                # request bodies
 from sqlalchemy.orm import Session                                   # type of the injected session only
 
-from controller import battle, letter, pbl, player, slot, sortie                    # everything goes through the controllers
+from controller import battle, friend, letter, live, maid_assign, maid_life, pbl, player, raid, slot, sortie, tester_login                # everything goes through the controllers
 from core.database import get_db                                     # session per request
 from dependency.admin import admin                                   # admin key / Cloudflare Access
 from dependency.line import current_player                           # LINE token -> player
@@ -99,8 +99,9 @@ def start_battle(body: BattleIn, p: Player = Depends(current_player), db: Sessio
 
 
 @router.get("/battle/current")                                       # the running fight, or the ended one to show
-def current_battle(p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
-    return {"battle": battle.current(db, p)}                         # {"battle": null} when there is none
+def current_battle(kind: str = Query("attack", pattern="^(attack|raid)$"), p: Player = Depends(current_player),
+                   db: Session = Depends(get_db)) -> dict:
+    return {"battle": battle.current(db, p, kind)}                   # {"battle": null} when there is none; raid: its clock only
 
 
 @router.post("/battle/{battle_id}/skip")                             # pay gems: finish now
@@ -111,6 +112,90 @@ def skip_battle(battle_id: uuid.UUID, p: Player = Depends(current_player), db: S
 @router.post("/battle/{battle_id}/open")                             # open one bundle
 def open_bundle(battle_id: uuid.UUID, body: OpenIn, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
     return battle.open_bundle(db, p, battle_id, body.i)
+
+
+@router.post("/battle/{battle_id}/claim")                            # 領取 (owner 12-02): coins + gems into the wallet, before the deadline
+def claim_battle(battle_id: uuid.UUID, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return battle.claim(db, p, battle_id)
+
+
+@router.get("/battles/unclaimed")                                    # 我的戰場 (owner 12-02): rewards and bundles still waiting
+def unclaimed_battles(p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return battle.unclaimed(db, p)
+
+
+class RaidIn(BaseModel):                                             # POST /player/raid
+    maid: str = Field(..., max_length=64)                            # the maid sent; the game picks the victim (owner 12-02)
+
+
+@router.post("/raid")                                                # 搜寶 (owner 12-02): like a sortie, no fight, never lost
+def start_raid(body: RaidIn, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return raid.start(db, p, body.maid)
+
+
+class FriendIn(BaseModel):                                           # POST /player/friends
+    player: str | None = Field(None, max_length=64)                  # ＋好友: the player met in the game
+    code: str | None = Field(None, max_length=32)                    # or the 好友碼 typed in
+
+
+@router.get("/friends")                                              # 好友頁 (owner 12-02)
+def friends(p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return friend.page(db, p)
+
+
+@router.post("/friends")                                             # ＋好友 / 好友碼
+def friend_request(body: FriendIn, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return friend.request(db, p, body.player, body.code)
+
+
+@router.post("/friends/{row_id}/accept")                             # 接受
+def friend_accept(row_id: uuid.UUID, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return friend.accept(db, p, row_id)
+
+
+@router.post("/friends/{row_id}/decline")                            # 拒絕
+def friend_decline(row_id: uuid.UUID, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return friend.decline(db, p, row_id)
+
+
+@router.delete("/friends/{row_id}")                                  # 刪除好友 / 收回邀請
+def friend_remove(row_id: uuid.UUID, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return friend.remove(db, p, row_id)
+
+
+@router.post("/live/ticket")                                         # 即時推播: a one-time ticket for the socket (owner 12-02)
+def live_ticket(p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return live.ticket(db, p)
+
+
+@router.websocket("/live")                                           # 即時推播: WS /api/v1/player/live?ticket=...
+async def live_socket(ws: WebSocket, ticket: str = Query("", max_length=64)) -> None:
+    await live.serve(ws, ticket)
+
+
+@router.get("/maids")                                                # 我的女僕 + open offers (owner 12-01)
+def my_maids(p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return maid_life.my_page(db, p)
+
+
+@router.post("/offers/{offer_id}/accept")                            # hire her
+def offer_accept(offer_id: uuid.UUID, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return maid_life.accept(db, p, offer_id)
+
+
+@router.post("/offers/{offer_id}/decline")                           # 不用了
+def offer_decline(offer_id: uuid.UUID, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return maid_life.decline(db, p, offer_id)
+
+
+@router.post("/maids/{maid_id}/train")                               # pay, she goes to class
+def maid_train(maid_id: uuid.UUID, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return maid_life.train(db, p, maid_id)
+
+
+@router.post("/maids/{maid_id}/train/skip")                          # gems: class ends now
+def maid_train_skip(maid_id: uuid.UUID, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return maid_life.train_skip(db, p, maid_id)
 
 
 @router.get("/letter")                                               # the envelope (owner 11-29): a letter and its scene, at random
@@ -188,6 +273,42 @@ def list_players(q: str | None = Query(None, max_length=100),
                  limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0),
                  db: Session = Depends(get_db)) -> dict:
     return player.search(db, q, status, limit, offset)               # {total, players}
+
+
+class TesterIn(BaseModel):
+    on: bool                                                         # true = 測試員 from now, false = normal player
+
+
+@admin_router.put("/players/{player_id}/tester")                    # 測試員 tick (owner 12-02)
+def put_tester(player_id: uuid.UUID, body: TesterIn, db: Session = Depends(get_db)) -> dict:
+    return player.set_tester(db, player_id, body.on)
+
+
+@admin_router.post("/players/{player_id}/tester-login")              # owner 12-03: a short login code for the test browser
+def post_tester_login(player_id: uuid.UUID, db: Session = Depends(get_db)) -> dict:
+    return tester_login.issue(db, player_id)                         # {code, expires_at}; 404 off, 409 not a tester
+
+
+class StartersIn(BaseModel):
+    era: str = Field(..., max_length=60)                             # era code
+    ids: list[str] = Field(default_factory=list, max_length=500)     # ticked era.json ids
+    k: int = Field(..., ge=1, le=99)                                 # picture set (owner 12-02)
+
+
+@admin_router.get("/starter-eras")                                  # 分配非時代女僕 (owner 12-02): the picker's era list
+def starter_eras(db: Session = Depends(get_db)) -> list[dict]:
+    return maid_assign.eras(db)
+
+
+@admin_router.get("/players/{player_id}/starters")                  # the picker for one era
+def get_starters(player_id: uuid.UUID, era: str = Query(..., max_length=60), k: int | None = Query(None, ge=1, le=99),
+                 db: Session = Depends(get_db)) -> dict:
+    return maid_assign.view(db, player_id, era, k)                   # k: the set picked in the pop-up
+
+
+@admin_router.put("/players/{player_id}/starters")                  # 確定
+def put_starters(player_id: uuid.UUID, body: StartersIn, db: Session = Depends(get_db)) -> dict:
+    return maid_assign.save(db, player_id, body.era, body.ids, body.k)
 
 
 @admin_router.get("/players/{player_id}")                            # one player

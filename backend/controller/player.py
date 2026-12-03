@@ -117,13 +117,31 @@ def update(db, p: Player, changes: dict) -> Player:                  # only the 
     return PlayerRepo(db).update(p, changes)                         # saved, read back
 
 
+def tester_since(db, player_id) -> int | None:
+    """測試員 (owner 12-02): when the admin ticked it (ms), None = a normal player."""
+    p = PlayerRepo(db).get(player_id)
+    return p.tester_since if p else None
+
+
+def set_tester(db, player_id: uuid.UUID, on: bool) -> dict:
+    """測試員 tick: on = from now (her next spin is spin 1 again; ticking again restarts), off = normal player."""
+    p = PlayerRepo(db).update(get(db, player_id), {"tester_since": now_ms() if on else None})
+    return {"id": str(p.id), "tester_since": p.tester_since}
+
+
 def search(db, q: str | None, status: str | None, limit: int, offset: int) -> dict:   # admin list / search
     rows, total = PlayerRepo(db).search(q, status, limit, offset)
     return {"total": total, "players": [{"id": str(p.id), "display_name": p.display_name,
             "provider": "line" if p.line_user_id else "facebook" if p.facebook_user_id else None,   # None: admin-made player
-            "status": p.status,
+            "status": p.status, "tester_since": p.tester_since,          # 測試員 column (owner 12-02)
             "joined_at": p.joined_at, "last_seen_at": p.last_seen_at, "last_active_at": p.last_active_at,
+            "starters": _starters(db, p.id),                         # owner 12-02: era_name (X) column
             **_play(db, p.id)} for p in rows]}                       # list row + coins, spins, slot totals, last device
+
+
+def _starters(db, pid) -> list[dict]:
+    from controller import maid_assign                               # local: maid_assign imports player
+    return maid_assign.summary(db, pid)
 
 
 def _play(db, pid) -> dict:
@@ -180,6 +198,9 @@ def set_status(db, player_id: uuid.UUID, status: str, reason: str, who: str) -> 
     PlayerRepo(db).update(p, {"status": status})
     PlayerRepo(db).add_logs([PlayerLog(id=uuid7(), player_id=p.id, kind="admin_status",
                                        detail={"from": old, "to": status, "reason": reason.strip()[:500], "by": who})])
+    if status != "active":                                           # 即時推播: close their open games at once (owner 12-02)
+        from controller import live
+        live.kick(p.id)
     return view(db, p)
 
 

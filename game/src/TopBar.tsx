@@ -13,16 +13,17 @@ import Outlined from './Outlined';
 import { assetUrl, playerApi } from './api';
 import { MenuPanel } from './Menu';
 import Letter from './Letter';
+import { listen } from './live';                                 // 即時推播: a raid took my coins (owner 12-02)
 import Store from './Store';
 import Sortie from './Sortie';
 import Battle from './Battle';
 
 const IDS = new Set(['hud_bar_coin', 'hud_coin_icon', 'coins', 'coin_plus', 'hud_bar_gem', 'hud_gem_icon', 'gem', 'gem_plus', 'envelope', 'menu',
-                     'hud_attacks', 'hud_capsules']);   // the home boxes that make the bar (owner 12-01: + attacks available, mystery eggs)
+                     'hud_attacks', 'hud_capsules', 'hud_raids']);   // the home boxes that make the bar (owner 12-01: + attacks available, mystery eggs)
 const EGG = '🥚';
 const FLY = 36;                                                      // a flying icon's size (px) at the start                                                    // until the mystery-egg picture exists (Meshy sheet)
 const fmt = (n: number) => n.toLocaleString('en-US');
-type Kind = 'coin' | 'attack' | 'egg';                               // what flies to the bar (owner 12-01)
+type Kind = 'coin' | 'attack' | 'egg' | 'raid';                               // what flies to the bar (owner 12-01)
 type FlyReq = { kind: Kind; from: { x: number; y: number }; pieces: number; total: number; delay: number };   // total: the new count shown on arrival
 type Listener = { coins?: (n: number) => void; refresh?: () => void; height?: (px: number) => void; fly?: (r: FlyReq) => void };
 const listeners = new Set<Listener>();
@@ -57,13 +58,19 @@ export default function TopBar() {
   const [coins, setCoins] = useState<number | null>(null);
   const [gems, setGems] = useState<number | null>(null);
   const [attacks, setAttacks] = useState<number | null>(null);       // attacks available (balances.sortie: the slot's three swords)
-  const [eggs, setEggs] = useState<number | null>(null);             // mystery eggs held (balances.capsule until the inventory proposal)
+  const [eggs, setEggs] = useState<number | null>(null);
+  const [raids, setRaids] = useState<number | null>(null);           // raids stored (balances.raid: the slot's three keys, owner 12-01)             // mystery eggs held (balances.capsule until the inventory proposal)
   const [msg, setMsg] = useState('');
-  const [fight, setFight] = useState<{ starts_at: number; ends_at: number } | null>(null);   // owner 12-01: a fight on the clock (⚔ ring)
+  const [fight, setFight] = useState<{ starts_at: number; ends_at: number } | null>(null);   // owner 12-01: a sortie on the clock (⚔ ring)
+  const [raidRun, setRaidRun] = useState<{ starts_at: number; ends_at: number } | null>(null);   // owner 12-02: a raid on the clock (🗝 ring); no screen
   const [tick, setTick] = useState(Date.now());
   useEffect(() => {                                                  // every 5 s: is a fight running? (one at a time)
-    const poll = () => playerApi<{ battle: { starts_at: number; ends_at: number; result: unknown } | null }>('/api/v1/player/battle/current')
-      .then((x) => setFight(x.battle && !x.battle.result ? { starts_at: x.battle.starts_at, ends_at: x.battle.ends_at } : null)).catch(() => {});
+    type Cur = { battle: { starts_at: number; ends_at: number; result: unknown } | null };
+    const clock = (x: Cur) => (x.battle && !x.battle.result ? { starts_at: x.battle.starts_at, ends_at: x.battle.ends_at } : null);
+    const poll = () => {                                             // sorties and raids apart (owner 12-02); reading a raid that ended settles it
+      playerApi<Cur>('/api/v1/player/battle/current?kind=attack').then((x) => setFight(clock(x))).catch(() => {});
+      playerApi<Cur>('/api/v1/player/battle/current?kind=raid').then((x) => setRaidRun((was) => { const now = clock(x); if (was && !now) load(); return now; })).catch(() => {});   // ended: coins + counters again
+    };
     poll(); const a = setInterval(poll, 5000), b = setInterval(() => setTick(Date.now()), 1000);
     return () => { clearInterval(a); clearInterval(b); };
   }, []);
@@ -71,7 +78,7 @@ export default function TopBar() {
   const targets = useRef<Record<string, { x: number; y: number }>>({});   // each counter's centre on screen (px)
   const views = useRef<Record<string, any>>({});   // eslint-disable-line @typescript-eslint/no-explicit-any
   const [flyers, setFlyers] = useState<{ id: number; kind: Kind; icon: string | null; from: { x: number; y: number }; to: { x: number; y: number }; delay: number; first: boolean; total: number }[]>([]);
-  const [bump, setBump] = useState<Record<string, Animated.Value>>({ coin: new Animated.Value(1), attack: new Animated.Value(1), egg: new Animated.Value(1) });
+  const [bump, setBump] = useState<Record<string, Animated.Value>>({ coin: new Animated.Value(1), attack: new Animated.Value(1), egg: new Animated.Value(1), raid: new Animated.Value(1) });
   const seq = useRef(0);
   const homeRef = useRef<Screen | null>(null);                       // the latest home screen, for the fly listener (set once at mount)
   const roll = (set: (n: number) => void, from: number, to: number) => {   // the number counts up over 0.8 s
@@ -82,8 +89,9 @@ export default function TopBar() {
     if (kind === 'coin') setCoins((c) => { roll(setCoins, c ?? 0, total); return c; });
     if (kind === 'attack') setAttacks((c) => { roll(setAttacks, c ?? 0, total); return c; });
     if (kind === 'egg') setEggs((c) => { roll(setEggs, c ?? 0, total); return c; });
+    if (kind === 'raid') setRaids((c) => { roll(setRaids, c ?? 0, total); return c; });
   };
-  const [open, setOpen] = useState<'letter' | 'menu' | 'store' | 'sortie' | null>(null);
+  const [open, setOpen] = useState<'letter' | 'menu' | 'store' | 'sortie' | 'raid' | null>(null);   // raid: 出擊準備 in 搜寶 mode (owner 12-02: like a sortie)
   const [home, setHome] = useState<Screen | null>(null);              // the home screen (for the menu's texts and the dot)
   const insets = useSafeAreaInsets();
   const [stageW, setStageW] = useState(0);                           // the 9:16 stage width the bar is drawn on
@@ -94,8 +102,8 @@ export default function TopBar() {
     if (px !== barPx) { barPx = px; listeners.forEach((l) => l.height?.(px)); }
   }, [home, stageW, insets.top]);
   const load = () => {
-    playerApi<{ balances: { coin: number; sortie?: number; capsule?: number } }>('/api/v1/player/slot')
-      .then((x) => { setCoins(x.balances.coin); setAttacks(x.balances.sortie ?? 0); setEggs(x.balances.capsule ?? 0); }).catch(() => {});
+    playerApi<{ balances: { coin: number; sortie?: number; capsule?: number; raid?: number } }>('/api/v1/player/slot')
+      .then((x) => { setCoins(x.balances.coin); setAttacks(x.balances.sortie ?? 0); setEggs(x.balances.capsule ?? 0); setRaids((x.balances as { raid?: number }).raid ?? 0); }).catch(() => {});
     playerApi<{ balances?: { gem: number } }>('/api/v1/player/sortie').then((x) => setGems(x.balances?.gem ?? 0)).catch(() => {});
   };
   useEffect(() => {
@@ -104,14 +112,15 @@ export default function TopBar() {
       const to = targets.current[r.kind]; if (!to) { arrive(r.kind, r.total); return; }   // no counter on screen: just update
       const h = homeRef.current;                                     // not `home`: this listener was made before the screen loaded
       const icon = r.kind === 'coin' ? h?.boxes.find((b) => b.id === 'hud_coin_icon')?.image ?? null
-        : h?.boxes.find((b) => b.id === (r.kind === 'attack' ? 'hud_attack_icon' : 'hud_egg_icon'))?.image ?? null;   // the counter's own picture flies
+        : h?.boxes.find((b) => b.id === (r.kind === 'attack' ? 'symbol_sword' : r.kind === 'raid' ? 'symbol_key' : 'hud_egg_icon'))?.image ?? null;   // owner 12-02: the slot's sword flies (as the key)
       const f = (h?.styles as { fly?: { stagger_ms?: number } } | undefined)?.fly;
       const add = Array.from({ length: Math.max(1, r.pieces) }, (_, i) => ({ id: ++seq.current, kind: r.kind, icon, from: r.from, to, total: r.total,
         delay: r.delay + i * (f?.stagger_ms ?? 60), first: i === 0 }));
       setFlyers((x) => [...x, ...add]);
     } };
     listeners.add(l);
-    return () => { listeners.delete(l); };
+    const stop = listen('coins', load);                             // owner 12-02: robbed — the coins drop on the bar
+    return () => { listeners.delete(l); stop(); };
   }, []);
   const num = (n: number | null) => (n == null ? null : (
     <View style={{ flex: 1, alignItems: 'flex-end', justifyContent: 'center', paddingRight: 4 }}>
@@ -120,16 +129,16 @@ export default function TopBar() {
     <Pressable onPress={onPress} style={{ flex: 1 }}>{u ? <Image source={{ uri: assetUrl(u)! }} resizeMode="contain" style={{ width: '100%', height: '100%' }} /> : null}</Pressable>);
   const mark = (k: string) => (r: unknown) => { views.current[k] = r; };   // where a counter is, for the flying icons
   const measure = (k: string) => () => views.current[k]?.measureInWindow((x: number, y: number, w: number, h: number) => { targets.current[k] = { x: x + w / 2, y: y + h / 2 }; });
-  const chip = (k: 'attack' | 'egg', b: ScreenBox, s: Screen, n: number | null, onPress?: () => void) => {   // ⚔ / 🥚: symbol + count badge
-    const icon = s.boxes.find((x) => x.id === (k === 'attack' ? 'hud_attack_icon' : 'hud_egg_icon'))?.image;
+  const chip = (k: 'attack' | 'egg' | 'raid', b: ScreenBox, s: Screen, n: number | null, onPress?: () => void) => {   // ⚔ / 🥚: symbol + count badge
+    const icon = s.boxes.find((x) => x.id === (k === 'attack' ? 'hud_attack_icon' : k === 'raid' ? 'symbol_key' : 'hud_egg_icon'))?.image;   // raid: the slot's key
     const outline = (s.styles as { outlines?: Record<string, string> } | undefined)?.outlines ?? {};   // per counter outline colour (admin)   // owner 12-01: Meshy medallion / mystery egg, same style as the coin and gem
     return <Pressable disabled={!onPress} onPress={onPress} style={{ flex: 1 }}>   {/* owner 12-01: a symbol with a count badge, small; always fully visible (none left: grey badge) */}
       <Animated.View ref={mark(k) as never} onLayout={measure(k)} style={{ flex: 1, alignItems: 'center', justifyContent: 'center', transform: [{ scale: bump[k] }] }}>
         {icon ? <Image source={{ uri: assetUrl(icon)! }} resizeMode="contain" style={[{ width: '100%', height: '100%' }, outline[k] ? ({ filter: `drop-shadow(0 0 1.5px ${outline[k]}) drop-shadow(0 0 1.5px ${outline[k]}) drop-shadow(0 1px 2px rgba(0,0,0,0.6))` } as object) : null]} />   /* owner 12-01: a thick dark outline so a pale icon stands out on the sky */
                : <Text style={{ fontSize: 24 }}>{EGG}</Text>}</Animated.View>
-      {k === 'attack' && fight && Platform.OS === 'web' && createElement('div', { style: {   // the countdown ring: the part still to go, around the medallion
+      {(k === 'attack' ? fight : k === 'raid' ? raidRun : null) && Platform.OS === 'web' && createElement('div', { style: {   // the countdown ring: the part still to go, around the medallion (⚔ sortie, 🗝 raid)
         position: 'absolute', inset: -3, borderRadius: '50%', pointerEvents: 'none',
-        background: `conic-gradient(${(s.styles as { badges?: Record<string, string> } | undefined)?.badges?.attack ?? '#d62828'} ${Math.max(0, Math.min(1, (fight.ends_at - tick) / Math.max(1, fight.ends_at - fight.starts_at))) * 360}deg, transparent 0)`,
+        background: `conic-gradient(${(s.styles as { badges?: Record<string, string> } | undefined)?.badges?.attack ?? '#d62828'} ${((c) => Math.max(0, Math.min(1, (c.ends_at - tick) / Math.max(1, c.ends_at - c.starts_at))))((k === 'attack' ? fight : raidRun)!) * 360}deg, transparent 0)`,
         WebkitMask: 'radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 4px))', mask: 'radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 4px))' } })}
       {n != null && <View style={{ position: 'absolute', top: -4, right: -6, minWidth: 18, height: 18, paddingHorizontal: 4, borderRadius: 9, backgroundColor: n ? ((s.styles as { badges?: Record<string, string> } | undefined)?.badges?.[k] ?? '#d62828') : '#6b6b6b', borderWidth: 1.5, borderColor: '#fff', alignItems: 'center', justifyContent: 'center' }}>
         <Outlined size={11} font={fonts ? 'TitanOne_400Regular' : undefined} fill="#ffffff" stroke="#1a1a1a" width={1}>{fmt(n)}</Outlined></View>}
@@ -144,6 +153,7 @@ export default function TopBar() {
       case 'hud_coin_icon': return <Animated.View ref={mark('coin') as never} onLayout={measure('coin')} style={{ flex: 1, transform: [{ scale: bump.coin }] }}>
         {b.image ? <Image source={{ uri: assetUrl(b.image)! }} resizeMode="contain" style={{ width: '100%', height: '100%' }} /> : null}</Animated.View>;   // coins fly here
       case 'hud_attacks': return chip('attack', b, s, attacks, fight ? () => setBattleOpen(true) : attacks ? () => setOpen('sortie') : undefined);   // tap: the running fight, else 出擊準備
+      case 'hud_raids': return chip('raid', b, s, raids, raidRun ? undefined : raids ? () => setOpen('raid') : undefined);   // owner 12-02: a running raid has no screen (its ring counts down)   // tap: pick a maid, Go!; the game picks the victim (owner 12-02)
       case 'hud_capsules': return chip('egg', b, s, eggs, () => setMsg(s.texts.soon ?? ''));   // tap: the gacha screen (not built yet)
       case 'gem': return num(gems);
       case 'coin_plus': case 'gem_plus': return pic(b.image, () => setOpen('store'));   // the gold ＋: the store
@@ -160,7 +170,7 @@ export default function TopBar() {
     {/* what the bar opens sits under it (zIndex 400 < 500): the bar stays on top everywhere */}
     {open === 'letter' && <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 400 }}><Letter start="letter" onClose={() => setOpen(null)} /></View>}
     {open === 'menu' && <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 400 }}><MenuPanel dot={home?.boxes.find((x) => x.id === 'envelope_dot')?.image} texts={home?.texts} onClose={() => setOpen(null)} /></View>}
-    {open === 'sortie' && <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 400 }}><Sortie onClose={() => { setOpen(null); load(); }} /></View>}
+    {(open === 'sortie' || open === 'raid') && <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 400 }}><Sortie raid={open === 'raid'} onClose={() => { setOpen(null); load(); }} /></View>}
     {battleOpen && <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 400 }}><Battle maid="" onClose={() => { setBattleOpen(false); load(); }} /></View>}
     {msg ? <Pressable onPress={() => setMsg('')} style={{ position: 'absolute', left: '15%', right: '15%', top: '45%', zIndex: 600, padding: 14, borderRadius: 10, backgroundColor: 'rgba(0,0,0,0.8)' }}><Text style={{ color: '#fff', textAlign: 'center', fontSize: 16 }}>{msg}</Text></Pressable> : null}
     <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 550 }}>   {/* the flying icons, over everything, never in the way of a tap */}

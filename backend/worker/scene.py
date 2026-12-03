@@ -37,6 +37,8 @@ def gpu(wf: dict, g: dict, im: Image.Image) -> tuple[Image.Image, str]:   # one 
 def page(job: dict, ev: dict, pg: dict, seed: int) -> str:           # one page -> registered picture; returns its path
     ed, an, up = (job["workflows"][s] for s in STEPS)                # edit, 2.5D, upscale workflows
     s, sp = pg["scene"], ev.get("scene_prompt") or {}                # page scene; event prompts
+    if not (s.get("edit") or "").strip():                            # owner 12-01: a real photo needs the card's edit
+        raise ValueError(f"page {pg['id']}: scene.edit is empty")    # job fails, no GPU spent
     base = Image.open(io.BytesIO(API.get(f"/assets/{s['base_asset_id']}/file").raise_for_status().content)).convert("RGB")
     W, H = base.size; w = min(W, H * 9 // 16); h = w * 16 // 9      # biggest 9:16 box (rule 5)
     small = base.crop(((W - w) // 2, (H - h) // 2, (W + w) // 2, (H + h) // 2)).resize(tuple(an["config"]["size"]), Image.LANCZOS)

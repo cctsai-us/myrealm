@@ -134,9 +134,9 @@ def list_eras(db: Session = Depends(get_db)) -> list[dict]:
     return era.eras(db)
 
 
-@admin_router.post("/eras/import")                                   # import action: repo era.json files -> game.era.data
-def import_eras(db: Session = Depends(get_db)) -> dict:
-    return era.import_all(db)
+@admin_router.post("/eras/{code}/import")                            # owner 12-02: one era's repo era.json -> DB
+def import_era(code: str, db: Session = Depends(get_db)) -> dict:
+    return era.import_one(db, code)                                  # {imported, skipped}
 
 
 @admin_router.put("/eras/{code}")
@@ -263,6 +263,12 @@ def review_page(code: str, page_id: str, body: ReviewIn, who: str = Depends(admi
     return era_review.review_page(db, code, page_id, body.status, body.note, who)
 
 
+@admin_router.put("/eras/{code}/pools/{kind}/{gender}/{part}")       # owner 12-01: one traits_pool list (e.g. rift / male / battle_suit)
+def put_pool(code: str, kind: Literal["maid", "rift"], gender: Literal["male", "female"], part: Literal["normal", "battle_suit"],
+             items: list[dict[str, Any]] = Body(...), who: str = Depends(admin), db: Session = Depends(get_db)) -> dict:
+    return era_review.put_pool(db, code, kind, gender, part, items, who)   # one controller call
+
+
 class NewFigureIn(BaseModel):                                        # owner 12-01: one new era figure (template fields, no id)
     figure: dict[str, Any]                                           # name, role, gender, site_ids, traits
 
@@ -333,13 +339,46 @@ def figures_assets(code: str, ids: str = Query(..., max_length=4000), db: Sessio
 
 class SlotsIn(BaseModel):                                            # POST /admin/eras/{code}/characters/{id}/render
     slots: list[str] = Field(..., min_length=1, max_length=40)       # e.g. ["battle_won_l45"] or ["all"]
+    set: Optional[int] = None                                        # era maids / rifts: which of the X sets (owner 11-30)
 
 
 @admin_router.post("/eras/{code}/characters/{char_id}/render")       # owner 12-01: the backend works out each slot
 def character_render(code: str, char_id: str, body: SlotsIn, db: Session = Depends(get_db)) -> dict:
-    return era_figure.render_slots(db, code, char_id, body.slots)    # {queued, skipped}
+    return era_figure.render_slots(db, code, char_id, body.slots, body.set)   # {queued, skipped}
 
 
 @admin_router.get("/eras/{code}/characters/assets")                  # owner 12-01: pictures of any era characters by era.json id
 def characters_assets(code: str, ids: str = Query(..., max_length=4000), db: Session = Depends(get_db)) -> dict:
     return era_figure.assets(db, code, [i for i in ids.split(",") if i])   # same reply as /figures/assets
+
+
+@admin_router.delete("/eras/{code}/characters/{char_id}/assets")     # owner 12-01: clear a character's old pictures
+def character_drop_assets(code: str, char_id: str, before: int = Query(..., gt=0),
+                          include_approved: bool = Query(False), db: Session = Depends(get_db)) -> dict:
+    return era_figure.drop_assets(db, code, char_id, before, include_approved)   # {deleted, files, s3}
+
+
+class FrontIn(BaseModel):                                            # POST /admin/eras/{code}/characters/queue-front
+    ids: list[str] = Field(..., min_length=1, max_length=500)        # era.json ids whose waiting jobs go first
+
+
+@admin_router.post("/eras/{code}/characters/queue-front")            # owner 12-01: maids first
+def characters_queue_front(code: str, body: FrontIn) -> dict:
+    from controller import outfit_render                             # the queue
+    return outfit_render.to_front(body.ids)                          # {moved, queued}
+
+
+@admin_router.get("/eras/{code}/characters/recent")                  # owner 12-01: latest era character pictures + jobs
+def characters_recent(code: str, limit: int = Query(200), db: Session = Depends(get_db)) -> dict:
+    return era_figure.recent(db, code, limit)                        # {jobs, pictures}
+
+
+@admin_router.post("/eras/{code}/characters/queue-drop")             # owner 12-01: take waiting jobs of these characters off
+def characters_queue_drop(code: str, body: FrontIn) -> dict:
+    from controller import outfit_render                             # the queue
+    return outfit_render.drop_queued(body.ids)                       # {dropped, queued}
+
+
+@admin_router.post("/eras/{code}/characters/assets/{asset_id}/redraw")   # owner 12-01: renders page, 重畫 = new picture + delete old
+def character_asset_redraw(code: str, asset_id: uuid.UUID, db: Session = Depends(get_db)) -> dict:
+    return era_figure.redraw(db, code, asset_id)                     # {queued, skipped, deleted}

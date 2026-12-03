@@ -1,0 +1,12 @@
+[Unit]
+Description=Cloudflare tunnel myrealm-qa1 (mymaid-qa1 / mymaid-admin-qa1 -> this machine); 0050's tunnel is separate
+After=network-online.target
+
+[Service]
+# The token comes from envs/.env.qa through env_run and is passed as TUNNEL_TOKEN (environment), never in argv (ps).
+ExecStart=/usr/bin/python3 /home/cctsai/dev/myrealm/script/env_run.py /home/cctsai/dev/myrealm/envs/.env.qa /bin/bash -c 'export TUNNEL_TOKEN="$CLOUDFLARE_TUNNEL_TOKEN"; unset CLOUDFLARE_TUNNEL_TOKEN; exec /usr/local/bin/cloudflared --no-autoupdate tunnel run'
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

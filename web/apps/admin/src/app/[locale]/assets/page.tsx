@@ -11,6 +11,7 @@ import OutfitsTab from './OutfitsTab';
 import PoseStatus from './PoseStatus';                               // custom tab: who has which pose pictures (owner 11-29)
 import Link from 'next/link';
 import Pager, { pageOf, usePageSize } from '@/components/Pager';   // paging (setting admin_page_size)
+import HeadshotBox from './HeadshotBox';                            // 大頭照產女僕 (owner 12-02)
 import { JobBar, useJobs } from '@/components/useJobs';           // progress by job id, every 10 s, survives a refresh                  // 後台 › section › page
 
 type Asset = { id: string; kind: string; status: string; style?: string | null; maid_id?: string | null;   // one picture
@@ -271,6 +272,7 @@ export default function AssetsPage() {                               // the page
       </div>
       {queue && <div className="mb-3 text-sm text-slate-500">{t('queueNow', { mq: queue.maid.queued, mr: queue.maid.running, cq: queue.custom.queued, cr: queue.custom.running })}</div>}{/* the queue, once */}
       {tab === 'gen' && (<>                                          {/* tab 1: maid generation */}
+      <HeadshotBox reload={load} />                                  {/* owner 12-02: photo -> new maid + her head */}
       <div className="mb-3 flex gap-2">                              {/* row 1: filters */}
         {FILTERS.map((f) => (
           <button key={f} onClick={() => { setFilter(f); setTicked(new Set()); }}   // switch, clear ticks
@@ -334,7 +336,7 @@ export default function AssetsPage() {                               // the page
             {pageOf(list, pp, size).map((r) => { const k = [...ticked].indexOf(r.maid); const a = r.pics.find((x) => x.status === 'approved') ?? r.head; return (
               <label key={r.maid} className="flex cursor-pointer items-center gap-2 border-b py-1">
                 <input type="checkbox" checked={k >= 0} onChange={() => tick(r.maid)} />
-                <img src={`/api/v1/admin/assets/${a.id}/file`} alt="" loading="lazy" className="h-10 w-10 rounded-full object-cover object-top" />
+                <img src={`/api/v1/admin/assets/${a.id}/thumb?size=96&crop=head`} alt="" loading="lazy" className="h-10 w-10 rounded-full object-cover object-top" />
                 <span>{maids[r.maid]?.default_name || '—'}</span><span className="font-mono text-xs text-slate-400">{maids[r.maid]?.registry_no}</span>
                 {k >= 0 && <span className="ml-auto rounded bg-sky-600 px-1 text-white">{k + 1}</span>}   {/* slot no. */}
               </label>); })}
@@ -401,8 +403,8 @@ export default function AssetsPage() {                               // the page
               <td className="p-2">
                 <button onClick={() => setGallery({ maid: r.maid, start: r.pics.indexOf(r.head) })}
                         className="block h-16 w-16 overflow-hidden rounded-full border">
-                  <img src={`/api/v1/admin/assets/${r.head.id}/file`} alt="" loading="lazy"
-                       className="h-full w-full scale-[3.2] object-cover object-top" style={{ transformOrigin: '50% 4%' }} />
+                  <img src={`/api/v1/admin/assets/${r.head.id}/thumb?size=160&crop=head`} alt="" loading="lazy"
+                       className="h-full w-full object-cover" />   {/* owner 12-02: the server already cropped the head: show it as is */}
                 </button>
               </td>
               <td className="p-2 font-mono">{m?.registry_no ?? '—'}</td>
@@ -440,7 +442,7 @@ export default function AssetsPage() {                               // the page
           {[...teams].sort((x, y) => y.created_at - x.created_at).map((a, k) => (
             <div key={a.id} className="w-48 rounded border bg-white p-2 text-xs">
               <button onClick={() => setTeamAt(k)} className="block w-full">   {/* the same pop-up as the maids (approve / reject) */}
-                <img src={`/api/v1/admin/assets/${a.id}/file`} alt="" loading="lazy" className="w-full" /></button>
+                <img src={`/api/v1/admin/assets/${a.id}/thumb?size=400&crop=fit`} alt="" loading="lazy" className="w-full" /></button>
               <div className="mt-1">{t(`status.${a.status}`)} · {new Date(a.created_at).toLocaleString()}</div>
               {a.status !== 'approved' && <button onClick={() => send([a.id], 'approve')} className="mr-1 mt-1 rounded bg-emerald-600 px-2 py-1 text-white">{t('approve')}</button>}
               {a.status !== 'rejected' && <button onClick={() => send([a.id], 'reject')} className="mt-1 rounded bg-rose-600 px-2 py-1 text-white">{t('reject')}</button>}

@@ -89,6 +89,114 @@
     "zh_cn": "即将推出",
     "zh_tw": "即將推出"
    }
+  },
+  {
+   "key": "offer_title",
+   "value": {
+    "en": "{name} wants to join you",
+    "ja": "{name} があなたのチームに加わりたがっています",
+    "zh_cn": "{name} 想加入你的队伍",
+    "zh_tw": "{name} 想加入你的隊伍"
+   }
+  },
+  {
+   "key": "offer_hire",
+   "value": {
+    "en": "Hire",
+    "ja": "雇う",
+    "zh_cn": "雇用",
+    "zh_tw": "雇用"
+   }
+  },
+  {
+   "key": "offer_decline",
+   "value": {
+    "en": "No thanks",
+    "ja": "今回は見送る",
+    "zh_cn": "不用了",
+    "zh_tw": "不用了"
+   }
+  },
+  {
+   "key": "offer_left",
+   "value": {
+    "en": "Offer ends in {time}",
+    "ja": "残り {time}",
+    "zh_cn": "邀约剩 {time}",
+    "zh_tw": "邀約剩 {time}"
+   }
+  },
+  {
+   "key": "offer_wage",
+   "value": {
+    "en": "Daily wage",
+    "ja": "日給",
+    "zh_cn": "日薪",
+    "zh_tw": "日薪"
+   }
+  },
+  {
+   "key": "offer_per_day",
+   "value": {
+    "en": "/day",
+    "ja": "／日",
+    "zh_cn": "／天",
+    "zh_tw": "／天"
+   }
+  },
+  {
+   "key": "offer_joined",
+   "value": {
+    "en": "{name} joined",
+    "ja": "{name} が仲間になった",
+    "zh_cn": "{name} 加入了",
+    "zh_tw": "{name} 加入了"
+   }
+  },
+  {
+   "key": "raid_on",
+   "value": {
+    "en": "Raiding {name}'s vault",
+    "ja": "お宝探し中：{name}の金庫",
+    "zh_cn": "搜宝中：{name}的金库",
+    "zh_tw": "搜寶中：{name}的金庫"
+   }
+  },
+  {
+   "key": "raid_vault_of",
+   "value": {
+    "en": "{name}'s vault",
+    "ja": "{name}の金庫",
+    "zh_cn": "{name}的金库",
+    "zh_tw": "{name}的金庫"
+   }
+  },
+  {
+   "key": "claim",
+   "value": {
+    "en": "Collect",
+    "ja": "受け取る",
+    "zh_cn": "领取",
+    "zh_tw": "領取"
+   }
+  },
+  {
+   "key": "claim_left",
+   "value": {
+    "en": "Collect within {time}",
+    "ja": "{time}以内に受け取る",
+    "zh_cn": "{time} 内领取",
+    "zh_tw": "{time} 內領取"
+   }
+  },
+  {
+   "key": "claim_gone",
+   "value": {
+    "en": "The loot is gone",
+    "ja": "戦利品は消えました",
+    "zh_cn": "战利品已经消失",
+    "zh_tw": "戰利品已經消失"
+   }
   }
  ],
  "assets": [
@@ -489,6 +597,30 @@
    "y": 0,
    "z": 0,
    "id": "reward_egg"
+  },
+  {
+   "h": 57,
+   "w": 88,
+   "x": 6,
+   "y": 15,
+   "z": 20,
+   "id": "offer"
+  },
+  {
+   "h": 100,
+   "w": 100,
+   "x": 0,
+   "y": 0,
+   "z": 19,
+   "id": "offer_dim"
+  },
+  {
+   "h": 6,
+   "w": 40,
+   "x": 30,
+   "y": 61.5,
+   "z": 9,
+   "id": "claim"
   }
  ],
  "status": "draft",

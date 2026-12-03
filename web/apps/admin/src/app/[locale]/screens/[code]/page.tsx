@@ -92,7 +92,7 @@ export default function ScreenPage() {
           <div className="flex flex-wrap gap-2">
             {(s.references ?? []).map((id) => (
               <div key={id} className="relative">
-                <img src={`/api/v1/admin/assets/${id}/file`} alt="" onClick={() => setBig(id)} className="h-40 cursor-zoom-in rounded border object-contain" />
+                <img src={`/api/v1/admin/assets/${id}/thumb?size=320&crop=fit`} alt="" onClick={() => setBig(id)} className="h-40 cursor-zoom-in rounded border object-contain" />
                 <button onClick={() => set({ references: s.references.filter((x) => x !== id) })} className="absolute right-0 top-0 bg-white/80 px-1 text-rose-600">✕</button>
               </div>))}
             <button onClick={() => setRefPick(true)} className="h-40 w-24 rounded border border-dashed">{t('add')}</button>

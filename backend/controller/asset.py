@@ -9,6 +9,8 @@ import hashlib
 import json                                                          # Meshy records
 import mimetypes                                                     # content type for S3
 import os
+import random                                                       # the stand-in fight picture (owner 12-02)
+import re                                                            # which keys are pictures
 import threading                                                     # Meshy sync runs in the background
 import uuid
 from pathlib import Path
@@ -18,6 +20,7 @@ from uuid_utils.compat import uuid7
 from helper.errors import AppError
 from helper.time import now_ms
 from model.asset import Asset, AssetRepo, Refused                   # Repo only; no sqlalchemy here
+from controller import setting                                      # image_sizes (admin-managed, owner 12-01)
 from provider import file_store                                     # S3 copy + CloudFront signed URLs
 from provider import meshy                                           # Meshy task lists + files (read only)
 
@@ -26,6 +29,37 @@ MANSION_KINDS = ("exterior", "floor_plan", "room")
 HISTORY_KINDS = ("scene", "figure")                                  # owned through the era tables (0013)
 POOL_KINDS = ("media", "model3d")                                    # the media pool (0028): no owner, origin.pool
 UPLOAD_MAX = 15 * 1024 * 1024                                        # 15 MB per uploaded image
+IMG = re.compile(r"\.(png|jpe?g|webp)$", re.I)                       # which keys get small copies
+
+
+def small_copies(raw: bytes, cfg: dict, widths: list[int]) -> list[tuple[int, bytes]]:
+    """WebP copies at these widths (from setting image_sizes). A width at or above the picture's own gets a WebP of
+    the picture at its own size (no upscaling, still far smaller than the PNG)."""
+    import io                                                        # bytes in / out
+    from PIL import Image                                            # resize + WebP
+    im = Image.open(io.BytesIO(raw)); im.load()                      # the original
+    out = []                                                         # (width, bytes)
+    for w in sorted(widths):                                         # e.g. 512, 1024
+        k = min(w, im.width)                                         # never wider than the picture
+        h = round(im.height * k / im.width)                          # same proportions
+        buf = io.BytesIO()
+        (im if k == im.width else im.resize((k, h), Image.LANCZOS)).save(buf, "WEBP", quality=cfg["quality"], method=4)   # alpha kept
+        out.append((w, buf.getvalue()))
+    return out
+
+
+def put_small(db, key: str, raw: bytes, widths: list[int]) -> list[int]:
+    """Upload the small copies as <key>.w<width>.webp (owner 12-01: players get these); returns the widths uploaded."""
+    try:
+        done = []                                                    # widths uploaded
+        for w, b in small_copies(raw, setting.get(db, "image_sizes"), widths):   # quality from the settings page
+            file_store.s3().put(f"{key}.w{w}.webp", b, "image/webp")     # same cache header as the original
+            done.append(w)
+        return done
+    except Exception as e:  # noqa: BLE001 - boto / PIL raise many types; the type name only, never values
+        raise AppError(502, "asset.small_failed", f"產生小檔失敗：{type(e).__name__}") from e
+
+
 FIELDS = ("kind", "maid_id", "outfit_id", "mansion_id", "model", "seed", "prompt", "style", "variant",
           "width", "height", "gpu_job_id", "outfit_kind", "outfit_code", "figure_code")   # + outfit_kind (0032), outfit_code (0033), figure_code (0034)
 REVIEW_MOVES = {("pending", "approved"), ("pending", "rejected"),    # first review
@@ -61,7 +95,7 @@ def to_s3(path: Path) -> str | None:
     return key
 
 
-def drop_files(path: str, s3_key: str | None) -> dict:
+def drop_files(path: str, s3_key: str | None, sizes: list[int] = ()) -> dict:
     """After its row is gone: the picture and its .json on ai-02, and both in S3. Counts what was removed."""
     n = {"files": 0, "s3": 0}                                        # what was removed
     for f in (Path(path), Path(path).with_suffix(".json")):          # picture + record
@@ -69,7 +103,7 @@ def drop_files(path: str, s3_key: str | None) -> dict:
             f.unlink(); n["files"] += 1                              # gone from ai-02
     if s3_key and file_store.storage() == "s3":                      # it was copied to the bucket
         try:
-            for k in (s3_key, s3_key.rsplit(".", 1)[0] + ".json"):   # picture + record
+            for k in (s3_key, s3_key.rsplit(".", 1)[0] + ".json", *[f"{s3_key}.w{w}.webp" for w in sizes]):   # picture, record, small copies
                 file_store.s3().delete(k); n["s3"] += 1              # gone from S3
         except Exception as e:  # noqa: BLE001 - boto raises many types; the type name only
             raise AppError(502, "asset.s3_delete_failed", f"刪除 S3 失敗：{type(e).__name__}") from e
@@ -149,16 +183,35 @@ def review(db, asset_id: uuid.UUID, status: str, note: str | None) -> Asset:
     if (a.status, status) not in REVIEW_MOVES:                       # e.g. approved -> approved, back to pending
         raise AppError(409, "asset.bad_move", f"素材是 {a.status}，不能改成 {status}")
     try:
-        return AssetRepo(db).set_review(a, status, note, now_ms())
+        a = AssetRepo(db).set_review(a, status, note, now_ms())
     except Refused as e:
         raise AppError(409, "asset.immutable", "素材不能再改") from e
+    if status == "approved":                                         # owner 12-01: small S3 copies when approved
+        a = make_small(db, a)
+    if status == "approved":                                         # owner 12-03: an approved masked era front
+        from controller import era_figure                            # lazy: era_figure imports this module
+        era_figure.mask_followups(db, a)                             # queues the next masked slots (never blocks the approval)
+    return a
+
+
+def make_small(db, a: Asset) -> Asset:
+    """Small WebP copies of an approved picture in S3 (once; players get these). Not in S3 / not a picture: unchanged."""
+    have = list(a.sizes or [])                                       # widths already in S3
+    need = [w for w in setting.get(db, "image_sizes")["widths"] if w not in have]   # a width added in settings later
+    if not need or a.storage != "s3" or not a.s3_key or not IMG.search(a.s3_key):   # done already, or nothing to do
+        return a
+    p = Path(a.path)
+    raw = p.read_bytes() if p.is_file() else file_store.s3().get(a.s3_key)   # ai-02 copy first, else S3
+    return AssetRepo(db).set_sizes(a, sorted(have + put_small(db, a.s3_key, raw, need)))   # uploaded, then the DB
 
 
 def delete(db, asset_id: uuid.UUID) -> None:
     a = get(db, asset_id)
     if a.status == "approved":
         raise AppError(409, "asset.immutable", "已核准的素材不能刪除")
-    AssetRepo(db).delete(a)
+    path, key, sizes = a.path, a.s3_key, list(a.sizes or [])        # kept before the row goes
+    AssetRepo(db).delete(a)                                          # the DB row first
+    drop_files(path, key, sizes)                                     # then its file on ai-02 and on S3 (owner 12-01)
 
 
 def search(db, status=None, maid_id=None, mansion_id=None, outfit_id=None, limit: int = 100, kind=None) -> list[Asset]:
@@ -219,13 +272,19 @@ def sync_s3(db, limit: int = 100) -> dict:
             continue
         repo.set_s3(a, to_s3(p), now_ms())                           # in the bucket, then the DB
         done.append(str(a.id))
-    return {"uploaded": done, "missing": missing}
+    sized = []                                                       # owner 12-01: small copies for older pictures
+    for a in repo.without_sizes(setting.get(db, "image_sizes")["widths"], limit):   # approved, in S3, a width missing
+        make_small(db, a)                                            # same step as on approval
+        sized.append(str(a.id))
+    return {"uploaded": done, "missing": missing, "sized": sized}
 
 
-def where(a: Asset) -> str | Path:
-    """A signed CloudFront URL when the file is in S3, else its path on ai-02."""
+def where(a: Asset, w: int = 0) -> str | Path:
+    """A signed CloudFront URL when the file is in S3 (the smallest copy at least w wide; w=0 = the original),
+    else its path on ai-02."""
     if a.storage == "s3" and a.s3_key and file_store.env("MEDIA_CF_PRIVATE_KEY"):   # can be signed here
-        return file_store.signed_url(a.s3_key)                       # valid MEDIA_URL_TTL_S seconds
+        fit = [s for s in (a.sizes or []) if s >= w] if w else []   # copies wide enough
+        return file_store.signed_url(f"{a.s3_key}.w{min(fit)}.webp" if fit else a.s3_key)   # smallest of those, else the original
     if not Path(a.path).is_file():                                   # neither
         raise AppError(404, "asset.not_found", "沒有這個素材")
     return Path(a.path)
@@ -250,6 +309,78 @@ def admin_view(a: Asset) -> dict:
             "storage": a.storage, "s3_key": a.s3_key, "s3_at": a.s3_at}
 
 
+THUMB_CROPS = ("head", "center", "fit")                             # owner 12-01: list pages show only small pictures
+CROP_PARTS = {"upper": (-0.02, 0.45, 0.9), "head": (-0.03, 0.27, 1.0)}   # part: (top, bottom) as a share of the figure's height; width / height, centred on her head
+
+
+def crop(db, asset_id: uuid.UUID, part: str, size: int) -> bytes:
+    """Owner 12-02 (出擊準備 frame + carousel): an approved picture cut to the figure, transparent kept, PNG at most size
+    px: upper = top of the figure down 45 % of its height, 0.9 x as wide; head = head and shoulders, a square; both centred on her head.
+    The figure = the box of non-transparent pixels (the pictures have wide empty margins)."""
+    import io                                                        # bytes in / out
+    from PIL import Image                                            # find, cut, resize
+    a = AssetRepo(db).get(asset_id)
+    if a is None or a.status != "approved":                          # players: approved only, same answer as missing
+        raise AppError(404, "asset.not_found", "沒有這個素材")
+    p = Path(a.path)
+    raw = p.read_bytes() if p.is_file() else (file_store.s3().get(a.s3_key) if a.s3_key else None)   # ai-02 copy first, else S3
+    if raw is None:
+        raise AppError(404, "asset.not_found", "沒有這個素材")
+    im = Image.open(io.BytesIO(raw)).convert("RGBA")
+    W, H = im.size
+    box = im.getchannel("A").point(lambda v: 255 if v > 20 else 0).getbbox() or (0, 0, W, H)   # the figure
+    x0, y0, x1, y1 = box
+    fh, fw, cx = y1 - y0, x1 - x0, (x0 + x1) / 2
+    top, bot, wide = CROP_PARTS[part]
+    t, b = y0 + top * fh, y0 + bot * fh
+    row = im.getchannel("A").crop((0, int(y0), W, int(y0 + 0.08 * fh))).point(lambda v: 255 if v > 20 else 0).getbbox()
+    hx = (row[0] + row[2]) / 2 if row else cx                        # the head's centre (top 8 % of the figure): props never move it
+    half = (b - t) * (wide or 1.0) / 2                               # upper: width = wide x its height; head: a square
+    l, r = hx - half, hx + half
+    out = im.crop(tuple(int(v) for v in (max(0, l), max(0, t), min(W, r), min(H, b))))
+    out.thumbnail((size, size), Image.LANCZOS)                       # sharp downscale
+    buf = io.BytesIO(); out.save(buf, "PNG", optimize=True); return buf.getvalue()
+
+
+def thumb(db, asset_id: uuid.UUID, size: int, crop: str) -> bytes:
+    """A small JPEG of any asset for the admin lists (owner 12-01: only the large view downloads the file):
+    head = the top of the figure (from its alpha / non-white pixels), center = the middle square, fit = the whole picture."""
+    import io                                                        # bytes in / out
+    from PIL import Image                                            # resize, crop
+    a = AssetRepo(db).get(asset_id)
+    if a is None:
+        raise AppError(404, "asset.not_found", "沒有這個素材")
+    if crop not in THUMB_CROPS or not 32 <= size <= 512:
+        raise AppError(400, "asset.bad_thumb", "crop 要是 head、center、fit；size 要 32 到 512")
+    p = Path(a.path)
+    raw = p.read_bytes() if p.is_file() else (file_store.s3().get(a.s3_key) if a.s3_key else None)   # ai-02 copy first, else S3
+    if raw is None:
+        raise AppError(404, "asset.not_found", "沒有這個素材")
+    im = Image.open(io.BytesIO(raw)); im.draft("RGB", (size * 4, size * 4))   # JPEG: decode small, fast
+    im = im.convert("RGBA")
+    W, H = im.size
+    if crop == "head":                                               # the figure's top: first row with ink, then a square of ~1/6 of its height
+        small = im.resize((200, max(1, round(200 * H / W))))
+        px = small.load(); sw, sh = small.size
+        ink = lambda x, y: px[x, y][3] > 20 and min(px[x, y][:3]) < 235   # not transparent, not white
+        rows = [y for y in range(sh) if any(ink(x, y) for x in range(0, sw, 2))]
+        if rows:
+            top, bot = rows[0], rows[-1]; side = max(8, (bot - top) * 0.18)
+            xs = [x for y in range(top, min(sh, int(top + side))) for x in range(sw) if ink(x, y)]
+            cx = (min(xs) + max(xs)) / 2 if xs else sw / 2
+            k = W / sw; s2 = side * k                                # back to picture pixels
+            box = (cx * k - s2 / 2, top * k - s2 * 0.08, cx * k + s2 / 2, top * k + s2 * 0.92)
+        else:
+            box = (0, 0, W, W)
+    elif crop == "center":                                           # middle square
+        s2 = min(W, H); box = ((W - s2) / 2, (H - s2) / 2, (W + s2) / 2, (H + s2) / 2)
+    else:
+        box = (0, 0, W, H)
+    out = Image.new("RGB", im.size, "white"); out.paste(im, mask=im.split()[3])   # transparent -> white
+    out = out.crop(tuple(int(v) for v in box)); out.thumbnail((size, size))
+    buf = io.BytesIO(); out.save(buf, "JPEG", quality=80); return buf.getvalue()
+
+
 def file_for_admin(db, asset_id: uuid.UUID) -> str | Path:
     """Any status: the admin site reviews pending files before approval. A signed URL or the path on ai-02."""
     a = AssetRepo(db).get(asset_id)
@@ -258,12 +389,19 @@ def file_for_admin(db, asset_id: uuid.UUID) -> str | Path:
     return where(a)
 
 
-def file_for_player(db, asset_id: uuid.UUID) -> str | Path:
+def url_cache_s() -> int:
+    """Seconds the player's redirect may be cached (until the signed URL window ends)."""
+    return file_store.cache_s()
+
+
+def file_for_player(db, asset_id: uuid.UUID, w: int | None = None) -> str | Path:
     """Only approved files are served; same answer for missing and unapproved. A signed URL or the path on ai-02."""
     a = AssetRepo(db).get(asset_id)
     if a is None or a.status != "approved":
         raise AppError(404, "asset.not_found", "沒有這個素材")
-    return where(a)
+    if w is None:                                                    # the game did not ask for a width
+        w = setting.get(db, "image_sizes")["default"]                # e.g. 1024 (settings page, owner 12-01)
+    return where(a, w)
 
 
 # ---------- media pool (owner 11-29): pictures and 3D models to pick for game screens, backgrounds, … ----------
@@ -413,3 +551,13 @@ def meshy_sync_start() -> dict:
 
 def meshy_sync_status() -> dict:
     return {k: (dict(v) if isinstance(v, dict) else v) for k, v in _sync.items()}
+
+
+def fight_fallback(db) -> str | None:
+    """Owner 12-02: a foe without a fight picture gets a stand-in, never the screen's mock-up. Setting foe_pose_fallback:
+    {"mode": "random"} = any approved *battle_fight_l picture; {"mode": "fixed", "asset_id": ...} = that one; unset = none."""
+    c = setting.get(db, "foe_pose_fallback", None) or {}
+    if c.get("mode") == "fixed" and c.get("asset_id"):
+        return f"/api/v1/assets/{c['asset_id']}"
+    ids = AssetRepo(db).approved_ids_ending("battle_fight_l") if c.get("mode") == "random" else []
+    return f"/api/v1/assets/{random.choice(ids)}" if ids else None

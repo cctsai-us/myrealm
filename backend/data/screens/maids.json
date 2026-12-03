@@ -35,7 +35,215 @@
    "note": ""
   }
  ],
- "texts": [],
+ "texts": [
+  {
+   "key": "title",
+   "value": {
+    "en": "My maids",
+    "ja": "マイメイド",
+    "zh_cn": "我的女仆",
+    "zh_tw": "我的女僕"
+   }
+  },
+  {
+   "key": "count",
+   "value": {
+    "en": "{n}",
+    "ja": "{n} 人",
+    "zh_cn": "{n} 人",
+    "zh_tw": "{n} 人"
+   }
+  },
+  {
+   "key": "wage_total",
+   "value": {
+    "en": "Wages today",
+    "ja": "本日の日給合計",
+    "zh_cn": "今日日薪合计",
+    "zh_tw": "今日日薪合計"
+   }
+  },
+  {
+   "key": "offers",
+   "value": {
+    "en": "Offers",
+    "ja": "スカウト",
+    "zh_cn": "邀约",
+    "zh_tw": "邀約"
+   }
+  },
+  {
+   "key": "look",
+   "value": {
+    "en": "View",
+    "ja": "見る",
+    "zh_cn": "看看",
+    "zh_tw": "看看"
+   }
+  },
+  {
+   "key": "left",
+   "value": {
+    "en": "{time} left",
+    "ja": "残り {time}",
+    "zh_cn": "剩 {time}",
+    "zh_tw": "剩 {time}"
+   }
+  },
+  {
+   "key": "ready",
+   "value": {
+    "en": "Ready",
+    "ja": "出撃可",
+    "zh_cn": "可出击",
+    "zh_tw": "可出擊"
+   }
+  },
+  {
+   "key": "busy",
+   "value": {
+    "en": "Out",
+    "ja": "出撃中",
+    "zh_cn": "出击中",
+    "zh_tw": "出擊中"
+   }
+  },
+  {
+   "key": "in_class",
+   "value": {
+    "en": "In class {time}",
+    "ja": "授業中 {time}",
+    "zh_cn": "上课中 {time}",
+    "zh_tw": "上課中 {time}"
+   }
+  },
+  {
+   "key": "unpaid",
+   "value": {
+    "en": "Unpaid {n} days",
+    "ja": "未払い {n} 日",
+    "zh_cn": "欠薪 {n} 天",
+    "zh_tw": "欠薪 {n} 天"
+   }
+  },
+  {
+   "key": "wage",
+   "value": {
+    "en": "Daily wage",
+    "ja": "日給",
+    "zh_cn": "日薪",
+    "zh_tw": "日薪"
+   }
+  },
+  {
+   "key": "per_day",
+   "value": {
+    "en": "/day",
+    "ja": "／日",
+    "zh_cn": "／天",
+    "zh_tw": "／天"
+   }
+  },
+  {
+   "key": "level",
+   "value": {
+    "en": "Lv.",
+    "ja": "レベル",
+    "zh_cn": "等级",
+    "zh_tw": "等級"
+   }
+  },
+  {
+   "key": "strength",
+   "value": {
+    "en": "Strength",
+    "ja": "力",
+    "zh_cn": "力量",
+    "zh_tw": "力量"
+   }
+  },
+  {
+   "key": "intelligence",
+   "value": {
+    "en": "Intelligence",
+    "ja": "知恵",
+    "zh_cn": "智慧",
+    "zh_tw": "智慧"
+   }
+  },
+  {
+   "key": "endurance",
+   "value": {
+    "en": "Endurance",
+    "ja": "耐久",
+    "zh_cn": "耐力",
+    "zh_tw": "耐力"
+   }
+  },
+  {
+   "key": "stamina",
+   "value": {
+    "en": "Stamina",
+    "ja": "体力",
+    "zh_cn": "体力",
+    "zh_tw": "體力"
+   }
+  },
+  {
+   "key": "train",
+   "value": {
+    "en": "Class",
+    "ja": "授業",
+    "zh_cn": "上课",
+    "zh_tw": "上課"
+   }
+  },
+  {
+   "key": "train_cost",
+   "value": {
+    "en": "{fee} coins, {hours} h",
+    "ja": "{fee} コイン・{hours} 時間",
+    "zh_cn": "{fee} 金币，{hours} 小时",
+    "zh_tw": "{fee} 金幣，{hours} 小時"
+   }
+  },
+  {
+   "key": "skip",
+   "value": {
+    "en": "Finish now: {gems} gems",
+    "ja": "{gems} ジェムで今すぐ終える",
+    "zh_cn": "用 {gems} 宝石立刻上完",
+    "zh_tw": "用 {gems} 寶石立刻上完"
+   }
+  },
+  {
+   "key": "top_level",
+   "value": {
+    "en": "Top level",
+    "ja": "最高レベル",
+    "zh_cn": "已经是最高等级",
+    "zh_tw": "已經是最高等級"
+   }
+  },
+  {
+   "key": "close",
+   "value": {
+    "en": "Close",
+    "ja": "閉じる",
+    "zh_cn": "关闭",
+    "zh_tw": "關閉"
+   }
+  },
+  {
+   "key": "empty",
+   "value": {
+    "en": "No maids yet",
+    "ja": "まだメイドがいません",
+    "zh_cn": "还没有女仆",
+    "zh_tw": "還沒有女僕"
+   }
+  }
+ ],
  "assets": [
   {
    "slot": "background",
@@ -50,7 +258,10 @@
    "asset_id": ""
   }
  ],
- "settings": [],
+ "settings": [
+  "maid_wage_by_level",
+  "training_rules"
+ ],
  "layout": [
   {
    "id": "background",
@@ -79,5 +290,11 @@
  ],
  "references": [
   "01a22907-3968-7080-a8ac-351ef14eb3f7"
- ]
+ ],
+ "styles": {
+  "fonts": {
+   "title": "AoyagiReishoTitle",
+   "number": "TitanOne_400Regular"
+  }
+ }
 }

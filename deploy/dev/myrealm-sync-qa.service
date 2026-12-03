@@ -1,0 +1,6 @@
+[Unit]
+Description=myrealm: sync dev assets (ai-02) to QA (ai-01) (owner 12-02)
+
+[Service]
+Type=oneshot
+ExecStart=/home/cctsai/dev/myrealm/script/sync_assets_qa.sh

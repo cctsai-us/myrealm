@@ -50,6 +50,7 @@ class Asset(IdMixin, AuditMixin, Base):
     rift_member_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("game.rift_member.id", ondelete="SET NULL"))   # owner (0016)
     player_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("game.player.id", ondelete="SET NULL"))   # only this player (0016)
     ids: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=sql_text("'{}'::jsonb"))   # every uuid in the picture (0016)
+    sizes: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=sql_text("'[]'::jsonb"))   # small WebP widths in S3 (0042)
 
 
 class Refused(Exception):
@@ -61,6 +62,10 @@ class Refused(Exception):
 
 class AssetRepo:
     """Every read and write of game.asset (and the owner lookups its origin needs)."""
+
+    def approved_ids_ending(self, suffix: str) -> list[uuid.UUID]:
+        """Approved pictures whose variant ends with suffix (owner 12-02: the stand-in fight picture pool)."""
+        return list(self.db.scalars(select(Asset.id).where(Asset.status == "approved", Asset.variant.like(f"%{suffix}"))))
 
     def __init__(self, db: Session):
         self.db = db                                                 # the request's session
@@ -117,6 +122,21 @@ class AssetRepo:
         self.db.refresh(a)                                           # what the DB holds now
         return a
 
+    def set_sizes(self, a: Asset, widths: list[int]) -> Asset:
+        """The small copies are now in the bucket (not a locked column)."""
+        a.sizes = widths                                             # e.g. [512, 1024]
+        self.db.commit()                                             # saved
+        self.db.refresh(a)                                           # what the DB holds now
+        return a
+
+    def without_sizes(self, widths: list[int], limit: int) -> list[Asset]:
+        """Approved pictures in S3 missing any of these small-copy widths, oldest first (backfill)."""
+        return list(self.db.scalars(select(Asset)
+            .where(Asset.status == "approved", Asset.storage == "s3",          # approved, in S3
+                   ~Asset.sizes.contains(widths),                              # a width not made yet
+                   Asset.s3_key.op("~*")(r"\.(png|jpe?g|webp)$"))                   # pictures only, not glb / json
+            .order_by(Asset.created_at).limit(min(max(limit, 1), 1000))))
+
     def local_only(self, limit: int) -> list[Asset]:
         """Rows whose file is only on ai-02, oldest first (for the S3 backfill)."""
         return list(self.db.scalars(select(Asset).where(Asset.storage == "local").order_by(Asset.created_at)
@@ -131,6 +151,11 @@ class AssetRepo:
         q = select(Asset).where(Asset.figure_code.in_(codes)).order_by(Asset.created_at.desc())   # one query for the whole list
         return list(self.db.scalars(q))                              # pending, approved, rejected
 
+    def recent_figures(self, codes: list[str], limit: int) -> list[Asset]:
+        """The newest pictures of these era characters, any status (owner 12-01 recent page)."""
+        q = select(Asset).where(Asset.figure_code.in_(codes)).order_by(Asset.created_at.desc()).limit(limit)
+        return list(self.db.scalars(q))
+
     def of_maid(self, maid_id: uuid.UUID) -> list[Asset]:
         """Every asset of one maid, any status (to delete her)."""
         return list(self.db.scalars(select(Asset).where(Asset.maid_id == maid_id)))   # pending, approved, rejected
@@ -141,6 +166,11 @@ class AssetRepo:
         for a in rows:
             self.db.delete(a)                                        # each row
         self.db.flush()                                              # before her maid row goes
+
+    def purge_commit(self, rows: list[Asset]) -> None:
+        """Delete these rows even when approved and commit (owner 12-01: an era character's old pictures)."""
+        self.purge(rows)                                             # SET LOCAL myrealm.purge + delete each
+        self.db.commit()                                             # one transaction
 
     def search(self, status=None, maid_id=None, mansion_id=None, outfit_id=None, limit: int = 100,
                kind=None) -> list[Asset]:

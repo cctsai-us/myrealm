@@ -135,10 +135,10 @@
    "id": "next"
   },
   {
-   "h": 24,
+   "h": 20,
    "w": 90,
    "x": 5,
-   "y": 58,
+   "y": 74,
    "z": 3,
    "id": "text"
   },
@@ -157,6 +157,22 @@
    "y": 84,
    "z": 4,
    "id": "go"
+  },
+  {
+   "h": 55,
+   "w": 80,
+   "x": 10,
+   "y": 18,
+   "z": 2,
+   "id": "figures"
+  },
+  {
+   "id": "text_rift",
+   "x": 5,
+   "y": 58,
+   "w": 90,
+   "h": 24,
+   "z": 3
   }
  ],
  "status": "building",
@@ -165,6 +181,14 @@
    "title": "AoyagiReishoTitle",
    "button": "LuckiestGuy"
   },
+  "shade": {
+   "dark": 0.85,
+   "from": 50
+  },
+  "figure_crop": 1,
+  "figure_zoom": 1.6,
+  "figure_width": 0.5,
+  "scene_opacity": 0.55,
   "blur_under_overlay": 6
  },
  "elements": [

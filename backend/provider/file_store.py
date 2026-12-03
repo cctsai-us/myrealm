@@ -8,6 +8,7 @@ Settings (envs/.env.dev, loaded by script/env_run.py, never printed):
 import base64                                                        # the private key is stored as base64
 import datetime as dt                                                # signature expiry
 import os                                                            # settings from env
+import time                                                          # the current URL window
 from functools import lru_cache                                      # one client / signer per process
 
 CACHE = "public, max-age=31536000, immutable"                        # a key never gets other content (key = sha or uuid)
@@ -56,8 +57,21 @@ def _signer():
     return CloudFrontSigner(env("MEDIA_CF_KEY_PAIR_ID"), lambda m: priv.sign(m, padding.PKCS1v15(), hashes.SHA1()))   # as CloudFront wants
 
 
-def signed_url(key: str, ttl_s: int | None = None) -> str:
-    """A CloudFront URL for this key that works for ttl_s seconds (default MEDIA_URL_TTL_S, 600)."""
-    ttl = ttl_s or int(env("MEDIA_URL_TTL_S") or 600)               # 10 minutes
-    until = dt.datetime.now(dt.timezone.utc) + dt.timedelta(seconds=ttl)   # expiry
+def window_s() -> int:
+    """How long one signed URL stays the same (MEDIA_URL_TTL_S, default 600)."""
+    return int(env("MEDIA_URL_TTL_S") or 600)
+
+
+def signed_url(key: str) -> str:
+    """A CloudFront URL that is identical for the whole time window, so browsers and CloudFront cache it.
+    It expires at the end of the NEXT window: always 1 to 2 windows left when handed out (owner 12-01)."""
+    w = window_s()                                                   # e.g. 600 s
+    end = (int(time.time()) // w + 2) * w                            # end of the next window (same for every call in this one)
+    until = dt.datetime.fromtimestamp(end, dt.timezone.utc)          # as CloudFront wants it
     return _signer().generate_presigned_url(f"{env('MEDIA_PUBLIC_URL').rstrip('/')}/{key}", date_less_than=until)
+
+
+def cache_s() -> int:
+    """Seconds until this window ends (the redirect may be cached that long)."""
+    w = window_s()
+    return w - int(time.time()) % w                                  # the URL changes then

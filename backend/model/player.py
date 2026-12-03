@@ -32,6 +32,9 @@ class Player(IdMixin, AuditMixin, Base):
     notify_push: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_text("true"))   # maid may push
     quiet_from_min: Mapped[Optional[int]] = mapped_column(SmallInteger)   # quiet hours start, minute of the day
     quiet_to_min: Mapped[Optional[int]] = mapped_column(SmallInteger)     # quiet hours end, minute of the day
+    kind: Mapped[str] = mapped_column(Text, nullable=False, server_default=sql_text("'human'"))   # human / npc (0039, owner 12-01)
+    friend_code: Mapped[Optional[str]] = mapped_column(Text, unique=True)   # 12 letters for 好友碼; empty until first needed (0043, owner 12-02)
+    tester_since: Mapped[Optional[int]] = mapped_column(BigInteger)  # 測試員: ticked at (ms); NULL = normal player (0046, owner 12-02)
 
 
 class PlayerConsent(IdMixin, Base):
@@ -103,12 +106,27 @@ class PlayerRepo:
         p.nickname = nick
         self.db.commit()
 
+    def by_code(self, code: str) -> Optional[Player]:
+        return self.db.scalars(select(Player).where(Player.friend_code == code)).first()   # None: no such code
+
+    def set_friend_code(self, p: Player, code: str) -> None:
+        p.friend_code = code                                          # kept for good
+        self.db.commit()
+
     def random_other(self, player_id) -> Optional[Player]:
         """One active player other than this one, at random."""
         q = select(Player).where(Player.status == "active")
         if player_id is not None:
             q = q.where(Player.id != player_id)
         return self.db.scalars(q.order_by(func.random()).limit(1)).first()
+
+    def npcs(self) -> list[Player]:
+        """Active NPC players, oldest first (the NPC worker's list)."""
+        return list(self.db.scalars(select(Player).where(Player.kind == "npc", Player.status == "active").order_by(Player.joined_at)))
+
+    def active_ids(self) -> list[uuid.UUID]:
+        """Every active player's id, people and NPCs (the daily wage run)."""
+        return list(self.db.scalars(select(Player.id).where(Player.status == "active")))
 
     def add(self, p: Player) -> Player:
         self.db.add(p)                                               # new row

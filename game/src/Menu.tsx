@@ -8,7 +8,9 @@ import { assetUrl, publicApi } from './api';
 import { lang } from './i18n';
 import type { Screen } from './ScreenView';
 
-const ITEMS = [['/', 'home'], ['/maids', 'maids'], ['/battlefield', 'battlefield'], ['/agency', 'agency'], ['/more', 'more']] as const;   // route, text key (home screen texts menu_<key>)
+const ITEMS = [['/', 'home'], ['/maids', 'maids'], ['/battlefield', 'battlefield'], ['/friends', 'friends'],
+  ['/estate', 'estate'],                                   // 我的莊園 (owner 12-02); text: home screen menu_estate
+  ['/agency', 'agency'], ['/more', 'more']] as const;     // route, text key (home screen texts menu_<key>)
 
 export function MenuPanel({ onClose, dot, texts }: { onClose: () => void; dot?: string | null; texts?: Record<string, string> }) {   // texts: the home screen's (admin-managed, 4 languages)
   const router = useRouter();

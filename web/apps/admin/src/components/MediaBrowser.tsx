@@ -54,7 +54,7 @@ export default function MediaBrowser({ onPick, reload = 0, onFolder }: { onPick?
           {pageOf(items, page, size).map((m) => (
             <button key={m.id} onClick={() => (onPick ? onPick(m) : setOpen(m))} title={m.prompt ?? ''}
                     className="overflow-hidden rounded border bg-slate-50 text-left hover:ring-2 hover:ring-sky-600">
-              {img(m) ? <img src={img(m)!} alt="" loading="lazy" className="h-32 w-full object-contain" /> : <div className="h-32" />}
+              {img(m) ? <img src={m.kind === 'model3d' ? img(m)! : `/api/v1/admin/assets/${m.id}/thumb?size=256&crop=fit`} alt="" loading="lazy" className="h-32 w-full object-contain" /> : <div className="h-32" />}
               <div className="truncate px-1 text-xs text-slate-600">{m.kind === 'model3d' ? '3D · ' : ''}{m.width ? `${m.width}×${m.height}` : ''} {m.prompt ?? ''}</div>
             </button>))}
         </div>

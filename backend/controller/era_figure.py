@@ -3,6 +3,7 @@
 from __future__ import annotations                                   # type hints as text
 
 import json                                                          # era.json
+import re                                                            # masked era front slot names (owner 12-03)
 
 from uuid_utils.compat import uuid7                                  # job ids
 
@@ -11,6 +12,7 @@ from controller.outfit_render import ERAS, _g, _push, _three_d       # era.json 
 from helper.errors import AppError                                   # {"code","message"} errors
 from model.asset import AssetRepo                                    # figure pictures (reads through AssetRepo)
 from model.era import Era, EraRepo                                   # the era must exist (reads through EraRepo)
+from model.maid import MaidRepo                                      # uniforms (game.outfit, owner 12-02)
 
 LORA = ("head_only", "none")                                         # where the maid LoRA (mymaid25d) is used
 
@@ -24,13 +26,73 @@ def _look(look: dict) -> str:                                        # "field: e
     return ", ".join(out)                                            # one line for {look}
 
 
+def _find(e: dict, cid: str) -> tuple[str | None, dict | None]:
+    """(kind, character) for an era.json id: figure, maid (universe.maid.list) or rift (universe.rift.list)."""
+    u = e.get("universe") or {}
+    for f in u.get("figure") or []:
+        if f["id"] == cid:
+            return "figure", f
+    for k in ("maid", "rift", "starter"):                            # owner 12-01: era maids, rifts, non-era (starter) maids
+        for x in (u.get(k) or {}).get("list") or []:
+            if x["id"] == cid:
+                return ("maid" if k == "starter" else k), x          # starter maids: same format and pools as era maids
+    return None, None
+
+
+def _who(e: dict, kind: str, c: dict, skip: set | None = None) -> tuple[str | None, str, float | None]:
+    """(gender, look words, height cm). Figures: {en} words + cm; maids / rifts: codes looked up in
+    universe.<kind>.traits_pool.<gender>.look (en words; height = middle of its cm range)."""
+    t = c.get("traits") or {}
+    if kind == "figure":
+        g = c.get("gender")
+        look = (t.get("look") or {}).get(g or "", {})
+        v = look.get("height") or {}
+        try:
+            cm = float(str(v.get("en") if isinstance(v, dict) else v).strip())
+        except ValueError:                                           # empty or not a number
+            cm = None
+        return g, _look(look), cm
+    g = "female" if kind == "maid" else c.get("gender")              # era maids are women; rifts carry a gender
+    look = t.get("look") or {}
+    if kind == "rift":
+        look = look.get(g or "") or {}                               # rifts: look.<gender>
+    pool = ((((e.get("universe") or {}).get(kind) or {}).get("traits_pool") or {}).get(g or "") or {}).get("look") or {}
+    words, cm = [], None
+    for key, code in look.items():
+        if key in (skip or set()):                                   # owner 12-01: masked rifts get no face words
+            continue
+        o = next((x for x in pool.get(key) or [] if x.get("id") == code), None)   # the option with this code
+        if o is None:
+            continue
+        en = (o.get("en") or "").strip()
+        if "{age}" in en and o.get("years"):                         # age: middle of its years, e.g. [18, 25] -> 22
+            en = en.replace("{age}", str(round(sum(o["years"]) / len(o["years"]))))
+        if en and code != "none" and en.lower() != "none":
+            words.append(f"{key.replace('_', ' ')}: {en}")           # e.g. "hair style: tied in twin tails"
+        if key == "height" and o.get("cm"):
+            cm = sum(o["cm"]) / len(o["cm"])                         # e.g. [155, 159] -> 157
+    return g, ", ".join(words), cm
+
+
+def _outfit(e: dict, kind: str, c: dict, g: str | None, suit: str, as_maid: bool) -> str:
+    """English outfit words for normal / battle_suit; suits from universe.<pool kind>.traits_pool.<gender>.<suit>."""
+    t = ((c.get("maid") or {}).get("traits") or {}) if as_maid else (c.get("traits") or {})
+    n = t.get(suit) or {}
+    if n.get("suit"):                                                # a suit of the era's pool
+        pk = "rift" if kind == "rift" else "maid"                    # figure maids and era maids: the maid pool
+        pool = ((((e.get("universe") or {}).get(pk) or {}).get("traits_pool") or {}).get(g or "") or {}).get(suit) or []
+        n = next((x for x in pool if x.get("id") == n.get("id")), {})
+    inner = n.get("inner") or ""
+    return (inner.get("en") if isinstance(inner, dict) else inner or "").strip()
+
+
 def render(db, era_code: str, figure_ids: list[str], yaws: list[int] | None, lora: str | None,
-           src_asset_id=None, as_maid: bool = False, suit: str = "normal", pose: str = "stand") -> dict:   # as_maid: her maid version; suit: normal / battle_suit; pose: a pose set code (owner 12-01)
+           src_asset_id=None, as_maid: bool = False, suit: str = "normal", pose: str = "stand",
+           prefix: str = "", mask: int | None = None, wear: dict | None = None) -> dict:   # wear: a uniform {code, words, photo, worn} (owner 12-02)          # mask: rift mask level 1..5 (owner 12-01: his 10 rigged glbs)                                 # prefix: s{k}_ / s{k}_nomask_ for era maids and rifts (owner 12-01)   # as_maid: her maid version; suit: normal / battle_suit; pose: a pose set code (owner 12-01)
     path = ERAS / era_code / "era.json"                              # the template, as era_maids reads it
     if EraRepo(db).by_code(Era, era_code) is None or not path.is_file():
         raise AppError(404, "era.not_found", "沒有這個時代")
     e = json.loads(path.read_text(encoding="utf-8"))                 # the era
-    by_id = {f["id"]: f for f in (e.get("universe") or {}).get("figure") or []}   # this era's figures
     lora = lora or setting.get(db, "figure_lora")                    # request (A/B test) or the setting
     if lora not in LORA:
         raise AppError(400, "figure.bad_lora", "lora 只能是 head_only 或 none")
@@ -41,30 +103,32 @@ def render(db, era_code: str, figure_ids: list[str], yaws: list[int] | None, lor
     if any(y not in ps["yaws"] for y in ys):                         # only the set's angles
         raise AppError(400, "figure.bad_yaw", f"角度只能是 {ps['yaws']}")
     prompt, neg = setting.get(db, "figure_prompt"), setting.get(db, "figure_negative")   # owner's text (settings)
+    m3d, mw = None, ""                                               # no mask: the pose set's base body
+    if mask:                                                         # owner 12-01: body + mask glb of this level, same pose
+        rm = next((x for x in _g("rift_masks.json")["rift_masks"] if x["level"] == mask), None)
+        if rm is None:
+            raise AppError(404, "mask.no_level", "沒有這個面具等級")
+        mw = setting.get(db, "rift_mask_words").format(mask=rm["prompt"])   # e.g. "wearing a <mask words> ..."
+        neg = f"{neg}, {setting.get(db, 'rift_mask_negative')}"      # owner 12-03: no eyeballs behind the mask
+    keep = None                                                      # owner 12-02 (probe 6): mask words from the approved masked front
+    if mask and src_asset_id is not None:                            # a masked angle starting from a picture
+        src_v = AssetRepo(db).get(src_asset_id)                      # the start picture
+        if src_v is not None and (src_v.variant or "").endswith(f"_lv{mask}_mask_era_front"):   # only from this level's own masked front (Lv.2-5 fronts start from Lv.1's: new mask words)
+            keep = {"text": rm["prompt"], **setting.get(db, "rift_mask_keep")}   # replace the rift_masks words in both prompts
     ap = setting.get(db, "figure_anypose_prompt")                    # AnyPose text for figures (owner 11-30); maids keep wf.pose_anypose
     hc = setting.get(db, "figure_height_canvas")                     # {fill, ground}: shares of the canvas height (owner 11-30)
-    def cm(f: dict) -> float | None:                                 # his height in cm from his look (traits.look.<gender>.height.en)
-        v = (((f.get("traits") or {}).get("look") or {}).get(f.get("gender") or "", {}).get("height") or {})
-        try:
-            return float(str(v.get("en") if isinstance(v, dict) else v).strip())
-        except ValueError:                                           # empty or not a number
-            return None
-    tall = max((h for h in (cm(f) for f in by_id.values()) if h), default=None)   # the era's tallest figure fills the canvas
-    todo, lacking = [], []                                           # ready figures, ids with missing data
+    u = e.get("universe") or {}
+    every = [("figure", f) for f in u.get("figure") or []] + [(k, x) for k in ("maid", "rift") for x in (u.get(k) or {}).get("list") or []] \
+        + [("maid", x) for x in (u.get("starter") or {}).get("list") or []]   # owner 12-01: starter maids count too
+    tall = max((h for h in (_who(e, k, x)[2] for k, x in every) if h), default=None)   # the era's tallest character fills the canvas
+    todo, lacking = [], []                                           # ready characters, ids with missing data
     for fid in figure_ids:
-        f = by_id.get(fid)                                           # None: not in this era
-        g = (f or {}).get("gender")                                  # male / female
-        t = (f or {}).get("traits") or {}
-        look = _look((t.get("look") or {}).get(g or "", {}))         # his look words
-        n = ((((f or {}).get("maid") or {}).get("traits") or {}).get(suit) or {}) if as_maid else (t.get(suit) or {})   # figure maid: figure.maid.traits.<suit>
-        if n.get("suit"):                                            # a suit of the era's maid pool (universe.maid.traits_pool.<gender>.<suit>)
-            pool = (((e.get("universe") or {}).get("maid") or {}).get("traits_pool") or {}).get(g or "", {}).get(suit) or []
-            n = next((x for x in pool if x.get("id") == n.get("id")), {})   # {suit, id, inner}; {} when the id is unknown
-        inner = n.get("inner") or ""                                 # text, or {en, ja, zh_tw, zh_cn}
-        outfit = (inner.get("en") if isinstance(inner, dict) else inner or "").strip()   # English words only
-        if not f or g not in ("male", "female") or not look or not outfit or not cm(f):   # height is required (owner 11-30)
+        kind, f = _find(e, fid)                                      # None: not in this era
+        g, look, cm = _who(e, kind, f, set(setting.get(db, "rift_mask_hidden_look")) if mask else None) if f else (None, "", None)
+        outfit = wear["words"] if wear else (_outfit(e, kind, f, g, suit, as_maid) if f else "")   # a uniform: its own words
+        if not f or g not in ("male", "female") or not look or not outfit or not cm:   # height is required (owner 11-30)
             lacking.append(fid); continue                            # never invent words
-        todo.append((f, g, look, outfit))
+        todo.append((f, g, look, outfit, cm))
     src = None                                                       # his chosen picture: the other angles come from it
     if src_asset_id is not None:
         a = asset.get(db, src_asset_id)                              # 404 when missing
@@ -72,18 +136,29 @@ def render(db, era_code: str, figure_ids: list[str], yaws: list[int] | None, lor
             raise AppError(400, "figure.bad_src", "來源圖要是這位人物自己的圖，而且一次只能一位")
         src = {"path": a.path, "asset_id": str(a.id)}
     if lacking:                                                      # nothing queued when one lacks data
-        raise AppError(400, "figure.missing_data", f"這些人物缺性別、英文外觀或服裝：{', '.join(lacking)}")
+        raise AppError(400, "figure.missing_data", f"這些角色缺性別、外觀、身高或服裝：{', '.join(lacking)}")
     jobs = []
-    for f, g, look, outfit in todo:
+    if mask:
+        tmpl = ps["pose"]["model"]                                   # e.g. base_{gender}_victory
+        mid = "mask_{gender}_lv%d_%s" % (mask, tmpl.split("_{gender}_", 1)[1] if "_{gender}_" in tmpl else "idle")
+        models = {x["id"]: x for x in _g("models3d.json")}
+    for f, g, look, outfit, cm in todo:
+        if mask:                                                     # this rift's gender
+            e3 = models.get(mid.format(gender=g))
+            if e3 is None:
+                raise AppError(404, "mask.no_model", f"沒有 3D 面具模型 {mid.format(gender=g)}")
+            m3d = {"model": e3["id"], "animation": e3["animation"]}  # worker renders this glb instead of the base body
         jobs.append(_push({"id": str(uuid7()), "kind": "figure", "era": era_code, "figure_id": f["id"], "gender": g,
-                           "prompt": prompt.format(gender=g, look=look, outfit=outfit), "negative": neg,
-                           "anypose_prompt": ap.format(gender=g, look=look, outfit=outfit),   # same person words in every step
-                           "outfit": {"words": outfit, "photo": None, "worn": True},   # base picture wears it: no image 3
+                           "prompt": prompt.format(gender=g, look=look, outfit=outfit) + (f", {mw}" if mw else ""), "negative": neg,
+                           "anypose_prompt": ap.format(gender=g, look=look, outfit=outfit) + (f" {mw}" if mw else ""),   # same person words in every step
+                           "model3d": m3d,                           # None: the set's base body; else the rift's mask glb
+                           "mask_keep": keep,                        # owner 12-02 (probe 6): None as before; else describe image 1's mask
+                           "outfit": wear or {"words": outfit, "photo": None, "worn": True},   # base picture wears it: no image 3; a uniform: its photo
                            "set": {**ps, "yaws": ys}, "lora": lora,  # angles of this request; where the maid LoRA goes
                            "hires": workflow.active(db, "maid_base").get("config"),   # same hi-res as a maid's first picture
                            "src": src,                               # None: start from text; else his chosen picture
-                           "variant_outfit": "battle" if suit == "battle_suit" else "era",   # owner 12-01: variant = <outfit>_<pose>, e.g. battle_won_l45
-                           "height": {"cm": cm(f), "tallest_cm": tall, **hc},   # owner 11-30: not all the same height
+                           "variant_outfit": f"{prefix}uniform_{wear['code']}" if wear else f"{prefix}{'battle' if suit == 'battle_suit' else 'era'}",   # uniform_<code>_<angle> (owner 12-02)   # owner 12-01: [s{k}_[nomask_]]<outfit>_<pose>
+                           "height": {"cm": cm, "tallest_cm": tall, **hc},   # owner 11-30: not all the same height
                            **_three_d(db)}))                         # AnyPose + head-kept 2.5D workflows
     return {"queued": jobs}
 
@@ -122,34 +197,151 @@ def _slots(sets: list[dict]) -> dict:
     return out
 
 
-def render_slots(db, era_code: str, char_id: str, slots: list[str]) -> dict:
-    """Owner 12-01: the backend works out each slot (outfit, 3D pose, angle, source picture) from its name."""
+def render_slots(db, era_code: str, char_id: str, slots: list[str], set_k: int | None = None) -> dict:
+    """Owner 12-01: the backend works out each slot (outfit, 3D pose, angle, source picture) from its name.
+    Era maids and rifts: X sets (setting era_image_sets), slot names s{k}_..., rifts s{k}_nomask_... ."""
     path = ERAS / era_code / "era.json"
     if EraRepo(db).by_code(Era, era_code) is None or not path.is_file():
         raise AppError(404, "era.not_found", "沒有這個時代")
     e = json.loads(path.read_text(encoding="utf-8"))
-    f = next((x for x in (e.get("universe") or {}).get("figure") or [] if x["id"] == char_id), None)
-    if f is None:                                                    # era maids / rifts: not wired yet (owner 12-01, next step)
-        return {"queued": [], "skipped": [{"slot": s, "code": "no_api", "message": "這類角色還不能產圖"} for s in slots]}
-    as_maid = bool(f.get("maid"))                                    # figure maids: her maid version
-    table = _slots(_g("poses/pose_sets.json")["pose_sets"])
-    want = [s for s in table if as_maid or (s.startswith("era_") and table[s][1] == "stand")] if slots == ["all"] else slots
-    approved = {a.variant: a for a in sorted(AssetRepo(db).of_figures([char_id]), key=lambda a: a.created_at)
+    kind, f = _find(e, char_id)
+    if f is None:
+        raise AppError(404, "character.not_found", "這個時代沒有這個角色")
+    as_maid = bool(f.get("maid")) if kind == "figure" else False     # figure maids: her maid version
+    prefix = ""                                                      # figures: one set, no prefix
+    if kind in ("maid", "rift"):                                     # owner 11-30: X sets per era maid / rift
+        n = setting.get(db, "era_image_sets"); x = int(n.get(era_code, n["default"]))
+        if set_k is None or not 1 <= set_k <= x:
+            return {"queued": [], "skipped": [{"slot": s, "code": "bad_set", "message": f"set 要是 1 到 {x}"} for s in slots]}
+        prefix = f"s{set_k}_" + ("nomask_" if kind == "rift" else "")   # e.g. s2_ / s3_nomask_
+    base = _slots(_g("poses/pose_sets.json")["pose_sets"])
+    table = {prefix + k: v for k, v in base.items()}                 # slot names of this character
+    lvl = {}                                                         # slot -> mask level (rifts only)
+    if kind == "rift":                                               # owner 12-01: + s{k}_lv{n}_mask_<slot>, n = 1..5
+        for n in sorted({x["level"] for x in _g("rift_masks.json")["rift_masks"]}):
+            for k2, v in base.items():
+                sn = f"s{set_k}_lv{n}_mask_{k2}"; table[sn] = v; lvl[sn] = n
+    full = kind != "figure" or as_maid                               # men: era stand only
+    want = [s for s in table if full or (table[s][0] == "era" and table[s][1] == "stand")] if slots == ["all"] else slots   # owner 12-02: rifts' "all" includes the Lv.1-5 mask slots
+    pics = AssetRepo(db).of_figures([char_id])                       # every picture of this character, newest first
+    approved = {a.variant: a for a in sorted(pics, key=lambda a: a.created_at)
                 if a.status == "approved"}                           # newest approved per slot
+    newest = {}                                                      # slot -> its newest picture (any status)
+    for a in pics:
+        newest.setdefault(a.variant, a)                              # first seen = newest
     groups, skipped = {}, []
     for slot in want:
-        spec = table.get(slot)
-        if spec is None:                                             # uniform_* and unknown names
-            skipped.append({"slot": slot, "code": "no_api", "message": "這一格還不能產（uniform 和 Rift 尚未支援）"}); continue
+        if slot in approved:                                         # owner 12-02: approved slots are never redrawn
+            skipped.append({"slot": slot, "code": "approved", "message": "已核准，不重產"}); continue
+        if slot in newest and newest[slot].status == "pending":      # owner 12-02: waiting for review, not redrawn
+            skipped.append({"slot": slot, "code": "pending", "message": "還在等審核"}); continue
+        spec, wear = table.get(slot), None                           # never drawn, or newest is rejected: draw it
+        if spec is None and kind != "rift" and slot.startswith(f"{prefix}uniform_"):   # owner 12-02: [s{k}_]uniform_<code>_<angle>
+            ucode, _, w = slot[len(prefix) + len("uniform_"):].rpartition("_")   # outfit code, front / l45 / r45
+            o = MaidRepo(db).outfit(ucode) if w in ANGLE else None   # the uniform (Outfits tab)
+            if o is None or o.kind != "uniform" or not o.active:
+                skipped.append({"slot": slot, "code": "no_uniform", "message": "沒有這套制服，或它沒有啟用"}); continue
+            spec = ("uniform", "stand", ANGLE[w])                    # stand pose, this angle
+            wear = {"code": o.code, "words": o.description or "", "photo": o.reference_path, "worn": w != "front"}   # front: from her era picture + the uniform photo
+        if spec is None:                                             # unknown names
+            skipped.append({"slot": slot, "code": "no_api", "message": "這一格還不能產"}); continue
         outfit, pose, yaw = spec
-        src = None
-        if not (pose == "stand" and yaw == 0):                       # everything but the front starts from the approved front
-            front = approved.get(f"{outfit}_front")
+        src, need = None, None                                       # the approved picture this slot starts from
+        if wear:                                                     # uniform front: her era front; sides: her uniform front
+            need = f"{prefix}era_front" if yaw == 0 else f"{prefix}uniform_{wear['code']}_front"
+        elif slot in lvl:                                            # owner 12-02 (probe 6): masked slots
+            mf = f"s{set_k}_lv{lvl[slot]}_mask_era_front"            # this level's masked front
+            m1 = f"s{set_k}_lv1_mask_era_front"                      # owner 12-02: Lv.2-5 fronts from the approved Lv.1 masked front (same man, only the mask differs)
+            need = (f"{prefix}{outfit}_front" if slot == m1 else m1) if slot == mf else mf   # Lv.1 front: from the no-mask front; other fronts: from Lv.1's; the rest: from their own masked front
+        elif not (pose == "stand" and yaw == 0):                     # every other angle: from the approved front
+            need = f"{prefix}{outfit}_front"
+        if need:
+            front = approved.get(need)
             if front is None:
-                skipped.append({"slot": slot, "code": "need_front", "message": f"需要先核准 {outfit}_front"}); continue
+                skipped.append({"slot": slot, "code": "need_front", "message": f"需要先核准 {need}"}); continue
             src = front.id
-        groups.setdefault((outfit, pose, src), []).append(yaw)
+        key = (outfit, pose, src, lvl.get(slot), wear and wear["code"], wear and wear["worn"])
+        groups.setdefault(key, ([], [], wear))[0].append(yaw); groups[key][1].append(slot)
     queued = []
-    for (outfit, pose, src), yaws in groups.items():
-        queued += render(db, era_code, [char_id], yaws, None, src, as_maid, SUIT[outfit], pose)["queued"]
+    for (outfit, pose, src, lv, _, _), (yaws, names, wear) in groups.items():
+        pre = f"s{set_k}_lv{lv}_mask_" if lv else prefix             # the variant prefix of this group
+        try:
+            queued += render(db, era_code, [char_id], yaws, None, src, as_maid, SUIT.get(outfit, "normal"), pose, pre, lv, wear)["queued"]
+        except AppError as x:                                        # e.g. a rift with no battle suit
+            skipped += [{"slot": s, "code": "no_data", "message": x.message} for s in names]
     return {"queued": queued, "skipped": skipped}
+
+
+MASK_FRONT = re.compile(r"^s(\d+)_lv(\d+)_mask_era_front$")          # s1_lv1_mask_era_front -> set 1, Lv.1
+
+
+def mask_followups(db, a) -> dict | None:
+    """Owner 12-03: approved Lv.N masked era front -> every other Lv.N slot (both suits); Lv.1 -> also Lv.2-5 era fronts."""
+    m = MASK_FRONT.match(a.variant or "")                            # only masked era fronts
+    if not m or not a.figure_code:
+        return None
+    k, n = int(m[1]), int(m[2])                                      # set, level
+    era_code = next((p.parent.name for p in sorted(ERAS.glob("*/era.json"))   # the era this rift lives in
+                     if _find(json.loads(p.read_text(encoding="utf-8")), a.figure_code)[0] == "rift"), None)
+    if era_code is None:
+        return None
+    base = _slots(_g("poses/pose_sets.json")["pose_sets"])           # era_front, battle_l45, battle_fight_l ...
+    slots = [f"s{k}_lv{n}_mask_{b}" for b in base if f"s{k}_lv{n}_mask_{b}" != a.variant]   # rest of this level
+    if n == 1:                                                       # Lv.2-5 fronts start from the Lv.1 front
+        slots += [f"s{k}_lv{x['level']}_mask_era_front" for x in _g("rift_masks.json")["rift_masks"] if x["level"] != 1]
+    return render_slots(db, era_code, a.figure_code, slots, k)       # skips approved / pending / need_front
+
+
+def drop_assets(db, era_code: str, char_id: str, before: int, include_approved: bool) -> dict:
+    """Owner 12-01: delete an era character's pictures made before `before` (epoch ms): DB rows, files on ai-02, S3.
+    Approved ones only when include_approved (purge, as the maid delete API)."""
+    if EraRepo(db).by_code(Era, era_code) is None:                   # the era must exist
+        raise AppError(404, "era.not_found", "沒有這個時代")
+    rows = [a for a in AssetRepo(db).of_figures([char_id])
+            if a.created_at < before and (include_approved or a.status != "approved")]   # older than the fix
+    files = [(a.path, a.s3_key, list(a.sizes or [])) for a in rows]                       # kept before the rows go
+    AssetRepo(db).purge_commit(rows)                                 # rows first (approved too when asked)
+    n = {"files": 0, "s3": 0}
+    for p, k, z in files:                                               # only after the DB said yes
+        for x, v in asset.drop_files(p, k, z).items():
+            n[x] += v
+    return {"deleted": len(rows), **n}
+
+
+def recent(db, era_code: str, limit: int) -> dict:
+    """Owner 12-01: the admin page of the latest era character pictures: jobs (queued / running / failed) and the
+    newest pictures (pending / approved / rejected), with each character's name."""
+    from controller import outfit_render                             # the queue
+    path = ERAS / era_code / "era.json"
+    if EraRepo(db).by_code(Era, era_code) is None or not path.is_file():
+        raise AppError(404, "era.not_found", "沒有這個時代")
+    if not 1 <= limit <= 500:
+        raise AppError(400, "figure.bad_limit", "limit 要 1 到 500")
+    e = json.loads(path.read_text(encoding="utf-8")); u = e.get("universe") or {}
+    who = {f["id"]: ("figure", f) for f in u.get("figure") or []}
+    for k in ("maid", "rift", "starter"):
+        who |= {x["id"]: (k, x) for x in (u.get(k) or {}).get("list") or []}
+    name = lambda i: (who.get(i, (None, {}))[1].get("name") or {})   # {en, ja, zh_tw, zh_cn}
+    kind = lambda i: who.get(i, (None, {}))[0]                       # figure / maid / rift / starter
+    jobs = [j | {"name": name(j["figure_id"]), "kind": kind(j["figure_id"])} for j in outfit_render.figure_jobs(era_code)["jobs"]]
+    pics = [{"id": str(a.id), "figure_id": a.figure_code, "name": name(a.figure_code), "kind": kind(a.figure_code),
+             "variant": a.variant, "status": a.status, "url": f"/api/v1/admin/assets/{a.id}/file",
+             "width": a.width, "height": a.height, "created_at": a.created_at}
+            for a in AssetRepo(db).recent_figures(list(who), limit)]
+    return {"jobs": jobs, "pictures": pics}
+
+
+def redraw(db, era_code: str, asset_id) -> dict:
+    """Owner 12-01 (renders page): draw this picture's slot again, then delete the old one (DB, ai-02, S3).
+    Nothing is deleted when the slot cannot be drawn now (e.g. need_front)."""
+    import re
+    a = asset.get(db, asset_id)                                      # 404 when missing
+    if not a.figure_code or not a.variant:
+        raise AppError(400, "figure.not_character", "這張不是時代角色的圖")
+    if a.status == "approved":                                       # approved pictures are kept (checked before drawing)
+        raise AppError(409, "asset.immutable", "已核准的圖不能重畫")
+    m = re.match(r"s(\d+)_", a.variant)                              # s{k}_... : era maids / rifts / starters
+    out = render_slots(db, era_code, a.figure_code, [a.variant], int(m.group(1)) if m else None)
+    if out["queued"]:                                                # only when the new one is on its way
+        asset.delete(db, a.id)                                       # 409 for approved pictures (kept)
+    return {**out, "deleted": bool(out["queued"])}

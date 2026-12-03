@@ -3,13 +3,13 @@ scene"): one event of a site that has a letter, with approved pages that have a 
 come from each era's era.json (sites[].letter, events[].pages[]) read through the era controller; nothing stored."""
 import random                                                        # the random scene
 
-from controller import era, setting                                  # era.json of every era; settings
+from controller import asset, era, setting                           # figure pictures; era.json of every era; settings
 from helper.errors import AppError                                   # nothing to show
 from model.player_era import PlayerEraRepo                           # each player's picture set per era (0035)
 
 
 def letter(db, p) -> dict:
-    """{era_code, event_id, era, site, letter, event, pages: [{kind, image, text}]}; names and texts in all four languages.
+    """{era_code, event_id, era, site, letter, event, pages: [{kind, image, text, figures}]}; names and texts in all four languages.
     Only events with status "published" (08, owner 11-30: it has its own letter and every page and picture is approved);
     the event's own letter {zh_tw, zh_cn, ja, en}: title, body (≤50 字), ——signer. Events the player finished: later
     (owner 11-30: with the battles)."""
@@ -28,8 +28,23 @@ def letter(db, p) -> dict:
     return {"rift": rift(db, p, code, d, ev.get("id")),             # page 3: this player's rift in this event
             "era_code": code, "event_id": ev.get("id"), "era": d.get("name") or {}, "site": s.get("name") or {},
             "letter": ev.get("letter") or {}, "event": ev.get("title") or {},
-            "pages": [{"kind": x.get("kind"), "image": f"/api/v1/assets/{x['scene']['asset_id']}", "text": x.get("narrative") or {}}
+            "pages": [{"kind": x.get("kind"), "image": f"/api/v1/assets/{x['scene']['asset_id']}", "text": x.get("narrative") or {},
+                       "figures": _figs(db, x.get("figure_ids") or [], d)}   # owner 12-02: who is in this scene, each at her place's angle
                       for x in ev.get("pages") or [] if (x.get("scene") or {}).get("asset_id")]}
+
+
+def _figs(db, ids: list[str], d: dict) -> list[dict]:
+    """Owner 12-02: the scene's figures left to right, each at the angle of her place: 1 = front; 2 = left 45° + right 45°;
+    3+ = left 45°, front..., right 45°. An angle not approved yet: her front picture. No front picture: not shown."""
+    n, out = len(ids), []
+    for i, fid in enumerate(ids):
+        want = "era_front" if n == 1 or 0 < i < n - 1 else ("era_l45" if i == 0 else "era_r45")   # the place's angle
+        pics = {x.variant: x for x in asset.approved(db, figure_code=fid) or []}   # her approved pictures by angle
+        a = pics.get(want) or pics.get("era_front")                  # the angle, else the front
+        if a:
+            f = next((y for y in (d.get("universe") or {}).get("figure") or [] if y.get("id") == fid), {})
+            out.append({"id": fid, "name": f.get("name") or {}, "image": f"/api/v1/assets/{a.id}"})
+    return out
 
 
 def k(db, p, code: str) -> int:
@@ -40,6 +55,8 @@ def k(db, p, code: str) -> int:
     if pe is None:                                                   # first time in this era
         sets = setting.get(db, "era_image_sets")                     # {"default": 5, <era code>: n}
         pe = r.add(p.id, code, random.randint(1, int(sets.get(code, sets["default"]))))
+        from controller import maid_life                             # here: maid_life imports this module
+        maid_life.starting(db, p, code)                              # owner 12-01 (B): her 5 start maids, on her first entry
     return pe.k
 
 

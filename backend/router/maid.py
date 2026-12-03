@@ -2,6 +2,7 @@
 uploads and new-outfit renders."""
 import base64                                                        # uploaded photo arrives as base64
 import binascii                                                      # bad base64
+import datetime                                                      # the optional date of POST /maids/global
 import uuid                                                          # path / body ids
 from typing import Literal                                           # ref_mode values
 
@@ -12,6 +13,7 @@ from sqlalchemy import select                                        # (list_out
 from sqlalchemy.orm import Session                                   # type of the injected session
 
 from controller import maid, outfit_render, player                   # maid logic, new-outfit queue, a valid player
+from controller import headshot as headshot_ctl                     # owner 12-02: head-shot maids
 from core.database import get_db                                     # session per request
 from dependency.admin import admin                                   # admin key / Cloudflare Access
 from dependency.line import current_player                           # LINE token -> player
@@ -127,11 +129,22 @@ class GlobalMaidsIn(BaseModel):                                      # POST /adm
     count: int = Field(..., ge=1, le=50)                             # how many new maids
     outfit_text: str = Field("", max_length=1000)                    # overwrites her normal outfit in the prompt
     player_id: uuid.UUID | None = None                               # None: the super player
+    date: datetime.date | None = None                                # owner 12-01: its season picks the first picture's outfit
 
 
 @admin_router.post("/maids/global")                                  # maids not in any era, picked from traits
 def global_maids(body: GlobalMaidsIn, db: Session = Depends(get_db)) -> dict:
-    return outfit_render.global_maids(db, body.count, body.outfit_text, body.player_id)
+    return outfit_render.global_maids(db, body.count, body.outfit_text, body.player_id, body.date)
+
+
+class HeadshotIn(BaseModel):                                         # the head-shot maid request (owner 12-02)
+    photo_path: str = Field(..., max_length=500)                     # ref_path from the uploads route
+    player_id: uuid.UUID | None = None                               # as the global maids route; None: the super player
+
+
+@admin_router.post("/maids/headshot")                                # owner 12-02: a real person's photo -> a new maid with her head
+def headshot(body: HeadshotIn, db: Session = Depends(get_db)) -> dict:
+    return headshot_ctl.make(db, body.photo_path, body.player_id)    # {maids, queued}
 
 
 @admin_router.post("/maids/render")                                  # new outfit for the ticked maids

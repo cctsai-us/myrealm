@@ -1,0 +1,13 @@
+{
+ "name": {"en": "Face crop (YOLO)", "ja": "顔の切り出し（YOLO）", "zh_tw": "臉部裁切（YOLO）", "zh_cn": "脸部裁切（YOLO）"},
+ "step": "face_detect",
+ "graph": null,
+ "body3d": false,
+ "gpu_kind": "comfyui_qimage",
+ "gpu_id": "ai-02/2",
+ "params": "UltralyticsDetectorProvider bbox/face_yolov8m.pt + BboxDetectorSEGS -> face mask; square crop = face box x crop_scale, resized to crop_px (helper/face.py)",
+ "config": {"model": "bbox/face_yolov8m.pt", "threshold": 0.5, "crop_scale": 1.6, "crop_px": 512},
+ "proven": {"date": "2026-12-02", "note": "大頭照女僕第四版試做 probe1（jisoo、masami）（07）"},
+ "source": "backend/helper/face.py",
+ "status": "approved"
+}

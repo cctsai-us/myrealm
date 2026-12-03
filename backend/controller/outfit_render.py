@@ -36,7 +36,13 @@ def _three_d(db) -> dict:                                            # owner 11-
     return {"pose_3d": workflow.active(db, "pose_3d"), "pass_25d_head": workflow.active(db, "pass_25d_head")}   # AnyPose + head-kept 2.5D
 
 
+META = "render:figure:meta"                                          # hash job id -> its summary (owner 12-01: recent page shows drawing jobs too)
+
+
 def _push(job: dict) -> str:                                         # one job onto the queue
+    if job.get("kind") == "figure":                                  # era characters: keep a summary while it is drawn
+        get_redis().hset(META, job["id"], json.dumps({k: job.get(k) for k in ("id", "era", "figure_id", "variant_outfit", "set")}
+                                                     | {"queued_at": int(__import__("time").time() * 1000)}, ensure_ascii=False))
     get_redis().rpush(QUEUE, json.dumps(job, ensure_ascii=False))    # the worker takes it
     return job["id"]                                                 # for the reply
 
@@ -155,31 +161,38 @@ def name_global_maids(db) -> dict:
     return {"named": done}
 
 
-def global_maids(db, count: int, outfit_text: str = "", player_id: uuid.UUID | None = None) -> dict:
+def global_maids(db, count: int, outfit_text: str = "", player_id: uuid.UUID | None = None, date=None,
+                 headshot: dict | None = None) -> dict:              # owner 12-02: a head-shot maid's photo goes with her first job
     """count maids not in any era: same fields as an era regular maid, every value picked from global/traits.json,
-    the normal pool of global/maids.json, global/personas/maid.json and the settings; stored whole in game.maid.data;
-    then her first picture: look + persona expression + her normal outfit (outfit_text overwrites the outfit)."""
+    the normal pool of global/maids.json ({season: {city: [suit]}}, owner 12-01), global/personas/maid.json and the
+    settings; stored whole in game.maid.data; then her first picture: look + persona expression + her normal outfit of
+    the season of `date` (setting season_months; no date: any of her seasons); outfit_text overwrites the outfit."""
     pid = player.get(db, player_id, active=True).id                  # a valid player (None: the super player)
     g = _g("maids.json")                                             # the source, as era.json for era maids
     looks, pool = g["traits_pool"]["female"]["look"], g["traits_pool"]["female"]["normal"]   # options of this file
     personas = _g("personas/maid.json")["personas"]                  # every maid has a persona
     lvl, (lo, hi), sta = (setting.get(db, k) for k in ("new_maid_level", "new_stat_range", "stamina_initial"))
     prompt, neg = setting.get(db, "new_maid_prompt"), setting.get(db, "new_maid_negative")   # templates from settings
+    months = setting.get(db, "season_months")                        # {"spring": [3, 4, 5], ...} from settings, never in code
+    season = next((s for s, ms in months.items() if date.month in ms), None) if date else None   # date given -> its season
     jobs, made = [], []
     for _ in range(count):
-        suit = random.choice(pool)                                   # one normal outfit of the pool
+        suits = {s: random.choice([x for c in cities.values() for x in c])   # owner 12-01: one outfit per season, from any city
+                 for s, cities in pool.items() if any(cities.values())}
+        suit = suits.get(season) or random.choice(list(suits.values()))     # her first picture: that season's outfit, else any season
         c = {"id": _new_id(), "name": _pick_name(g), "nickname": dict(E4), "persona": random.choice(personas),
              "level": lvl["reg_maid"], "stats": {**{k: random.randint(lo, hi) for k in ("strength", "intelligence", "endurance")}, "stamina": sta},
              "traits": {"look": {k: random.choices(v, weights=[o.get("weight", 1) for o in v])[0]["id"]   # by weight (default 1)
                                  for k, v in looks.items()},
-                        "normal": {"suit": True, "id": suit["id"]}},
+                        "normal": {s: {"suit": True, "id": x["id"]} for s, x in suits.items()}},   # {season: {suit, id}}
              "media": {"normal": {"images": [], "videos": []}, "uniform": {"images": [], "videos": []}}}
         m = Maid(kind="persona", status="pending", player_id=pid, data=c)   # no era, no site / Event
         MaidRepo(db).add(m); MaidRepo(db).commit()                   # through the Repo (MVC)
         look = ", ".join(x for x in (_look_text(c["traits"]["look"]), c["persona"]["expression"]["en"]) if x)
         jobs.append(_push({"id": str(uuid7()), "kind": "new_maid", "maid_id": str(m.id), "negative": neg,
                            "hires": workflow.active(db, "maid_base").get("config"), **_three_d(db),   # hi-res of the first picture (owner 11-29)
-                           "prompt": prompt.format(look=look, uniform=outfit_text.strip() or suit["inner"])}))
+                           "prompt": prompt.format(look=look, uniform=outfit_text.strip() or suit["inner"]),
+                           **({"headshot": headshot} if headshot else {})}))   # owner 12-02: the worker then puts her head on it
         made.append(str(m.id))
         g["list"].append(c)                                          # the JSON keeps every maid, as era.json
     (GLOBAL / "maids.json").write_text(json.dumps(g, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")   # written back
@@ -434,3 +447,72 @@ def poses(db, maid_ids: list[uuid.UUID], set_code: str, player_id: uuid.UUID | N
                            "outfit": _outfit_info(MaidRepo(db).outfit(src.outfit_code) if src.outfit_code else None, True),   # her source wears it ('casual': none)
                            **_three_d(db)}))                         # AnyPose + head-kept 2.5D settings
     return {"queued": jobs, "skipped": skipped}
+
+
+def to_front(figure_ids: list[str]) -> dict:
+    """Owner 12-01 (maids first): move the waiting jobs of these era characters to the head of the queue, in their
+    current order. Jobs being drawn are not touched."""
+    r = get_redis()
+    want = set(figure_ids)
+    raw = r.lrange(QUEUE, 0, -1)                                     # waiting jobs, in order
+    mine = [x for x in raw if json.loads(x).get("figure_id") in want]   # theirs, in order
+    for x in mine:
+        r.lrem(QUEUE, 1, x)                                          # out of its place
+    for x in reversed(mine):
+        r.lpush(QUEUE, x)                                            # to the head, order kept
+    return {"moved": len(mine), "queued": r.llen(QUEUE)}
+
+
+def figure_jobs(era_code: str) -> dict:
+    """Owner 12-01 (recent page): this era's character jobs waiting, being drawn and failed, from the queue keys."""
+    r = get_redis()
+    waiting = [json.loads(x) for x in r.lrange(QUEUE, 0, -1)]        # in order: the next one first
+    pos = {j.get("id"): i for i, j in enumerate(waiting)}            # place in the queue
+    meta = {k: json.loads(v) for k, v in r.hgetall(META).items()}    # summaries of jobs queued since 12-01
+    run = {j.get("id") for j in _running(r)}
+    out = []
+    for j in waiting:
+        if j.get("kind") == "figure" and j.get("era") == era_code:
+            out.append({"job": j["id"], "state": "queued", "ahead": pos[j["id"]], "figure_id": j["figure_id"],
+                        "variant_outfit": j.get("variant_outfit"), "set": (j.get("set") or {}).get("code"), "yaws": (j.get("set") or {}).get("yaws")})
+    for i in run:
+        m = meta.get(i) or {}
+        if m.get("era") in (era_code, None):
+            out.append({"job": i, "state": "running", "figure_id": m.get("figure_id"), "variant_outfit": m.get("variant_outfit"),
+                        "set": (m.get("set") or {}).get("code"), "yaws": (m.get("set") or {}).get("yaws")})
+    for x in r.lrange(FAILED, -200, -1):                             # the latest failures
+        j = json.loads(x)
+        if j.get("kind") == "figure" and j.get("era") == era_code:
+            out.append({"job": j.get("id"), "state": "failed", "error": j.get("error"), "figure_id": j.get("figure_id"),
+                        "variant_outfit": j.get("variant_outfit"), "set": (j.get("set") or {}).get("code"), "yaws": (j.get("set") or {}).get("yaws")})
+    for j in out:                                                    # owner 12-01: time column; uuid7 ids carry their ms
+        try:
+            j["queued_at"] = int(j["job"].replace("-", "")[:12], 16)   # first 48 bits = unix ms when it was queued
+        except (AttributeError, ValueError):
+            j["queued_at"] = None
+    return {"jobs": out}
+
+
+def clear_failed(job_ids: list[str]) -> dict:
+    """Owner 12-01: drop these failed jobs from the failed list (the renders page button); other failures stay."""
+    r = get_redis()
+    want = set(job_ids)                                              # exactly the ids the page showed
+    n = 0                                                            # records removed
+    for x in r.lrange(FAILED, 0, -1):                                # every failure record
+        if json.loads(x).get("id") in want:
+            n += r.lrem(FAILED, 1, x)                                # remove that one record
+    return {"cleared": n}
+
+
+def drop_queued(figure_ids: list[str]) -> dict:
+    """Owner 12-01: take the waiting jobs of these era characters off the queue (their words changed). Jobs being
+    drawn are not touched (gpu_mgmt rule: cancel queued only)."""
+    r = get_redis()
+    want = set(figure_ids)
+    n = 0
+    for x in r.lrange(QUEUE, 0, -1):                                 # waiting jobs
+        j = json.loads(x)
+        if j.get("figure_id") in want:
+            n += r.lrem(QUEUE, 1, x)                                 # off the queue
+            r.hdel(META, j.get("id"))                                # and its summary
+    return {"dropped": n, "queued": r.llen(QUEUE)}

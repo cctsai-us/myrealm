@@ -1,171 +1,4 @@
 {
- "mode": "random",
- "random_coin": [
-  500,
-  50000
- ],
- "symbols": [
-  {
-   "id": "coin",
-   "name": {
-    "zh_tw": "金幣",
-    "zh_cn": "金币",
-    "en": "Coin",
-    "ja": "コイン"
-   },
-   "weights": [
-    30,
-    30,
-    30
-   ],
-   "active": true
-  },
-  {
-   "id": "hourglass",
-   "name": {
-    "zh_tw": "沙漏",
-    "zh_cn": "沙漏",
-    "en": "Hourglass",
-    "ja": "砂時計"
-   },
-   "weights": [
-    25,
-    25,
-    25
-   ],
-   "active": true
-  },
-  {
-   "id": "sword",
-   "name": {
-    "zh_tw": "劍",
-    "zh_cn": "剑",
-    "en": "Sword",
-    "ja": "剣"
-   },
-   "weights": [
-    15,
-    15,
-    15
-   ],
-   "active": true
-  },
-  {
-   "id": "key",
-   "name": {
-    "zh_tw": "鑰匙",
-    "zh_cn": "钥匙",
-    "en": "Key",
-    "ja": "鍵"
-   },
-   "weights": [
-    15,
-    15,
-    15
-   ],
-   "active": true
-  },
-  {
-   "id": "talisman",
-   "name": {
-    "zh_tw": "護符",
-    "zh_cn": "护符",
-    "en": "Talisman",
-    "ja": "護符"
-   },
-   "weights": [
-    15,
-    15,
-    15
-   ],
-   "active": true
-  },
-  {
-   "id": "capsule",
-   "name": {
-    "zh_tw": "扭蛋",
-    "zh_cn": "扭蛋",
-    "en": "Capsule",
-    "ja": "ガチャ"
-   },
-   "weights": [
-    10,
-    10,
-    10
-   ],
-   "active": true
-  }
- ],
- "paytable": [
-  {
-   "id": "coin_three",
-   "match": "three",
-   "symbol": "coin",
-   "reward": "coin",
-   "amount": 50000,
-   "times_bet": true,
-   "active": true
-  },
-  {
-   "id": "hourglass_three",
-   "match": "three",
-   "symbol": "hourglass",
-   "reward": "spin",
-   "amount": 10,
-   "times_bet": true,
-   "active": true
-  },
-  {
-   "id": "sword_three",
-   "match": "three",
-   "symbol": "sword",
-   "reward": "sortie",
-   "amount": 1,
-   "times_bet": true,
-   "active": true
-  },
-  {
-   "id": "key_three",
-   "match": "three",
-   "symbol": "key",
-   "reward": "raid",
-   "amount": 1,
-   "times_bet": true,
-   "active": true
-  },
-  {
-   "id": "talisman_three",
-   "match": "three",
-   "symbol": "talisman",
-   "reward": "talisman",
-   "amount": 1,
-   "times_bet": true,
-   "active": true
-  },
-  {
-   "id": "capsule_three",
-   "match": "three",
-   "symbol": "capsule",
-   "reward": "capsule",
-   "amount": 1,
-   "times_bet": true,
-   "active": true
-  },
-  {
-   "id": "coin_each",
-   "match": "each",
-   "symbol": "coin",
-   "reward": "coin",
-   "amount": 1000,
-   "times_bet": true,
-   "active": true
-  }
- ],
- "spins": {
-  "max": 50,
-  "initial": 50,
-  "per_hour": 5
- },
  "bets": [
   {
    "x": 1,
@@ -187,5 +20,172 @@
    "x": 10,
    "min_spins": 0
   }
+ ],
+ "mode": "random",
+ "spins": {
+  "max": 50,
+  "initial": 50,
+  "per_hour": 5
+ },
+ "symbols": [
+  {
+   "id": "coin",
+   "name": {
+    "en": "Coin",
+    "ja": "コイン",
+    "zh_cn": "金币",
+    "zh_tw": "金幣"
+   },
+   "active": true,
+   "weights": [
+    30,
+    30,
+    30
+   ]
+  },
+  {
+   "id": "hourglass",
+   "name": {
+    "en": "Hourglass",
+    "ja": "砂時計",
+    "zh_cn": "沙漏",
+    "zh_tw": "沙漏"
+   },
+   "active": true,
+   "weights": [
+    25,
+    25,
+    25
+   ]
+  },
+  {
+   "id": "sword",
+   "name": {
+    "en": "Sword",
+    "ja": "剣",
+    "zh_cn": "剑",
+    "zh_tw": "劍"
+   },
+   "active": true,
+   "weights": [
+    15,
+    15,
+    15
+   ]
+  },
+  {
+   "id": "key",
+   "name": {
+    "en": "Key",
+    "ja": "鍵",
+    "zh_cn": "钥匙",
+    "zh_tw": "鑰匙"
+   },
+   "active": true,
+   "weights": [
+    15,
+    15,
+    15
+   ]
+  },
+  {
+   "id": "talisman",
+   "name": {
+    "en": "Talisman",
+    "ja": "護符",
+    "zh_cn": "护符",
+    "zh_tw": "護符"
+   },
+   "active": true,
+   "weights": [
+    15,
+    15,
+    15
+   ]
+  },
+  {
+   "id": "capsule",
+   "name": {
+    "en": "Capsule",
+    "ja": "ガチャ",
+    "zh_cn": "扭蛋",
+    "zh_tw": "扭蛋"
+   },
+   "active": true,
+   "weights": [
+    10,
+    10,
+    10
+   ]
+  }
+ ],
+ "paytable": [
+  {
+   "id": "coin_three",
+   "match": "three",
+   "active": true,
+   "amount": 50000,
+   "reward": "coin",
+   "symbol": "coin",
+   "times_bet": true
+  },
+  {
+   "id": "hourglass_three",
+   "match": "three",
+   "active": true,
+   "amount": 10,
+   "reward": "spin",
+   "symbol": "hourglass",
+   "times_bet": true
+  },
+  {
+   "id": "sword_three",
+   "match": "three",
+   "active": true,
+   "amount": 10,
+   "reward": "sortie",
+   "symbol": "sword",
+   "times_bet": true
+  },
+  {
+   "id": "key_three",
+   "match": "three",
+   "active": true,
+   "amount": 1,
+   "reward": "raid",
+   "symbol": "key",
+   "times_bet": true
+  },
+  {
+   "id": "talisman_three",
+   "match": "three",
+   "active": true,
+   "amount": 1,
+   "reward": "talisman",
+   "symbol": "talisman",
+   "times_bet": true
+  },
+  {
+   "id": "capsule_three",
+   "match": "three",
+   "active": true,
+   "amount": 1,
+   "reward": "capsule",
+   "symbol": "capsule",
+   "times_bet": true
+  },
+  {
+   "id": "coin_each",
+   "match": "each",
+   "active": true,
+   "amount": 1000,
+   "reward": "coin",
+   "symbol": "coin",
+   "times_bet": true
+  }
+ ],
+ "random_coin": [
+  500,
+  50000
  ]
 }

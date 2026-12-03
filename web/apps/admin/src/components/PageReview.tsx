@@ -26,7 +26,7 @@ export default function PageReview({ code, page, onDone }: { code: string; page:
   return (
     <div className="space-y-1">
       <button onClick={() => id && setOpen(true)} className="block aspect-[9/16] w-40 overflow-hidden rounded border bg-slate-100">
-        {id ? <img src={src} alt="" className="h-full w-full object-cover" /> : <span className="text-xs text-slate-400">{t('noPicture')}</span>}
+        {id ? <img src={`/api/v1/admin/assets/${id}/thumb?size=400&crop=fit`} alt="" loading="lazy" className="h-full w-full object-cover" /> : <span className="text-xs text-slate-400">{t('noPicture')}</span>}
       </button>                                                      {/* thumbnail; click = large view */}
       <div className="flex items-center gap-2">{badge}{page.review?.note && <span className="text-xs text-red-700">{page.review.note}</span>}</div>
       {page.review?.at && <div className="text-xs text-slate-500">{page.review.by} · {new Date(page.review.at).toLocaleString()}</div>}   {/* who / when */}

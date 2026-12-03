@@ -40,3 +40,11 @@ class PlayerEraRepo:
         except IntegrityError:
             self.db.rollback()                                       # unique player + era: already there
         return self.get(player_id, era_code)                         # what the DB holds
+
+    def set_k(self, player_id: uuid.UUID, era_code: str, k: int) -> None:
+        """Admin (owner 12-02): set this player's picture set for the era, row made if missing; staged, the caller commits."""
+        pe = self.get(player_id, era_code)
+        if pe is None:
+            self.db.add(PlayerEra(player_id=player_id, era_code=era_code, k=k))   # never entered: new row
+        else:
+            pe.k = k                                                 # change her set

@@ -118,21 +118,19 @@ def put_data(db, code: str, data: dict) -> dict:
             "events": sum(len(s.get("events") or []) for s in data.get("sites") or [])}
 
 
-def import_all(db) -> dict:
-    """Import action: every backend/data/eras/<code>/era.json in the new format (templates/era.json) is stored whole
-    in game.era.data of the era with that code (as sent, 11-28: 3). Old-format files and unknown codes are skipped."""
-    done, skipped = [], []                                           # what happened, for the page
-    for f in sorted(ERA_DIR.glob("*/era.json")):                     # one file per era folder
-        code = f.parent.name                                         # folder name = game.era.code
-        data = json.loads(f.read_text(encoding="utf-8"))             # the whole era
-        if "universe" not in data:                                   # the old format
-            skipped.append({"code": code, "why": "old"})
-            continue
-        try:
-            done.append(put_data(db, code, data))                    # same store as PUT /eras/{code}/data
-        except AppError:                                             # no era with this code in the DB
-            skipped.append({"code": code, "why": "no_era"})
-    return {"imported": done, "skipped": skipped}
+def import_one(db, code: str) -> dict:                               # owner 12-02: never every era at once
+    """Import action: backend/data/eras/<code>/era.json (templates/era.json format) stored whole in game.era.data."""
+    if not code.isidentifier():                                      # folder names only (sanguo_208): no "..", "/", "*"
+        raise AppError(400, "era.bad_code", "時代代碼不對")
+    f = ERA_DIR / code / "era.json"                                  # this era's file only
+    if not f.is_file():                                              # no folder / file for this code
+        raise AppError(404, "era.no_file", "這個時代沒有 era.json")
+    data = json.loads(f.read_text(encoding="utf-8"))                 # the whole era
+    if "universe" not in data:                                       # the old format
+        return {"imported": [], "skipped": [{"code": code, "why": "old"}]}
+    if data == get_data(db, code):                                   # owner 12-02: same as the DB -> nothing to import
+        return {"imported": [], "skipped": [{"code": code, "why": "same"}]}   # no write at all
+    return {"imported": [put_data(db, code, data)], "skipped": []}   # same store as PUT /eras/{code}/data
 
 
 def get_data(db, code: str) -> dict:

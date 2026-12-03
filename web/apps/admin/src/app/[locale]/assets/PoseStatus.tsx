@@ -73,7 +73,7 @@ export default function PoseStatus({ refresh }: { refresh?: number }) {   // ref
                     <td key={c.v} className="p-1 text-center">
                       {a ? (
                         <button onClick={() => setGallery({ maid: mid, start: Math.max(0, items(mid).findIndex((x) => x.id === a.id)) })} className="relative inline-block">
-                          <img src={`/api/v1/admin/assets/${a.id}/file`} alt="" loading="lazy" className="h-20 w-14 rounded border object-cover object-top" />
+                          <img src={`/api/v1/admin/assets/${a.id}/thumb?size=160&crop=fit`} alt="" loading="lazy" className="h-20 w-14 rounded border object-cover object-top" />
                           <span className={`absolute bottom-0 left-0 right-0 rounded-b px-1 text-[10px] text-white ${BADGE[a.status] || 'bg-slate-500'}`}>
                             {ts(`status.${a.status}`)}</span>
                         </button>) : <span className="text-slate-300">—</span>}

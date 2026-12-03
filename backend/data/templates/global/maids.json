@@ -2,13 +2,24 @@
  "traits_pool": {
   "female": {
    "look": "templates/global/traits.json",
-   "normal": [
-    {
-     "suit": "bool",
-     "id": "str",
-     "inner": "str"
+   "normal": {
+    "<season: spring|summer|autumn|winter>": {
+     "<city>": [
+      {
+       "suit": "bool",
+       "id": "str",
+       "name": {
+        "en": "str",
+        "ja": "str",
+        "zh_tw": "str",
+        "zh_cn": "str"
+       },
+       "vibe": "str（選填）",
+       "inner": "str"
+      }
+     ]
     }
-   ],
+   },
    "uniform": {
     "ref_path": "str（POST /api/v1/admin/uploads 回的路徑）",
     "inner": "str（制服的文字描述，給提示詞用）"

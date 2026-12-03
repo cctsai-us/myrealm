@@ -1,0 +1,10 @@
+[Unit]
+Description=myrealm API QA (FastAPI :4800, envs/.env.qa)
+
+[Service]
+WorkingDirectory=/home/cctsai/dev/myrealm/backend
+ExecStart=/usr/bin/python3 /home/cctsai/dev/myrealm/script/env_run.py /home/cctsai/dev/myrealm/envs/.env.qa /bin/bash -c 'exec /home/cctsai/miniconda3/envs/myrealm/bin/python -m uvicorn main:api --host localhost --port 4800 --proxy-headers --forwarded-allow-ips 127.0.0.1,::1'
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

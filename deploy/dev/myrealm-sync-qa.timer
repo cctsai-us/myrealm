@@ -1,0 +1,9 @@
+[Unit]
+Description=myrealm: dev -> QA assets sync every 5 minutes (owner 12-02)
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+
+[Install]
+WantedBy=timers.target

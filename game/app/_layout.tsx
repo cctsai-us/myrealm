@@ -11,6 +11,8 @@ export default function Layout() {
         <Tabs.Screen name="index" options={{ title: t('home') }} />
         <Tabs.Screen name="maids" options={{ title: t('maids') }} />
         <Tabs.Screen name="battlefield" options={{ title: t('battlefield') }} />
+        <Tabs.Screen name="friends" />                                 {/* 好友 (owner 12-02); its words come from the "friends" screen */}
+        <Tabs.Screen name="estate" />                                  {/* 我的莊園 (owner 12-02); words from the screens API */}
         <Tabs.Screen name="agency" options={{ title: t('agency') }} />
         <Tabs.Screen name="more" options={{ title: t('more') }} />
       </Tabs>
