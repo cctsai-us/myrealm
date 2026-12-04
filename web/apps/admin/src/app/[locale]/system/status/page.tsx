@@ -35,7 +35,7 @@ export default function GpuPage() {
   const g = d?.gpu;
   return (
     <div className="space-y-4">
-      <Breadcrumbs items={[{ label: m('system') }, { label: m('status') }]} />   {/* 後台 › 系統 › 狀態 (owner 12-01) */}
+      <Breadcrumbs />   {/* 後台 › 系統 › 狀態 (owner 12-01) */}
       <div className="flex items-center gap-3 text-sm text-slate-600">
         <span>{t('updated')}：{d ? new Date(d.at).toLocaleString() : '…'}</span>   {/* last update timestamp */}
         <span>{t('every')}</span>

@@ -63,6 +63,13 @@ class Refused(Exception):
 class AssetRepo:
     """Every read and write of game.asset (and the owner lookups its origin needs)."""
 
+    def media_of(self, folder: str, variant: str) -> list["Asset"]:
+        """Media-pool pictures of one folder + variant, newest first (owner 12-03: every 2.5D landmark picture is kept)."""
+        q = select(Asset).where(Asset.kind == "media",                              # the media pool (0028): no migration needed
+                                Asset.origin["pool"]["folder"].astext == folder,     # landmarks/<metro id>
+                                Asset.variant == variant)                            # the landmark's Wikidata id
+        return list(self.db.scalars(q.order_by(Asset.created_at.desc())))           # newest first
+
     def approved_ids_ending(self, suffix: str) -> list[uuid.UUID]:
         """Approved pictures whose variant ends with suffix (owner 12-02: the stand-in fight picture pool)."""
         return list(self.db.scalars(select(Asset.id).where(Asset.status == "approved", Asset.variant.like(f"%{suffix}"))))

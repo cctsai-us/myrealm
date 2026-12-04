@@ -1,0 +1,562 @@
+{
+ "doc": "owner 12-03 Raid：我方女僕 vs 玩家 XYZ 的莊園（從對戰畫面 battle.json 拆出）",
+ "tab": "battlefield",
+ "name": {
+  "en": "Raid",
+  "ja": "Raid",
+  "zh_cn": "Raid",
+  "zh_tw": "Raid"
+ },
+ "route": "/raid/:id",
+ "texts": [
+  {
+   "key": "me",
+   "value": {
+    "en": "My maid",
+    "ja": "味方メイド",
+    "zh_cn": "我方女仆",
+    "zh_tw": "我方女僕"
+   }
+  },
+  {
+   "key": "strength",
+   "value": {
+    "en": "Strength",
+    "ja": "力",
+    "zh_cn": "力量",
+    "zh_tw": "力量"
+   }
+  },
+  {
+   "key": "endurance",
+   "value": {
+    "en": "Endurance",
+    "ja": "耐久",
+    "zh_cn": "耐力",
+    "zh_tw": "耐力"
+   }
+  },
+  {
+   "key": "level",
+   "value": {
+    "en": "Lv.",
+    "ja": "Lv.",
+    "zh_cn": "等级",
+    "zh_tw": "等級"
+   }
+  },
+  {
+   "key": "intelligence",
+   "value": {
+    "en": "Intelligence",
+    "ja": "知力",
+    "zh_cn": "智慧",
+    "zh_tw": "智慧"
+   }
+  },
+  {
+   "key": "stamina",
+   "value": {
+    "en": "Stamina",
+    "ja": "体力",
+    "zh_cn": "体力",
+    "zh_tw": "體力"
+   }
+  },
+  {
+   "key": "raid_on",
+   "value": {
+    "en": "Raid {name}'s Estate",
+    "ja": "Raid：{name}の荘園",
+    "zh_cn": "Raid {name} 的庄园",
+    "zh_tw": "Raid {name} 的莊園"
+   }
+  },
+  {
+   "key": "raid_vault_of",
+   "value": {
+    "en": "{name}'s Estate",
+    "ja": "{name}の荘園",
+    "zh_cn": "{name} 的庄园",
+    "zh_tw": "{name} 的莊園"
+   }
+  }
+ ],
+ "assets": [
+  {
+   "name": {
+    "en": "",
+    "ja": "",
+    "zh_cn": "背景",
+    "zh_tw": "背景"
+   },
+   "size": "810x1440",
+   "slot": "background",
+   "scope": "era",
+   "asset_id": ""
+  },
+  {
+   "name": {
+    "en": "Clock face",
+    "ja": "",
+    "zh_cn": "時鐘錶盤",
+    "zh_tw": "時鐘錶盤"
+   },
+   "size": "",
+   "slot": "clock",
+   "scope": "game",
+   "asset_id": "01a22e9f-29cf-70b3-8a9d-ffab4403088a"
+  },
+  {
+   "name": {
+    "en": "Clock hand",
+    "ja": "",
+    "zh_cn": "時鐘指針",
+    "zh_tw": "時鐘指針"
+   },
+   "size": "",
+   "slot": "clock_hand",
+   "scope": "game",
+   "asset_id": "01a22e9f-2b91-7193-b37c-69655feafc05"
+  },
+  {
+   "name": {
+    "en": "Countdown ring",
+    "ja": "",
+    "zh_cn": "倒數圓環",
+    "zh_tw": "倒數圓環"
+   },
+   "size": "",
+   "slot": "clock_ring",
+   "scope": "game",
+   "asset_id": "01a22e9f-2dae-7300-8108-f07b25eb8db2"
+  },
+  {
+   "name": {
+    "en": "Speed-up emblem",
+    "ja": "",
+    "zh_cn": "加速圖示",
+    "zh_tw": "加速圖示"
+   },
+   "size": "",
+   "slot": "speedup",
+   "scope": "game",
+   "asset_id": "01a22e9f-2f9d-7273-86f7-06db93207330"
+  },
+  {
+   "name": {
+    "en": "My panel (green)",
+    "ja": "",
+    "zh_cn": "我方面板（綠）",
+    "zh_tw": "我方面板（綠）"
+   },
+   "size": "",
+   "slot": "me_panel",
+   "scope": "game",
+   "asset_id": "01a22e9f-330a-73d1-9098-5f0f6d1e21e3"
+  },
+  {
+   "name": {
+    "en": "Foe panel (red)",
+    "ja": "",
+    "zh_cn": "對手面板（紅）",
+    "zh_tw": "對手面板（紅）"
+   },
+   "size": "",
+   "slot": "foe_panel",
+   "scope": "game",
+   "asset_id": "01a22e9f-3635-7c90-a251-2c02eaa13a14"
+  },
+  {
+   "name": {
+    "en": "Back button",
+    "ja": "",
+    "zh_cn": "返回按鈕",
+    "zh_tw": "返回按鈕"
+   },
+   "size": "",
+   "slot": "back",
+   "scope": "game",
+   "asset_id": "01a22a95-d805-73b1-84d6-281a4dd49f6e"
+  },
+  {
+   "name": {
+    "en": "Gem icon",
+    "ja": "",
+    "zh_cn": "寶石圖示",
+    "zh_tw": "寶石圖示"
+   },
+   "size": "",
+   "slot": "gem",
+   "scope": "game",
+   "asset_id": "01a22b04-b785-7dd0-88ec-a5d95542f9fe"
+  },
+  {
+   "name": {
+    "en": "My fighter (design crop for now)",
+    "ja": "",
+    "zh_cn": "我方戰鬥姿勢（暫用設計圖）",
+    "zh_tw": "我方戰鬥姿勢（暫用設計圖）"
+   },
+   "size": "",
+   "slot": "me",
+   "scope": "game",
+   "asset_id": "01a22eb0-a66a-7d83-9aab-18c1f7716b31"
+  },
+  {
+   "name": {
+    "en": "Top name plate frame",
+    "ja": "",
+    "zh_cn": "上方名牌框",
+    "zh_tw": "上方名牌框"
+   },
+   "size": "",
+   "slot": "place_frame",
+   "scope": "game",
+   "asset_id": "01a22a95-ed2f-76c2-9638-ca0ca1ebe0dc"
+  },
+  {
+   "name": {
+    "en": "Result title plate",
+    "ja": "",
+    "zh_cn": "結果標題牌（撤退牌；勝利牌待重畫）",
+    "zh_tw": "結果標題牌（撤退牌；勝利牌待重畫）"
+   },
+   "size": "",
+   "slot": "result_title",
+   "scope": "game",
+   "asset_id": "01a232f0-beae-7893-8dcf-d615bb0a1ea5"
+  },
+  {
+   "name": {
+    "en": "Reward panel",
+    "ja": "",
+    "zh_cn": "獎勵面板",
+    "zh_tw": "獎勵面板"
+   },
+   "size": "",
+   "slot": "reward_panel",
+   "scope": "game",
+   "asset_id": "01a232f0-c50a-7ed1-8de4-6310a9b8d8a3"
+  },
+  {
+   "name": {
+    "en": "Estate (the coin pile until estates exist)",
+    "ja": "荘園（荘園ができるまで金貨の山）",
+    "zh_cn": "庄园（庄园做好前先用金币堆）",
+    "zh_tw": "莊園（莊園做好前先用金幣堆）"
+   },
+   "size": "",
+   "slot": "estate",
+   "scope": "game",
+   "asset_id": "01a232f0-d188-7492-a349-4e721d703daf"
+  }
+ ],
+ "layout": [
+  {
+   "h": 100,
+   "w": 100,
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "id": "background"
+  },
+  {
+   "h": 59.62,
+   "w": 80.2,
+   "x": -17,
+   "y": 12.98,
+   "z": 2,
+   "id": "me"
+  },
+  {
+   "h": 59.62,
+   "w": 80.2,
+   "x": 36.8,
+   "y": 12.98,
+   "z": 1,
+   "id": "estate"
+  },
+  {
+   "h": 19,
+   "w": 34,
+   "x": 33,
+   "y": 26,
+   "z": 3,
+   "id": "clock"
+  },
+  {
+   "h": 6.7,
+   "w": 12,
+   "x": 44,
+   "y": 44.87,
+   "z": 6,
+   "id": "speedup"
+  },
+  {
+   "h": 19,
+   "w": 48.5,
+   "x": 1,
+   "y": 74,
+   "z": 7,
+   "id": "me_panel",
+   "fit": "stretch"
+  },
+  {
+   "h": 19,
+   "w": 48.5,
+   "x": 50.5,
+   "y": 74,
+   "z": 7,
+   "id": "foe_panel",
+   "fit": "stretch"
+  },
+  {
+   "h": 6,
+   "w": 22,
+   "x": 3,
+   "y": 93.6,
+   "z": 7,
+   "id": "back"
+  },
+  {
+   "h": 19,
+   "w": 34,
+   "x": 33,
+   "y": 26,
+   "z": 4,
+   "id": "clock_ring"
+  },
+  {
+   "h": 19,
+   "w": 34,
+   "x": 33,
+   "y": 26,
+   "z": 5,
+   "id": "clock_hand"
+  },
+  {
+   "h": 3,
+   "w": 5.5,
+   "x": 43.5,
+   "y": 52.8,
+   "z": 6,
+   "id": "gem"
+  },
+  {
+   "h": 3.4,
+   "w": 30,
+   "x": 35,
+   "y": 52.8,
+   "z": 6,
+   "id": "gem_cost"
+  },
+  {
+   "h": 8.4,
+   "w": 84,
+   "x": 8,
+   "y": 4.3,
+   "z": 8,
+   "id": "place_frame",
+   "fit": "stretch"
+  },
+  {
+   "h": 6.6,
+   "w": 11.7,
+   "x": 12,
+   "y": 5.2,
+   "z": 9,
+   "id": "owner"
+  },
+  {
+   "h": 7.4,
+   "w": 63,
+   "x": 25,
+   "y": 4.8,
+   "z": 9,
+   "id": "title"
+  },
+  {
+   "h": 14,
+   "w": 72,
+   "x": 14,
+   "y": 22.5,
+   "z": 8,
+   "id": "result_title"
+  },
+  {
+   "h": 9,
+   "w": 80,
+   "x": 10,
+   "y": 37.5,
+   "z": 8,
+   "id": "reward_panel",
+   "fit": "stretch"
+  },
+  {
+   "h": 6.8,
+   "w": 72,
+   "x": 14,
+   "y": 38.6,
+   "z": 9,
+   "id": "rewards"
+  }
+ ],
+ "status": "draft",
+ "styles": {
+  "note": "owner 11-30 設計圖：計時與數字用 Titan One；名稱用隸書；VS 用 Luckiest Guy",
+  "fonts": {
+   "title": "AoyagiReishoTitle",
+   "button": "LuckiestGuy",
+   "number": "TitanOne_400Regular"
+  },
+  "bg_dim": 0.4,
+  "bg_blur": 3,
+  "panel_top": 0.045,
+  "panel_line": 0.296,
+  "panel_bottom": 0.23,
+  "avatar": {
+   "bg": "#f1e2bf",
+   "ring": "#8b1a1a",
+   "text": "#8b1a1a"
+  }
+ },
+ "elements": [
+  {
+   "id": "background",
+   "kind": "image",
+   "name": {
+    "en": "Background: the event's 3rd page",
+    "ja": "",
+    "zh_cn": "背景：事件第 3 頁的場景圖",
+    "zh_tw": "背景：事件第 3 頁的場景圖"
+   },
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "me",
+   "kind": "image",
+   "name": {
+    "en": "My maid (fight pose, facing right)",
+    "ja": "",
+    "zh_cn": "我方女僕（臉朝右的戰鬥姿勢）",
+    "zh_tw": "我方女僕（臉朝右的戰鬥姿勢）"
+   },
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "me_panel",
+   "kind": "frame",
+   "name": {
+    "en": "My panel (green)",
+    "ja": "",
+    "zh_cn": "我方面板（綠）",
+    "zh_tw": "我方面板（綠）"
+   },
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "foe_panel",
+   "kind": "frame",
+   "name": {
+    "en": "Foe panel (red)",
+    "ja": "",
+    "zh_cn": "對手面板（紅）",
+    "zh_tw": "對手面板（紅）"
+   },
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "clock",
+   "kind": "frame",
+   "name": {
+    "en": "Clock: hand and ring follow the time left",
+    "ja": "",
+    "zh_cn": "时钟：指针与圆环跟着剩余时间走",
+    "zh_tw": "時鐘：指針與圓環跟著剩餘時間走"
+   },
+   "note": "owner 11-30: replaces VS and the timer",
+   "source": ""
+  },
+  {
+   "id": "speedup",
+   "kind": "frame",
+   "name": {
+    "en": "Speed-up: pay gems to finish now",
+    "ja": "",
+    "zh_cn": "加速：付宝石立即结算",
+    "zh_tw": "加速：付寶石立即結算"
+   },
+   "note": "setting battle_skip_gems",
+   "source": ""
+  },
+  {
+   "id": "gem_cost",
+   "kind": "text",
+   "name": {
+    "en": "Gems to pay",
+    "ja": "",
+    "zh_cn": "加速要付的宝石数",
+    "zh_tw": "加速要付的寶石數"
+   },
+   "note": "",
+   "source": "setting battle_skip_gems"
+  },
+  {
+   "id": "back",
+   "kind": "frame",
+   "name": {
+    "en": "← back to the slot",
+    "ja": "",
+    "zh_cn": "← 回拉霸",
+    "zh_tw": "← 回拉霸"
+   },
+   "note": "owner 11-30: no words",
+   "source": ""
+  },
+  {
+   "id": "estate",
+   "kind": "image",
+   "name": {
+    "en": "The player's estate",
+    "ja": "相手の荘園",
+    "zh_cn": "对方的庄园",
+    "zh_tw": "對方的莊園"
+   },
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "owner",
+   "kind": "",
+   "name": {
+    "en": "Whose estate (round picture)",
+    "ja": "誰の荘園か（丸い写真）",
+    "zh_cn": "谁的庄园（圆形头像）",
+    "zh_tw": "誰的莊園（圓形頭像）"
+   },
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "title",
+   "kind": "",
+   "name": {
+    "en": "Raid XYZ's Estate",
+    "ja": "Raid：XYZの荘園",
+    "zh_cn": "Raid XYZ 的庄园",
+    "zh_tw": "Raid XYZ 的莊園"
+   },
+   "note": "",
+   "source": ""
+  }
+ ],
+ "settings": [],
+ "references": [
+  "01a22906-f3cd-76f0-b004-8c69642a1787"
+ ]
+}

@@ -21,7 +21,6 @@
    "min_spins": 0
   }
  ],
- "mode": "random",
  "spins": {
   "max": 50,
   "initial": 50,
@@ -113,9 +112,9 @@
    },
    "active": true,
    "weights": [
-    10,
-    10,
-    10
+    4,
+    4,
+    4
    ]
   }
  ],
@@ -124,68 +123,215 @@
    "id": "coin_three",
    "match": "three",
    "active": true,
-   "amount": 50000,
-   "reward": "coin",
    "symbol": "coin",
-   "times_bet": true
+   "rewards": [
+    {
+     "amount": 30000,
+     "reward": "coin",
+     "times_bet": true
+    }
+   ]
   },
   {
    "id": "hourglass_three",
    "match": "three",
    "active": true,
-   "amount": 10,
-   "reward": "spin",
    "symbol": "hourglass",
-   "times_bet": true
+   "rewards": [
+    {
+     "amount": 6,
+     "reward": "spin",
+     "times_bet": true
+    },
+    {
+     "amount": 600,
+     "reward": "coin",
+     "times_bet": true
+    }
+   ]
   },
   {
    "id": "sword_three",
    "match": "three",
    "active": true,
-   "amount": 10,
-   "reward": "sortie",
    "symbol": "sword",
-   "times_bet": true
+   "rewards": [
+    {
+     "amount": 10,
+     "reward": "sortie",
+     "times_bet": true
+    },
+    {
+     "amount": 600,
+     "reward": "coin",
+     "times_bet": true
+    }
+   ]
   },
   {
    "id": "key_three",
    "match": "three",
    "active": true,
-   "amount": 1,
-   "reward": "raid",
    "symbol": "key",
-   "times_bet": true
+   "rewards": [
+    {
+     "amount": 8,
+     "reward": "raid",
+     "times_bet": true
+    },
+    {
+     "amount": 600,
+     "reward": "coin",
+     "times_bet": true
+    }
+   ]
   },
   {
    "id": "talisman_three",
    "match": "three",
    "active": true,
-   "amount": 1,
-   "reward": "talisman",
    "symbol": "talisman",
-   "times_bet": true
+   "rewards": [
+    {
+     "amount": 4,
+     "reward": "talisman",
+     "times_bet": true
+    },
+    {
+     "amount": 600,
+     "reward": "coin",
+     "times_bet": true
+    }
+   ]
   },
   {
    "id": "capsule_three",
    "match": "three",
    "active": true,
-   "amount": 1,
-   "reward": "capsule",
    "symbol": "capsule",
-   "times_bet": true
+   "rewards": [
+    {
+     "amount": 3,
+     "reward": "capsule",
+     "times_bet": true
+    },
+    {
+     "amount": 549,
+     "reward": "coin",
+     "times_bet": true
+    }
+   ]
   },
   {
    "id": "coin_each",
    "match": "each",
    "active": true,
-   "amount": 1000,
-   "reward": "coin",
    "symbol": "coin",
-   "times_bet": true
+   "rewards": [
+    {
+     "amount": 2000,
+     "reward": "coin",
+     "times_bet": true
+    }
+   ]
+  },
+  {
+   "id": "coin_two",
+   "match": "two",
+   "active": true,
+   "symbol": "coin",
+   "rewards": [
+    {
+     "amount": 8000,
+     "reward": "coin",
+     "times_bet": true
+    }
+   ]
+  },
+  {
+   "id": "capsule_two",
+   "match": "two",
+   "active": true,
+   "symbol": "capsule",
+   "rewards": [
+    {
+     "amount": 1,
+     "reward": "capsule",
+     "times_bet": true
+    }
+   ]
+  },
+  {
+   "id": "sword_two",
+   "match": "two",
+   "active": true,
+   "symbol": "sword",
+   "rewards": [
+    {
+     "amount": 5,
+     "reward": "sortie",
+     "times_bet": true
+    },
+    {
+     "amount": 400,
+     "reward": "coin",
+     "times_bet": true
+    }
+   ]
+  },
+  {
+   "id": "talisman_two",
+   "match": "two",
+   "active": true,
+   "symbol": "talisman",
+   "rewards": [
+    {
+     "amount": 2,
+     "reward": "talisman",
+     "times_bet": true
+    },
+    {
+     "amount": 400,
+     "reward": "coin",
+     "times_bet": true
+    }
+   ]
+  },
+  {
+   "id": "key_two",
+   "match": "two",
+   "active": true,
+   "symbol": "key",
+   "rewards": [
+    {
+     "amount": 6,
+     "reward": "raid",
+     "times_bet": true
+    },
+    {
+     "amount": 400,
+     "reward": "coin",
+     "times_bet": true
+    }
+   ]
+  },
+  {
+   "id": "hourglass_two",
+   "match": "two",
+   "active": true,
+   "symbol": "hourglass",
+   "rewards": [
+    {
+     "amount": 4,
+     "reward": "spin",
+     "times_bet": true
+    },
+    {
+     "amount": 400,
+     "reward": "coin",
+     "times_bet": true
+    }
+   ]
   }
- ],
- "random_coin": [
-  500,
-  50000
  ]
 }

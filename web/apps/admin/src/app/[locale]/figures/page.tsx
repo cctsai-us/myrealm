@@ -41,7 +41,7 @@ export default function FiguresPage() {
 
   return (
     <div>
-    <Breadcrumbs items={[{ label: t('figures'), href: '/figures' }, ...(cur ? [{ label: cur.name.zh ?? cur.id }] : [])]} />
+    <Breadcrumbs extra={[{ label: t('figures'), href: '/figures' }, ...(cur ? [{ label: cur.name.zh ?? cur.id }] : [])]} />
     <div className="grid gap-4 text-sm md:grid-cols-[260px_1fr]">
       <div className="space-y-2">
         <h1 className="text-lg font-bold">{t('figures')}</h1>

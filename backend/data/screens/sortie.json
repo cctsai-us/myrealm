@@ -12,10 +12,10 @@
   {
    "key": "title",
    "value": {
-    "en": "Sortie!",
-    "ja": "出撃！",
-    "zh_cn": "出击！",
-    "zh_tw": "出擊！"
+    "en": "Attack!",
+    "ja": "Attack!",
+    "zh_cn": "Attack!",
+    "zh_tw": "Attack!"
    }
   },
   {
@@ -85,18 +85,18 @@
    "key": "raid_title",
    "value": {
     "en": "Raid",
-    "ja": "お宝探し",
-    "zh_cn": "搜宝",
-    "zh_tw": "搜寶"
+    "ja": "Raid",
+    "zh_cn": "Raid",
+    "zh_tw": "Raid"
    }
   },
   {
    "key": "no_attacks",
    "value": {
     "en": "No attacks left",
-    "ja": "出撃回数がありません",
-    "zh_cn": "没有出击次数",
-    "zh_tw": "沒有出擊次數"
+    "ja": "Attack 回数がありません",
+    "zh_cn": "没有 Attack 次数",
+    "zh_tw": "沒有 Attack 次數"
    }
   }
  ],

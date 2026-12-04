@@ -35,7 +35,7 @@ export default function MediaPage() {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <Breadcrumbs items={[{ label: t('title') }]} />
+        <Breadcrumbs />
         <div className="flex gap-2 text-sm">
           <label className="cursor-pointer rounded border bg-white px-3 py-1">{t('upload')}
             <input type="file" accept="image/png,image/jpeg" className="hidden" onChange={(e) => upload(e.target.files?.[0])} /></label>

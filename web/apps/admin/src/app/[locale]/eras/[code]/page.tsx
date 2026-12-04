@@ -23,7 +23,7 @@ export default function EraPage() {
   const count = (s: Era['sites'][0], st: string) => s.events.filter((e) => evStatus(e, rifts) === st).length;   // events of a site in one status
   return (
     <div className="p-4">
-      <Breadcrumbs items={[{ label: t('eras'), href: '/eras' }, { label: `${loc(d.name, locale)}（${d.year}）` }]} />
+      <Breadcrumbs extra={[{ label: `${loc(d.name, locale)}（${d.year}）` }]} />
       <table className="w-fit bg-white text-sm">
         <thead><tr className="border-b text-left">
           <th className="p-2">{t('site')}</th><th className="p-2">{t('events')}</th>

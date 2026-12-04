@@ -1,0 +1,56 @@
+{
+ "levels": [
+  {
+   "level": "int（1–5）",
+   "name": {
+    "en": "str",
+    "ja": "str",
+    "zh_tw": "str",
+    "zh_cn": "str"
+   },
+   "points": "int（升到這一級要累積的點數）"
+  }
+ ],
+ "valuables": [
+  {
+   "id": "str（12 個英文字母）",
+   "name": {
+    "en": "str",
+    "ja": "str",
+    "zh_tw": "str",
+    "zh_cn": "str"
+   },
+   "image": "str（POST /api/v1/admin/uploads 回的路徑）",
+   "price": {
+    "coin": "int|null（用金幣買）",
+    "gem": "int|null（用鑽石買；兩個都填＝任選一種付）"
+   },
+   "need": {
+    "player_level": "int（玩家等級至少多少）",
+    "gift_level": "int（送這位女僕的累積等級至少多少；只在 store 買來送她時才看）"
+   },
+   "egg_weight": "int（神秘蛋開出這件的權重；0＝蛋開不到）",
+   "active": "bool"
+  }
+ ],
+ "estate": {
+  "id": "str",
+  "type": "str（landmark、store、player；landmark 的資料在 estates/metros.json，這裡不重複存）",
+  "owner": "str（store＝女僕 id；player＝玩家 id）",
+  "region": "str（地區 id）",
+  "metro": "str（都市 id，例如 Q1867）",
+  "lat": "float",
+  "lon": "float（照 estate_area_rules 抽出的位置）",
+  "level": "int（1–5）",
+  "points": "int（目前累積的點數；達到 levels 的門檻就升級）",
+  "image": "str（沒有草地的建築圖）",
+  "valuables": [
+   {
+    "id": "str（珍寶 id）",
+    "got_by": "str（coin、gem、egg）",
+    "from": "str|null（送禮的玩家 id；自己買的＝null）",
+    "at": "int（取得時間 ms）"
+   }
+  ]
+ }
+}

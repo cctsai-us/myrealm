@@ -35,7 +35,7 @@ export default function SitesPage() {
 
   return (
     <div>
-    <Breadcrumbs items={[{ label: t('title'), href: '/sites' }, ...(era ? [{ label: era.name.zh ?? era.code }] : [])]} />
+    <Breadcrumbs extra={[{ label: t('title'), href: '/sites' }, ...(era ? [{ label: era.name.zh ?? era.code }] : [])]} />
     <div className="grid gap-4 md:grid-cols-[240px_1fr]">
       <nav className="space-y-1 text-sm">
         <h1 className="mb-2 text-lg font-bold">{t('title')}</h1>

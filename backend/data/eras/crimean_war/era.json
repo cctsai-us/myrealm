@@ -7,6 +7,25 @@
     "zh": "克里米亞戰爭"
   },
   "year": "1854–1856",
+  "style": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+  },
+  "style_negative": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+  },
+  "anypose_prompt": {
+    "en": "Make the person in image 1 do the exact same pose of the person in image 2. Changing the style and background of the image of the person in image 1 is undesirable, so don't do it. The new pose should be pixel accurate to the pose we are trying to copy. The position of the arms and head and legs should be the same as the pose we are trying to copy. Head tilt and eye gaze pose should match the person in image 2. Remove the background of image 2, and replace it with the background of image 1. Full body. Don't change the identity of the person in image 1, keep their appearance the same. adult {gender}, {look}, {outfit}, white tabi socks and zori sandals on both feet",
+    "ja": "画像1の人物に、画像2の人物とまったく同じポーズをとらせる。画像1の人物の画風と背景は変えない。新しいポーズは真似るポーズとピクセル単位で一致させる。腕・頭・脚の位置は真似るポーズと同じにする。頭の傾きと視線は画像2の人物に合わせる。画像2の背景を消して画像1の背景に置き換える。全身。画像1の人物の身元を変えず、外見をそのまま保つ。成人の{gender}、{look}、{outfit}、両足に白い足袋と草履",
+    "zh_tw": "讓圖 1 的人物擺出跟圖 2 人物完全相同的姿勢。不要改變圖 1 人物的畫風和背景。新姿勢要跟要模仿的姿勢精確到像素。手臂、頭和腿的位置要跟要模仿的姿勢相同。頭部傾斜和視線要跟圖 2 的人物一致。去掉圖 2 的背景，換成圖 1 的背景。全身。不要改變圖 1 人物的身分，保持他的外貌不變。成年 {gender}，{look}，{outfit}，雙腳穿白色足袋和草鞋",
+    "zh_cn": "让图 1 的人物摆出跟图 2 人物完全相同的姿势。不要改变图 1 人物的画风和背景。新姿势要跟要模仿的姿势精确到像素。手臂、头和腿的位置要跟要模仿的姿势相同。头部倾斜和视线要跟图 2 的人物一致。去掉图 2 的背景，换成图 1 的背景。全身。不要改变图 1 人物的身分，保持他的外貌不变。成年 {gender}，{look}，{outfit}，双脚穿白色足袋和草鞋"
+  },
+  "figure_base_workflow": "",
   "summary": {
     "zh": "英法聯軍對俄作戰，戰地醫護改變了現代護理"
   },

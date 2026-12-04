@@ -5,7 +5,7 @@ Proposals: worker/metro.py (Wikidata -> Gemma) posts its result to merge(). Rule
 import json                                                          # the file
 from pathlib import Path                                             # backend/data/estates
 
-from controller import setting                                      # game.setting through its controller (Repo inside)
+from controller import asset, setting                               # landmark pictures (media pool); game.setting (Repo inside)
 from core.redis import get_redis                                     # the proposal queue
 from helper.errors import AppError                                   # {"code","message"} errors
 from helper.time import now_ms                                       # timestamps
@@ -62,11 +62,12 @@ def merge(db, found: list[dict]) -> dict:
             m = {**{k: v for k, v in f.items() if k != "landmarks"}, "picked": False, "landmarks": []}
             d["metros"].append(m); have[m["id"]] = m
         else:                                                        # known: refresh facts only
-            m.update({k: v for k, v in f.items() if k not in ("landmarks", "picked")})
+            m.update({k: v for k, v in f.items() if k not in ("landmarks", "picked", "top_at", "estate_area")})   # the owner's 選用, 📌 and 莊園範圍 stay
         lm = {x["id"]: x for x in m["landmarks"]}                    # its landmarks by Q-id
         for x in f["landmarks"]:
             if x["id"] in lm:                                        # known: facts only; removed stays as it is
-                lm[x["id"]].update({k: v for k, v in x.items() if k not in ("removed", "gen", "gen_at", "pin")})   # the owner's edits stay
+                keep = ("removed", "gen", "gen_at", "pin") + (("photo",) if lm[x["id"]].get("photo_at") else ())   # a photo the owner replaced stays too
+                lm[x["id"]].update({k: v for k, v in x.items() if k not in keep})   # the owner's edits stay
             else:
                 m["landmarks"].append({**x, "removed": False})       # new one
     return _save(db, d)
@@ -95,6 +96,28 @@ def set_pin(db, metro_id: str, landmark_id: str, on: bool) -> dict:
     return _save(db, d)
 
 
+def set_area(db, metro_id: str, area: dict | None) -> dict:
+    """都市管理 › 莊園範圍: this metro's own {r1_km, r2_km, max_alt_m}; None = use estate_area_rules."""
+    d = data(db)
+    m = next((m for m in d["metros"] if m["id"] == metro_id), None)  # the row
+    if m is None:
+        raise AppError(404, "metro.not_found", "找不到這個都市")
+    if area and not (0 <= area["r1_km"] < area["r2_km"] and area["max_alt_m"] > 0):   # a ring that exists
+        raise AppError(400, "metro.bad_area", "範圍要 0 ≤ r1 < r2，最高海拔要大於 0")
+    m["estate_area"] = area or None                                  # templates/estates/metros.json estate_area
+    return _save(db, d)
+
+
+def set_top(db, metro_id: str, top: bool) -> dict:
+    """📌 on a metro row (owner 12-03): pinned metros sit at the top, in pin order; off clears it."""
+    d = data(db)
+    m = next((m for m in d["metros"] if m["id"] == metro_id), None)  # the row
+    if m is None:
+        raise AppError(404, "metro.not_found", "找不到這個都市")
+    m["top_at"] = now_ms() if top else None                          # when it was pinned (order), None = not pinned
+    return _save(db, d)
+
+
 def set_gen(db, metro_id: str, landmark_id: str, gen: bool) -> dict:
     """Drag into / out of the 2.5D column: kept in metros.json as gen=true/false (owner 12-02)."""
     d = data(db)
@@ -103,6 +126,47 @@ def set_gen(db, metro_id: str, landmark_id: str, gen: bool) -> dict:
     if x is None:
         raise AppError(404, "metro.landmark_not_found", "找不到這個地標")
     x["gen"], x["gen_at"] = bool(gen), now_ms() if gen else None     # the owner's pick, with when
+    return _save(db, d)
+
+
+def _landmark(d: dict, metro_id: str, landmark_id: str) -> tuple[dict, dict]:
+    """The metro and one of its landmarks, 404 when either is missing (shared by every landmark edit)."""
+    m = next((m for m in d["metros"] if m["id"] == metro_id), None)  # the row
+    x = next((x for x in (m or {}).get("landmarks", []) if x["id"] == landmark_id), None)   # the landmark
+    if x is None:
+        raise AppError(404, "metro.landmark_not_found", "找不到這個地標")
+    return m, x
+
+
+def gen_list(db, metro_id: str) -> list[dict]:
+    """The 2.5D landmarks of one metro (gen=true, not removed): what 產生 2.5D draws."""
+    m = next((m for m in data(db)["metros"] if m["id"] == metro_id), None)   # the row
+    if m is None:
+        raise AppError(404, "metro.not_found", "找不到這個都市")
+    return [x for x in m["landmarks"] if x.get("gen") and not x.get("removed")]   # the owner's picks only
+
+
+def set_image(db, metro_id: str, landmark_id: str, asset_id: str | None) -> dict:
+    """Click a result: it becomes the landmark's image (templates/estates/landmarks.json image); None clears it."""
+    d = data(db)
+    _, x = _landmark(d, metro_id, landmark_id)
+    if asset_id and asset_id not in {a["id"] for a in asset.landmark_pictures(db, metro_id, landmark_id)}:   # only its own pictures
+        raise AppError(400, "metro.not_its_picture", "這張圖不是這個地標的")
+    x["image"] = asset_id                                            # the asset id (its file: /admin/assets/<id>/file)
+    return _save(db, d)
+
+
+def set_photo(db, metro_id: str, landmark_id: str, url: str | None) -> dict:
+    """換照片 (owner 12-04): the owner's photo URL for one landmark; empty = back to Wikidata's on the next proposal."""
+    d = data(db)
+    _, x = _landmark(d, metro_id, landmark_id)                       # 404 when missing
+    url = (url or "").strip()                                        # pasted text
+    if url and not url.startswith(("http://", "https://")):         # only a web address can be fetched by the worker
+        raise AppError(400, "metro.bad_photo", "照片要是 http 或 https 開頭的網址")
+    if url:
+        x["photo"], x["photo_at"] = url, now_ms()                    # the owner's photo, with when
+    else:
+        x["photo_at"] = None                                         # Wikidata's photo returns on the next 提案
     return _save(db, d)
 
 

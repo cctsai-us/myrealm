@@ -53,6 +53,7 @@ class AssetIn(BaseModel):
     height: int | None = None
     gpu_job_id: str | None = None
     team: dict | None = None                                         # kind team: {maid_ids, layout} (0026)
+    pool: dict | None = None                                         # kind media: {folder, source} (owner 12-03: landmarks/<metro>)
 
 
 class ReviewIn(BaseModel):

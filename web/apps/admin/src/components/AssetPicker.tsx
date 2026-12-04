@@ -7,7 +7,7 @@ import { api } from '@/lib/api';
 export type Img = { id: string; status: string; width: number | null; height: number | null; url: string };
 
 export default function AssetPicker({ kind, value, onChange }: {
-  kind: 'scene' | 'figure'; value: Img | null; onChange: (assetId: string, img: Img) => void }) {
+  kind: 'scene' | 'figure' | 'media'; value: Img | null; onChange: (assetId: string, img: Img) => void }) {   // + media (商城, owner 12-03)
   const t = useTranslations('era');                              // labels
   const [busy, setBusy] = useState(false);                           // uploading
   const [error, setError] = useState('');                            // last error

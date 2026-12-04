@@ -18,13 +18,14 @@ export default function CharPics({ code, charId, prefix, groups, pics, reload, a
   groups: Group[]; pics: Pic[]; reload: () => void; all?: boolean }) {   // slots; pictures (newest first); read again; show "all"
   const t = useTranslations('chars');                                // labels
   const [skip, setSkip] = useState<Skip[]>([]);                      // why the last click skipped some slots
+  const [sent, setSent] = useState<number | null>(null);             // owner 12-03: pictures the last click queued
   const [big, setBig] = useState<Pic | null>(null);                  // owner 12-01: click a picture to see it large, then approve / reject there
   const sp = set ? `s${set}_` : '';                                  // the set part of every shown variant
   const jobs = useJobs(`char.${code}.${charId}.${sp}${prefix}`, reload, () => reload());   // one progress line per character + mask set
   const pic = (v: string) => pics.find((p) => p.variant === v && p.status === 'approved') ?? pics.find((p) => p.variant === v);   // approved first, else newest
-  const render = (slots: string[]) => api<{ queued: string[]; skipped: Skip[] }>(`/eras/${code}/characters/${charId}/render`, {
+  const render = (slots: string[]) => api<{ queued: string[]; images: number; skipped: Skip[] }>(`/eras/${code}/characters/${charId}/render`, {
     method: 'POST', body: JSON.stringify(set ? { slots, set } : { slots }) })               // the backend works out each slot
-    .then((r) => { setSkip(r.skipped ?? []); jobs.start(r.queued); });   // follow the queued jobs; show the skipped ones
+    .then((r) => { setSkip(r.skipped ?? []); setSent(r.images ?? 0); jobs.start(r.queued); });   // follow the queued jobs; show the skipped ones
   const review = (p: Pic, ok: boolean) => {
     const note = ok ? '' : prompt(t('rejectWhy')) ?? '';             // a reason to reject
     if (!ok && !note.trim()) return;                                 // no reason: nothing happens
@@ -43,6 +44,9 @@ export default function CharPics({ code, charId, prefix, groups, pics, reload, a
       <div className="flex items-center gap-2 text-xs">
         {all && <button disabled={busy} onClick={() => render(['all'])} className={btn}>{t('genAll')}</button>}   {/* every slot it can draw now */}
         {jobs.batch && <span className="text-slate-600">{t('progress', { left: jobs.batch.left, total: jobs.batch.ids.length })}</span>}
+        {sent !== null && <span className="text-slate-800">{t('genResult', { n: sent })}{skip.length > 0 && `；${t('skipped')}${   // owner 12-03: check results of the last click
+          Object.entries(skip.reduce<Record<string, number>>((n, k) => ({ ...n, [k.code]: (n[k.code] ?? 0) + 1 }), {}))   // slots per reason
+            .map(([c, n]) => `${t.has(`res.${c}`) ? t(`res.${c}`) : c} ${n}`).join('、')}`}</span>}
         {[...new Set(skip.filter((k) => !groups.some((g) => g.poses.some((pose) => [`${prefix}${g.key}_${pose}`, `${sp}${prefix}${g.key}_${pose}`].includes(k.slot)))).map((k) => k.message))]
           .map((m) => <span key={m} className="text-amber-700">{m}</span>)}                {/* reasons not tied to one slot, e.g. "all" */}
       </div>

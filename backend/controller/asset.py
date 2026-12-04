@@ -191,6 +191,8 @@ def review(db, asset_id: uuid.UUID, status: str, note: str | None) -> Asset:
     if status == "approved":                                         # owner 12-03: an approved masked era front
         from controller import era_figure                            # lazy: era_figure imports this module
         era_figure.mask_followups(db, a)                             # queues the next masked slots (never blocks the approval)
+        from controller import image_check                           # lazy: image_check imports this module
+        image_check.after_approve(db, a)                             # owner 12-03 (A): slots removed with an old source picture
     return a
 
 
@@ -288,6 +290,12 @@ def where(a: Asset, w: int = 0) -> str | Path:
     if not Path(a.path).is_file():                                   # neither
         raise AppError(404, "asset.not_found", "沒有這個素材")
     return Path(a.path)
+
+
+def landmark_pictures(db, metro_id: str, landmark_id: str) -> list[dict]:
+    """Every 2.5D picture of one landmark (media pool, folder landmarks/<metro>), newest first, with its file URL."""
+    return [{"id": str(a.id), "url": f"/api/v1/admin/assets/{a.id}/file", "created_at": a.created_at,   # the admin file route
+             "width": a.width, "height": a.height} for a in AssetRepo(db).media_of(f"landmarks/{metro_id}", landmark_id)]
 
 
 def approved(db, **owner) -> list[Asset]:

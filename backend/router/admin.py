@@ -7,7 +7,7 @@ from fastapi import APIRouter, Body, Depends, Query
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-from controller import battle, econ_sim, metro, raid, gpu_status, maid, outfit_render, render_log, maid_life, npc, screen, setting, theme, workflow   # + render workflows, game screens, themes (11-29); 我的莊園 › 都市管理 metro (12-02); GPU status, maid life, NPC players (12-01)
+from controller import battle, econ_sim, estate_area, metro, raid, schema, gpu_status, image_check, maid, outfit_render, render_log, maid_life, npc, screen, setting, theme, workflow   # + render workflows, game screens, themes (11-29); 我的莊園 › 都市管理 metro (12-02); GPU status, maid life, NPC players (12-01)
 from core.database import get_db
 from dependency.admin import admin
 
@@ -23,8 +23,60 @@ def gpu_status_view() -> dict:
 def renders_recent(limit: int = Query(200, ge=1, le=500), era: str | None = Query(None, max_length=60),
                    group: str | None = Query(None, pattern="^(character|scene|other)$"),
                    status: str | None = Query(None, pattern="^(pending|approved|rejected)$"),
+                   kind: str | None = Query(None, pattern="^(figure|fig_maid|starter|rift|maid)$"),   # owner 12-03: one character kind
                    db: Session = Depends(get_db)) -> dict:
-    return render_log.recent(db, limit, era, group, status)          # HTTP only
+    return render_log.recent(db, limit, era, group, status, kind)    # HTTP only
+
+
+class CheckIn(BaseModel):                                            # one verdict (script/image_check.py)
+    asset_id: uuid.UUID                                              # the picture
+    result: str = Field(pattern="^(ok|flag)$")                       # ok / flag
+    reason: str | None = Field(None, max_length=500)                 # the broken rule (flag)
+
+
+@router.get("/image-checks/todo")                                    # owner 12-03: pictures not looked at yet
+def image_checks_todo(limit: int = Query(20, ge=1, le=200), db: Session = Depends(get_db)) -> list[dict]:
+    return image_check.todo(db, limit)                               # HTTP only
+
+
+@router.post("/image-checks")                                        # owner 12-03: record one verdict
+def image_checks_add(body: CheckIn, db: Session = Depends(get_db)) -> dict:
+    return image_check.record(db, body.asset_id, body.result, body.reason)
+
+
+@router.get("/image-checks")                                         # owner 12-03: the 建議移除 table
+def image_checks_list(state: str = Query("open", pattern="^(open|kept|redrawn|deleted|ok)$"), db: Session = Depends(get_db)) -> list[dict]:
+    return image_check.flags(db, state)
+
+
+@router.get("/image-checks/counts")                                  # owner 12-03: the line above the table (before /{check_id})
+def image_checks_counts(db: Session = Depends(get_db)) -> dict:
+    return image_check.counts(db)                                    # HTTP only
+
+
+@router.post("/image-checks/{check_id}/keep")                        # owner 12-03: 保留
+def image_checks_keep(check_id: uuid.UUID, db: Session = Depends(get_db)) -> dict:
+    return image_check.keep(db, check_id)
+
+
+@router.post("/image-checks/{check_id}/reopen")                      # owner 12-03: 已保留 -> 待處理 again
+def image_checks_reopen(check_id: uuid.UUID, db: Session = Depends(get_db)) -> dict:
+    return image_check.reopen(db, check_id)                          # HTTP only
+
+
+@router.get("/image-checks/{check_id}/preview")                      # owner 12-03 (A): the confirm box numbers
+def image_checks_preview(check_id: uuid.UUID, db: Session = Depends(get_db)) -> dict:
+    return image_check.preview(db, check_id)                         # HTTP only
+
+
+@router.post("/image-checks/{check_id}/delete")                      # owner 12-03: 刪除 (maid pictures that cannot be redrawn)
+def image_checks_delete(check_id: uuid.UUID, db: Session = Depends(get_db)) -> dict:
+    return image_check.delete(db, check_id)                          # HTTP only
+
+
+@router.post("/image-checks/{check_id}/redraw")                      # owner 12-03: 重畫
+def image_checks_redraw(check_id: uuid.UUID, db: Session = Depends(get_db)) -> dict:
+    return image_check.redraw(db, check_id)
 
 
 @router.post("/renders/failed/clear")                               # owner 12-01: clear the failed records the page shows
@@ -203,16 +255,17 @@ def maids_daily(db: Session = Depends(get_db)) -> dict:
 class EconIn(BaseModel):                                             # POST /admin/econ-sim/run
     wages: dict[str, int] = Field(default_factory=dict)              # level -> coins a day (typed on the page, not saved)
     unpaid_days: int = Field(0, ge=0, le=60)                         # 0 = nobody leaves
-    win_rates: list[float] = Field(..., min_length=1, max_length=5)  # e.g. [0.3, 0.5, 0.7]
     days: int = Field(30, ge=1, le=365)
-    runs: int = Field(200, ge=1, le=1000)
-    era: str = Field("honnoji_1582", max_length=64)                  # whose mission fees
-    slot_mode: str | None = Field(None, pattern="^(paytable|random)$")   # None = as the slot is set now
+    runs: int = Field(20, ge=1, le=100)                              # a crowd per run: fewer runs than before
+    players: int = Field(100, ge=2, le=500)                          # owner 12-03: the crowd (raids rob each other)
+    events_per_day: int | None = Field(None, ge=0, le=100)           # tried on the page; None = setting events_per_day
+    era: str = Field("honnoji_1582", max_length=64)                  # whose events, starters, rifts
+    npcs: int = Field(0, ge=0, le=500)                               # owner 12-03: NPC players (npc_rules); 0 = none
 
 
 @router.post("/econ-sim/run")                                        # 經濟模擬 (owner 12-01): compute only, writes nothing
 def econ_run(body: EconIn, db: Session = Depends(get_db)) -> dict:
-    return econ_sim.run(db, body.wages, body.unpaid_days, body.win_rates, body.days, body.runs, body.era, body.slot_mode)
+    return econ_sim.run(db, body.wages, body.unpaid_days, body.days, body.runs, body.era, body.players, body.events_per_day, body.npcs)
 
 
 class EconSaveIn(BaseModel):                                         # POST /admin/econ-sim/runs
@@ -274,6 +327,40 @@ def metro_pick(metro_id: str, body: PickIn, db: Session = Depends(get_db)) -> di
     return metro.pick_metro(db, metro_id, body.picked)
 
 
+class PhotoIn(BaseModel):
+    url: str | None = Field(None, max_length=2000)                   # pasted photo URL; empty = Wikidata's
+
+
+@router.put("/metros/{metro_id}/landmarks/{landmark_id}/photo")      # 換照片 (owner 12-04)
+def landmark_photo(metro_id: str, landmark_id: str, body: PhotoIn, db: Session = Depends(get_db)) -> dict:
+    return metro.set_photo(db, metro_id, landmark_id, body.url)
+
+
+class AreaIn(BaseModel):
+    r1_km: float = Field(..., ge=0)                                  # inner radius
+    r2_km: float = Field(..., gt=0)                                  # outer radius
+    max_alt_m: int = Field(..., gt=0)                                # highest altitude
+
+
+@router.put("/metros/{metro_id}/estate_area")                        # 莊園範圍 of one metro; body null = default (owner 12-03)
+def metro_area(metro_id: str, body: AreaIn | None = None, db: Session = Depends(get_db)) -> dict:
+    return metro.set_area(db, metro_id, body.model_dump() if body else None)
+
+
+@router.get("/metros/{metro_id}/estate_area/try")                    # 試抽: n points, nothing saved
+def metro_area_try(metro_id: str, n: int = Query(5, ge=1, le=20), db: Session = Depends(get_db)) -> dict:
+    return {"rule": estate_area.rule(db, metro_id), "points": [estate_area.pick(db, metro_id) for _ in range(n)]}
+
+
+class TopIn(BaseModel):
+    top: bool                                                        # true = pin to the top, false = unpin
+
+
+@router.put("/metros/{metro_id}/top")                                # 📌 on a metro row (owner 12-03)
+def metro_top(metro_id: str, body: TopIn, db: Session = Depends(get_db)) -> dict:
+    return metro.set_top(db, metro_id, body.top)
+
+
 @router.put("/metros/{metro_id}/landmarks/{landmark_id}/removed")   # ✕ on a landmark label
 def landmark_remove(metro_id: str, landmark_id: str, body: RemoveIn, db: Session = Depends(get_db)) -> dict:
     return metro.remove_landmark(db, metro_id, landmark_id, body.removed)
@@ -295,3 +382,37 @@ class PinIn(BaseModel):
 @router.put("/metros/{metro_id}/landmarks/{landmark_id}/pin")       # 圖釘 column
 def landmark_pin(metro_id: str, landmark_id: str, body: PinIn, db: Session = Depends(get_db)) -> dict:
     return metro.set_pin(db, metro_id, landmark_id, body.pin)
+
+
+@router.post("/metros/{metro_id}/gen25d")                            # 產生 2.5D button (world map tab, owner 12-03)
+def metro_gen25d(metro_id: str, db: Session = Depends(get_db)) -> dict:
+    return outfit_render.landmark_25d(db, metro_id)
+
+
+@router.get("/metros/{metro_id}/gen25d/status")                      # per landmark: state + pictures, polled by the page
+def metro_gen25d_status(metro_id: str, db: Session = Depends(get_db)) -> dict:
+    return outfit_render.landmark_status(db, metro_id)
+
+
+@router.post("/metros/{metro_id}/landmarks/{landmark_id}/gen25d/front")   # 插隊: this landmark's job goes next (owner 12-03)
+def landmark_front(metro_id: str, landmark_id: str) -> dict:
+    return outfit_render.landmark_front(metro_id, landmark_id)
+
+
+class ImageIn(BaseModel):
+    asset_id: str | None = None                                      # the picked picture; null clears it
+
+
+@router.put("/metros/{metro_id}/landmarks/{landmark_id}/image")      # click a result = the landmark's image
+def landmark_image(metro_id: str, landmark_id: str, body: ImageIn, db: Session = Depends(get_db)) -> dict:
+    return metro.set_image(db, metro_id, landmark_id, body.asset_id)
+
+
+@router.get("/schemas")                                              # 系統 › 資料範本 (owner 12-03): every template file
+def schemas() -> dict:
+    return schema.list_all()
+
+
+@router.get("/schemas/{path:path}")                                  # one template + the data files named like it
+def schema_one(path: str) -> dict:
+    return schema.get(path)

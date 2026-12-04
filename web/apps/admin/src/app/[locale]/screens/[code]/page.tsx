@@ -71,7 +71,7 @@ export default function ScreenPage() {
   return (
     <div className="space-y-4 text-sm">
       <div className="flex items-center justify-between">
-        <Breadcrumbs items={[{ label: t('title'), href: '/screens' }, { label: s.name.zh_tw }]} />
+        <Breadcrumbs extra={[{ label: s.name.zh_tw }]} />
         <button onClick={save} className="rounded bg-slate-800 px-4 py-1 text-white">{t('save')}</button>
       </div>
       {msg && <div className="rounded bg-slate-100 p-2">{msg}</div>}

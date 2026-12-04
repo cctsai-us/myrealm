@@ -1,0 +1,11 @@
+[Unit]
+Description=myrealm test browser web page (noVNC on 127.0.0.1:6080 -> mymaid-e2e-dev1.yoii.ai)
+After=myrealm-e2e-vnc.service
+# needs the VNC
+Requires=myrealm-e2e-vnc.service
+[Service]
+# the page + its WebSocket, local only
+ExecStart=/usr/bin/websockify --web /usr/share/novnc 127.0.0.1:6080 127.0.0.1:5900
+Restart=always
+[Install]
+WantedBy=default.target

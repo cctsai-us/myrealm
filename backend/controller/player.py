@@ -123,10 +123,17 @@ def tester_since(db, player_id) -> int | None:
     return p.tester_since if p else None
 
 
-def set_tester(db, player_id: uuid.UUID, on: bool) -> dict:
-    """測試員 tick: on = from now (her next spin is spin 1 again; ticking again restarts), off = normal player."""
-    p = PlayerRepo(db).update(get(db, player_id), {"tester_since": now_ms() if on else None})
-    return {"id": str(p.id), "tester_since": p.tester_since}
+def is_sim(db, player_id) -> bool:
+    """模擬玩家 (owner 12-03): a tester made by script/e2e/sim.py; plays with sim_settings, not tester_settings."""
+    p = PlayerRepo(db).get(player_id)
+    return bool(p and p.sim)
+
+
+def set_tester(db, player_id: uuid.UUID, on: bool, sim: bool = False) -> dict:
+    """測試員 tick: on = from now (her next spin is spin 1 again; ticking again restarts), off = normal player.
+    sim (owner 12-03): a 模擬玩家 (only with on; off clears it)."""
+    p = PlayerRepo(db).update(get(db, player_id), {"tester_since": now_ms() if on else None, "sim": bool(on and sim)})
+    return {"id": str(p.id), "tester_since": p.tester_since, "sim": p.sim}
 
 
 def search(db, q: str | None, status: str | None, limit: int, offset: int) -> dict:   # admin list / search
@@ -134,6 +141,7 @@ def search(db, q: str | None, status: str | None, limit: int, offset: int) -> di
     return {"total": total, "players": [{"id": str(p.id), "display_name": p.display_name,
             "provider": "line" if p.line_user_id else "facebook" if p.facebook_user_id else None,   # None: admin-made player
             "status": p.status, "tester_since": p.tester_since,          # 測試員 column (owner 12-02)
+            "sim": p.sim,                                            # 模擬玩家 (owner 12-03)
             "joined_at": p.joined_at, "last_seen_at": p.last_seen_at, "last_active_at": p.last_active_at,
             "starters": _starters(db, p.id),                         # owner 12-02: era_name (X) column
             **_play(db, p.id)} for p in rows]}                       # list row + coins, spins, slot totals, last device

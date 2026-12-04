@@ -32,7 +32,7 @@ export default function SitePage() {
     .then(() => { setErr(''); load(); }).catch((e) => setErr(e.message));   // one field, then read back
   return (
     <div className="space-y-3 p-4">
-      <Breadcrumbs items={[{ label: t('eras'), href: '/eras' }, { label: `${loc(d.name, locale)}（${d.year}）`, href: `/eras/${code}` },
+      <Breadcrumbs extra={[{ label: `${loc(d.name, locale)}（${d.year}）`, href: `/eras/${code}` },
                            { label: loc(s.name, locale) }]} />
       {err && <div className="rounded bg-red-50 p-2 text-red-700">{err}</div>}
       <section className="grid max-w-5xl gap-3 rounded border bg-white p-3 md:grid-cols-2">

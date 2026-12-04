@@ -7,7 +7,7 @@ import math                                                          # skip pric
 import random                                                        # seeded fights, the demo foe
 import uuid                                                          # ids
 
-from controller import asset, era as era_c, letter, live, maid_life, maid_state, pbl, player, setting, sortie   # era.json, the event's rift, live push, my maids, stats, ledger, owners, settings, fee
+from controller import asset, era as era_c, fees, letter, live, maid_life, maid_state, pbl, player, setting, sortie   # era.json, the event's rift, live push, my maids, stats, ledger, owners, settings, fee
 from helper import formula                                           # battle_rules.stat_formula (owner 12-02)
 from helper.errors import AppError                                   # 4xx answers
 from helper.time import now_ms                                       # clocks
@@ -128,18 +128,22 @@ def start(db, p, maid_id: str, era: str | None, event: str | None) -> dict:
     repo = BattleRepo(db)
     if repo.running(p.id, now, "attack"):                            # owner 12-02: a raid never blocks a sortie
         raise AppError(409, "battle.running", "目前的戰鬥還沒結束")
-    s = sortie.maids(db, p, era, event)                              # the same list 出擊準備 showed (maids, fee, foe place)
+    sortie.maids(db, p, era, event)                                  # as 出擊準備: her start maids of this era (the fee: fees.fee below)
     me = maid_life.usable(db, p, maid_id)                            # mine, here, not in class (owner 12-01)
     if (me["stats"]["stamina"]["value"] or 0) <= 0:
         raise AppError(409, "maid.tired", "這位女僕體力不足")        # she fights with the stamina she has now
     d = era_c.get_data(db, era) if era else None                     # the event's era.json
     ev = next((e for st in (d or {}).get("sites") or [] for e in st.get("events") or [] if e.get("id") == event), None)
     rules, rw = setting.for_player(db, "battle_rules", p.id), setting.get(db, "battle_rewards")   # owner 12-03: a tester's own values
-    fee = int(s["cost"] or 0)
+    foe = _foe(db, p, era, d, event)                                 # another player's maid, or the event's rift (first: the fee needs it)
+    F = int((ev or {}).get("mission_fee") or 0)                      # the event's era.json fee (no more random demo fee)
+    me_v = {k: me["stats"][k]["value"] or 0 for k in STATS}          # my maid's stats now
+    fee = fees.fee(setting.get(db, "activity_rules", None), "event", me_v,
+                   {k: (foe["stats"].get(k) or {}).get("value") or 0 for k in STATS}, F)   # owner 12-03: by formula
+    fee = F if fee is None else fee                                  # no formula: the event's fee, as before
     bid = uuid.uuid4().hex                                           # this request's ledger keys
     pbl.award_many(db, p.id, [("sortie", -1, "battle_start", f"battle:{bid}:sortie")] +   # one attack (三把刀), then the fee
                    ([("coin", -fee, "battle_fee", f"battle:{bid}:fee")] if fee else []))  # 409 points.insufficient when short
-    foe = _foe(db, p, era, d, event)                                 # another player's maid, or the event's rift
     if not foe.get("pose"):                                          # owner 12-02: no fight picture -> a stand-in, fixed for this fight
         foe["pose"] = asset.fight_fallback(db)
     seed = random.randrange(1, 2**62)

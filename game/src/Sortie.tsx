@@ -53,8 +53,7 @@ export default function Sortie({ onClose, target, raid }: { onClose: () => void;
       await playerApi(raid ? '/api/v1/player/raid' : '/api/v1/player/battle', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(raid ? { maid: m.id } : { maid: m.id, era: target?.era ?? null, event: target?.event ?? null }) });
       hud.refresh();                                                   // counters went down
-      if (raid) { onClose(); return; }                                 // owner 12-02: a raid is just an event — no screen, its ring counts down
-      setFight(m.id);                                                  // a sortie: the battle screen reads /battle/current
+      setFight(m.id);                                                  // the battle screen reads /battle/current (owner 12-03: a raid too, on its raid screen)
     } catch (e) { setMsg((e as Error).message); }                     // a fight still on / not enough coins or attacks
   };
   const strip = useRef<any>(null);  // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -158,7 +157,7 @@ export default function Sortie({ onClose, target, raid }: { onClose: () => void;
           {store && <Store onClose={() => setStore(false)} />}
           {msg ? <Pressable onPress={() => setMsg('')} style={{ position: 'absolute', left: '15%', right: '15%', top: '45%', zIndex: 30, padding: 14, borderRadius: 10, backgroundColor: 'rgba(0,0,0,0.8)' }}><Text style={{ color: '#fff', textAlign: 'center', fontSize: 16 }}>{msg}</Text></Pressable> : null}
         </>} />
-      {fight && <Battle maid={fight} target={target} onClose={() => { setFight(null); onClose(); }} />}   {/* full screen, not inside the card's stage; 先避開: back to the slot */}
+      {fight && <Battle maid={fight} target={target} raid={raid} onClose={() => { setFight(null); onClose(); }} />}   {/* full screen, not inside the card's stage; 先避開: back to the slot */}
     </View>
   );
 }

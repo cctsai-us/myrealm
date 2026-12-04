@@ -1,0 +1,23 @@
+{"name": {"en": "Random play", "ja": "ランダムプレイ", "zh_tw": "隨機玩法", "zh_cn": "随机玩法"},
+ "pause_ms": [500, 4000],
+ "idle_ms": 30000,
+ "actions": [
+  {"id": "spin", "weight": 10, "needs": {"spin": 1},
+   "steps": [{"do": "tap", "screen": "home", "box": "spin_button", "then_ms": 4000}]},
+  {"id": "attack", "weight": 3, "needs": {"sortie": 1},
+   "steps": [{"do": "tap", "screen": "home", "box": "hud_attacks", "stage": "top", "then_ms": 3000},
+             {"do": "tap", "screen": "sortie", "box": "next", "repeat": [0, 4], "then_ms": 800},
+             {"do": "tap", "screen": "sortie", "box": "go_button", "then_ms": 3000},
+             {"do": "tap", "screen": "battle", "box": "back", "then_ms": 2000}]},
+  {"id": "raid", "weight": 2, "needs": {"raid": 1},
+   "steps": [{"do": "tap", "screen": "home", "box": "hud_raids", "stage": "top", "then_ms": 3000},
+             {"do": "tap", "screen": "sortie", "box": "next", "repeat": [0, 4], "then_ms": 800},
+             {"do": "tap", "screen": "sortie", "box": "go_button", "then_ms": 3000},
+             {"do": "tap", "screen": "battle", "box": "back", "then_ms": 2000}]},
+  {"id": "letter", "weight": 1,
+   "steps": [{"do": "tap", "screen": "home", "box": "envelope", "stage": "top", "then_ms": 3000},
+             {"do": "tap", "screen": "letter", "box": "go", "then_ms": 3000},
+             {"do": "tap", "screen": "scene", "box": "next", "then_ms": 2000},
+             {"do": "tap", "screen": "scene", "box": "next", "then_ms": 2000},
+             {"do": "tap", "screen": "scene", "box": "close", "then_ms": 2000}]}
+ ]}

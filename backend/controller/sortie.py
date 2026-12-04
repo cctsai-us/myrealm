@@ -1,7 +1,6 @@
 """出擊準備 (owner 11-29): the maids a player can send, for the sortie screen's card and carousel. Each maid: her approved
 main picture, name, strength, intelligence, endurance, stamina with each bar's max (owner 11-29: all four). Count = setting sortie_maids.
 Owner 12-01: the player's own maids (maid_life), never the 54 old test maids; no made-up stats."""
-import random                                                        # DEMO fee until events have one
 from controller import era as era_c, maid_life, pbl, player, setting
 from model.era import EraRepo
 from model.player import PlayerRepo
@@ -21,11 +20,9 @@ def maids(db, p, era: str | None = None, event: str | None = None) -> dict:
                 if ev.get("id") == event:
                     f.update(era=d.get("name"), site=st.get("name"), event=ev.get("title"), mission_fee=ev.get("mission_fee"),
                              prefer=ev.get("prefer"))                 # owner 12-01: the scene's preferred stat (strength / intelligence / endurance)
-    if f is not None and f.get("mission_fee") is None:
-        f["mission_fee"] = random.randint(5, 60) * 1000; f["demo_fee"] = True
     bal = {x["kind"]: x["balance"] for x in pbl.balances(db, p.id)["balances"]} if p else {}   # this player's points
-    return {"maids": out, "foe": f, "after_spin": setting.get(db, "sortie_after_spin", "sword"),   # all = open after every spin; sword = three swords only
-            "cost": f["mission_fee"] if f else None,                 # 出擊經費 = that event's 任務經費 (owner 11-29)
+    return {"maids": out, "foe": f,
+            "cost": f["mission_fee"] if f else None,                 # the event's F (owner 12-03: Go! charges fees.fee(), may differ)
             "balances": {"coin": int(bal.get("coin", 0)), "gem": int(bal.get("gem", 0)),   # top bar: gold from the slot, gems
                          "sortie": int(bal.get("sortie", 0))}}       # attacks left (owner 12-02: 0 = Go! grey)
 

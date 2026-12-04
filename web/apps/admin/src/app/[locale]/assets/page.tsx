@@ -261,7 +261,7 @@ export default function AssetsPage() {                               // the page
 
   return (
     <div>
-      <Breadcrumbs items={[{ label: t('title') }]} />
+      <Breadcrumbs />
       {/* 女僕素材 */}
       <h1 className="mb-3 text-lg font-bold">{t('title')}</h1>
       <div className="mb-3 flex border-b text-sm">                    {/* 3 tabs */}

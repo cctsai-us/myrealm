@@ -1,0 +1,168 @@
+{
+ "name": {
+  "en": "Landmark 2.5D (Qwen-Image-Edit)",
+  "ja": "ランドマーク 2.5D（Qwen-Image-Edit）",
+  "zh_tw": "地標 2.5D（Qwen-Image-Edit）",
+  "zh_cn": "地标 2.5D（Qwen-Image-Edit）"
+ },
+ "step": "landmark_25d",
+ "gpu_kind": "comfyui_edit",
+ "gpu_id": "ai-02/0",
+ "source": "12-03 地標試做（iso_probe.py 的 qedit 圖）＋ templates/render/style_25d.json 的 rmbg",
+ "graph": {
+  "1": {
+   "class_type": "UNETLoader",
+   "inputs": {
+    "unet_name": "qwen_image_edit_2511_fp8_e4m3fn_scaled_lightning_comfyui_4steps_v1.0.safetensors",
+    "weight_dtype": "default"
+   }
+  },
+  "2": {
+   "class_type": "CLIPLoader",
+   "inputs": {
+    "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+    "type": "qwen_image",
+    "device": "default"
+   }
+  },
+  "3": {
+   "class_type": "VAELoader",
+   "inputs": {
+    "vae_name": "qwen_image_vae.safetensors"
+   }
+  },
+  "4": {
+   "class_type": "ModelSamplingAuraFlow",
+   "inputs": {
+    "model": [
+     "1",
+     0
+    ],
+    "shift": 3.1
+   }
+  },
+  "13": {
+   "class_type": "CFGNorm",
+   "inputs": {
+    "model": [
+     "4",
+     0
+    ],
+    "strength": 1.0
+   }
+  },
+  "21": {
+   "class_type": "LoadImage",
+   "inputs": {
+    "image": "src.png"
+   }
+  },
+  "5": {
+   "class_type": "TextEncodeQwenImageEditPlus",
+   "inputs": {
+    "clip": [
+     "2",
+     0
+    ],
+    "vae": [
+     "3",
+     0
+    ],
+    "image1": [
+     "21",
+     0
+    ],
+    "prompt": ""
+   }
+  },
+  "6": {
+   "class_type": "TextEncodeQwenImageEditPlus",
+   "inputs": {
+    "clip": [
+     "2",
+     0
+    ],
+    "vae": [
+     "3",
+     0
+    ],
+    "image1": [
+     "21",
+     0
+    ],
+    "prompt": ""
+   }
+  },
+  "7": {
+   "class_type": "EmptySD3LatentImage",
+   "inputs": {
+    "width": 1024,
+    "height": 1024,
+    "batch_size": 1
+   }
+  },
+  "8": {
+   "class_type": "KSampler",
+   "inputs": {
+    "model": [
+     "13",
+     0
+    ],
+    "positive": [
+     "5",
+     0
+    ],
+    "negative": [
+     "6",
+     0
+    ],
+    "latent_image": [
+     "7",
+     0
+    ],
+    "seed": 0,
+    "steps": 4,
+    "cfg": 1.0,
+    "sampler_name": "euler",
+    "scheduler": "simple",
+    "denoise": 1.0
+   }
+  },
+  "9": {
+   "class_type": "VAEDecode",
+   "inputs": {
+    "samples": [
+     "8",
+     0
+    ],
+    "vae": [
+     "3",
+     0
+    ]
+   }
+  },
+  "10": {
+   "class_type": "SaveImage",
+   "inputs": {
+    "images": [
+     "9",
+     0
+    ],
+    "filename_prefix": "landmark"
+   }
+  }
+ },
+ "params": "提示詞＝config.prompt，{name}＝地標英文名（metros.json）；image 1＝地標照片；沒有參考圖（owner 12-03）",
+ "config": {
+  "prompt": "Turn the {name} in image 1 into a small isometric miniature game landmark asset, keep its shape, materials and colors, standing on a small diamond-shaped patch of lawn. Smooth hand-painted surfaces with soft gradients, not voxel, not made of cubes or blocks, no Lego look; no extra objects. bright Japanese anime mobile game art, painterly soft lighting, clean detailed shading, isometric 2:1 view from the front-left corner at 30 degrees, the whole object visible, centered, on a plain pure white background, no shadow on the background, no people, no animals, no text",
+  "width": 1024,
+  "height": 1024,
+  "photo_px": 1024
+ },
+ "status": "test_only",
+ "proven": {
+  "date": "2026-12-03",
+  "note": "晴空塔、龍山寺、Salesforce Tower、金門大橋 4 張試畫都對（/tmp/landmark_proof/combined）"
+ },
+ "body3d": false
+}

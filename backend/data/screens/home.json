@@ -39,10 +39,10 @@
   {
    "key": "sortie",
    "value": {
-    "en": "Sortie",
-    "ja": "出撃",
-    "zh_cn": "出击",
-    "zh_tw": "出擊"
+    "en": "Attack",
+    "ja": "Attack",
+    "zh_cn": "Attack",
+    "zh_tw": "Attack"
    }
   },
   {
@@ -174,9 +174,9 @@
   {
    "key": "alert_raided",
    "value": {
-    "zh_tw": "搜寶：從 {name} 拿到 {coins} 金幣",
-    "zh_cn": "搜宝：从 {name} 拿到 {coins} 金币",
-    "ja": "探索：{name} から金貨 {coins} を獲得",
+    "zh_tw": "Raid：從 {name} 拿到 {coins} 金幣",
+    "zh_cn": "Raid：从 {name} 拿到 {coins} 金币",
+    "ja": "Raid：{name} から金貨 {coins} を獲得",
     "en": "Raid: got {coins} coins from {name}"
    }
   }

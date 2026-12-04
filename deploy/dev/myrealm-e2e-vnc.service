@@ -1,0 +1,11 @@
+[Unit]
+Description=myrealm test browser VNC (x11vnc on :99, local only)
+After=myrealm-e2e-display.service
+# needs the screen
+Requires=myrealm-e2e-display.service
+[Service]
+# 127.0.0.1 only; Cloudflare Access guards the page (mymaid-e2e-dev1.yoii.ai)
+ExecStart=/usr/bin/x11vnc -display :99 -localhost -rfbport 5900 -forever -shared -nopw -quiet
+Restart=always
+[Install]
+WantedBy=default.target

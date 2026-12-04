@@ -11,6 +11,7 @@ import { loc, type Name } from '@/lib/loc';                          // 4-langua
 import Breadcrumbs from '@/components/Breadcrumbs';                  // 後台 › 最近產圖
 import HeadThumb from '@/components/HeadThumb';                     // small picture from the thumb API
 import { PicModal, type Pic } from '@/components/CharPics';         // large view + approve / reject
+import ImageChecks from '@/components/ImageChecks';                  // owner 12-03: 建議移除 tab
 
 type Ev = { event_id: string; event: Name; site: Name; site_id: string };
 type At = { era?: string; era_name?: Name; site?: Name; event?: Name; event_id?: string; site_id?: string; page?: number; page_kind?: string;
@@ -37,15 +38,16 @@ function RendersInner() {
   const locale = useLocale();
   const [era, setEra] = useState(useSearchParams().get('era') ?? '');   // filters
   const [group, setGroup] = useState('');
-  const [status, setStatus] = useState('');
+  const [status, setStatus] = useState('pending');                   // owner 12-03: open on 待審 only
+  const [kind, setKind] = useState('');                              // owner 12-03: one character kind (labels under the era)
   const [d, setD] = useState<Recent | null>(null);
   const [err, setErr] = useState('');
   const [big, setBig] = useState<RPic | null>(null);
   const [show, setShow] = useState('all');                           // job filter
   const load = useCallback(() => {
-    const q = new URLSearchParams({ limit: '200', ...(era && { era }), ...(group && { group }), ...(status && { status }) });
+    const q = new URLSearchParams({ limit: '200', ...(era && { era }), ...(group && { group }), ...(status && { status }), ...(kind && { kind }) });
     return api<Recent>(`/renders/recent?${q}`).then((x) => { setD(x); setErr(''); }).catch((e) => setErr(e.message));
-  }, [era, group, status]);
+  }, [era, group, status, kind]);
   useEffect(() => {                                                  // only while this page is open and visible
     load();
     const id = setInterval(() => { if (document.visibilityState === 'visible') load(); }, EVERY);
@@ -101,10 +103,13 @@ function RendersInner() {
   const sel = 'rounded border px-2 py-1';
   return (
     <div className="space-y-4">
-      <Breadcrumbs items={[{ label: m('renders') }]} />
+      <Breadcrumbs />
       <div className="flex flex-wrap items-center gap-2 text-sm">       {/* filters + last update */}
-        <select value={era} onChange={(x) => setEra(x.target.value)} className={sel}>
+        <select value={era} onChange={(x) => { setEra(x.target.value); setKind(''); }} className={sel}>
           <option value="">{t('allEras')}</option>{(d?.eras ?? []).map((e) => <option key={e.code} value={e.code}>{L(e.name)}</option>)}</select>
+        {era && <div className="flex gap-1">{['', 'figure', 'fig_maid', 'starter', 'rift', 'maid'].map((k) => (   // owner 12-03: labels under the era
+          <button key={k} onClick={() => setKind(k)} className={`rounded px-2 py-0.5 ${kind === k ? 'bg-slate-700 text-white' : 'border'}`}>
+            {k ? t(`kind.${k}`) : t('allKinds')}</button>))}</div>}
         <select value={group} onChange={(x) => setGroup(x.target.value)} className={sel}>
           <option value="">{t('allGroups')}</option>{['character', 'scene', 'other'].map((g) => <option key={g} value={g}>{t(`group.${g}`)}</option>)}</select>
         <select value={status} onChange={(x) => setStatus(x.target.value)} className={sel}>
@@ -171,5 +176,12 @@ function RendersInner() {
 }
 
 export default function RendersPage() {                             // Next build: useSearchParams needs a Suspense boundary to prerender
-  return <Suspense fallback={null}><RendersInner /></Suspense>;
+  const t = useTranslations('recent');                               // tab labels
+  const [tab, setTab] = useState<'renders' | 'checks'>('renders');   // owner 12-03: 產圖 / 建議移除
+  return (
+    <div className="space-y-3">
+      <div className="flex gap-2 text-sm">{(['renders', 'checks'] as const).map((k) => (
+        <button key={k} onClick={() => setTab(k)} className={`rounded px-3 py-1 ${tab === k ? 'bg-slate-700 text-white' : 'border'}`}>{t(`tab.${k}`)}</button>))}</div>
+      {tab === 'renders' ? <Suspense fallback={null}><RendersInner /></Suspense> : <ImageChecks />}
+    </div>);
 }

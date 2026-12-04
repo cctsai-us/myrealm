@@ -277,11 +277,12 @@ def list_players(q: str | None = Query(None, max_length=100),
 
 class TesterIn(BaseModel):
     on: bool                                                         # true = 測試員 from now, false = normal player
+    sim: bool = False                                                # owner 12-03: true = 模擬玩家 (plays with sim_settings)
 
 
 @admin_router.put("/players/{player_id}/tester")                    # 測試員 tick (owner 12-02)
 def put_tester(player_id: uuid.UUID, body: TesterIn, db: Session = Depends(get_db)) -> dict:
-    return player.set_tester(db, player_id, body.on)
+    return player.set_tester(db, player_id, body.on, body.sim)
 
 
 @admin_router.post("/players/{player_id}/tester-login")              # owner 12-03: a short login code for the test browser

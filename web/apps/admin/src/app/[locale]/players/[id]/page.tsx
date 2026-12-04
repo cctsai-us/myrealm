@@ -71,7 +71,7 @@ export default function PlayerPage() {
 
   return (
     <div className="space-y-3 text-sm">
-      <Breadcrumbs items={[{ label: t('players'), href: '/players' }, { label: p.display_name || p.id }]} />
+      <Breadcrumbs extra={[{ label: p.display_name || p.id }]} />
       {msg && <div className="rounded bg-slate-100 p-2">{msg}</div>}
       <div className="flex flex-wrap gap-3">
         <div className={card}>                                          {/* profile */}

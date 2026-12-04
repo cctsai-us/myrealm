@@ -251,7 +251,7 @@ export default function CharactersPage() {
 
   return (
     <div className="space-y-3 p-4">
-      <Breadcrumbs items={[{ label: t('eras'), href: '/eras' }, { label: `${loc(d.name, locale)}（${d.year}）`, href: `/eras/${code}` },
+      <Breadcrumbs extra={[{ label: `${loc(d.name, locale)}（${d.year}）`, href: `/eras/${code}` },
                            { label: t('title') }]} />
       {err && <div className="rounded bg-red-50 p-2 text-red-700">{err}</div>}
       <a href={`/${locale}/renders?era=${code}`} className="inline-block rounded border px-3 py-1 text-sm text-blue-700 hover:bg-slate-50">{t('recentLink')}</a>   {/* owner 12-01: 最近產圖 */}

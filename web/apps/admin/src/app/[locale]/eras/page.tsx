@@ -11,7 +11,7 @@ import Pager, { pageOf, usePageSize } from '@/components/Pager';                
 type T = { zh?: string | null } & Name;                              // old {zh} names + 4-language names
 type Counts = { sites: number; events: number; maids: number; figures: number; rifts: number; weapons: number };
 type Era = { id: string; code: string; no: number; region_zh: string; name: T; years: string; counts: Counts | null };
-type Result = { imported: { code: string; sites: number; events: number }[]; skipped: { code: string; why: string }[] };
+type Result = { imported: { code: string; sites: number; events: number }[]; skipped: { code: string; why: string }[]; diff?: string[] };   // diff: owner 12-03
 
 export default function ErasPage() {
   const t = useTranslations('eras');                                 // labels
@@ -32,6 +32,7 @@ export default function ErasPage() {
     api<Result>(`/eras/${code}/import`, { method: 'POST' })          // one era
       .then((r) => setRes((o) => ({ ...o, [code]: `${at} ` + (r.imported[0]
           ? t('rowImported', { sites: r.imported[0].sites, events: r.imported[0].events })   // sites / events stored
+            + (r.diff?.length ? `｜${r.diff.join('；')}` : '')          // owner 12-03: what changed, e.g. style：改了；人物：改 1（李肅）
           : t('rowSkipped', { why: t(`why_${r.skipped[0]?.why}`) })) })))  // old format
       .catch((e) => setRes((o) => ({ ...o, [code]: `${at} ${e.message}` })))   // the API's message
       .finally(() => { setBusy(false); load(); });                   // read the list again
@@ -40,7 +41,7 @@ export default function ErasPage() {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <Breadcrumbs items={[{ label: t('title') }]} />
+        <Breadcrumbs />
       </div>
       {msg && <div className="my-2 rounded bg-slate-100 p-2 text-sm">{msg}</div>}
       <table className="mt-2 w-fit bg-white text-sm">

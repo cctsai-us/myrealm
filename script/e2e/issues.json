@@ -1,0 +1,23 @@
+{"note": "owner 12-03: what each recorded problem is. A rule matches an error by kind and a regular expression on its detail (first rule wins). category: bug / missing_feature; severity (bugs): critical / high / medium / low. Unmatched errors are listed as unclassified until a rule is added (owner decides).",
+ "rules": [
+  {"id": "place_empty", "kind": "fail", "detail": "battle\\.place.*後端沒資料",
+   "category": "bug", "severity": "high",
+   "reason": {"en": "An attack without an event has no era or site, so the target tile is empty.", "ja": "イベントのない Attack には時代も場所もなく、目標欄が空になる。", "zh_cn": "没有事件的 Attack 没有时代和地点，目标格是空的。", "zh_tw": "沒有事件的 Attack 沒有時代和地點，目標格是空的。"},
+   "suggestion": {"en": "Show Attack {player} with the player's round picture.", "ja": "Attack {プレイヤー} と丸い写真を表示する。", "zh_cn": "显示 Attack {玩家} 和圆形头像。", "zh_tw": "顯示 Attack {玩家} 和圓形頭像。"}},
+  {"id": "me_pose_missing", "kind": "fail", "detail": "battle\\.me.*後端沒資料",
+   "category": "bug", "severity": "high",
+   "reason": {"en": "Starter maids have no era, so no fight picture is found (maid_life.pic_of).", "ja": "初期メイドには時代がなく、戦闘ポーズの絵が見つからない（maid_life.pic_of）。", "zh_cn": "起始女仆没有时代，找不到战斗姿势图（maid_life.pic_of）。", "zh_tw": "起始女僕沒有時代，找不到戰鬥姿勢圖（maid_life.pic_of）。"},
+   "suggestion": {"en": "Use her stand picture until her fight picture exists; make fight pictures for starter maids.", "ja": "戦闘ポーズができるまで立ち絵を使い、初期メイドの戦闘ポーズを作る。", "zh_cn": "战斗姿势图做好前先用立绘；为起始女仆产生战斗姿势图。", "zh_tw": "戰鬥姿勢圖做好前先用立繪；幫起始女僕產生戰鬥姿勢圖。"}},
+  {"id": "no_return_after_claim", "kind": "fail", "detail": "expect closed battle",
+   "category": "bug", "severity": "medium",
+   "reason": {"en": "After 領取 the battle screen stays open.", "ja": "受け取り後もバトル画面が開いたまま。", "zh_cn": "领取后对战画面没有关闭。", "zh_tw": "領取後對戰畫面沒有關掉。"},
+   "suggestion": {"en": "Close the battle screen after the coins fly to the top bar.", "ja": "金貨が上部バーへ飛んだ後にバトル画面を閉じる。", "zh_cn": "金币飞到上方后关闭对战画面。", "zh_tw": "金幣飛到上方後關掉對戰畫面。"}},
+  {"id": "go_with_tired_maid", "kind": "http", "detail": "409 POST .*/player/(battle|raid)$",
+   "category": "bug", "severity": "low",
+   "reason": {"en": "Go! can be tapped for a maid with 0 stamina; the server refuses (409).", "ja": "体力 0 のメイドでも Go! を押せて、サーバーが拒否する（409）。", "zh_cn": "体力 0 的女仆也能按 Go!，服务器拒绝（409）。", "zh_tw": "體力 0 的女僕也能按 Go!，伺服器拒絕（409）。"},
+   "suggestion": {"en": "Grey Go! when her stamina is 0 (Sortie.tsx:70), as for coins.", "ja": "体力 0 のとき Go! をグレーにする（Sortie.tsx:70）。", "zh_cn": "体力 0 时 Go! 变灰（Sortie.tsx:70）。", "zh_tw": "體力 0 時 Go! 變灰（Sortie.tsx:70）。"}},
+  {"id": "stamina_no_recovery", "kind": "stuck", "detail": "^(attack|raid) ",
+   "category": "missing_feature", "severity": "",
+   "reason": {"en": "Maids at 0 stamina never recover: setting stamina_regen_per_hour is not set.", "ja": "体力 0 のメイドが回復しない：設定 stamina_regen_per_hour がない。", "zh_cn": "体力 0 的女仆不会恢复：没有设定 stamina_regen_per_hour。", "zh_tw": "體力 0 的女僕不會恢復：沒有設定 stamina_regen_per_hour。"},
+   "suggestion": {"en": "Set stamina_regen_per_hour (owner decides the value) or add an item that restores stamina.", "ja": "stamina_regen_per_hour を設定する（値はオーナーが決める）か、体力回復アイテムを追加する。", "zh_cn": "设定 stamina_regen_per_hour（数值由你决定），或加入恢复体力的道具。", "zh_tw": "設定 stamina_regen_per_hour（數值由你決定），或加入恢復體力的道具。"}}
+ ]}

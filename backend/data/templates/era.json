@@ -7,6 +7,25 @@
   "zh_cn": "str"
  },
  "year": "int",
+ "style": {
+  "en": "str",
+  "ja": "str",
+  "zh_tw": "str",
+  "zh_cn": "str"
+ },
+ "style_negative": {
+  "en": "str",
+  "ja": "str",
+  "zh_tw": "str",
+  "zh_cn": "str"
+ },
+ "anypose_prompt": {
+  "en": "str",
+  "ja": "str",
+  "zh_tw": "str",
+  "zh_cn": "str"
+ },
+ "figure_base_workflow": "str（workflow 代碼，例：figure_base_qwen2512；空白＝共用的 maid_base）",
  "sites": "templates/era/site.json",
  "universe": {
   "race": "templates/era/race.json",

@@ -9,5 +9,6 @@
  "scene_edit": "scene_edit_qwen",
  "scene_25d": "scene_25d_anima",
  "scene_upscale": "scene_upscale",
- "face_detect": "face_yolo"
+ "face_detect": "face_yolo",
+ "landmark_25d": "landmark_25d_qwen"
 }

@@ -13,9 +13,9 @@
    "key": "title",
    "value": {
     "en": "Raid",
-    "ja": "お宝探し",
-    "zh_cn": "搜宝",
-    "zh_tw": "搜寶"
+    "ja": "Raid",
+    "zh_cn": "Raid",
+    "zh_tw": "Raid"
    }
   },
   {
@@ -103,9 +103,9 @@
    "key": "none",
    "value": {
     "en": "Nowhere to raid right now",
-    "ja": "今お宝探しできる場所はありません",
-    "zh_cn": "现在没有可以搜宝的地方",
-    "zh_tw": "現在沒有可以搜寶的地方"
+    "ja": "今 Raid できる相手はいません",
+    "zh_cn": "现在没有可以 Raid 的对象",
+    "zh_tw": "現在沒有可以 Raid 的對象"
    }
   },
   {

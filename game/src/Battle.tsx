@@ -10,6 +10,7 @@ import Outlined from './Outlined';
 import { assetUrl, playerApi } from './api';
 import { lang } from './i18n';
 import { hud, useTopBarHeight } from './TopBar';
+import Avatar from './Avatar';                                     // owner 12-03: one round player picture for every screen
 import AddFriend from './AddFriend';                               // ＋好友 on the robbed player (owner 12-02)
 import OfferCard, { Offer } from './OfferCard';             // owner 12-01: the hire card after a won event
 
@@ -52,14 +53,14 @@ const STANDIN: Record<string, object> = {                            // until a 
   foe_panel: { backgroundColor: 'rgba(70,16,20,0.9)', borderColor: '#d6b25e', borderWidth: 2, borderRadius: 10 },
 };
 
-export default function Battle({ maid, target, onClose }: { maid: string; target?: { era: string; event: string }; onClose: () => void }) {
+export default function Battle({ maid, target, raid: raidMode, onClose }: { maid: string; target?: { era: string; event: string }; raid?: boolean; onClose: () => void }) {   // raid: opened from Raid (its screen before the fight is read)
   useFonts({ AoyagiReishoTitle: require('../assets/fonts/AoyagiReishoTitle.ttf'), LuckiestGuy: require('../assets/fonts/LuckiestGuy.ttf') });
   const [d, setD] = useState<Data | null>(null);
   const barH = useTopBarHeight();                                    // the shared top bar's height on this phone
   const [err, setErr] = useState('');
   const [now, setNow] = useState(Date.now());                        // the countdown ticks
   const [ended, setEnded] = useState(false);                         // the clock reached the end: read the fight again (result + rewards credited)
-  const load = () => playerApi<{ battle: Data | null }>('/api/v1/player/battle/current')   // owner 12-01: the server's fight (decided on Go!)
+  const load = () => playerApi<{ battle: Data | null }>(`/api/v1/player/battle/current${raidMode ? '?kind=raid' : ''}`)   // owner 12-01: the server's fight (decided on Go!); 12-03: Raid reads its raid
     .then((x) => { if (x.battle) setD(x.battle); else onClose(); }).catch((e) => setErr((e as Error).message));
   useEffect(() => { load(); const t = setInterval(() => setNow(Date.now()), 250); return () => clearInterval(t); }, []);
   const [sn, setSn] = useState<{ from: { me: number; foe: number }; to: { me: number; foe: number }; at: number } | null>(null);   // two stamina readings: the bar glides between them
@@ -119,7 +120,7 @@ export default function Battle({ maid, target, onClose }: { maid: string; target
   const change = (k: string, v: St, mine: boolean) => { const a = mine ? d?.result?.after?.[k] : undefined;   // "+2" / "-1" after the move
     return k !== 'stamina' && a != null && v.value != null && a !== v.value && g > 0 ? a - v.value : 0; };
 
-  const raid = d?.kind === 'raid';                                   // 搜寶 (owner 12-02): the right side is the player the game picked (picture + nickname, no stats)
+  const raid = !!raidMode || d?.kind === 'raid';                     // Raid (owner 12-02/12-03): its own screen (raid): my maid vs the player's estate
   const panel = (side: Side, s: Screen, mine: boolean, frame?: string | null) => {   // round head + name, then the four stats
     return <View style={{ flex: 1 }}>
       {frame ? <Sliced uri={assetUrl(frame)!} onFull={setFrameH} /> : <View style={[{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }, STANDIN[mine ? 'me_panel' : 'foe_panel']]} />}
@@ -172,15 +173,15 @@ export default function Battle({ maid, target, onClose }: { maid: string; target
     switch (b.id) {
       case 'background': return null;                                // drawn full screen behind the stage (below)
       case 'me': return over ? fighter('me', d?.me.pose ?? null) : d?.me.pose ? fight(d.me.pose) : null;   // owner 11-30: fight pose only; owner 12-02: never the screen's mock-up
-      case 'foe': if (raid) { if (over) return null;                 // the result: the vault picture gives way to the result line
-        const pile = s.boxes.find((x) => x.id === 'reward_coins')?.image;   // 搜寶: the vault (coin pile until the chest picture exists, Meshy list)
-        return pile ? <View style={{ flex: 1 }}><Image source={{ uri: assetUrl(pile)! }} resizeMode="contain" style={{ position: 'absolute', left: '36%', top: '55%', width: '30%', height: '30%' }} /></View> : null; }   // under the clock, clear of it
-        return over ? fighter('foe', d?.foe.pose ?? null) : d?.foe.pose ? fight(d.foe.pose) : null;   // owner 12-02: the backend's stand-in, never the mock-up
+      case 'foe': return over ? fighter('foe', d?.foe.pose ?? null) : d?.foe.pose ? fight(d.foe.pose) : null;   // owner 12-02: the backend's stand-in, never the mock-up
       case 'place_frame': return <View style={{ flex: 1 }}>             {/* owner 11-30: not see-through: solid paper under the plate picture */}
         <View style={{ position: 'absolute', left: '3%', right: '3%', top: '8%', bottom: '8%', borderRadius: 6, backgroundColor: '#f1e2bf' }} />
         {b.image ? <Image source={{ uri: assetUrl(b.image)! }} resizeMode="stretch" style={{ width: '100%', height: '100%' }} /> : null}</View>;
-      case 'place': return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>   {/* era · site / event (owner 11-30) */}
-        <Text numberOfLines={1} style={{ color: '#8b1a1a', fontSize: 17, fontFamily: s.styles?.fonts?.title }}>{raid ? (s.texts[over ? 'raid_vault_of' : 'raid_on'] ?? '').replace('{name}', d?.foe.owner ?? '') : [tx(d?.place?.era), tx(d?.place?.site)].filter(Boolean).join('·')}</Text>   {/* 搜寶: whose vault */}
+      case 'place': if (!d?.place?.event && d?.foe.kind === 'maid') return <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }}>   {/* owner 12-03: no event: Attack XYZ + her round picture */}
+        <Avatar name={d.foe.owner} style={s.styles?.avatar} />
+        <Text numberOfLines={1} style={{ color: '#8b1a1a', fontSize: 17, fontFamily: s.styles?.fonts?.title }}>{(s.texts.attack_player ?? '').replace('{name}', d.foe.owner ?? '')}</Text></View>;
+        return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>   {/* era · site / event (owner 11-30) */}
+        <Text numberOfLines={1} style={{ color: '#8b1a1a', fontSize: 17, fontFamily: s.styles?.fonts?.title }}>{[tx(d?.place?.era), tx(d?.place?.site)].filter(Boolean).join('·')}</Text>
         <Text numberOfLines={1} style={{ color: '#3a2a1a', fontSize: 13, fontWeight: '800' }}>{tx(d?.place?.event)}</Text></View>;
       case 'clock': return over ? <Animated.View style={{ flex: 1, opacity: show.interpolate({ inputRange: [0, 0.3, 1], outputRange: [1, 0, 0] }), transform: [{ scale: show.interpolate({ inputRange: [0, 0.3, 1], outputRange: [1, 0.6, 0.6] }) }] }}>   {/* the clock shrinks away */}
         {b.image ? <Image source={{ uri: assetUrl(b.image)! }} resizeMode="contain" style={{ width: '100%', height: '100%' }} /> : null}</Animated.View> : undefined;                                // the dial picture (ScreenView)
@@ -205,7 +206,7 @@ export default function Battle({ maid, target, onClose }: { maid: string; target
           <Outlined size={18} font={s.styles?.fonts?.number} fill="#fff9d2" stroke="#321404" width={1.5}>{`+${Math.round(n * Math.min(1, Math.max(0, (prog - 0.6) / 0.4))).toLocaleString('en-US')}`}</Outlined></View> : null;
         return <Animated.View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-evenly', opacity: step(0.6, 0.7) }}>
           {item(pic('reward_coins'), r.coin)}{item(pic('gem'), r.gem)}{item(pic('reward_egg'), r.egg)}</Animated.View>; }
-      case 'bundles': if (raid) return null;                         // 搜寶: no bundles; 偷到 shows in the result panel (owner 12-02)
+      case 'bundles':                         // 搜寶: no bundles; 偷到 shows in the result panel (owner 12-02)
         { if (!over || !d!.result!.bundles.length) return null; const res = d!.result!; const pic = (id: string) => s.boxes.find((x) => x.id === id)?.image;
         const all = opened.length >= res.pick;                         // after the picks the rest open too (greyed): what was missed
         return <View style={{ flex: 1, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-evenly' }}>
@@ -219,7 +220,7 @@ export default function Battle({ maid, target, onClose }: { maid: string; target
                 {(open ? pic('bundle_open') : pic('bundle')) ? <Image source={{ uri: assetUrl((open ? pic('bundle_open') : pic('bundle'))!)! }} resizeMode="contain" style={{ width: '100%', height: '100%' }} /> : null}
               </Pressable></Animated.View>; })}
         </View>; }
-      case 'claim': { if (!over || raid || !d!.result!.won || paid) return null;   // owner 12-02: a won sortie's coins + gems wait for 領取
+      case 'claim': { if (!over || !d!.result!.won || paid) return null;   // owner 12-02: a won sortie's coins + gems wait for 領取
         return <Animated.View style={{ flex: 1, opacity: step(0.7, 0.85) }}>
           <Pressable ref={claimRef} disabled={gone} onPress={claim} style={[{ flex: 1, borderRadius: 999, alignItems: 'center', justifyContent: 'center', backgroundColor: '#9f1d1d', borderWidth: 2, borderColor: '#e3c26a' }, gone ? { opacity: 0.5 } : null]}>
             <Text style={{ color: '#fff3d6', fontSize: 17, fontWeight: '800' }}>{gone ? s.texts.claim_gone : s.texts.claim}</Text>
@@ -230,6 +231,10 @@ export default function Battle({ maid, target, onClose }: { maid: string; target
         onDone={(n) => { setOfferOn(false); setD({ ...d, offer: null }); if (n) { setJoined((s.texts.offer_joined ?? '').replace('{name}', n)); setTimeout(() => setJoined(''), 1500); } }} /> : null;
       case 'me_panel': return d ? panel(d.me, s, true, b.image) : null;
       case 'foe_panel': return d ? <View style={{ flex: 1 }}>{panel(d.foe, s, false, b.image)}{raid ? <View style={{ position: 'absolute', left: 0, right: 0, bottom: '30%', alignItems: 'center' }}><AddFriend id={d.foe.owner_id} size={11} /></View> : null}</View> : null;   // 搜寶: the player's head + nickname (no stats), ＋好友
+      case 'estate': return over ? null : undefined;                 // Raid (owner 12-03): her estate's picture from the raid screen (the coin pile until estates exist); gone at the result
+      case 'owner': return d ? <Avatar name={d.foe.owner} style={s.styles?.avatar} /> : null;   // Raid: whose estate (round picture, shared)
+      case 'title': return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>   {/* Raid: Raid XYZ's Estate / XYZ's Estate */}
+        <Text numberOfLines={1} style={{ color: '#8b1a1a', fontSize: 17, fontFamily: s.styles?.fonts?.title }}>{(s.texts[over ? 'raid_vault_of' : 'raid_on'] ?? '').replace('{name}', d?.foe.owner ?? '')}</Text></View>;
       case 'back': return <Pressable onPress={onClose} style={{ flex: 1 }}>   {/* ← back to the slot (no words, owner 11-30) */}
         {b.image ? <Image source={{ uri: assetUrl(b.image)! }} resizeMode="contain" style={{ width: '100%', height: '100%' }} /> : <Text style={{ color: '#fff', fontSize: 28 }}>←</Text>}</Pressable>;
       default: return undefined;
@@ -241,7 +246,7 @@ export default function Battle({ maid, target, onClose }: { maid: string; target
       <Image source={{ uri: assetUrl(d.background)! }} resizeMode="cover" style={{ width: '100%', height: '100%' }} />
       <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: `rgba(0,0,0,${dim})` }} /></View> : null}   {/* owner 11-30: darker, so the fighters and panels stand out (bg_dim) */}
     <View style={{ position: 'absolute', top: barH, left: 0, right: 0, bottom: 0 }} pointerEvents="box-none">   {/* the battle uses the whole screen under the bar */}
-      <ScreenView code="battle" transparent fill renderBox={box} /></View>
+      <ScreenView code={raid ? 'raid' : 'battle'} transparent fill renderBox={box} /></View>   {/* owner 12-03: Raid has its own screen */}
     {joined ? <View pointerEvents="none" style={{ position: 'absolute', top: '29%', left: '15%', right: '15%', padding: 10, borderRadius: 10, backgroundColor: 'rgba(16,48,34,0.92)', borderWidth: 1.5, borderColor: '#d6b25e' }}>
       <Text style={{ color: '#ffe9a8', textAlign: 'center', fontSize: 16, fontWeight: '800' }}>{joined}</Text></View> : null}
     {msg ? <Pressable onPress={() => setMsg('')} style={{ position: 'absolute', left: '15%', right: '15%', top: '45%', padding: 14, borderRadius: 10, backgroundColor: 'rgba(0,0,0,0.8)' }}><Text style={{ color: '#fff', textAlign: 'center', fontSize: 16 }}>{msg}</Text></Pressable> : null}

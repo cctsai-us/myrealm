@@ -36,7 +36,7 @@ export default function MaidPage() {
 
   return (
     <div className="space-y-3 text-sm">
-      <Breadcrumbs items={[{ label: ta('title'), href: '/assets' }, { label: n[lang] || n.zh_tw || d.data.id || d.id }]} />
+      <Breadcrumbs extra={[{ label: ta('title'), href: '/assets' }, { label: n[lang] || n.zh_tw || d.data.id || d.id }]} />
       {msg && <div className="rounded bg-slate-100 p-2">{msg}</div>}
       <div className="flex flex-wrap items-start gap-3">
         <div className={card}>

@@ -1,0 +1,125 @@
+{
+ "_comment": "Qwen-Image-2512 txt2img: an era character's first picture when the era's era.json figure_base_workflow names figure_base_qwen2512 (owner 12-03; probe 王允 成品 2: owner 'LOOKS GOOD'). worker/render.py run_figure fills nodes 5, 6, 8 seed, 10 prefix.",
+ "version": 1,
+ "graph": {
+  "1": {
+   "_note": "Qwen-Image-2512 (commercial use OK, owner 11-22)",
+   "class_type": "UNETLoader",
+   "inputs": {
+    "unet_name": "qwen_image_2512_fp8_e4m3fn.safetensors",
+    "weight_dtype": "default"
+   }
+  },
+  "2": {
+   "_note": "Qwen2.5-VL text encoder",
+   "class_type": "CLIPLoader",
+   "inputs": {
+    "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+    "type": "qwen_image",
+    "device": "default"
+   }
+  },
+  "3": {
+   "_note": "image VAE",
+   "class_type": "VAELoader",
+   "inputs": {
+    "vae_name": "qwen_image_vae.safetensors"
+   }
+  },
+  "4": {
+   "_note": "sampling shift (official template)",
+   "class_type": "ModelSamplingAuraFlow",
+   "inputs": {
+    "model": [
+     "1",
+     0
+    ],
+    "shift": 3.1
+   }
+  },
+  "5": {
+   "_note": "prompt: worker fills job prompt",
+   "class_type": "CLIPTextEncode",
+   "inputs": {
+    "clip": [
+     "2",
+     0
+    ],
+    "text": "__PROMPT__"
+   }
+  },
+  "6": {
+   "_note": "negative: worker fills job negative",
+   "class_type": "CLIPTextEncode",
+   "inputs": {
+    "clip": [
+     "2",
+     0
+    ],
+    "text": "__NEGATIVE__"
+   }
+  },
+  "7": {
+   "_note": "3:4 portrait (probe 12-03)",
+   "class_type": "EmptySD3LatentImage",
+   "inputs": {
+    "width": 1104,
+    "height": 1472,
+    "batch_size": 1
+   }
+  },
+  "8": {
+   "_note": "50 steps, cfg 4 (official template); worker fills the seed",
+   "class_type": "KSampler",
+   "inputs": {
+    "model": [
+     "4",
+     0
+    ],
+    "positive": [
+     "5",
+     0
+    ],
+    "negative": [
+     "6",
+     0
+    ],
+    "latent_image": [
+     "7",
+     0
+    ],
+    "seed": "__SEED__",
+    "steps": 50,
+    "cfg": 4.0,
+    "sampler_name": "euler",
+    "scheduler": "simple",
+    "denoise": 1.0
+   }
+  },
+  "9": {
+   "_note": "decode",
+   "class_type": "VAEDecode",
+   "inputs": {
+    "samples": [
+     "8",
+     0
+    ],
+    "vae": [
+     "3",
+     0
+    ]
+   }
+  },
+  "10": {
+   "_note": "save; worker fills the prefix",
+   "class_type": "SaveImage",
+   "inputs": {
+    "images": [
+     "9",
+     0
+    ],
+    "filename_prefix": "__PREFIX__"
+   }
+  }
+ }
+}

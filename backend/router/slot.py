@@ -22,6 +22,11 @@ def admin_put(data: dict[str, Any] = Body(...), who: str = Depends(admin), db: S
     return slot.save(db, data, who)
 
 
+@admin_router.post("/slot/odds")                                     # odds of the setup on the page, not saved
+def admin_odds(data: dict[str, Any] = Body(...)) -> dict:            # the whole draft setup, as PUT /slot takes it
+    return slot.preview(data)                                        # check + exact odds; no DB, no file
+
+
 @admin_router.post("/slot/import")                                   # repo global/slot.json -> DB
 def admin_import(who: str = Depends(admin), db: Session = Depends(get_db)) -> dict:
     return slot.import_file(db, who)

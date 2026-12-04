@@ -1,0 +1,11 @@
+{"name": {"en": "First spin", "ja": "最初のスピン", "zh_tw": "第 1 轉", "zh_cn": "第 1 转"},
+ "steps": [
+  {"do": "wait", "ms": 6000},
+  {"do": "read", "api": "admin:/settings/tester_settings", "as": "ts"},
+  {"do": "read", "api": "/slot", "as": "before"},
+  {"do": "tap", "screen": "home", "box": "spin_button", "capture": "/slot/spin", "as": "s", "then_ms": 5000},
+  {"do": "read", "api": "/slot", "as": "after"},
+  {"expect": "same", "a": "s.reels", "b": "ts.value.slot_fixed_spins[n=1].reels"},
+  {"expect": "number", "a": "after.balances.spin", "minus": "before.balances.spin", "is": -1},
+  {"expect": "number", "a": "after.balances.sortie", "minus": "before.balances.sortie", "is": "s.rewards[kind=sortie].amount"}
+ ]}

@@ -24,11 +24,15 @@
  "paytable": [
   {
    "id": "str",
-   "match": "str（three＝三個一樣；two＝剛好兩個；each＝每有一格）",
+   "match": "str（three＝三個一樣；two＝剛好兩個；one＝剛好一個；each＝每有一格）",
    "symbol": "str（符號 id）",
-   "reward": "str（coin、spin、sortie、raid、talisman、capsule、scroll）",
-   "amount": "int",
-   "times_bet": "bool（乘倍率）",
+   "rewards": [
+    {
+     "reward": "str（coin、spin、sortie、raid、talisman、capsule、scroll）",
+     "amount": "int",
+     "times_bet": "bool（乘倍率）"
+    }
+   ],
    "active": "bool"
   }
  ],

@@ -1,0 +1,8 @@
+[Unit]
+Description=myrealm test browser screen (Xvfb :99, owner 12-03)
+[Service]
+ExecStart=/usr/bin/Xvfb :99 -screen 0 1280x1100x24 -nolisten tcp
+# a screen only in memory; no network listener
+Restart=always
+[Install]
+WantedBy=default.target

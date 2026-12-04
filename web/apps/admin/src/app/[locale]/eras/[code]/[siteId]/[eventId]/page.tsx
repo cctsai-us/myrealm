@@ -38,7 +38,7 @@ export default function EventPage() {
   const fig = (id: string) => loc(d.universe?.figure?.find((f) => f.id === id)?.name, locale) || id;   // figure name
   return (
     <div className="space-y-3 p-4">
-      <Breadcrumbs items={[{ label: t('eras'), href: '/eras' }, { label: `${loc(d.name, locale)}（${d.year}）`, href: `/eras/${code}` },
+      <Breadcrumbs extra={[{ label: `${loc(d.name, locale)}（${d.year}）`, href: `/eras/${code}` },
                            { label: loc(s.name, locale), href: `/eras/${code}/${s.id}` }, { label: loc(e.title, locale) }]} />
       {err && <div className="rounded bg-red-50 p-2 text-red-700">{err}</div>}
       {msg && <div className="rounded bg-slate-100 p-2 text-sm">{msg}</div>}

@@ -33,7 +33,7 @@ export default function ScreensPage() {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <Breadcrumbs items={[{ label: t('title') }]} />
+        <Breadcrumbs />
         <button onClick={doImport} className="rounded bg-slate-800 px-3 py-1 text-sm text-white">{t('import')}</button>
       </div>
       {msg && <div className="my-2 rounded bg-slate-100 p-2 text-sm">{msg}</div>}

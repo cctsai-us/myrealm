@@ -7,6 +7,7 @@ ASSET_ROOT/maids/<maid_id>/ and registers it as a pending asset through the admi
 Run: python ../script/env_run.py ../envs/.env.dev python -m worker.render  [--once]"""
 import base64                                                        # input pictures travel with the job
 import copy                                                          # one fresh graph per job
+import io                                                            # a landmark photo in memory
 import json                                                          # queue entries, templates
 import logging                                                       # journal output
 import os                                                            # settings from env
@@ -20,7 +21,8 @@ from PIL import Image                                                # the real 
 import httpx                                                         # admin API
 
 from controller import asset                                         # ASSET_ROOT
-from controller.outfit_render import CURRENT, FAILED, QUEUE          # the Redis keys (named in one place)
+from controller.outfit_render import CURRENT, FAILED, META, QUEUE, slot_name   # the Redis keys (named in one place), slot names
+from uuid_utils.compat import uuid7                                  # fresh job id when a job is put back (owner 12-03)
 from core.redis import get_redis                                     # the queue
 from helper import body3d, team_compose                              # base body renders (3D); team pictures: paste by the layout
 from provider import gpu_mgmt                                        # the only way to the GPUs
@@ -371,6 +373,19 @@ def run_figure(job: dict) -> None:                                   # kind "fig
     if job.get("src"):                                               # owner 11-30: other angles from his chosen picture
         base = Path(job["src"]["path"]).read_bytes()                 # image 1 of AnyPose
         s0 = {"step": "src", "asset_id": job["src"]["asset_id"], "path": job["src"]["path"]}
+    elif job.get("base_wf"):                                         # owner 12-03: the era's own first-picture workflow (sanguo: Qwen-Image-2512)
+        bw = job["base_wf"]                                          # the whole workflow (graph + gpu kind + card)
+        g = copy.deepcopy(bw["graph"]["graph"])                      # fresh copy of its graph
+        for node in g.values():                                      # notes are not for ComfyUI
+            node.pop("_note", None)
+        g["5"]["inputs"]["text"], g["6"]["inputs"]["text"] = job["prompt"], job["negative"]   # same words as the Anima path
+        seed = random.randint(1, 2**31 - 1); g["8"]["inputs"]["seed"] = seed
+        g["10"]["inputs"]["filename_prefix"] = f"figure_{job['id']}_base"
+        o = gpu_mgmt.run(bw["gpu_kind"], {"workflow": g, "images": {}}, WAIT_S, gpu_id=bw["gpu_id"])   # its own card
+        base = gpu_mgmt.fetch(_first(o))                             # image 1 of AnyPose
+        (d / f"figure_{job['id']}_base.png").write_bytes(base)       # kept, never registered (not 3D-controlled)
+        s0 = {"step": "txt2img", "gpu_job_id": o.get("job_id"), "seed": seed, "unet": g["1"]["inputs"]["unet_name"],
+              "workflow": g}
     else:                                                            # first picture: from his own words
         g = new_maid_graph(job)                                      # Anima txt2img with the figure prompt
         if job["lora"] == "none":                                    # B: no maid LoRA anywhere
@@ -418,10 +433,7 @@ def run_figure(job: dict) -> None:                                   # kind "fig
         with Image.open(p) as im:
             W, H = im.size
         if job.get("variant_outfit"):                                # owner 12-01: <outfit>_<pose>, e.g. era_front, battle_won_l45
-            named = (ps.get("slot_names") or {}).get(str(yaw))          # e.g. fight_b: -30 -> fight_l
-            mid = "" if ps["code"] == "stand" else f"{ps['code']}_"     # stand has no pose word
-            variant = f"{job['variant_outfit']}_{named}" if named else \
-                f"{job['variant_outfit']}_{mid}{ {0: 'front', -45: 'l45', 45: 'r45'}.get(yaw, yaw) }"
+            variant = slot_name(job["variant_outfit"], ps, yaw)       # owner 12-03: same helper as the queue check
         else:                                                        # jobs queued before 0036: old names, renamed by the migration
             variant = f"{job.get('variant_prefix', '')}{ps['code']}_{yaw}"
         p.with_suffix(".json").write_text(json.dumps({"image": p.name, "render_job_id": job["id"], "kind": "figure",
@@ -429,7 +441,7 @@ def run_figure(job: dict) -> None:                                   # kind "fig
             "negative": neg, "outfit": job["outfit"], "lora": job["lora"], "seed": s, "width": W, "height": H,
             "body3d": body, "steps": [s0, s1, *s2], "created_at": int(time.time() * 1000)}, ensure_ascii=False, indent=1),
             encoding="utf-8")                                        # every id and setting of this picture
-        model = "anima" + ("" if job["lora"] == "none" else "+mymaid25d@head") + "+anypose+pose3d+head25d+hires"
+        model = ("qwen_image_2512" if job.get("base_wf") and not job.get("src") else "anima") + ("" if job["lora"] == "none" else "+mymaid25d@head") + "+anypose+pose3d+head25d+hires"   # owner 12-03: first-picture model recorded
         r = httpx.post(f"{API}/api/v1/admin/assets", headers={"X-Admin-Key": os.environ["ADMIN_KEY"]}, timeout=120,
                        json={"path": str(p), "kind": "figure", "figure_code": job["figure_id"], "variant": variant,
                              "prompt": job["prompt"], "model": model, "seed": s, "style": f"figure_{job['lora']}",
@@ -438,8 +450,52 @@ def run_figure(job: dict) -> None:                                   # kind "fig
         log.info("job %s (figure) %s: %s registered", job["id"], job["figure_id"], variant)
 
 
+PHOTO_MAX = 15 * 1024 * 1024                                         # a Wikimedia photo bigger than this is refused
+
+
+def run_landmark(job: dict) -> None:                                 # kind "landmark" (owner 12-03): 地標 2.5D, as the 12-03 probe
+    wf, c = job["wf"], job["wf"]["config"]                           # workflow + its config
+    r = httpx.get(job["photo"].replace("http:", "https:", 1), follow_redirects=True, timeout=60,
+                  headers={"User-Agent": "myrealm-admin/1.0"})       # Wikimedia photo (generic client name)
+    r.raise_for_status()
+    if len(r.content) > PHOTO_MAX:
+        raise ValueError("photo too big")                            # type only reaches the log
+    im = Image.open(io.BytesIO(r.content)).convert("RGB"); im.thumbnail((c["photo_px"], c["photo_px"]))   # untrusted: decoded as a picture only
+    tag = f"landmark_{job['id']}"
+    g = copy.deepcopy(wf["graph"])                                   # fresh graph
+    g["21"]["inputs"]["image"] = f"{tag}_src.png"                    # image 1 = the photo only (owner 12-03: a style picture leaked into the result)
+    g["5"]["inputs"]["prompt"] = c["prompt"].replace("{name}", job.get("name") or "landmark")   # the workflow's prompt with the landmark's English name
+    g["7"]["inputs"].update(width=c["width"], height=c["height"])    # size
+    g["8"]["inputs"]["seed"] = job["seed"]; g["10"]["inputs"]["filename_prefix"] = tag   # seed; traceable in ComfyUI
+    o = gpu_mgmt.run(wf["gpu_kind"], {"workflow": g, "images": {f"{tag}_src.png": _png_b64(im)}},
+                     WAIT_S, gpu_id=wf["gpu_id"])                    # ai-02/0
+    st = json.loads((TEMPLATES / "style_25d.json").read_text(encoding="utf-8"))   # the RMBG node in use
+    rg = {"1": {"class_type": "LoadImage", "inputs": {"image": f"{tag}.png"}},
+          "2": {"class_type": st["rmbg"]["class_type"], "inputs": {**st["rmbg"]["inputs"], "image": ["1", 0]}},
+          "3": {"class_type": "SaveImage", "inputs": {"images": ["2", 0], "filename_prefix": f"{tag}_alpha"}}}   # cut out (grass base kept)
+    o2 = gpu_mgmt.run(st["kind"], {"workflow": rg, "images": {f"{tag}.png": base64.b64encode(gpu_mgmt.fetch(_first(o))).decode()}},
+                      WAIT_S, gpu_id=None)                           # the RMBG card, as the probe
+    d = asset.root() / "landmarks" / job["metro"] / job["landmark"]  # owner path: assets/landmarks/<metro>/<landmark>/
+    d.mkdir(parents=True, exist_ok=True)
+    p = d / f"{job['id']}.png"                                       # uuid7 = time order
+    p.write_bytes(gpu_mgmt.fetch(_first(o2)))
+    with Image.open(p) as x:
+        W, H = x.size
+    p.with_suffix(".json").write_text(json.dumps({"image": p.name, "render_job_id": job["id"], "kind": "landmark", "metro": job["metro"],
+        "landmark": job["landmark"], "photo": job["photo"], "seed": job["seed"], "step": wf.get("step"), "prompt": g["5"]["inputs"]["prompt"],
+        "gpu_job_ids": [o.get("job_id"), o2.get("job_id")], "created_at": int(time.time() * 1000)},
+        ensure_ascii=False, indent=1), encoding="utf-8")             # every id and setting of this picture
+    httpx.post(f"{API}/api/v1/admin/assets", headers={"X-Admin-Key": os.environ["ADMIN_KEY"]}, timeout=120,
+               json={"path": str(p), "kind": "media", "variant": job["landmark"], "model": "qwen_image_edit_2511_lightning+rmbg",
+                     "seed": job["seed"], "prompt": g["5"]["inputs"]["prompt"], "width": W, "height": H, "gpu_job_id": o.get("job_id"),
+                     "pool": {"folder": f"landmarks/{job['metro']}", "source": "landmark_25d"}}).raise_for_status()   # media pool row
+    log.info("job %s (landmark) %s/%s: registered", job["id"], job["metro"], job["landmark"])   # ids only
+
+
 def run_one(job: dict) -> None:                                      # one job, one picture
     kind = job.get("kind", "outfit")                                 # jobs queued before "kind" existed are outfits
+    if kind == "landmark":                                           # 地標 2.5D (owner 12-03)
+        return run_landmark(job)
     if kind == "team":                                               # several maids -> one picture
         return run_team(job)
     if kind == "poses":                                              # her pose pictures (stand / fight, both sides)
@@ -574,7 +630,8 @@ def _loop(n: int, once: bool) -> None:                               # one worke
                 return                                               # --once: done
             continue                                                 # keep waiting
         job = json.loads(item[1])                                    # the job
-        get_redis().hset(CURRENT, job["id"], json.dumps({"id": job["id"], "kind": job.get("kind", "outfit"), "loop": n}))   # "running" for the page
+        get_redis().hset(CURRENT, job["id"], json.dumps({"id": job["id"], "kind": job.get("kind", "outfit"), "loop": n, "job": job},
+                                                        ensure_ascii=False))   # "running" for the page; owner 12-03: the whole job, so a restart can put it back
         try:
             run_one(job)                                             # do it
         except Exception as e:  # noqa: BLE001 - one bad job must not stop the worker
@@ -598,7 +655,16 @@ def main() -> None:                                                  # the loops
     import threading                                                 # several jobs at once in gpu_mgmt
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(threadName)s %(message)s")   # journal lines
     once = "--once" in sys.argv                                      # one job then stop (tests, manual runs)
-    get_redis().delete(CURRENT)                                      # jobs of a stopped worker are not running any more
+    for v in get_redis().hgetall(CURRENT).values():                  # owner 12-03: jobs a stopped worker was still drawing
+        j = json.loads(v).get("job")                                 # the whole job (stored since 12-03)
+        if j:
+            old = j["id"]; j["id"] = str(uuid7())                    # owner 12-03: fresh id, so its file names never hit pictures already registered
+            m = get_redis().hget(META, old)                          # the queue check and renders page read the summary by id
+            if m:
+                get_redis().hset(META, j["id"], json.dumps({**json.loads(m), "id": j["id"]}, ensure_ascii=False))
+            get_redis().lpush(QUEUE, json.dumps(j, ensure_ascii=False))   # back at the front: drawn again first
+            log.info("job %s put back after a restart as %s", old, j["id"])   # ids only
+    get_redis().delete(CURRENT)                                      # then the running list starts empty
     n = 1 if once else _loops()
     log.info("render worker: %d loop(s)", n)
     ts = [threading.Thread(target=_loop, args=(i, once), name=f"loop{i}", daemon=True) for i in range(n)]

@@ -154,24 +154,6 @@
    }
   },
   {
-   "key": "raid_on",
-   "value": {
-    "en": "Raiding {name}'s vault",
-    "ja": "お宝探し中：{name}の金庫",
-    "zh_cn": "搜宝中：{name}的金库",
-    "zh_tw": "搜寶中：{name}的金庫"
-   }
-  },
-  {
-   "key": "raid_vault_of",
-   "value": {
-    "en": "{name}'s vault",
-    "ja": "{name}の金庫",
-    "zh_cn": "{name}的金库",
-    "zh_tw": "{name}的金庫"
-   }
-  },
-  {
    "key": "claim",
    "value": {
     "en": "Collect",
@@ -196,6 +178,15 @@
     "ja": "戦利品は消えました",
     "zh_cn": "战利品已经消失",
     "zh_tw": "戰利品已經消失"
+   }
+  },
+  {
+   "key": "attack_player",
+   "value": {
+    "en": "Attack {name}",
+    "ja": "Attack {name}",
+    "zh_cn": "Attack {name}",
+    "zh_tw": "Attack {name}"
    }
   }
  ],
@@ -635,7 +626,12 @@
   "bg_blur": 3,
   "panel_top": 0.045,
   "panel_line": 0.296,
-  "panel_bottom": 0.23
+  "panel_bottom": 0.23,
+  "avatar": {
+   "bg": "#f1e2bf",
+   "ring": "#8b1a1a",
+   "text": "#8b1a1a"
+  }
  },
  "elements": [
   {

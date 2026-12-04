@@ -85,10 +85,9 @@ export default function Home() {
   const [letterOpen, setLetterOpen] = useState<'letter' | 'scene' | null>(null);   // the envelope's letter, or an alert's scene
   const [menuOpen, setMenuOpen] = useState(false);                    // the ☰ panel
   const [sortieOpen, setSortieOpen] = useState(false);              // 出擊準備 shown
-  const [afterSpin, setAfterSpin] = useState('');
   const [gems, setGems] = useState<number | null>(null);            // hard currency (owner 11-29: shown on the slot)
-  const [storeOpen, setStoreOpen] = useState(false);                    // setting sortie_after_spin: all / sword (owner 11-29: all for now)
-  useEffect(() => { playerApi<{ after_spin: string; balances?: { gem: number } }>('/api/v1/player/sortie').then((x) => { setAfterSpin(x.after_spin); setGems(x.balances?.gem ?? 0); }).catch(() => {}); }, []);
+  const [storeOpen, setStoreOpen] = useState(false);                    // the store
+  useEffect(() => { playerApi<{ balances?: { gem: number } }>('/api/v1/player/sortie').then((x) => { setGems(x.balances?.gem ?? 0); }).catch(() => {}); }, []);
   const spin = async () => {
     if (busy || !st) return;
     if (st.balances.spin < bet) { setMsg(screen?.texts.no_spins ?? ''); return; }
@@ -120,7 +119,6 @@ export default function Home() {
         if (got('raid') > 0) hud.fly({ kind: 'raid', from, pieces: got('raid'), total: r.balances.raid, delay });   // owner 12-01: three keys = one raid
       });
       setSt((x) => (x ? { ...x, balances: r.balances } : x));
-      if (afterSpin === 'all' || (afterSpin === 'sword' && r.rewards.some((w) => w.kind === 'sortie'))) setTimeout(() => setSortieOpen(true), 1000);   // 出擊準備, a second after the result
     } catch (e) { setMsg((e as Error).message); }
     setBusy(false);
   };

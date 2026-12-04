@@ -12,6 +12,7 @@
     "zh_tw": "東京都"
    },
    "picked": false,
+   "top_at": 1796364689473,
    "country": "JP",
    "landmarks": [
     {
@@ -19,10 +20,10 @@
      "lat": 35.691666666,
      "lon": 139.696944444,
      "desc": {
-      "en": "This unique cocoon-shaped tower is a famous landmark in Tokyo, known for its distinctive design.",
-      "ja": "このユニークな繭型のタワーは、その独特なデザインで知られる東京のランドマークです。",
-      "zh_cn": "这座独特的茧形塔楼是东京的著名地标，因其奇特的设计而出名。",
-      "zh_tw": "這棟獨特的繭形大樓是東京的著名地標，以其奇特的設計而聞名。"
+      "en": "Mode Gakuen Cocoon Tower is a center for fashion and trends.",
+      "ja": "モード学園コクーンタワーは、ファッションとトレンドの中心地です。",
+      "zh_cn": "Mode 学习学院考孔塔楼是时尚潮流的中心。",
+      "zh_tw": "Mode 學習學院考孔塔樓是時尚潮流的中心。"
      },
      "fame": 83,
      "name": {
@@ -46,10 +47,10 @@
       "lon": 139.810722222
      },
      "desc": {
-      "en": "Tokyo Skytree is the tallest broadcasting tower in the world, offering stunning views of the city.",
-      "ja": "東京スカイツリーは、世界で最も高い電波塔であり、素晴らしい都市のパノラマを提供します。",
-      "zh_cn": "东京晴空塔是世界上最高的电波塔，提供壮观的城市景观。",
-      "zh_tw": "東京晴空塔是世界最高的電波塔，提供令人驚嘆的城市全景。"
+      "en": "Tokyo Skytree is one of the tallest freestanding broadcasting towers in the world.",
+      "ja": "東京スカイツリーは、世界で最も高い自立式電波塔の一つです。",
+      "zh_cn": "东京晴空塔是世界上最高的独立式电波塔之一。",
+      "zh_tw": "東京晴空塔是世界最高的自立式電波塔之一。"
      },
      "fame": 72,
      "name": {
@@ -70,10 +71,10 @@
      "lon": 139.745555555,
      "pin": null,
      "desc": {
-      "en": "Tokyo Tower is a classic landmark inspired by the Eiffel Tower, an important symbol of Tokyo.",
-      "ja": "東京タワーはエッフェル塔に触発された古典的なランドマークであり、東京の重要なシンボルです。",
-      "zh_cn": "东京塔是以埃菲尔铁塔为灵感的经典地标，是东京的重要象征。",
-      "zh_tw": "東京鐵塔是受艾菲爾鐵塔啟發的經典地標，是東京的一個重要符號。"
+      "en": "Tokyo Tower is an iconic symbol of Tokyo and also a viewing platform.",
+      "ja": "東京タワーは、東京の象徴的な建造物であり、展望台でもあります。",
+      "zh_cn": "东京铁塔是东京的标志性建筑，也是一个观景台。",
+      "zh_tw": "東京鐵塔是東京的標誌性建築，也是一座觀景台。"
      },
      "fame": 69,
      "name": {
@@ -92,10 +93,10 @@
      "lat": 35.693958333,
      "lon": 139.742691666,
      "desc": {
-      "en": "Yasukuni Shrine enshrines those who died serving the nation and is a site of historical and political controversy in Japan.",
-      "ja": "明治神宮は、国のために命を捧げた兵士を祀る神社であり、日本の歴史と政治的な議論の場所です。",
-      "zh_cn": "靖国神社供奉着为国家牺牲的军人，是日本历史和政治争议的一个地点。",
-      "zh_tw": "靖國神社供奉著為國家犧牲的軍人，是日本歷史和政治爭議的一個地點。"
+      "en": "Yasukuni Shrine, enshrining historical figures of Japan, is a subject of controversy.",
+      "ja": "靖国神社は、日本の歴史上の人物を祀っており、議論の的となっています。",
+      "zh_cn": "靖国神社供奉着日本历史上的人物，备受争议。",
+      "zh_tw": "靖國神社供奉著日本歷史上的人物，備受爭議。"
      },
      "fame": 51,
      "name": {
@@ -113,10 +114,10 @@
      "lat": 35.6825,
      "lon": 139.7521,
      "desc": {
-      "en": "The Imperial Palace is the residence of the Emperor of Japan, surrounded by beautiful gardens and a moat.",
-      "ja": "皇居は、日本の天皇の住居であり、美しい庭園と堀に囲まれています。",
-      "zh_cn": "皇居是日本天皇的住所，周围环绕着美丽的庭园和护城河。",
-      "zh_tw": "皇居是日本天皇的居所，周圍環繞著美麗的庭園和護城河。"
+      "en": "The Tokyo Imperial Palace is the residence of the Emperor of Japan and a verdant area.",
+      "ja": "皇居は、日本の天皇の住居であり、緑豊かな場所です。",
+      "zh_cn": "东京皇居是日本天皇的住所，周围绿意盎然。",
+      "zh_tw": "東京皇居是日本天皇的居所，周圍綠意盎然。"
      },
      "fame": 45,
      "name": {
@@ -134,10 +135,10 @@
      "lat": 35.688322222,
      "lon": 139.754388888,
      "desc": {
-      "en": "Edo Castle is a historic castle in Tokyo, with only remnants and the East Garden of the Imperial Palace open to visitors.",
-      "ja": "江戸城は、東京の歴史的な城であり、現在は一部の遺跡と皇居東御苑を見学できます。",
-      "zh_cn": "江户城是东京的历史名城，现在只有部分遗址和皇居东御苑可以参观。",
-      "zh_tw": "江戶城是東京的歷史名城，現在只有部分遺址和皇居東御苑可供參觀。"
+      "en": "Edo Castle is the site of a former castle, with some parts still preserved.",
+      "ja": "江戸城は、かつての城砦の跡地であり、その一部が現存しています。",
+      "zh_cn": "江户城是昔日的城堡遗址，如今仍有部分保存完好。",
+      "zh_tw": "江戸城是昔日的城堡遺址，如今仍有部分保存完好。"
      },
      "fame": 40,
      "name": {
@@ -155,10 +156,10 @@
      "lat": 35.712222,
      "lon": 139.771111,
      "desc": {
-      "en": "Ueno Park is a large urban park in Tokyo, featuring museums, a zoo, and gardens.",
-      "ja": "上野恩賜公園は、東京都にある大規模な都市公園で、美術館、動物園、庭園があります。",
-      "zh_cn": "上野恩赐公园是东京大型的城市公园，拥有博物馆、动物园和花园。",
-      "zh_tw": "上野恩賜公園是東京的大型城市公園，擁有博物館、動物園和花園。"
+      "en": "Ueno Imperial Grant Park is one of Tokyo's largest urban parks, with museums and art galleries.",
+      "ja": "上野公園は、東京最大の都市公園の一つで、博物館や美術館があります。",
+      "zh_cn": "上野公园是东京最大的城市公园之一，拥有博物馆和美术馆。",
+      "zh_tw": "上野公園是東京最大的城市公園之一，擁有博物館和美術館。"
      },
      "fame": 36,
      "name": {
@@ -176,10 +177,10 @@
      "lat": 35.7153567,
      "lon": 139.7758498,
      "desc": {
-      "en": "The National Museum of Western Art houses a vast collection of European art and is an important cultural treasure in Japan.",
-      "ja": "国立西洋美術館は、多数のヨーロッパ美術品を収蔵し、日本の重要な文化的財です。",
-      "zh_cn": "国立西洋美术馆收藏了大量的欧洲艺术品，是日本重要的文化宝库。",
-      "zh_tw": "國立西洋美術館收藏了大量的歐洲藝術品，是日本重要的文化寶庫。"
+      "en": "The National Museum of Western Art houses a large collection of Western art.",
+      "ja": "国立西洋美術館は、多数の西洋美術品を所蔵しています。",
+      "zh_cn": "西美术馆收藏了大量的西洋艺术品。",
+      "zh_tw": "西美術館收藏了大量的西洋藝術品。"
      },
      "fame": 35,
      "name": {
@@ -203,10 +204,10 @@
       "lon": 139.699166666
      },
      "desc": {
-      "en": "Meiji Jingu Shrine was built to commemorate Emperor Meiji and Empress Shoken, a tranquil oasis.",
-      "ja": "明治神宮は、明治天皇と昭憲皇太后を祀る神社であり、静かなオアシスです。",
-      "zh_cn": "明治神社是为了纪念明治天皇和昭宪皇太后而建造的神社，是一个宁静的绿洲。",
-      "zh_tw": "明治神宮是為了紀念明治天皇和昭憲皇太后而建造的神社，是一處寧靜的綠洲。"
+      "en": "Meiji Jingu Shrine is dedicated to Emperor Meiji and Empress Shoken.",
+      "ja": "明治神宮は、明治天皇と昭憲皇太后を祀る神社です。",
+      "zh_cn": "明治神宫是供奉明治天皇和昭宪皇太后的神社。",
+      "zh_tw": "明治神宮是供奉明治天皇和昭憲皇太后的神社。"
      },
      "fame": 34,
      "name": {
@@ -225,10 +226,10 @@
      "lat": 35.661388888,
      "lon": 139.769722222,
      "desc": {
-      "en": "The Tsukiji fish market, once the world's largest, has relocated to Toyosu but remains a popular destination for food lovers.",
-      "ja": "築地魚市場は、かつて世界最大の魚市場でしたが、現在は豊洲に移転し、食通に人気があります。",
-      "zh_cn": "筑地鱼市曾经是世界上最大的渔市场，现在搬迁到丰洲后仍然是美食爱好者的热门去处。",
-      "zh_tw": "築地魚市是曾經世界最大的漁市場，現在搬遷到豐洲後仍是美食愛好者的熱門去處。"
+      "en": "Tsukiji fish market is one of the world’s largest seafood markets, attracting countless visitors.",
+      "ja": "築地魚市場は、世界最大級の魚介類市場の一つで、多くの観光客を魅了しています。",
+      "zh_cn": "筑地鱼市是世界上最大的海鲜市场之一，吸引了无数游客。",
+      "zh_tw": "築地魚市是世界上最大的海鮮市場之一，吸引了無數遊客。"
      },
      "fame": 34,
      "name": {
@@ -246,10 +247,10 @@
      "lat": 35.714555555,
      "lon": 139.796638888,
      "desc": {
-      "en": "Sensō-ji Temple is one of Tokyo's oldest temples, famous for its majestic architecture and bustling Nakamise-dori.",
-      "ja": "浅草寺は、東京で最も古い寺院の1つであり、その荘厳な建築と賑やかな商店街で知られています。",
-      "zh_cn": "浅草寺是东京最古老的寺庙之一，以其庄严的建筑和热闹的商店街而闻名。",
-      "zh_tw": "淺草寺是東京最古老的寺廟之一，以其莊嚴的建築和熱鬧的商店街而聞名。"
+      "en": "Sensō-ji Temple is one of Tokyo’s oldest temples, full of historical atmosphere.",
+      "ja": "浅草寺は、東京で最も古い寺院の一つであり、歴史的な雰囲気があります。",
+      "zh_cn": "浅草寺是东京最古老的寺庙之一，充满历史气息。",
+      "zh_tw": "淺草寺是東京最古老的寺廟之一，充滿歷史氣息。"
      },
      "fame": 32,
      "name": {
@@ -267,10 +268,10 @@
      "lat": 35.68951,
      "lon": 139.69171,
      "desc": {
-      "en": "The Tokyo Metropolitan Government Building is a landmark building with observation decks on the top floors offering panoramic city views.",
-      "ja": "東京都庁は、東京のランドマーク的な建物であり、屋上の展望台からは都市の美しい景色を一望できます。",
-      "zh_cn": "东京都厅是东京的地标性建筑，顶楼的观景台可以俯瞰城市美景。",
-      "zh_tw": "東京都廳是東京的地標性建築，頂樓的觀景台可以俯瞰城市美景。"
+      "en": "Tokyo Metropolitan Government Building is the administrative center of Tokyo and has a unique design.",
+      "ja": "東京都庁舎は、東京の行政の中心であり、独特なデザインをしています。",
+      "zh_cn": "东京都厅舍是东京的行政中心，拥有独特的建筑设计。",
+      "zh_tw": "東京都廳舍是東京的行政中心，擁有獨特的設計。"
      },
      "fame": 30,
      "name": {
@@ -294,10 +295,10 @@
       "lon": 139.763611111
      },
      "desc": {
-      "en": "Rainbow Bridge is a suspension bridge connecting Tokyo Bay, which is beautifully illuminated at night.",
-      "ja": "レインボーブリッジは、東京湾に架かる吊り橋で、夜間のライトアップが特に美しいです。",
-      "zh_cn": "彩虹桥是连接东京湾的悬索桥，夜间灯光亮起时非常美丽。",
-      "zh_tw": "彩虹橋是連接東京灣的懸索橋，夜間燈光亮起時十分美麗。"
+      "en": "Rainbow Bridge connects the waterfront areas of Tokyo Bay and offers a beautiful view.",
+      "ja": "レインボーブリッジは、東京湾沿岸地域を結び、美しい景観を誇っています。",
+      "zh_cn": "彩虹桥连接东京湾临海地区，景色优美。",
+      "zh_tw": "彩虹橋連接東京灣臨海部地區，景色優美。"
      },
      "fame": 29,
      "name": {
@@ -316,10 +317,10 @@
      "lat": 35.66813889,
      "lon": 139.6765,
      "desc": {
-      "en": "Tokyo Mosque is the largest mosque in Tokyo, reflecting the city’s multicultural society.",
-      "ja": "東京モスクは、東京都内で最大のイスラム教のモスクであり、東京の多文化社会を反映しています。",
-      "zh_cn": "东京清真寺是東京都内最大的伊斯兰教清真寺，反映了东京多元文化的社会。",
-      "zh_tw": "東京清真寺是東京都內最大的伊斯蘭教清真寺，反映了東京多元文化的社會。"
+      "en": "Tokyo Mosque is a main place of worship for Muslims in Tokyo.",
+      "ja": "東京モスクは、東京における主要なイスラム教徒の礼拝所です。",
+      "zh_cn": "东京清真寺是东京主要的穆斯林礼拜场所。",
+      "zh_tw": "東京清真寺是東京主要的穆斯林禮拜場所。"
      },
      "fame": 29,
      "name": {
@@ -337,10 +338,10 @@
      "lat": 35.714167,
      "lon": 139.726667,
      "desc": {
-      "en": "St. Mary's Cathedral is a neo-Romanesque style cathedral in Tokyo, featuring unique architectural beauty.",
-      "ja": "セント・メアリー大聖堂は、東京にある新ロマネスク様式の大聖堂で、独特の建築美を持っています。",
-      "zh_cn": "圣玛丽亚大教堂是东京一座新罗马风格的大教堂，具有独特的建筑美。",
-      "zh_tw": "聖瑪麗亞大教堂是東京的一座新羅馬式風格的大教堂，具有獨特的建築美。"
+      "en": "St. Mary's Cathedral is a representative building of the Tokyo Catholic Church.",
+      "ja": "セント・メアリー大聖堂は、東京カトリック教会の代表的な建造物です。",
+      "zh_cn": "圣玛丽亚主教座堂是东京天主教的代表性建筑。",
+      "zh_tw": "聖瑪麗亞主教座堂是東京天主教的代表性建築。"
      },
      "fame": 27,
      "name": {
@@ -368,6 +369,7 @@
     "zh_tw": "舊金山"
    },
    "picked": false,
+   "top_at": 1796364674752,
    "country": "US",
    "landmarks": [
     {
@@ -376,10 +378,10 @@
      "lat": 37.819722222,
      "lon": -122.478611111,
      "desc": {
-      "en": "The Golden Gate Bridge is San Francisco's most iconic landmark, known for its vibrant orange-red color.",
-      "ja": "ゴールデン・ゲート橋は、サンフランシスコで最も象徴的なランドマークです。",
-      "zh_cn": "金门大桥是旧金山最具代表性的地标，以其鲜艳的橘红色而闻名。",
-      "zh_tw": "金門大橋是舊金山最具代表性的地標，以其鮮豔的橘紅色而聞名。"
+      "en": "The Golden Gate Bridge is a suspension bridge connecting San Francisco and Marin County, known for its iconic orange-red color.",
+      "ja": "ゴールデンゲートブリッジは、サンフランシスコとマリン郡を結ぶ懸垂橋で、そのオレンジ色の塗装で有名です。",
+      "zh_cn": "金门大桥是连接旧金山和马林县的悬索桥，以其橘红色涂装而闻名。",
+      "zh_tw": "金門大橋是連接舊金山和馬林縣的懸索橋，以其橙紅色塗裝而聞名。"
      },
      "fame": 111,
      "name": {
@@ -388,20 +390,21 @@
       "zh_cn": "金门大桥",
       "zh_tw": "金門大橋"
      },
-     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/GoldenGateBridge-001.jpg",
+     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Golden-Gate-Panorama-047_stitch.jpg",
      "gen_at": 1796253539188,
      "removed": false,
-     "height_m": 227
+     "height_m": 227,
+     "photo_at": 1796374619746
     },
     {
      "id": "Q216865",
      "lat": 37.795135,
      "lon": -122.402748,
      "desc": {
-      "en": "The Transamerica Pyramid’s pyramidal structure is a prominent feature of San Francisco's skyline.",
-      "ja": "トランサメリカ・ピラミッドは、サンフランシスコのスカイラインに目を引く姿を見せています。",
-      "zh_cn": "跨美洲大厦的锥形结构在旧金山天际线中显眼。",
-      "zh_tw": "跨美洲大廈的尖錐形結構在舊金山天際線中顯眼。"
+      "en": "The Transamerica Pyramid is a famous landmark on the San Francisco skyline, known for its unique pyramid shape.",
+      "ja": "トランザメリカピラミッドは、サンフランシスコのスカイラインを飾る有名なランドマークで、その独特なピラミッド型が特徴です。",
+      "zh_cn": "跨美洲塔是旧金山天际线上的著名地标，其独特的金字塔形状使其成为视觉焦点。",
+      "zh_tw": "跨美洲塔是舊金山天際線上的著名地標，其獨特的金字塔形狀使其成為視覺焦點。"
      },
      "fame": 39,
      "name": {
@@ -419,10 +422,10 @@
      "lat": 37.769722222,
      "lon": -122.476944444,
      "desc": {
-      "en": "Golden Gate Park is one of the largest urban parks in the United States, with vast lawns and gardens.",
-      "ja": "ゴールデン・ゲート公園は、アメリカ最大の都市公園の一つで、広大な芝生や庭園があります。",
-      "zh_cn": "金门公园是美国最大的城市公园之一，拥有广阔的草坪和花园。",
-      "zh_tw": "金門公園是美國最大的城市公園之一，擁有廣闊的草坪和花園。"
+      "en": "Golden Gate Park is the largest urban park in San Francisco, featuring museums, gardens, and vast green spaces.",
+      "ja": "ゴールデンゲートパークは、サンフランシスコ最大の都市公園で、美術館、庭園、広大な緑地があります。",
+      "zh_cn": "金门公园是旧金山最大的城市公园，拥有博物馆、花园和广阔的绿地。",
+      "zh_tw": "金門公園是舊金山最大的城市公園，擁有博物館、花園和廣大的綠地。"
      },
      "fame": 36,
      "name": {
@@ -440,10 +443,10 @@
      "lat": 37.785718,
      "lon": -122.401051,
      "desc": {
-      "en": "The San Francisco Museum of Modern Art houses a collection of modern and contemporary art from the mid-20th century onward.",
-      "ja": "サンフランシスコ近代美術館は、20世紀半ば以降のモダンアートとコンテンポラリーアートを所蔵しています。",
-      "zh_cn": "旧金山现代艺术博物馆收藏了来自20世纪中期的现代及当代艺术品。",
-      "zh_tw": "舊金山現代藝術博物館收藏了來自 20 世紀中期的現代及當代藝術品。"
+      "en": "The San Francisco Museum of Modern Art showcases modern and contemporary art from the 20th and 21st centuries.",
+      "ja": "サンフランシスコ近代美術館は、20世紀および21世紀の現代およびコンテンポラリーアート作品を展示しています。",
+      "zh_cn": "旧金山现代艺术博物馆展示了20世纪和21世纪的现代和当代艺术作品。",
+      "zh_tw": "舊金山現代藝術博物館展示了20世紀和21世紀的現代和當代藝術作品。"
      },
      "fame": 33,
      "name": {
@@ -462,10 +465,10 @@
      "lat": 37.8269,
      "lon": -122.423,
      "desc": {
-      "en": "The infamous Alcatraz Federal Penitentiary once held many notorious criminals.",
-      "ja": "悪名高いアルカトラズ連邦刑務所は、かつて多くの悪名のある犯罪者を収容していました。",
-      "zh_cn": "恶名昭著的阿尔卡德拉兹联邦监狱曾经关押过许多臭名昭著的罪犯。",
-      "zh_tw": "惡名昭彰的艾爾卡德拉茲聯邦監獄曾經關押過許多臭名昭著的罪犯。"
+      "en": "Alcatraz Federal Penitentiary was once a notorious maximum-security prison and is now a popular tourist destination.",
+      "ja": "アルカトラズ連邦刑務所はかつて悪名高き最高セキュリティの刑務所で、現在は人気の観光スポットとなっています。",
+      "zh_cn": "阿拉卡特拉斯联邦监狱曾经是臭名昭著的最高安全级别监狱，现在是一个受欢迎的旅游景点。",
+      "zh_tw": "阿卡拉特拉斯聯邦監獄曾是臭名昭著的最高安全級監獄，現在是一個受歡迎的旅遊景點。"
      },
      "fame": 30,
      "name": {
@@ -484,10 +487,10 @@
      "lat": 37.771469,
      "lon": -122.468676,
      "desc": {
-      "en": "The de Young Memorial Museum exhibits collections related to American art and cultural history.",
-      "ja": "ド・ヤン記念美術館は、アメリカの芸術と文化史に関するコレクションを展示しています。",
-      "zh_cn": "德洋纪念美术馆展示美国艺术和文化历史的收藏品。",
-      "zh_tw": "德洋紀念美術館展出美國藝術和文化歷史的收藏品。"
+      "en": "The de Young Memorial Museum is one of the oldest museums in San Francisco, focusing on American art and the art of Africa, Asia, and Oceania.",
+      "ja": "ディ・ヤング記念美術館はサンフランシスコで最も古い美術館の一つで、アメリカ美術とアフリカ、アジア、オセアニアの文化芸術に焦点を当てています。",
+      "zh_cn": "迪洋纪念美术馆是旧金山最古老的博物馆之一，专注于美国艺术以及非洲、亚洲和海洋文化的艺术。",
+      "zh_tw": "迪洋紀念美術館是舊金山最古老的博物館之一，專注於美國藝術和非洲、亞洲和海洋文化的藝術。"
      },
      "fame": 25,
      "name": {
@@ -505,10 +508,10 @@
      "lat": 37.792081,
      "lon": -122.403764,
      "desc": {
-      "en": "555 California Street is one of the tallest buildings in San Francisco.",
-      "ja": "555 カリフォルニア通りは、サンフランシスコで最も高い建物の一つです。",
-      "zh_cn": "555 加利福尼亚街是旧金山最高的建筑之一。",
-      "zh_tw": "555 加利福尼亞街是舊金山最高的建築之一。"
+      "en": "555 California Street is a skyscraper in San Francisco, known for its distinctive design.",
+      "ja": "555 カリフォルニアストリートは、サンフランシスコの超高層ビルで、そのユニークなデザインが特徴です。",
+      "zh_cn": "555 加利福尼亚街是旧金山的一座摩天大楼，以其独特的设计而闻名。",
+      "zh_tw": "555加利福尼亞街是舊金山的一座摩天大樓，以其獨特的設計而聞名。"
      },
      "fame": 22,
      "name": {
@@ -526,10 +529,10 @@
      "lat": 37.779277777,
      "lon": -122.419277777,
      "desc": {
-      "en": "San Francisco City Hall is a beautiful example of Neoclassical architecture.",
-      "ja": "サンフランシスコ市庁舎は、新古典主義建築の美しい例です。",
-      "zh_cn": "旧金山市政厅是新古典主义建筑的精美典范。",
-      "zh_tw": "舊金山市政廳是新古典主義建築的精美典範。"
+      "en": "The San Francisco City Hall is a grand building and a venue for weddings and other public events.",
+      "ja": "サンフランシスコ市庁舎は壮大な建物で、結婚式やその他の公共イベントが開催されます。",
+      "zh_cn": "旧金山市政厅是一座宏伟的建筑，也是举办婚礼和其他公共活动的地方。",
+      "zh_tw": "舊金山市政廳是宏偉的建築，也是舉辦結婚典禮和其他公共活動的地方。"
      },
      "fame": 21,
      "name": {
@@ -547,10 +550,10 @@
      "lat": 37.8025,
      "lon": -122.405833,
      "desc": {
-      "en": "Coit Tower offers panoramic views of the city of San Francisco.",
-      "ja": "コイト・タワーからは、サンフランシスコの街並みを一望できます。",
-      "zh_cn": "科伊塔楼提供旧金山城市的全景。",
-      "zh_tw": "科伊塔樓提供舊金山城市的全景。"
+      "en": "Coit Tower is a beautiful landmark overlooking San Francisco, known for its murals.",
+      "ja": "コイトタワーは、サンフランシスコを見下ろす美しい建物で、その壁画が有名です。",
+      "zh_cn": "科伊塔塔楼是一座俯瞰旧金山的美丽建筑，以其壁画而闻名。",
+      "zh_tw": "科伊塔樓是一座俯瞰舊金山的美麗建築，以其壁畫而聞名。"
      },
      "fame": 21,
      "name": {
@@ -568,10 +571,10 @@
      "lat": 37.7715,
      "lon": -122.468694444,
      "desc": {
-      "en": "The Fine Arts Museums of San Francisco house collections from around the world.",
-      "ja": "サンフランシスコ美術館は、世界各地の芸術作品を所蔵しています。",
-      "zh_cn": "旧金山美术博物馆收藏了来自世界各地的艺术品。",
-      "zh_tw": "舊金山美術博物館收藏了來自世界各地的藝術品。"
+      "en": "The Fine Arts Museums of San Francisco comprises two primary museums: the de Young Memorial Museum and the Legion of Honor.",
+      "ja": "サンフランシスコ美術館は、ディ・ヤング記念美術館とリオン・ピーターソン美術館という2つの主要な美術館を統合しています。",
+      "zh_cn": "旧金山美术博物馆汇集了两个主要博物馆：迪洋纪念美术馆和里昂·彼得森艺术中心。",
+      "zh_tw": "舊金山美術博物館匯集了兩個主要博物館：德洋紀念美術館和利昂·彼得森藝術中心。"
      },
      "fame": 18,
      "name": {
@@ -590,10 +593,10 @@
      "lat": 37.7899,
      "lon": -122.397,
      "desc": {
-      "en": "Salesforce Tower is the tallest building in San Francisco.",
-      "ja": "セールスフォース・タワーは、サンフランシスコで最も高い建物です。",
-      "zh_cn": "沙河大厦是旧金山最高的建筑。",
-      "zh_tw": "沙河大廈是舊金山最高的建築。"
+      "en": "The Salesforce Tower is the tallest building in San Francisco and offers stunning city views.",
+      "ja": "セールスフォーストワーはサンフランシスコで最も高い建物で、素晴らしい都市の眺めを提供します。",
+      "zh_cn": "Salesforce Tower 是旧金山最高的建筑，提供壮丽的城市景色。",
+      "zh_tw": "Salesforce Tower是舊金山最高的建築，提供壯麗的城市景色。"
      },
      "fame": 18,
      "name": {
@@ -612,10 +615,10 @@
      "lat": 37.776388888,
      "lon": -122.433055555,
      "desc": {
-      "en": "The group of Victorian houses known as the \"Painted Ladies\" is a famous San Francisco landmark.",
-      "ja": "ビクトリア様式の家々で構成される「カラフルレディーズ」は、サンフランシスコの有名なランドマークです。",
-      "zh_cn": "维多利亚式房屋群“彩绘女士们”是旧金山著名的地标。",
-      "zh_tw": "維多利亞式房屋群「彩繪女士們」是舊金山的著名地標。"
+      "en": "The Painted Ladies are a group of colorful Victorian houses and one of San Francisco's most popular photo spots.",
+      "ja": "ビクトリア式建築群は、カラフルな一連の家で構成されており、サンフランシスコで最も人気のある写真スポットの一つです。",
+      "zh_cn": "维多利亚式建筑群是一组色彩鲜艳的房屋，是旧金山最受欢迎的照片景点之一。",
+      "zh_tw": "維多利亞式建築群是一組色彩鮮豔的房屋，是舊金山最受歡迎的照片景點之一。"
      },
      "fame": 16,
      "name": {
@@ -633,10 +636,10 @@
      "lat": 37.780164,
      "lon": -122.416199,
      "desc": {
-      "en": "The Asian Art Museum of San Francisco houses art from across Asia.",
-      "ja": "サンフランシスコアジア美術館は、アジア各地の芸術作品を所蔵しています。",
-      "zh_cn": "旧金山亚洲艺术博物馆收藏了来自亚洲各地的艺术品。",
-      "zh_tw": "舊金山亞洲藝術博物館收藏了來自亞洲各地的藝術品。"
+      "en": "The Asian Art Museum of San Francisco boasts a rich collection of Asian art, showcasing cultures and histories from across Asia.",
+      "ja": "サンフランシスコアジア美術館は、アジアの豊かな芸術コレクションを所有し、アジア各地の文化と歴史を紹介しています。",
+      "zh_cn": "旧金山亚洲艺术博物馆拥有丰富的亚洲艺术收藏，展现了亚洲各地的文化和历史。",
+      "zh_tw": "舊金山亞洲藝術博物館擁有豐富的亞洲藝術收藏，展現了亞洲各地的文化和歷史。"
      },
      "fame": 15,
      "name": {
@@ -654,10 +657,10 @@
      "lat": 37.802778,
      "lon": -122.448333,
      "desc": {
-      "en": "The elaborate Palace of Fine Arts was originally part of the 1915 Panama-Pacific International Exposition.",
-      "ja": "美しい芸術宮殿は、元々1915年のパナマ太平洋国際博覧会の会場でした。",
-      "zh_cn": "精致的艺术宫殿最初是1915年巴拿马太平洋国际博览会的一部分。",
-      "zh_tw": "精緻的藝術宮殿最初是 1915 年巴拿馬太平洋國際博覽會的一部分。"
+      "en": "The Palace of Fine Arts is a beautiful and grand building in San Francisco, once part of the 1915 Panama-Pacific International Exposition.",
+      "ja": "美しい芸術宮殿は、かつて1915年のパナマ太平洋アジア博覧会の会場だったサンフランシスコの壮大な建築物です。",
+      "zh_cn": "精致艺术宫殿是旧金山美丽的宏伟建筑，曾经是1915年巴拿马太平洋-亚洲博览会的一部分。",
+      "zh_tw": "精緻藝術宮殿是舊金山的美麗和宏偉的建築，曾經是1915年巴拿馬太平洋-亞洲博覽會的一部分。"
      },
      "fame": 15,
      "name": {
@@ -690,6 +693,27 @@
      "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Millennium%20Tower%20San%20Francisco%20July%202008.jpg",
      "removed": false,
      "height_m": 197
+    },
+    {
+     "id": "Q680905",
+     "lat": 37.792536,
+     "lon": -122.400431,
+     "desc": {
+      "en": "345 California Center is a skyscraper in San Francisco, its unique architectural design makes it a notable landmark on the city skyline.",
+      "ja": "345 カリフォルニアセンターは、サンフランシスコの超高層ビルで、そのユニークな建築デザインが都市スカイラインの特徴となっています。",
+      "zh_cn": "345 加利福尼亚中心是旧金山的一座摩天大楼，其独特的建筑设计使其成为城市天际线的显著标志。",
+      "zh_tw": "345加利福尼亞中心是舊金山的一座摩天大樓，其獨特的建築設計使其成為城市天際線的顯著標誌。"
+     },
+     "fame": 14,
+     "name": {
+      "en": "345 California Center",
+      "ja": "",
+      "zh_cn": "加利福尼亞中心345號",
+      "zh_tw": ""
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/345%20California%20Street.JPG",
+     "removed": false,
+     "height_m": null
     }
    ],
    "population": 873965
@@ -706,6 +730,7 @@
     "zh_tw": "臺北市"
    },
    "picked": true,
+   "top_at": 1796364682891,
    "country": "TW",
    "landmarks": [
     {
@@ -714,10 +739,10 @@
      "lat": 25.033611111,
      "lon": 121.564722222,
      "desc": {
-      "en": "Taipei 101 was once the world's tallest building and remains a symbol of Taiwan.",
-      "ja": "台北101はかつて世界一の高さを誇ったビルであり、台湾の代表的なランドマークです。",
-      "zh_cn": "台北101曾是世界最高的建筑，也是台湾的标志性地标。",
-      "zh_tw": "台北101是曾經的世界最高樓，也是台灣的代表性地標。"
+      "en": "Taipei 101 is Taiwan's tallest skyscraper and a world-renowned landmark.",
+      "ja": "台北101は、台湾最高かつ世界的に有名な超高層ビルです。",
+      "zh_cn": "台北101是台湾最高的摩天大楼，也是世界著名的地标。",
+      "zh_tw": "台北101是台灣最高的摩天大樓，也是世界知名的地標。"
      },
      "fame": 85,
      "name": {
@@ -736,10 +761,10 @@
      "lat": 25.034444444,
      "lon": 121.521666666,
      "desc": {
-      "en": "Chiang Kai-shek Memorial Hall is a grand building built to commemorate Chiang Kai-shek.",
-      "ja": "中正記念堂は、蒋介石を記念して建設された壮大な建物です。",
-      "zh_cn": "中正纪念堂是为了纪念蒋介石而建造的宏伟建筑。",
-      "zh_tw": "中正紀念堂是為了紀念蔣介石而興建的宏偉建築。"
+      "en": "The Chiang Kai-shek Memorial Hall is a magnificent building built in memory of Chiang Kai-shek.",
+      "ja": "中正記念堂は、蒋介石を記念して建てられた壮大な建造物です。",
+      "zh_cn": "中正纪念堂是为了纪念蒋中正而建造的宏伟建筑。",
+      "zh_tw": "中正紀念堂是為了紀念蔣中正而建造的宏偉建築。"
      },
      "fame": 33,
      "name": {
@@ -757,10 +782,10 @@
      "lat": 25.027933333,
      "lon": 121.534219444,
      "desc": {
-      "en": "Taipei Grand Mosque is Taiwan's largest mosque, featuring beautiful architecture.",
-      "ja": "台北グランドモスクは、台湾最大のイスラム教モスクで、美しい建築が特徴です。",
-      "zh_cn": "台北清真寺是台湾最大的伊斯兰教清真寺，拥有美丽的建筑。",
-      "zh_tw": "台北清真寺是台灣最大的伊斯蘭教清真寺，擁有美麗的建築。"
+      "en": "Taipei Grand Mosque is the largest mosque for Muslims in Taiwan.",
+      "ja": "台北グランドモスクは、台湾最大のイスラム教徒のモスクです。",
+      "zh_cn": "台北大清真寺是台湾最大的穆斯林清真寺。",
+      "zh_tw": "台北大清真寺是台灣最大的穆斯林清真寺。"
      },
      "fame": 20,
      "name": {
@@ -779,10 +804,10 @@
      "lat": 25.040009314,
      "lon": 121.511950029,
      "desc": {
-      "en": "The Presidential Office Building is the working place of the President of the Republic of China, with a majestic appearance.",
-      "ja": "大統領府は、中華民国の总统の執務場所であり、荘厳な建物です。",
-      "zh_cn": "总统府是中华民国总统的办公地点，建筑庄严宏伟。",
-      "zh_tw": "總統府是中華民國總統的辦公地點，建築莊嚴宏偉。"
+      "en": "The Presidential Office Building is the location of the Governor-General of the Republic of China, and an important political landmark in Taiwan.",
+      "ja": "总统府は、中華民国の総督察所在地であり、台湾の重要な政治的ランドマークです。",
+      "zh_cn": "总统府是中华民国的总督察所在地，是台湾的重要政治地标。",
+      "zh_tw": "總統府是中華民國的總督察所在地，是台灣的重要政治地標。"
      },
      "fame": 17,
      "name": {
@@ -801,10 +826,10 @@
      "lat": 25.045939,
      "lon": 121.515336,
      "desc": {
-      "en": "Shin Kong Life Tower is one of the tallest office buildings in Taipei, known for its unique design.",
-      "ja": "新光人生タワーは、台北市で最も高いオフィスビルの一つで、その外観が特徴的です。",
-      "zh_cn": "新光人寿大楼是台北市最高的办公建筑之一，外观独特。",
-      "zh_tw": "新光人壽大樓是台北市最高的辦公建築之一，外觀獨特。"
+      "en": "Shin Kong Life Tower is one of Taipei's iconic buildings.",
+      "ja": "シンコン生命保険タワーは、台北市のランドマーク的な建物の一つです。",
+      "zh_cn": "新光人寿大楼是台北市的标志性建筑之一。",
+      "zh_tw": "新光人壽大樓是台北市的指標性建築之一。"
      },
      "fame": 16,
      "name": {
@@ -823,10 +848,10 @@
      "lat": 25.03722252,
      "lon": 121.499897849,
      "desc": {
-      "en": "Bangka Lungshan Temple is a historic and renowned temple in Taipei with a vibrant atmosphere.",
-      "ja": "艋舺龙山寺は、台北で最も古い有名な寺院の一つであり、多くの参拝者があります。",
-      "zh_cn": "艋胛龙山寺是台北历史悠久的著名庙宇，香火鼎盛。",
-      "zh_tw": "艋舺龍山寺是台北歷史悠久的著名廟宇，香火鼎盛。"
+      "en": "",
+      "ja": "",
+      "zh_cn": "",
+      "zh_tw": ""
      },
      "fame": 15,
      "name": {
@@ -846,10 +871,10 @@
      "lat": 25.035,
      "lon": 121.51805556,
      "desc": {
-      "en": "The National Theater and Concert Hall is an important cultural center in Taipei, often hosting performances.",
-      "ja": "国立劇場とコンサートホールは、台北の重要な文化芸術センターであり、公演が頻繁に行われます。",
-      "zh_cn": "国家剧院和音乐厅是台北重要的文化艺术中心，经常有演出。",
-      "zh_tw": "國家戲劇院和音樂廳是台北重要的文化藝術中心，經常有演出。"
+      "en": "The National Theater and Concert Hall is an important performing arts center.",
+      "ja": "国立劇場とコンサートホールは、重要な演芸センターです。",
+      "zh_cn": "国家戏剧院和音乐厅是重要的表演艺术中心。",
+      "zh_tw": "國家戲劇院和音樂廳是重要的表演藝術中心。"
      },
      "fame": 13,
      "name": {
@@ -868,10 +893,10 @@
      "lat": 25.042752777,
      "lon": 121.515038888,
      "desc": {
-      "en": "The National Taiwan Museum showcases the natural history and culture of Taiwan.",
-      "ja": "国立台湾博物館は、台湾の自然史と文化を紹介する博物館です。",
-      "zh_cn": "国立台湾博物馆是展示台湾自然历史和人文的博物馆。",
-      "zh_tw": "國立台灣博物館是展示台灣自然歷史和人文的博物館。"
+      "en": "The National Taiwan Museum is one of the oldest museums in Taiwan.",
+      "ja": "国立台湾博物館は、台湾で最も歴史のある博物館の一つです。",
+      "zh_cn": "国立台湾博物馆是台湾历史最悠久的博物馆之一。",
+      "zh_tw": "國立台灣博物館是台灣歷史最悠久的博物館之一。"
      },
      "fame": 12,
      "name": {
@@ -890,10 +915,10 @@
      "lat": 25.063073,
      "lon": 121.533846,
      "desc": {
-      "en": "Hsing Tian Kong is a famous temple in Taipei, known for its unique architecture and statue of Baosheng Dadi.",
-      "ja": "行天宮は、台北で有名な寺院であり、その独特な建築と保生大帝の像が有名です。",
-      "zh_cn": "行天宫是台北著名的庙宇，以其独特的建筑和保生大帝神像闻名。",
-      "zh_tw": "行天宮是台北著名的廟宇，以其獨特的建築和保生大帝神像聞名。"
+      "en": "Hsing Tian Kong is a temple dedicated to the King of Heaven, known for its exquisite carvings.",
+      "ja": "行天宮は王様を祀る神廟で、美しい彫刻が有名です。",
+      "zh_cn": "行天宫是供奉王爷的神庙，以其精美的雕刻闻名。",
+      "zh_tw": "行天宮是供奉王爺的神廟，以其精美的雕刻聞名。"
      },
      "fame": 12,
      "name": {
@@ -912,10 +937,10 @@
      "lat": 25.034627,
      "lon": 121.521844,
      "desc": {
-      "en": "Liberty Square is a public square in the center of Taipei, and an important venue for political and cultural events.",
-      "ja": "自由広場は、台北の中心部にある公共広場で、重要な政治的・文化的イベントが開催されます。",
-      "zh_cn": "自由广场是台北市中心的公共广场，也是重要的政治和文化活动场所。",
-      "zh_tw": "自由廣場是台北市中心的公共廣場，也是重要的政治和文化活動場所。"
+      "en": "Liberty Square is a public square in downtown Taipei, where events are often held.",
+      "ja": "自由広場は台北の中心部の公共広場で、イベントがよく開催されます。",
+      "zh_cn": "自由广场是台北市中心的公共广场，经常举办活动。",
+      "zh_tw": "自由廣場是台北市中心的公共廣場，經常舉辦活動。"
      },
      "fame": 11,
      "name": {
@@ -933,10 +958,10 @@
      "lat": 25.0729,
      "lon": 121.5166,
      "desc": {
-      "en": "Taipei Confucian Temple is one of Taiwan’s oldest Confucian temples, showcasing traditional Confucian culture.",
-      "ja": "台北孔子は、台湾で最も古い孔子廟の一つであり、伝統的な儒教文化を伝えています。",
-      "zh_cn": "台北孔庙是最早的孔庙之一，展示了传统的儒家文化。",
-      "zh_tw": "台北孔廟是台灣最古老的孔廟之一，展現傳統儒家文化。"
+      "en": "Taipei Confucian Temple is one of the best-preserved ancient Confucian temples in Taiwan.",
+      "ja": "台北孔廟は、台湾で最もよく保存されている古代の孔廟の一つです。",
+      "zh_cn": "台北孔庙是台湾保存最完整的古代孔庙之一。",
+      "zh_tw": "台北孔廟是台灣保存最完整的古代孔廟之一。"
      },
      "fame": 10,
      "name": {
@@ -954,10 +979,10 @@
      "lat": 25.042222222,
      "lon": 121.515,
      "desc": {
-      "en": "228 Peace Memorial Park is a memorial park dedicated to the 228 Incident.",
-      "ja": "二二八和平公園は、二二八事件を記念して設立された平和記念公園です。",
-      "zh_cn": "二二八和平公园是为了纪念二二八事件而设立的和平纪念园区。",
-      "zh_tw": "二二八和平公園是為了紀念二二八事件而設立的和平紀念園區。"
+      "en": "228 Peace Memorial Park was established to commemorate the February 28 Incident.",
+      "ja": "二二八平和記念公園は、二二八事件を記念して設置された公園です。",
+      "zh_cn": "二二八和平纪念公园是为了纪念二二八事件而设立的公园。",
+      "zh_tw": "二二八和平紀念公園是為了紀念二二八事件而設立的公園。"
      },
      "fame": 10,
      "name": {
@@ -976,10 +1001,10 @@
      "lat": 25.07866667,
      "lon": 121.52636111,
      "desc": {
-      "en": "The Grand Hotel is a historic and famous hotel in Taipei, known for its beautiful views and unique style.",
-      "ja": "円山ホテルは、台北で最も歴史のある有名なホテルの一つで、美しい景観と独特のスタイルが特徴です。",
-      "zh_cn": "圆山饭店是台北历史悠久的名酒店，拥有美丽的景色和独特的风格。",
-      "zh_tw": "圓山飯店是台北歷史悠久的知名飯店，擁有美麗的景色和獨特的風格。"
+      "en": "Grand Hotel Taipei is a historic hotel with unique architectural style.",
+      "ja": "台北グランドホテルは歴史のあるホテルで、独特な建築様式を持っています。",
+      "zh_cn": "台北帝国酒店是历史悠久的酒店，拥有独特的建筑风格。",
+      "zh_tw": "台北帝國酒店是歷史悠久的飯店，擁有獨特的建築風格。"
      },
      "fame": 10,
      "name": {
@@ -998,10 +1023,10 @@
      "lat": 25.0344,
      "lon": 121.5669,
      "desc": {
-      "en": "Taipei Nan Shan Plaza is a modern commercial center with many shops and restaurants.",
-      "ja": "台北南山プラザは、モダンな商業の中心地で、多くのショップやレストランがあります。",
-      "zh_cn": "台北南山广场是现代化的商业中心，拥有许多商店和餐厅。",
-      "zh_tw": "台北南山廣場是現代化的商業中心，擁有許多商店和餐廳。"
+      "en": "Taipei Nan Shan Plaza is a modern commercial center with towering skyscrapers.",
+      "ja": "台北南山広場は近代的な商業の中心で、そびえ立つ超高層ビルがあります。",
+      "zh_cn": "台北南山广场是现代化的商业中心，拥有高耸的天际线。",
+      "zh_tw": "台北南山廣場是現代化的商業中心，擁有高聳的摩天大樓。"
      },
      "fame": 10,
      "name": {
@@ -1019,10 +1044,10 @@
      "lat": 25.050776,
      "lon": 121.519022,
      "desc": {
-      "en": "MoCA Taipei is a museum showcasing modern and contemporary art.",
-      "ja": "台北美術館は、現代および現代美術作品を展示する美術館です。",
-      "zh_cn": "台北当代艺术馆是展示现代和当代艺术作品的博物馆。",
-      "zh_tw": "台北當代藝術館是展示現代和當代藝術作品的博物館。"
+      "en": "MoCA Taipei is Taiwan’s first modern art museum, showcasing contemporary artworks.",
+      "ja": "MOCA Taipeiは、台湾で最初の現代美術館で、現代アート作品を展示しています。",
+      "zh_cn": "莫卡台北美术馆是台湾第一家现代美术馆，展出当代艺术作品。",
+      "zh_tw": "莫卡台北美術館是台灣第一家現代美術館，展出當代藝術作品。"
      },
      "fame": 10,
      "name": {
@@ -10014,6 +10039,7 @@
     "zh_tw": "京都市"
    },
    "picked": false,
+   "top_at": 1796364690766,
    "country": "JP",
    "landmarks": [
     {
@@ -13656,336 +13682,1345 @@
   },
   {
    "id": "Q3616",
-   "name": {
-    "zh_tw": "德黑蘭",
-    "zh_cn": "德黑兰",
-    "ja": "テヘラン",
-    "en": "Tehran"
-   },
-   "country": "IR",
-   "population": 8693706,
-   "fame": 242,
    "lat": 35.688888888,
    "lon": 51.389722222,
+   "fame": 242,
+   "name": {
+    "en": "Tehran",
+    "ja": "テヘラン",
+    "zh_cn": "德黑兰",
+    "zh_tw": "德黑蘭"
+   },
    "picked": false,
+   "country": "IR",
    "landmarks": [
     {
      "id": "Q210610",
-     "name": {
-      "zh_tw": "古列斯坦宮",
-      "zh_cn": "古列斯坦宫",
-      "ja": "ゴレスターン宮殿",
-      "en": "Golestan Palace"
-     },
-     "fame": 60,
-     "height_m": null,
-     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Milad-poorali.jpg",
      "lat": 35.679722222,
      "lon": 51.420277777,
      "desc": {
-      "zh_tw": "圓頂宮是伊朗德黑蘭的重要歷史古蹟，展現了卡賈爾王朝的輝煌。",
-      "zh_cn": "圆顶宫是伊朗德黑兰的重要历史古迹，展现了卡贾尔王朝的辉煌。",
+      "en": "Golestan Palace is a significant historical landmark in Tehran, showcasing the grandeur of the Qajar dynasty.",
       "ja": "ゴレスターン宮殿は、イランのテヘランにある重要な歴史的建造物で、カージャール朝の栄華を象徴しています。",
-      "en": "Golestan Palace is a significant historical landmark in Tehran, showcasing the grandeur of the Qajar dynasty."
+      "zh_cn": "圆顶宫是伊朗德黑兰的重要历史古迹，展现了卡贾尔王朝的辉煌。",
+      "zh_tw": "圓頂宮是伊朗德黑蘭的重要歷史古蹟，展現了卡賈爾王朝的輝煌。"
      },
-     "removed": false
+     "fame": 60,
+     "name": {
+      "en": "Golestan Palace",
+      "ja": "ゴレスターン宮殿",
+      "zh_cn": "古列斯坦宫",
+      "zh_tw": "古列斯坦宮"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Milad-poorali.jpg",
+     "removed": false,
+     "height_m": null
     },
     {
      "id": "Q737835",
-     "name": {
-      "zh_tw": "德黑蘭大學",
-      "zh_cn": "德黑兰大学",
-      "ja": "テヘラン大学",
-      "en": "University of Tehran"
-     },
-     "fame": 54,
-     "height_m": null,
-     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/University%20of%20Tehran%201704.jpg",
      "lat": 35.70411,
      "lon": 51.39513,
      "desc": {
-      "zh_tw": "德黑蘭大學是伊朗歷史最悠久、規模最大的高等學府之一，擁有美麗的波斯建築風格。",
-      "zh_cn": "德黑兰大学是伊朗历史最悠久、规模最大的高等学府之一，拥有美丽的波斯建筑风格。",
+      "en": "The University of Tehran is one of Iran's oldest and largest universities, known for its beautiful Persian architecture.",
       "ja": "テヘラン大学は、イランで最も古く、規模も大きい高等教育機関の一つであり、美しいペルシア建築様式を持っています。",
-      "en": "The University of Tehran is one of Iran's oldest and largest universities, known for its beautiful Persian architecture."
+      "zh_cn": "德黑兰大学是伊朗历史最悠久、规模最大的高等学府之一，拥有美丽的波斯建筑风格。",
+      "zh_tw": "德黑蘭大學是伊朗歷史最悠久、規模最大的高等學府之一，擁有美麗的波斯建築風格。"
      },
-     "removed": false
+     "fame": 54,
+     "name": {
+      "en": "University of Tehran",
+      "ja": "テヘラン大学",
+      "zh_cn": "德黑兰大学",
+      "zh_tw": "德黑蘭大學"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/University%20of%20Tehran%201704.jpg",
+     "removed": false,
+     "height_m": null
     },
     {
      "id": "Q622796",
-     "name": {
-      "zh_tw": "",
-      "zh_cn": "默德塔",
-      "ja": "ボルジェ・ミーラード",
-      "en": "Milad Tower"
-     },
-     "fame": 51,
-     "height_m": 435,
-     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/%D8%A8%D8%B1%D8%AC%20%D9%85%DB%8C%D9%84%D8%A7%D8%AF%20%D9%88%20%DA%A9%D9%88%D9%87%20%D8%AF%D9%85%D8%A7%D9%88%D9%86%D8%AF%20%D8%A7%D8%B2%20%D8%A2%D8%B2%D8%A7%D8%AF%D8%B1%D8%A7%D9%87%20%D8%AA%D9%87%D8%B1%D8%A7%D9%86%20%DA%A9%D8%B1%D8%AC%20-%20panoramio.jpg",
      "lat": 35.744611111,
      "lon": 51.375333333,
      "desc": {
-      "zh_tw": "米拉德塔是德黑蘭最高的建築，也是城市中一個現代的標誌性地標。",
-      "zh_cn": "米拉德塔是德黑兰最高的建筑，也是城市中的一个现代标志性地标。",
+      "en": "Milad Tower is the tallest structure in Tehran and a modern landmark of the city.",
       "ja": "ミラード・タワーはテヘランで最も高い建造物であり、都市のモダンなランドマークとして知られています。",
-      "en": "Milad Tower is the tallest structure in Tehran and a modern landmark of the city."
+      "zh_cn": "米拉德塔是德黑兰最高的建筑，也是城市中的一个现代标志性地标。",
+      "zh_tw": "米拉德塔是德黑蘭最高的建築，也是城市中一個現代的標誌性地標。"
      },
-     "removed": false
+     "fame": 51,
+     "name": {
+      "en": "Milad Tower",
+      "ja": "ボルジェ・ミーラード",
+      "zh_cn": "默德塔",
+      "zh_tw": ""
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/%D8%A8%D8%B1%D8%AC%20%D9%85%DB%8C%D9%84%D8%A7%D8%AF%20%D9%88%20%DA%A9%D9%88%D9%87%20%D8%AF%D9%85%D8%A7%D9%88%D9%86%D8%AF%20%D8%A7%D8%B2%20%D8%A2%D8%B2%D8%A7%D8%AF%D8%B1%D8%A7%D9%87%20%D8%AA%D9%87%D8%B1%D8%A7%D9%86%20%DA%A9%D8%B1%D8%AC%20-%20panoramio.jpg",
+     "removed": false,
+     "height_m": 435
     },
     {
      "id": "Q1140026",
-     "name": {
-      "zh_tw": "阿扎迪塔",
-      "zh_cn": "阿扎迪塔",
-      "ja": "アーザーディー・タワー",
-      "en": "Azadi Tower"
-     },
-     "fame": 47,
-     "height_m": 45,
-     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Azadi%20Tower%2C%20Tehran.jpg",
      "lat": 35.699722222,
      "lon": 51.338055555,
      "desc": {
-      "zh_tw": "阿扎迪塔是德黑蘭的重要地標，象徵著伊朗的自由和獨立。",
-      "zh_cn": "阿扎迪塔是德黑兰的重要地标，象征着伊朗的自由和独立。",
+      "en": "Azadi Tower is an important landmark in Tehran, symbolizing Iran's freedom and independence.",
       "ja": "アザディ・タワーはテヘランの重要なランドマークであり、イランの自由と独立を象徴しています。",
-      "en": "Azadi Tower is an important landmark in Tehran, symbolizing Iran's freedom and independence."
+      "zh_cn": "阿扎迪塔是德黑兰的重要地标，象征着伊朗的自由和独立。",
+      "zh_tw": "阿扎迪塔是德黑蘭的重要地標，象徵著伊朗的自由和獨立。"
      },
-     "removed": false
+     "fame": 47,
+     "name": {
+      "en": "Azadi Tower",
+      "ja": "アーザーディー・タワー",
+      "zh_cn": "阿扎迪塔",
+      "zh_tw": "阿扎迪塔"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Azadi%20Tower%2C%20Tehran.jpg",
+     "removed": false,
+     "height_m": 45
     },
     {
      "id": "Q1076004",
-     "name": {
-      "zh_tw": "",
-      "zh_cn": "霍梅尼陵",
-      "ja": "ホメイニー廟",
-      "en": "imam Khomeini Mausoleum"
-     },
-     "fame": 34,
-     "height_m": 91,
-     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Iran%20IMG%203429%20Tehran%20%282864793031%29.jpg",
      "lat": 35.5492,
      "lon": 51.3665,
      "desc": {
-      "zh_tw": "霍梅尼陵是伊朗最高領袖霍梅尼的安息之地，是一個重要的宗教聖地。",
-      "zh_cn": "霍梅尼陵是伊朗最高领袖霍梅尼的安息之地，是一个重要的宗教圣地。",
+      "en": "Imam Khomeini Mausoleum is the resting place of Ayatollah Khomeini, Iran's Supreme Leader, and an important religious site.",
       "ja": "ホメイニ霊廟は、イランの最高指導者ホメイニの墓であり、重要な宗教的な聖地です。",
-      "en": "Imam Khomeini Mausoleum is the resting place of Ayatollah Khomeini, Iran's Supreme Leader, and an important religious site."
+      "zh_cn": "霍梅尼陵是伊朗最高领袖霍梅尼的安息之地，是一个重要的宗教圣地。",
+      "zh_tw": "霍梅尼陵是伊朗最高領袖霍梅尼的安息之地，是一個重要的宗教聖地。"
      },
-     "removed": false
+     "fame": 34,
+     "name": {
+      "en": "imam Khomeini Mausoleum",
+      "ja": "ホメイニー廟",
+      "zh_cn": "霍梅尼陵",
+      "zh_tw": ""
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Iran%20IMG%203429%20Tehran%20%282864793031%29.jpg",
+     "removed": false,
+     "height_m": 91
     },
     {
      "id": "Q1631008",
-     "name": {
-      "zh_tw": "伊朗國家博物館",
-      "zh_cn": "伊朗国家博物馆",
-      "ja": "イラン国立博物館",
-      "en": "National Museum of Iran"
-     },
-     "fame": 34,
-     "height_m": null,
-     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/N%C3%A1rodn%C3%AD%20muzeum%20%C3%8Dr%C3%A1nu.jpg",
      "lat": 35.687044,
      "lon": 51.414611,
      "desc": {
-      "zh_tw": "伊朗國家博物館收藏了豐富的古代文物，展示了伊朗悠久的歷史和文化。",
-      "zh_cn": "伊朗国家博物馆收藏了丰富的古代文物，展示了伊朗悠久的 lịch sử và văn hóa.",
+      "en": "The National Museum of Iran houses a rich collection of ancient artifacts, showcasing the country's long history and culture.",
       "ja": "イラン国立博物館は、豊富な古代の遺物を収蔵しており、イランの長い歴史と文化を紹介しています。",
-      "en": "The National Museum of Iran houses a rich collection of ancient artifacts, showcasing the country's long history and culture."
+      "zh_cn": "伊朗国家博物馆收藏了丰富的古代文物，展示了伊朗悠久的 lịch sử và văn hóa.",
+      "zh_tw": "伊朗國家博物館收藏了豐富的古代文物，展示了伊朗悠久的歷史和文化。"
      },
-     "removed": false
+     "fame": 34,
+     "name": {
+      "en": "National Museum of Iran",
+      "ja": "イラン国立博物館",
+      "zh_cn": "伊朗国家博物馆",
+      "zh_tw": "伊朗國家博物館"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/N%C3%A1rodn%C3%AD%20muzeum%20%C3%8Dr%C3%A1nu.jpg",
+     "removed": false,
+     "height_m": null
     },
     {
      "id": "Q2096604",
-     "name": {
-      "zh_tw": "謝里夫理工大學",
-      "zh_cn": "谢里夫科技大学",
-      "ja": "シャリーフ工科大学",
-      "en": "Sharif University of Technology"
-     },
-     "fame": 32,
-     "height_m": null,
-     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Sharif%20University%20of%20Technology.jpg",
      "lat": 35.701797222,
      "lon": 51.351438888,
      "desc": {
-      "zh_tw": "沙立夫科技大學是伊朗最負盛名的理工科大學之一，以其嚴謹的學術研究聞名。",
-      "zh_cn": "沙立夫科技大学是伊朗最负盛名的理工科大学之一，以其严谨的学术研究闻名。",
+      "en": "Sharif University of Technology is one of Iran’s most prestigious science and technology universities, known for its rigorous academic research.",
       "ja": "シャリフ工科大学は、イランで最も有名な理系大学の一つであり、厳格な学術研究で知られています。",
-      "en": "Sharif University of Technology is one of Iran’s most prestigious science and technology universities, known for its rigorous academic research."
+      "zh_cn": "沙立夫科技大学是伊朗最负盛名的理工科大学之一，以其严谨的学术研究闻名。",
+      "zh_tw": "沙立夫科技大學是伊朗最負盛名的理工科大學之一，以其嚴謹的學術研究聞名。"
      },
-     "removed": false
+     "fame": 32,
+     "name": {
+      "en": "Sharif University of Technology",
+      "ja": "シャリーフ工科大学",
+      "zh_cn": "谢里夫科技大学",
+      "zh_tw": "謝里夫理工大學"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Sharif%20University%20of%20Technology.jpg",
+     "removed": false,
+     "height_m": null
     },
     {
      "id": "Q387503",
-     "name": {
-      "zh_tw": "",
-      "zh_cn": "埃温监狱",
-      "ja": "エヴィーン刑務所",
-      "en": "Evin Prison"
-     },
-     "fame": 30,
-     "height_m": null,
-     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/EvinHouseofDetention.jpg",
      "lat": 35.796,
      "lon": 51.384,
      "desc": {
-      "zh_tw": "埃文監獄是德黑蘭的一個大型監獄，曾因關押政治犯而備受關注。",
-      "zh_cn": "埃文监狱是德黑兰的一个大型监狱，曾因关押政治犯而备受关注。",
+      "en": "Evin Prison is a large prison in Tehran that has been the focus of attention due to its housing of political prisoners.",
       "ja": "エビン刑務所はテヘランにある大規模な刑務所で、政治犯の収容で注目を集めました。",
-      "en": "Evin Prison is a large prison in Tehran that has been the focus of attention due to its housing of political prisoners."
+      "zh_cn": "埃文监狱是德黑兰的一个大型监狱，曾因关押政治犯而备受关注。",
+      "zh_tw": "埃文監獄是德黑蘭的一個大型監獄，曾因關押政治犯而備受關注。"
      },
-     "removed": false
+     "fame": 30,
+     "name": {
+      "en": "Evin Prison",
+      "ja": "エヴィーン刑務所",
+      "zh_cn": "埃温监狱",
+      "zh_tw": ""
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/EvinHouseofDetention.jpg",
+     "removed": false,
+     "height_m": null
     },
     {
      "id": "Q1548608",
-     "name": {
-      "zh_tw": "德黑蘭大市集",
-      "zh_cn": "德黑兰大巴扎",
-      "ja": "",
-      "en": "Tehran Grand Bazaar"
-     },
-     "fame": 28,
-     "height_m": null,
-     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Tehran%20Bazaar%202002.jpg",
      "lat": 35.676898232,
      "lon": 51.423829169,
      "desc": {
-      "zh_tw": "德黑蘭大市集是中東地區最大的市場之一，充滿了琳瑯滿目的商品和傳統文化。",
-      "zh_cn": "德黑兰大市集是中东地区最大的市场之一，充满了琳琅满目的商品和传统文化。",
+      "en": "The Tehran Grand Bazaar is one of the largest markets in the Middle East, filled with a variety of goods and traditional culture.",
       "ja": "テヘラングランドバザールは、中東で最大のマーケットの一つであり、さまざまな商品や伝統文化が溢れています。",
-      "en": "The Tehran Grand Bazaar is one of the largest markets in the Middle East, filled with a variety of goods and traditional culture."
+      "zh_cn": "德黑兰大市集是中东地区最大的市场之一，充满了琳琅满目的商品和传统文化。",
+      "zh_tw": "德黑蘭大市集是中東地區最大的市場之一，充滿了琳瑯滿目的商品和傳統文化。"
      },
-     "removed": false
+     "fame": 28,
+     "name": {
+      "en": "Tehran Grand Bazaar",
+      "ja": "",
+      "zh_cn": "德黑兰大巴扎",
+      "zh_tw": "德黑蘭大市集"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Tehran%20Bazaar%202002.jpg",
+     "removed": false,
+     "height_m": null
     },
     {
      "id": "Q1756399",
-     "name": {
-      "zh_tw": "",
-      "zh_cn": "德黑蘭現代藝術博物館",
-      "ja": "テヘラーン現代美術館",
-      "en": "Tehran Museum of Contemporary Art"
-     },
-     "fame": 28,
-     "height_m": null,
-     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Contemporary%20arts%20tehran.jpg",
      "lat": 35.711388888,
      "lon": 51.390555555,
      "desc": {
-      "zh_tw": "德黑蘭當代藝術博物館收藏了大量重要的現代藝術作品，是伊朗現代藝術的中心。",
-      "zh_cn": "德黑兰当代艺术博物馆收藏了大量的现代艺术作品，是伊朗现代艺术的中心。",
+      "en": "The Tehran Museum of Contemporary Art houses a significant collection of modern artworks and is a center for Iranian contemporary art.",
       "ja": "テヘラン近代美術館は、多くの重要な現代美術作品を収蔵しており、イランの現代アートの中心地です。",
-      "en": "The Tehran Museum of Contemporary Art houses a significant collection of modern artworks and is a center for Iranian contemporary art."
+      "zh_cn": "德黑兰当代艺术博物馆收藏了大量的现代艺术作品，是伊朗现代艺术的中心。",
+      "zh_tw": "德黑蘭當代藝術博物館收藏了大量重要的現代藝術作品，是伊朗現代藝術的中心。"
      },
-     "removed": false
+     "fame": 28,
+     "name": {
+      "en": "Tehran Museum of Contemporary Art",
+      "ja": "テヘラーン現代美術館",
+      "zh_cn": "德黑蘭現代藝術博物館",
+      "zh_tw": ""
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Contemporary%20arts%20tehran.jpg",
+     "removed": false,
+     "height_m": null
     },
     {
      "id": "Q5711011",
-     "name": {
-      "zh_tw": "",
-      "zh_cn": "普拉斯科大廈",
-      "ja": "プラスコ・ビルディング",
-      "en": "Plasco Building"
-     },
-     "fame": 28,
-     "height_m": 42,
-     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/0%20Plasco%20Building%20in%20March%202021%2001.jpg",
      "lat": 35.694722222,
      "lon": 51.420833333,
      "desc": {
-      "zh_tw": "普拉斯科大樓曾是德黑蘭最高的建築之一，因火災而倒塌，成為城市記憶的一部分。",
-      "zh_cn": "普拉斯科大楼曾是德黑兰最高的建筑之一，因火灾而倒塌，成为城市记忆的一部分。",
+      "en": "The Plasco Building was once one of the tallest buildings in Tehran and collapsed due to a fire, becoming part of the city’s memory.",
       "ja": "プラスコ・ビルはかつてテヘランで最も高い建物のひとつでしたが、火災によって崩壊し、都市の記憶の一部となりました。",
-      "en": "The Plasco Building was once one of the tallest buildings in Tehran and collapsed due to a fire, becoming part of the city’s memory."
+      "zh_cn": "普拉斯科大楼曾是德黑兰最高的建筑之一，因火灾而倒塌，成为城市记忆的一部分。",
+      "zh_tw": "普拉斯科大樓曾是德黑蘭最高的建築之一，因火災而倒塌，成為城市記憶的一部分。"
      },
-     "removed": false
+     "fame": 28,
+     "name": {
+      "en": "Plasco Building",
+      "ja": "プラスコ・ビルディング",
+      "zh_cn": "普拉斯科大廈",
+      "zh_tw": ""
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/0%20Plasco%20Building%20in%20March%202021%2001.jpg",
+     "removed": false,
+     "height_m": 42
     },
     {
      "id": "Q1969012",
-     "name": {
-      "zh_tw": "",
-      "zh_cn": "巴列維皇宮建築群",
-      "ja": "サーダバード宮殿",
-      "en": "Sa'dabad Palace"
-     },
-     "fame": 25,
-     "height_m": null,
-     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Sadabad9.jpg",
      "lat": 35.817222222,
      "lon": 51.423611111,
      "desc": {
-      "zh_tw": "薩阿德阿巴德宮殿是卡賈爾王朝時期的皇宮，擁有精美的花園和建築。",
-      "zh_cn": "萨阿德阿巴德宫殿是卡贾尔王朝时期的皇宫，拥有精美的花园和建筑。",
+      "en": "Sa'dabad Palace is a royal complex from the Qajar dynasty era, featuring beautiful gardens and architecture.",
       "ja": "サーダバード宮殿は、カージャール朝時代の王宮であり、美しい庭園と建築物で知られています。",
-      "en": "Sa'dabad Palace is a royal complex from the Qajar dynasty era, featuring beautiful gardens and architecture."
+      "zh_cn": "萨阿德阿巴德宫殿是卡贾尔王朝时期的皇宫，拥有精美的花园和建筑。",
+      "zh_tw": "薩阿德阿巴德宮殿是卡賈爾王朝時期的皇宮，擁有精美的花園和建築。"
      },
-     "removed": false
+     "fame": 25,
+     "name": {
+      "en": "Sa'dabad Palace",
+      "ja": "サーダバード宮殿",
+      "zh_cn": "巴列維皇宮建築群",
+      "zh_tw": ""
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Sadabad9.jpg",
+     "removed": false,
+     "height_m": null
     },
     {
      "id": "Q1333607",
-     "name": {
-      "zh_tw": "",
-      "zh_cn": "",
-      "ja": "カジェ・ナシル・トゥーシ工科大学",
-      "en": "K. N. Toosi University of Technology"
-     },
-     "fame": 22,
-     "height_m": null,
-     "photo": "",
      "lat": 35.7626,
      "lon": 51.4128,
      "desc": {
-      "zh_tw": "卡努斯科技大學是德黑蘭的一所著名理工學院，提供多樣化的工程學科課程。",
-      "zh_cn": "卡努斯科技大学是德黑兰的一所著名理工学院，提供多样化的工程学科课程。",
+      "en": "K. N. Toosi University of Technology is a renowned engineering university in Tehran, offering a diverse range of engineering disciplines.",
       "ja": "カーヌース工科大学は、テヘランにある有名な理系大学であり、多様な工学分野のコースを提供しています。",
-      "en": "K. N. Toosi University of Technology is a renowned engineering university in Tehran, offering a diverse range of engineering disciplines."
+      "zh_cn": "卡努斯科技大学是德黑兰的一所著名理工学院，提供多样化的工程学科课程。",
+      "zh_tw": "卡努斯科技大學是德黑蘭的一所著名理工學院，提供多樣化的工程學科課程。"
      },
-     "removed": false
+     "fame": 22,
+     "name": {
+      "en": "K. N. Toosi University of Technology",
+      "ja": "カジェ・ナシル・トゥーシ工科大学",
+      "zh_cn": "",
+      "zh_tw": ""
+     },
+     "photo": "",
+     "removed": false,
+     "height_m": null
     },
     {
      "id": "Q15075626",
-     "name": {
-      "zh_tw": "",
-      "zh_cn": "大理石宮",
-      "ja": "",
-      "en": "Marble Palace"
-     },
-     "fame": 21,
-     "height_m": null,
-     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Marmar%20Palace%2043906.jpg",
      "lat": 35.689027777,
      "lon": 51.401972222,
      "desc": {
-      "zh_tw": "大理石宮是德黑蘭一座精美的歷史建築，曾作為行政機關和皇室住所。",
-      "zh_cn": "大理石宫是德黑兰一座精美的历史建筑，曾作为行政机关和皇室住所。",
+      "en": "The Marble Palace is a beautiful historical building in Tehran, which once served as an administrative center and royal residence.",
       "ja": "大理石の宮殿は、テヘランにある美しい歴史的な建物であり、かつては行政機関や王室の住居として使用されていました。",
-      "en": "The Marble Palace is a beautiful historical building in Tehran, which once served as an administrative center and royal residence."
+      "zh_cn": "大理石宫是德黑兰一座精美的历史建筑，曾作为行政机关和皇室住所。",
+      "zh_tw": "大理石宮是德黑蘭一座精美的歷史建築，曾作為行政機關和皇室住所。"
      },
-     "removed": false
+     "fame": 21,
+     "name": {
+      "en": "Marble Palace",
+      "ja": "",
+      "zh_cn": "大理石宮",
+      "zh_tw": ""
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Marmar%20Palace%2043906.jpg",
+     "removed": false,
+     "height_m": null
     },
     {
      "id": "Q1165599",
-     "name": {
-      "zh_tw": "達拉弗農學校",
-      "zh_cn": "达拉弗农学校",
-      "ja": "ダーロル・フヌーン",
-      "en": "Dar ul-Funun"
-     },
-     "fame": 19,
-     "height_m": null,
-     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/%D8%AF%D8%A7%D8%B1%D8%A7%D9%84%D9%81%D9%86%D9%88%D9%86.jpg",
      "lat": 35.68375,
      "lon": 51.421916666,
      "desc": {
-      "zh_tw": "達爾·烏勒·富努恩是德黑蘭的一座歷史性建築，曾作為伊朗的第一所現代高等教育機構。",
-      "zh_cn": "达尔·乌勒·富努恩是德黑兰一座历史性的建筑，曾作为伊朗的第一所现代高等教育机构。",
+      "en": "Dar ul-Funun is a historic building in Tehran, which once served as Iran's first modern institution of higher education.",
       "ja": "ダル・ウル・フヌーンは、テヘランにある歴史的な建物であり、かつてイランで最初の近代高等教育機関でした。",
-      "en": "Dar ul-Funun is a historic building in Tehran, which once served as Iran's first modern institution of higher education."
+      "zh_cn": "达尔·乌勒·富努恩是德黑兰一座历史性的建筑，曾作为伊朗的第一所现代高等教育机构。",
+      "zh_tw": "達爾·烏勒·富努恩是德黑蘭的一座歷史性建築，曾作為伊朗的第一所現代高等教育機構。"
      },
-     "removed": false
+     "fame": 19,
+     "name": {
+      "en": "Dar ul-Funun",
+      "ja": "ダーロル・フヌーン",
+      "zh_cn": "达拉弗农学校",
+      "zh_tw": "達拉弗農學校"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/%D8%AF%D8%A7%D8%B1%D8%A7%D9%84%D9%81%D9%86%D9%88%D9%86.jpg",
+     "removed": false,
+     "height_m": null
     }
-   ]
+   ],
+   "population": 8693706
+  },
+  {
+   "id": "Q181557",
+   "lat": 22.615,
+   "lon": 120.2975,
+   "fame": 105,
+   "name": {
+    "en": "Kaohsiung",
+    "ja": "高雄市",
+    "zh_cn": "高雄市",
+    "zh_tw": "高雄市"
+   },
+   "picked": false,
+   "top_at": 1796364684385,
+   "country": "TW",
+   "landmarks": [
+    {
+     "id": "Q337631",
+     "gen": true,
+     "lat": 22.611666666,
+     "lon": 120.3,
+     "desc": {
+      "en": "Tuntex Sky Tower is a skyscraper located in Kaohsiung, Taiwan, and was once the tallest coral reef tube structure building.",
+      "ja": "Tuntexスカイタワーは、台湾カオシュン市にある超高層ビルで、かつて世界最高峰のサンゴ礁管構造建築でした。",
+      "zh_cn": "Tuntex Sky Tower 是位于台灣高雄的一座摩天大楼，曾是世界上最高的珊瑚礁管结构建筑。",
+      "zh_tw": "Tuntex Sky Tower 是一座位於臺灣高雄市的摩天大樓，曾是世界最高的珊瑚礁管結構建築。"
+     },
+     "fame": 38,
+     "name": {
+      "en": "Tuntex Sky Tower",
+      "ja": "高雄85ビル",
+      "zh_cn": "高雄85大楼",
+      "zh_tw": "高雄85大樓"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Kaohsiung%2085%20Sky%20Tower%2001.jpg",
+     "gen_at": 1796364700627,
+     "removed": false,
+     "height_m": 323
+    },
+    {
+     "id": "Q10566876",
+     "lat": 22.628,
+     "lon": 120.341916666,
+     "desc": {
+      "en": "Kaohsiung Mosque is the first mosque in Taiwan, located in Kaohsiung City.",
+      "ja": "高雄モスクは、台湾で最初のモスクであり、カオシュン市に位置しています。",
+      "zh_cn": "高雄清真寺是台湾第一座清真寺，位于高雄市。",
+      "zh_tw": "高雄清真寺是臺灣第一座清真寺，位於高雄市。"
+     },
+     "fame": 21,
+     "name": {
+      "en": "Kaohsiung Mosque",
+      "ja": "高雄モスク",
+      "zh_cn": "高雄清真寺",
+      "zh_tw": "高雄清真寺"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Kaohsiung%20Mosque.JPG",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q4984158",
+     "lat": 22.75708,
+     "lon": 120.44135,
+     "desc": {
+      "en": "Fo Guang Shan Buddha Museum is located in the Xinxing District of Kaohsiung, Taiwan, built to commemorate Gautama Buddha.",
+      "ja": "仏光山佛陀記念館は、台湾カオシュン市の興新区にあり、釈迦牟尼仏を紀念するために建てられました。",
+      "zh_cn": "佛光山佛陀纪念馆是位于台湾高雄市新兴区，为纪念释迦牟尼佛而建造的场所。",
+      "zh_tw": "佛光山佛陀紀念館是位於臺灣高雄市的新興區，以紀念釋迦牟尼佛而建。"
+     },
+     "fame": 15,
+     "name": {
+      "en": "Fo Guang Shan Buddha Museum",
+      "ja": "仏光山仏陀紀念館",
+      "zh_cn": "佛光山佛陀纪念馆",
+      "zh_tw": "佛光山佛陀紀念館"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Fo%20Guang%20Shan%20Buddha%20Museum%20%E4%BD%9B%E5%85%89%E5%B1%B1%E4%BD%9B%E9%99%80%E7%B4%80%E5%BF%B5%E9%A4%A8%20.jpg",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q57345",
+     "lat": 22.62022,
+     "lon": 120.29165,
+     "desc": {
+      "en": "Holy Rosary Cathedral is the cathedral of Kaohsiung, located in Gushan District.",
+      "ja": "聖母無玷聖心主教座堂は、台湾カオシュン市の鼓山区にある主教座堂です。",
+      "zh_cn": "圣母无玷圣心主教座堂是位于台湾高雄市鼓山区的主教座堂。",
+      "zh_tw": "聖母無玷聖心主教座堂是位於臺灣高雄市鼓山區的主教座堂。"
+     },
+     "fame": 11,
+     "name": {
+      "en": "Holy Rosary Cathedral",
+      "ja": "玫瑰聖母聖殿司教座堂",
+      "zh_cn": "玫瑰聖母聖殿主教座堂",
+      "zh_tw": "玫瑰聖母聖殿主教座堂"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Holy%20Rosary%20Cathedral%2C%20Kaohsiung%202012.JPG",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q1194922",
+     "lat": 22.68930556,
+     "lon": 120.29902778,
+     "desc": {
+      "en": "Kaohsiung Confucian Temple is one of the oldest Confucian temples in Taiwan, located in Kaohsiung City.",
+      "ja": "カオシュン孔廟は、台湾で最も歴史のある孔廟の1つであり、カオシュン市に位置しています。",
+      "zh_cn": "高雄孔庙是台湾历史最悠久的孔庙之一，位于高雄市。",
+      "zh_tw": "高雄孔廟是臺灣歷史最悠久的孔廟之一，位於高雄市。"
+     },
+     "fame": 10,
+     "name": {
+      "en": "Kaohsiung Confucian Temple",
+      "ja": "高雄孔子廟",
+      "zh_cn": "高雄孔子庙",
+      "zh_tw": "高雄孔子廟"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Kaohsiung%20Taiwan%20Kaohsiung-Confucius-Temple-01.jpg",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q11150975",
+     "lat": 22.61777778,
+     "lon": 120.28888889,
+     "desc": {
+      "en": "Kaohsiung Maritime Cultural & Popular Music Center is a multi-functional performance art venue located in Kaohsiung, Taiwan.",
+      "ja": "高雄港区海洋文化とポップミュージックセンターは、台湾カオシュン市にある複合的なパフォーマンスアート会場です。",
+      "zh_cn": "高雄港区海洋文化及流行音乐中心是位于台湾高雄市的复合式表演艺术场馆。",
+      "zh_tw": "高雄港區海洋文化及流行音樂中心是位於臺灣高雄市的複合式表演藝術場館。"
+     },
+     "fame": 8,
+     "name": {
+      "en": "Kaohsiung Maritime Cultural & Popular Music Center",
+      "ja": "高雄海洋文化&流行音楽中心",
+      "zh_cn": "高雄流行音樂中心",
+      "zh_tw": "高雄流行音樂中心"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Kaohsiung%20Music%20Center%20and%20Great%20Tiger%20Bridge%20during%202022%20Taiwan%20Lantern%20Festival.jpg",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q15933386",
+     "lat": 22.6079,
+     "lon": 120.299,
+     "desc": {
+      "en": "Kaohsiung Exhibition Center is an exhibition center located in Kaohsiung, Taiwan.",
+      "ja": "カオシュン展示会館は、台湾カオシュン市にある展示会場です。",
+      "zh_cn": "高雄展览馆是位于台湾高雄市的展览中心。",
+      "zh_tw": "高雄展覽館是位於臺灣高雄市的展覽中心。"
+     },
+     "fame": 8,
+     "name": {
+      "en": "Kaohsiung Exhibition Center",
+      "ja": "高雄展覧館",
+      "zh_cn": "高雄世界貿易展覽會議中心",
+      "zh_tw": "高雄展覽館"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Kaohsiung%20Exhibition%20Center%2C%202026%20%2802%29.jpg",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q697076",
+     "lat": 22.643125,
+     "lon": 120.31491389,
+     "desc": {
+      "en": "Chang-Gu World Trade Center is an office building located in Kaohsiung, Taiwan.",
+      "ja": "長庚ワールドトレードセンターは、台湾カオシュン市にあるオフィスビルです。",
+      "zh_cn": "长庚世界贸易中心是位于台湾高雄市的办公大楼。",
+      "zh_tw": "長庚世界貿易中心是位於臺灣高雄市的辦公大樓。"
+     },
+     "fame": 8,
+     "name": {
+      "en": "Chang-Gu World Trade Center",
+      "ja": "長谷世貿聯合国大楼",
+      "zh_cn": "长谷世贸联合国大楼",
+      "zh_tw": "長谷世貿聯合國大樓"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Chang-Gu%20WTC.jpg",
+     "removed": false,
+     "height_m": 222
+    },
+    {
+     "id": "Q47539331",
+     "lat": 22.610998,
+     "lon": 120.303291,
+     "desc": {
+      "en": "Farglory THE ONE is a comprehensive commercial facility located in Kaohsiung, Taiwan.",
+      "ja": "Farglory THE ONEは、台湾カオシュン市にある複合的な商業施設です。",
+      "zh_cn": "Farglory THE ONE是位于台湾高雄市的综合性商业设施。",
+      "zh_tw": "Farglory THE ONE 是位於臺灣高雄市的綜合性商業設施。"
+     },
+     "fame": 8,
+     "name": {
+      "en": "Farglory THE ONE",
+      "ja": "",
+      "zh_cn": "遠雄THE ONE",
+      "zh_tw": ""
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/%E9%81%A0%E9%9B%84TheOne%202017%2011%2004.jpg",
+     "removed": false,
+     "height_m": 269
+    },
+    {
+     "id": "Q3847130",
+     "lat": 22.6154,
+     "lon": 120.265,
+     "desc": {
+      "en": "Kaohsiung Lighthouse is a lighthouse located in Kaohsiung, Taiwan.",
+      "ja": "カオシュン灯台は、台湾カオシュン市にある灯台です。",
+      "zh_cn": "高雄灯塔是位于台湾高雄市的灯塔。",
+      "zh_tw": "高雄燈塔是位於臺灣高雄市的燈塔。"
+     },
+     "fame": 7,
+     "name": {
+      "en": "Kaohsiung Lighthouse",
+      "ja": "旗後灯台",
+      "zh_cn": "高雄灯塔",
+      "zh_tw": "高雄燈塔"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/%E6%97%97%E5%BE%8C%E7%87%88%E5%A1%94.JPG",
+     "removed": false,
+     "height_m": 15
+    },
+    {
+     "id": "Q7212656",
+     "lat": 22.85638889,
+     "lon": 120.19694444,
+     "desc": {
+      "en": "Hsinta Power Plant is a power plant located in Kaohsiung, Taiwan.",
+      "ja": "興達発電所は、台湾カオシュン市にある発電所です。",
+      "zh_cn": "兴达发电厂是位于台湾高雄市的发电厂。",
+      "zh_tw": "興達發電廠是位於臺灣高雄市的發電廠。"
+     },
+     "fame": 7,
+     "name": {
+      "en": "Hsinta Power Plant",
+      "ja": "興達発電所",
+      "zh_cn": "興達發電廠",
+      "zh_tw": "興達發電廠"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Hsinta%20Power%20Plant.jpg",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q10863929",
+     "lat": 22.604713,
+     "lon": 120.32465,
+     "desc": {
+      "en": "Lizihnei LRT station is a station on the Kaohsiung MRT Yancheng-Otzlin Line.",
+      "ja": "塩埕-蚵子寮軽軌駅は、カオシュン捷運塩埕-蚵子寮線上にある駅です。",
+      "zh_cn": "盐埕-蚵子寮轻轨站是高雄捷运盐埕-蚵子寮线上的一站。",
+      "zh_tw": "鹽埕-蚵子寮輕軌站是高雄捷運鹽埕-蚵子寮線上的車站。"
+     },
+     "fame": 7,
+     "name": {
+      "en": "Lizihnei LRT station",
+      "ja": "籬仔内駅",
+      "zh_cn": "篱仔内站",
+      "zh_tw": "籬仔內站"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/C1%20Lizihnei%20Station%2C%20Kaohsiung%20LRT%20Circular%20Line.JPG",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q14779193",
+     "lat": 22.62111111,
+     "lon": 120.3394444,
+     "desc": {
+      "en": "National Kaohsiung Center for the Arts is an art district located in Kaohsiung, Taiwan.",
+      "ja": "国立台南芸術大学高雄駁二新港芸術地区は、台湾カオシュン市にあるアート地区です。",
+      "zh_cn": "国立台南艺术大学高雄驳二新港艺术特区是位于台湾高雄市的艺术特区。",
+      "zh_tw": "國立臺南藝術大學高雄駁二新港藝術特區是位於臺灣高雄市的藝術特區。"
+     },
+     "fame": 7,
+     "name": {
+      "en": "National Kaohsiung Center for the Arts",
+      "ja": "衛武営国家芸術文化中心",
+      "zh_cn": "衛武營國家藝術文化中心",
+      "zh_tw": "衛武營國家藝術文化中心"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Wei-Wu-Ying%20Center%20for%20the%20Arts%2001.jpg",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q16725813",
+     "lat": 22.605,
+     "lon": 120.302,
+     "desc": {
+      "en": "China Steel Corporation Headquarters is an office building located in Kaohsiung, Taiwan.",
+      "ja": "中鋼本社ビルは、台湾カオシュン市にあるオフィスビルです。",
+      "zh_cn": "中钢总部大楼是位于台湾高雄市的办公大楼。",
+      "zh_tw": "中鋼總部大樓是位於臺灣高雄市的辦公大樓。"
+     },
+     "fame": 7,
+     "name": {
+      "en": "China Steel Corporation Headquarters",
+      "ja": "中鋼集団総部大楼",
+      "zh_cn": "中鋼總部大樓",
+      "zh_tw": "中鋼總部大樓"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/China%20Steel%20Corporation%20Headquarters%2C%20Kaohsiung%2C%20Taiwan%2C%20April%202014.jpg",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q1983202",
+     "gen": true,
+     "lat": 22.6207,
+     "lon": 120.362,
+     "desc": {
+      "en": "Fongshan Longshan Temple is a temple located in Kaohsiung, Taiwan.",
+      "ja": "鳳山龍山寺は、台湾カオシュン市にある寺院です。",
+      "zh_cn": "凤山隆山寺是位于台湾高雄市的寺庙。",
+      "zh_tw": "鳳山隆山寺是位於臺灣高雄市的寺廟。"
+     },
+     "fame": 7,
+     "name": {
+      "en": "Fongshan Longshan Temple",
+      "ja": "鳳山龍山寺",
+      "zh_cn": "鳳山龍山寺",
+      "zh_tw": "鳳山龍山寺"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/%E9%B3%B3%E5%B1%B1%E9%BE%8D%E5%B1%B1%E5%AF%BA.jpg",
+     "gen_at": 1796364706237,
+     "removed": false,
+     "height_m": null
+    }
+   ],
+   "population": 2733964
+  },
+  {
+   "id": "Q245023",
+   "lat": 24.143888888,
+   "lon": 120.679444444,
+   "fame": 81,
+   "name": {
+    "en": "Taichung",
+    "ja": "台中市",
+    "zh_cn": "台中市",
+    "zh_tw": "臺中市"
+   },
+   "picked": false,
+   "top_at": 1796364685562,
+   "country": "TW",
+   "landmarks": [
+    {
+     "id": "Q9572819",
+     "lat": 24.136138888,
+     "lon": 120.6495,
+     "desc": {
+      "en": "Taichung Mosque is an Islamic mosque located in Taichung, Taiwan.",
+      "ja": "台中モスクは、台湾の台中にあるイスラム教のモスクです。",
+      "zh_cn": "台中清真寺是一座位于台湾台中的伊斯兰教清真寺。",
+      "zh_tw": "臺中清真寺是一座位於臺灣臺中的伊斯蘭教清真寺。"
+     },
+     "fame": 13,
+     "name": {
+      "en": "Taichung Mosque",
+      "ja": "台中モスク",
+      "zh_cn": "台中清真寺",
+      "zh_tw": "台中清真寺"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Taichung%20Mosque%20November%202023.jpg",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q584095",
+     "lat": 24.2128,
+     "lon": 120.481,
+     "desc": {
+      "en": "Taichung Power Plant is a gas turbine power plant located in Taichung, Taiwan.",
+      "ja": "台中発電所は、台湾の台中にあるガスタービン発電所です。",
+      "zh_cn": "台中发电厂是一座位于台湾台中的燃气轮机发电厂。",
+      "zh_tw": "臺中發電廠是位於臺灣臺中的一座燃氣輪機發電廠。"
+     },
+     "fame": 13,
+     "name": {
+      "en": "Taichung Power Plant",
+      "ja": "台中発電所",
+      "zh_cn": "台中發電廠",
+      "zh_tw": ""
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Taichung%20Thermal%20Power%20Plant.JPG",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q10927014",
+     "lat": 24.14138889,
+     "lon": 120.66361111,
+     "desc": {
+      "en": "National Taiwan Museum of Fine Arts is an art museum located in Taichung, Taiwan.",
+      "ja": "国立台湾美術館は、台湾の台中にある美術館です。",
+      "zh_cn": "国立台湾美术馆是一座位于台湾台中的美术馆。",
+      "zh_tw": "國立臺灣美術館是位於臺灣臺中的一座美術館。"
+     },
+     "fame": 10,
+     "name": {
+      "en": "National Taiwan Museum of Fine Arts",
+      "ja": "国立台湾美術館",
+      "zh_cn": "國立臺灣美術館",
+      "zh_tw": "國立臺灣美術館"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/NTMoFA-1.jpg",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q555338",
+     "lat": 24.1628,
+     "lon": 120.641,
+     "desc": {
+      "en": "Taichung Metropolitan Opera House is a performing arts center located in Taichung, Taiwan.",
+      "ja": "台中オペラハウスは、台湾の台中にあるパフォーマンスアートセンターです。",
+      "zh_cn": "台中歌剧院是一座位于台湾台中的表演艺术中心。",
+      "zh_tw": "臺中歌劇院是位於臺灣臺中的一座表演藝術中心。"
+     },
+     "fame": 10,
+     "name": {
+      "en": "Taichung Metropolitan Opera House",
+      "ja": "台中国家歌劇院",
+      "zh_cn": "台中大都会歌剧院",
+      "zh_tw": "臺中國家歌劇院"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/%E5%8F%B0%E4%B8%AD%E5%A4%A7%E9%83%BD%E6%9C%83%E6%AD%8C%E5%8A%87%E9%99%A2%202014.7.jpg",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q6415390",
+     "gen": true,
+     "lat": 24.1787924,
+     "lon": 120.600518,
+     "desc": {
+      "en": "Luce Memorial Chapel is a historic building located in Taichung, Taiwan.",
+      "ja": "ルースメンモリアル礼拝堂は、台湾の台中にある歴史的建造物です。",
+      "zh_cn": "卢思量纪念馆是一座位于台湾台中的历史建筑。",
+      "zh_tw": "盧思量紀念館是位於臺灣臺中的一座歷史建築。"
+     },
+     "fame": 9,
+     "name": {
+      "en": "Luce Memorial Chapel",
+      "ja": "路思義教堂",
+      "zh_cn": "路思义教堂",
+      "zh_tw": "路思義教堂"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/%E8%B7%AF%E6%80%9D%E7%BE%A9%E7%9A%84%E7%90%86%E5%BF%B5.jpg",
+     "gen_at": 1796364753447,
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q9572540",
+     "lat": 24.142704,
+     "lon": 120.68009,
+     "desc": {
+      "en": "Cathedral of Christ the Saviour is a Catholic church located in Taichung, Taiwan.",
+      "ja": "台中聖後天主教大聖堂は、台湾の台中にあるカトリック教会です。",
+      "zh_cn": "台中圣后天主教主教座堂是一座位于台湾台中的天主教堂。",
+      "zh_tw": "台中聖後天主教主教座堂是位於臺灣臺中的一座天主教堂。"
+     },
+     "fame": 8,
+     "name": {
+      "en": "Catholic Church Cathedral of Christ the Saviour",
+      "ja": "救世主イエス司教座堂",
+      "zh_cn": "天主教耶穌救世主總堂",
+      "zh_tw": "天主教耶穌救世主總堂"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/%E5%8F%B0%E4%B8%AD%E5%B8%82%E8%80%B6%E7%A9%8C%E6%95%91%E4%B8%BB%E7%B8%BD%E5%A0%82.jpg",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q3482599",
+     "lat": 24.14988333,
+     "lon": 120.66491389,
+     "desc": {
+      "en": "Shr-Hwa International Tower is a skyscraper located in Taichung, Taiwan.",
+      "ja": "誠品大安森林所は、台湾の台中にある超高層ビルです。",
+      "zh_cn": "诚品大安森林所是一座位于台湾台中的摩天大楼。",
+      "zh_tw": "誠品大安森林所是位於臺灣臺中的一座摩天大樓。"
+     },
+     "fame": 7,
+     "name": {
+      "en": "Shr-Hwa International Tower",
+      "ja": "世華国際大楼",
+      "zh_cn": "世華國際大樓",
+      "zh_tw": ""
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Shr-Hwa%20International%20Tower-1.JPG",
+     "removed": false,
+     "height_m": 177
+    },
+    {
+     "id": "Q5579712",
+     "lat": 24.13666667,
+     "lon": 120.68305556,
+     "desc": {
+      "en": "Le Meridien Taichung is a hotel located in Taichung, Taiwan.",
+      "ja": "台中マリオンドームは、台湾の台中にあるホテルです。",
+      "zh_cn": "台中凯悦酒店是一座位于台湾台中的酒店。",
+      "zh_tw": "臺中凱悅酒店是位於臺灣臺中的一座飯店。"
+     },
+     "fame": 7,
+     "name": {
+      "en": "Le Meridien Taichung",
+      "ja": "ル・メリディアン台中",
+      "zh_cn": "台中李方艾美酒店",
+      "zh_tw": ""
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Sunset%20at%20Le%20Meridien%20Taichung%20May%202020.jpg",
+     "removed": false,
+     "height_m": 178
+    },
+    {
+     "id": "Q2963771",
+     "lat": 24.26,
+     "lon": 120.62,
+     "desc": {
+      "en": "Ching Chuan Kang Air Base is a military base located in Taichung, Taiwan.",
+      "ja": "台中防空指揮部は、台湾の台中にある軍事基地です。",
+      "zh_cn": "台中防空指挥部是一座位于台湾台中的军事基地。",
+      "zh_tw": "臺中防空指揮部是位於臺灣臺中的一座軍事基地。"
+     },
+     "fame": 6,
+     "name": {
+      "en": "Ching Chuan Kang Air Base",
+      "ja": "清泉崗空軍基地",
+      "zh_cn": "空軍清泉崗基地",
+      "zh_tw": "空軍清泉崗基地"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Ching%20Chuan%20Kang%20Air%20Base-Airfield.jpg",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q10936936",
+     "gen": true,
+     "lat": 24.34522222,
+     "lon": 120.62358333,
+     "desc": {
+      "en": "Dajia Jenn Lann Temple is a temple located in Taichung, Taiwan.",
+      "ja": "大甲鎮瀾宮は、台湾の台中にある寺院です。",
+      "zh_cn": "大甲镇澜宫是一座位于台湾台中的寺庙。",
+      "zh_tw": "大甲鎮瀾宮是位於臺灣臺中的一座寺廟。"
+     },
+     "fame": 6,
+     "name": {
+      "en": "Dajia Jenn Lann Temple",
+      "ja": "大甲鎮潤宮",
+      "zh_cn": "大甲镇澜宫",
+      "zh_tw": ""
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Dajia%20Jenn%20Lann%20Temple-02.2024-08-27.jpg",
+     "gen_at": 1796364738235,
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q10911526",
+     "lat": 24.058342,
+     "lon": 120.698406,
+     "desc": {
+      "en": "Tri-Mountain National Scenic Area is a natural attraction located in Taichung, Taiwan.",
+      "ja": "合欢山国家森林游楽区は、台湾の台中にある自然観光スポットです。",
+      "zh_cn": "合欢山国家森林游乐区是一个位于台湾台中的自然景点。",
+      "zh_tw": "合歡山國家森林遊樂區是位於臺灣臺中的一個自然景點。"
+     },
+     "fame": 5,
+     "name": {
+      "en": "Tri-Mountain National Scenic Area",
+      "ja": "参山国家風景区",
+      "zh_cn": "參山國家風景區",
+      "zh_tw": "參山國家風景區"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/%E5%8F%83%E5%B1%B1%E5%9C%8B%E5%AE%B6%E9%A2%A8%E6%99%AF%E5%8D%80%E6%A8%99%E8%AA%8C%E7%9F%B3%2020121220.jpg",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q16773590",
+     "lat": 24.04708333,
+     "lon": 120.68819444,
+     "desc": {
+      "en": "Asia University Museum of Modern Art is an art museum located in Taichung, Taiwan.",
+      "ja": "アジア大学美術館は、台湾の台中にある美術館です。",
+      "zh_cn": "亚洲大学美术馆是一座位于台湾台中的美术馆。",
+      "zh_tw": "亞洲大學美術館是位於臺灣臺中的一座美術館。"
+     },
+     "fame": 5,
+     "name": {
+      "en": "Asia University Museum of Modern Art",
+      "ja": "",
+      "zh_cn": "亚洲现代美术馆",
+      "zh_tw": "亞洲大學附屬現代美術館"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Asia%20Museum%20of%20Modern%20Art%202022.jpg",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q6973415",
+     "lat": 24.1536,
+     "lon": 120.664,
+     "desc": {
+      "en": "National Hotel is a hotel located in Taichung, Taiwan.",
+      "ja": "台湾ホテルは、台湾の台中にあるホテルです。",
+      "zh_cn": "台湾酒店是一座位于台湾台中的酒店。",
+      "zh_tw": "台灣酒店是位於臺灣臺中的一座飯店。"
+     },
+     "fame": 5,
+     "name": {
+      "en": "National Hotel",
+      "ja": "",
+      "zh_cn": "全國大飯店",
+      "zh_tw": "全國大飯店"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Hotel%20National-1.JPG",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q10914053",
+     "lat": 24.14070556,
+     "lon": 120.69805833,
+     "desc": {
+      "en": "Taichung Le Cheng Matsu Temple is a temple located in Taichung, Taiwan.",
+      "ja": "台中レチョウ媽祖廟は、台湾の台中にある寺院です。",
+      "zh_cn": "台中乐成妈祖庙是一座位于台湾台中的寺庙。",
+      "zh_tw": "臺中樂成媽祖廟是位於臺灣臺中的一座寺廟。"
+     },
+     "fame": 5,
+     "name": {
+      "en": "Taichung Le Cheng Matsu Temple",
+      "ja": "",
+      "zh_cn": "台中樂成宮",
+      "zh_tw": ""
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/%E8%87%BA%E4%B8%AD%E6%A8%82%E6%88%90%E5%AE%AE%E6%AD%A3%E9%9D%A2%E7%85%A7.jpg",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q30943611",
+     "lat": 24.164454,
+     "lon": 120.636492,
+     "desc": {
+      "en": "Taichung Commercial Bank Headquarters is a building located in Taichung, Taiwan.",
+      "ja": "台湾银行台中分行总部は、台湾の台中にある建物です。",
+      "zh_cn": "台湾银行台中分行总干部是一座位于台湾台中的建筑。",
+      "zh_tw": "臺灣銀行臺中分行總幹部是位於臺灣臺中的一座建築。"
+     },
+     "fame": 5,
+     "name": {
+      "en": "Taichung Commercial Bank Headquarters",
+      "ja": "",
+      "zh_cn": "台中商銀新總行大樓",
+      "zh_tw": ""
+     },
+     "photo": "",
+     "removed": false,
+     "height_m": 200
+    }
+   ],
+   "population": 3033885
+  },
+  {
+   "id": "Q713310",
+   "lat": 23.972222222,
+   "lon": 121.606388888,
+   "fame": 47,
+   "name": {
+    "en": "Hualien City",
+    "ja": "花蓮市",
+    "zh_cn": "花莲市",
+    "zh_tw": "花蓮市"
+   },
+   "picked": false,
+   "top_at": 1796364686873,
+   "country": "TW",
+   "landmarks": [
+    {
+     "id": "Q71896757",
+     "lat": 23.9933552,
+     "lon": 121.6060663,
+     "desc": {
+      "en": "Hualien Al-Falah Mosque is a mosque in Hualien City, providing a place for Muslims to pray and engage in community activities.",
+      "ja": "花蓮アル・ファラーフモスクは、花蓮市にあるイスラム教のモスクで、ムスリムが礼拝やコミュニティ活動を行うための場所を提供しています。",
+      "zh_cn": "花莲阿法拉赫清真寺是花莲市的一间清真寺，为穆斯林提供祈祷和社区活动的场所。",
+      "zh_tw": "花蓮阿法拉赫清真寺是花蓮市的一間清真寺，提供穆斯林祈禱和社群活動的場所。"
+     },
+     "fame": 9,
+     "name": {
+      "en": "Hualien Al-Falah Mosque",
+      "ja": "",
+      "zh_cn": "花蓮清真寺",
+      "zh_tw": "花蓮清真寺"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Hualien%20Al-Falah%20Mosque%20in%202025.jpg",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q125311310",
+     "lat": 23.974527777,
+     "lon": 121.611722222,
+     "desc": {
+      "en": "Uranus Building is a building in Hualien City, known for its unique design.",
+      "ja": "天王ビルは、花蓮市にある建物で、そのユニークなデザインで知られています。",
+      "zh_cn": "天王大楼是花莲市的一座建筑物，以其独特的设计而闻名。",
+      "zh_tw": "天王大樓是花蓮市的一棟建築物，其外觀因獨特的設計而聞名。"
+     },
+     "fame": 5,
+     "name": {
+      "en": "Uranus Building",
+      "ja": "",
+      "zh_cn": "天王星大樓",
+      "zh_tw": "天王星大樓"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Uranus%20building%20in%20Hualien%20City.jpg",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q10927247",
+     "lat": 23.979394444,
+     "lon": 121.615227777,
+     "desc": {
+      "en": "National Hualien Girls' Senior High School is a historic girls' senior high school in Hualien County, committed to providing quality education.",
+      "ja": "花蓮女中は、花蓮県にある歴史ある女子高等学校で、質の高い教育を提供しています。",
+      "zh_cn": "花莲女中是花莲县历史悠久的女子高级中学，致力于提供优质的教育。",
+      "zh_tw": "花蓮女中是花蓮縣的一所歷史悠久的女子高級中學，致力於提供優質的教育。"
+     },
+     "fame": 3,
+     "name": {
+      "en": "National Hualien Girls' Senior High School",
+      "ja": "国立花蓮女子高級中学",
+      "zh_cn": "国立花莲女子高级中学",
+      "zh_tw": "國立花蓮女子高級中學"
+     },
+     "photo": "",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q11090534",
+     "lat": 23.97945,
+     "lon": 121.618275,
+     "desc": {
+      "en": "Shuguang Bridge is an important bridge in Hualien City, connecting two areas and facilitating transportation.",
+      "ja": "曙光橋は、花蓮市にある重要な橋で、2つの地域を結び、交通を便利にしています。",
+      "zh_cn": "曙光桥是花莲市一座重要的桥梁，连接两个区域，便利交通。",
+      "zh_tw": "曙光橋是花蓮市的一座重要橋樑，連接兩個區域，方便交通。"
+     },
+     "fame": 3,
+     "name": {
+      "en": "Shuguang Bridge",
+      "ja": "曙光橋",
+      "zh_cn": "曙光橋",
+      "zh_tw": "曙光橋"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/%E6%9B%99%E5%85%89%E6%A9%8B.JPG",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q22569308",
+     "lat": 23.9750887,
+     "lon": 121.6054863,
+     "desc": {
+      "en": "Hualien Citian Temple is a historic temple in Hualien City, housing numerous deities.",
+      "ja": "花蓮市天元宮は、花蓮市にある歴史ある神社で、多くの神々を祀っています。",
+      "zh_cn": "花莲市天元宫是花莲市一座历史悠久的神庙，供奉着众多的神祇。",
+      "zh_tw": "花蓮市天元宮是花蓮市的一間歷史悠久的廟宇，供奉著眾多神祇。"
+     },
+     "fame": 3,
+     "name": {
+      "en": "Hualien Citian Temple",
+      "ja": "",
+      "zh_cn": "花蓮慈天宮",
+      "zh_tw": "花蓮慈天宮"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/2023%20Hualien%20Citian%20Temple%20A0.jpg",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q21041622",
+     "lat": 23.98261111,
+     "lon": 121.61541667,
+     "desc": {
+      "en": "Pine Garden is a green space in Hualien City, offering residents a place to relax and enjoy nature.",
+      "ja": "松園は、花蓮市にある緑地で、市民が休憩し、自然を楽しむための場所を提供しています。",
+      "zh_cn": "松园是花莲市一块绿地，为市民提供休息和欣赏自然的场所。",
+      "zh_tw": "松園是花蓮市的一塊綠地，提供市民休憩和欣賞自然之處。"
+     },
+     "fame": 3,
+     "name": {
+      "en": "Pine Garden",
+      "ja": "",
+      "zh_cn": "松園別館",
+      "zh_tw": ""
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/%E8%8A%B1%E8%93%AE%E6%9D%BE%E5%9C%92%E5%88%A5%E9%A4%A8.jpg",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q22299682",
+     "gen": true,
+     "lat": 23.98516667,
+     "lon": 121.61116667,
+     "desc": {
+      "en": "Hualien Martyrs' Shrine is dedicated to the memory of soldiers who sacrificed their lives for the country.",
+      "ja": "花蓮市忠烈祠は、国のために犠牲になった兵士を追悼するために建てられました。",
+      "zh_cn": "花莲市忠烈祠是为了纪念为国牺牲的军人而设立的。",
+      "zh_tw": "花蓮市忠烈祠是為了紀念為國犧牲的軍人而設立的。"
+     },
+     "fame": 3,
+     "name": {
+      "en": "Hualien Martyrs' Shrine",
+      "ja": "花蓮県忠烈祠",
+      "zh_cn": "花蓮縣忠烈祠",
+      "zh_tw": ""
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Hualien%20Martyr%20Shrine.jpg",
+     "gen_at": 1796364810481,
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q22569306",
+     "lat": 23.97472222,
+     "lon": 121.61061111,
+     "desc": {
+      "en": "Hualien Railway Culture Park showcases the railway history and culture of Hualien.",
+      "ja": "花蓮鉄道文化园区は、花蓮の鉄道歴史と文化を紹介しています。",
+      "zh_cn": "花莲铁路文化园区展示花莲的铁路历史和文化。",
+      "zh_tw": "花蓮鐵道文化園區展示花蓮的鐵道歷史和文化。"
+     },
+     "fame": 3,
+     "name": {
+      "en": "Hualien Railway Culture Park",
+      "ja": "",
+      "zh_cn": "花蓮鐵道文化園區",
+      "zh_tw": ""
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Hualien%20Railway%20Culture%20Park%2C%20front%20gate%2C%20Hualien%20City%2C%20Hualien%20County%20%28Taiwan%29%20%28ID%20UA09602000652%29.jpg",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q22569311",
+     "lat": 23.97611111,
+     "lon": 121.60452778,
+     "desc": {
+      "en": "Hualien Culture Creative Park is a cultural and creative center in Hualien City.",
+      "ja": "花蓮文化创意产业园区は、花蓮市の文芸創作の中心地です。",
+      "zh_cn": "花莲文化创意产业园区是花莲市的文创中心。",
+      "zh_tw": "花蓮文化創意產業園區是花蓮市的文創中心。"
+     },
+     "fame": 3,
+     "name": {
+      "en": "Hualien Culture Creative Park",
+      "ja": "花蓮文化創意産業園区",
+      "zh_cn": "A-zone花蓮文化創意產業園區",
+      "zh_tw": ""
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/%E8%8A%B1%E8%93%AE%E6%96%87%E5%8C%96%E5%89%B5%E6%84%8F%E7%94%A2%E6%A5%AD%E5%9C%92%E5%8D%80%20Hualien%20Creative%20and%20Cultural%20Industries%20Park%20-%20panoramio.jpg",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q121366696",
+     "lat": 23.9847049,
+     "lon": 121.6057987,
+     "desc": {
+      "en": "St. Luke's Church (Hualien) is a medical institution in Hualien City, providing various healthcare services.",
+      "ja": "聖ルカ病院は、花蓮市にある医療機関で、様々な医療サービスを提供しています。",
+      "zh_cn": "圣路加医院是花莲市的一间医疗机构，提供各种医疗服务。",
+      "zh_tw": "聖路加醫院是花蓮市的一間醫療機構，提供各種醫療服務。"
+     },
+     "fame": 3,
+     "name": {
+      "en": "St. Luke's Church (Hualien)",
+      "ja": "聖路加堂 (花蓮市)",
+      "zh_cn": "聖公會聖路加堂 (花蓮市)",
+      "zh_tw": ""
+     },
+     "photo": "",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q122922389",
+     "lat": 23.99031,
+     "lon": 121.62519,
+     "desc": {
+      "en": "Cathedral of Our Lady Help of Christians, Hualien City is a Catholic church in Hualien City, providing a place for faith.",
+      "ja": "花蓮市天主堂は、花蓮市にあるカトリック教会で、信徒の信仰の場を提供しています。",
+      "zh_cn": "花莲市天主堂是花莲市的一间天主教教堂，为信徒提供信仰场所。",
+      "zh_tw": "花蓮市天主堂是花蓮市的一間天主教教堂，提供信仰的場所。"
+     },
+     "fame": 3,
+     "name": {
+      "en": "Cathedral of Our Lady Help of Christians, Hualien City",
+      "ja": "",
+      "zh_cn": "進教之佑主教座堂 (花蓮市)",
+      "zh_tw": ""
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/%E5%A4%A9%E4%B8%BB%E6%95%99%E8%8A%B1%E8%93%AE%E6%95%99%E5%8D%80%E9%80%B2%E6%95%99%E4%B9%8B%E4%BD%91%E4%B8%BB%E6%95%99%E5%BA%A7%E5%A0%82.jpg",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q10927332",
+     "lat": 24.025134,
+     "lon": 121.60634,
+     "desc": {
+      "en": "Hualien Armed Forces General Hospital provides medical services for veterans and their families.",
+      "ja": "花蓮榮民総医院は、退役軍人とその家族に医療サービスを提供する病院です。",
+      "zh_cn": "花莲荣民总医院是为退伍军人和家属提供医疗服务的医院。",
+      "zh_tw": "花蓮榮民總醫院是提供退伍軍人及家屬醫療服務的醫院。"
+     },
+     "fame": 2,
+     "name": {
+      "en": "Hualien Armed Forces General Hospital",
+      "ja": "",
+      "zh_cn": "國軍花蓮總醫院",
+      "zh_tw": "國軍花蓮總醫院"
+     },
+     "photo": "",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q30262812",
+     "lat": 23.995862,
+     "lon": 121.592645,
+     "desc": {
+      "en": "Hualien Tzu Chi Medical Center is a large hospital in Taiwan.",
+      "ja": "財団法人仏教慈済基金会花蓮総病院は、台湾にある大規模な病院です。",
+      "zh_cn": "财团法人佛教慈济基金会花莲总医院是台湾的一间大型医院。",
+      "zh_tw": "財團法人佛教慈濟基金會花蓮總醫院是臺灣的一間大型醫院。"
+     },
+     "fame": 2,
+     "name": {
+      "en": "Hualien Tzu Chi Medical Center",
+      "ja": "",
+      "zh_cn": "佛教慈濟醫療財團法人花蓮慈濟醫院",
+      "zh_tw": "佛教慈濟醫療財團法人花蓮慈濟醫院"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Hualien%20Tzu%20Chi%20General%20Hospital.JPG",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q86731610",
+     "lat": 23.979637329,
+     "lon": 121.611158924,
+     "desc": {
+      "en": "Ministry of Health and Welfare Hua-Lien Hospital is a public hospital providing medical services to the local population.",
+      "ja": "厚生労働省花蓮病院は、地域の住民に医療サービスを提供する公立病院です。",
+      "zh_cn": "卫生福利部花莲医院是为地区民众提供医疗服务的公立医院。",
+      "zh_tw": "衛生福利部花蓮醫院是提供地區民眾醫療服務的公立醫院。"
+     },
+     "fame": 2,
+     "name": {
+      "en": "Ministry of Health and Welfare Hua-Lien Hospital",
+      "ja": "",
+      "zh_cn": "衛生福利部花蓮醫院",
+      "zh_tw": "衛生福利部花蓮醫院"
+     },
+     "photo": "",
+     "removed": false,
+     "height_m": null
+    },
+    {
+     "id": "Q15921285",
+     "lat": 23.98071,
+     "lon": 121.61609,
+     "desc": {
+      "en": "Jinghua Dormitory is a historic dormitory building in Hualien City.",
+      "ja": "静華寮は、花蓮市にある歴史的な寮の建物です。",
+      "zh_cn": "静华宿舍是花莲市的一栋历史宿舍建筑。",
+      "zh_tw": "靜華宿舍是花蓮市的一棟歷史宿舍建築。"
+     },
+     "fame": 2,
+     "name": {
+      "en": "Jinghua Dormitory",
+      "ja": "",
+      "zh_cn": "菁華林苑",
+      "zh_tw": "菁華林苑"
+     },
+     "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Jinghua%20Garden2.jpg",
+     "removed": false,
+     "height_m": null
+    }
+   ],
+   "population": 97077
   }
  ],
- "updated_at": 1796258928470
+ "updated_at": 1796374619746
 }

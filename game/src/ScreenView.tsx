@@ -6,10 +6,11 @@ import { assetUrl, publicApi } from './api';
 import { listen } from './live';                                    // 即時推播 (owner 12-02): admin changed this screen / the theme
 import { lang, t } from './i18n';
 import { loadFontCss } from './fonts';
+import type { AvatarStyle } from './Avatar';                       // owner 12-03: styles.avatar (the round player picture)
 
 export type ScreenBox = { id: string; x: number; y: number; w: number; h: number; z: number; kind: string; image: string | null; fit: 'cover' | 'contain' | 'stretch'; source: string };
 export type Screen = { code: string; theme?: string | null; boxes: ScreenBox[]; texts: Record<string, string>;
-                       styles?: { font_css?: string; fonts?: Record<string, string>; bg_extra?: { top: number; bottom: number }; alerts?: unknown; blur_under_overlay?: number } };   // fonts set on the admin site
+                       styles?: { font_css?: string; fonts?: Record<string, string>; bg_extra?: { top: number; bottom: number }; alerts?: unknown; blur_under_overlay?: number; avatar?: AvatarStyle } };   // fonts set on the admin site
 type Props = { code: string; era?: string; renderBox?: (b: ScreenBox, s: Screen) => ReactNode; overlay?: ReactNode; onReady?: () => void;
                transparent?: boolean;   // drawn over another screen: no black, taps pass through empty areas
                fill?: boolean;   // the stage takes the whole screen height (owner 11-30: the battle screen, no empty bands on tall phones)

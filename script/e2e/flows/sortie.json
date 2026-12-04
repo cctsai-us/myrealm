@@ -1,0 +1,19 @@
+{"name": {"en": "Sortie", "ja": "出撃", "zh_tw": "出擊", "zh_cn": "出击"},
+ "steps": [
+  {"do": "wait", "ms": 6000},
+  {"do": "tap", "screen": "home", "box": "hud_attacks", "stage": "top", "then_ms": 3000},
+  {"do": "tap", "screen": "sortie", "box": "go_button", "capture": "/player/battle", "as": "go", "then_ms": 3000},
+  {"do": "read", "api": "/battle/current?kind=attack", "as": "b"},
+  {"expect": "text", "screen": "battle", "box": "place", "is": ["b.battle.place.era", "b.battle.place.site", "b.battle.place.event"]},
+  {"expect": "image", "screen": "battle", "box": "me", "is": "b.battle.me.pose"},
+  {"expect": "image", "screen": "battle", "box": "foe", "is": "b.battle.foe.pose"},
+  {"do": "wait_until", "at": "b.battle.ends_at", "plus_ms": 4000},
+  {"do": "read", "api": "/battle/current?kind=attack", "as": "r"},
+  {"do": "tap_each", "screen": "battle", "box": "bundles", "count": "r.battle.result.pick"},
+  {"expect": "image_count", "screen": "battle", "box": "bundles", "picture_of": "bundle_open", "count": "r.battle.result.pick"},
+  {"do": "read", "api": "/slot", "as": "c0"},
+  {"do": "tap", "screen": "battle", "box": "claim", "then_ms": 2500},
+  {"do": "read", "api": "/slot", "as": "c1"},
+  {"expect": "number", "a": "c1.balances.coin", "minus": "c0.balances.coin", "is": "r.battle.result.rewards.coin"},
+  {"expect": "closed", "screen": "battle", "within_ms": 5000}
+ ]}

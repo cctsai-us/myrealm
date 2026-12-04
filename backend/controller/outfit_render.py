@@ -15,7 +15,7 @@ from pathlib import Path                                             # files
 
 from uuid_utils.compat import uuid7                                  # job ids
 
-from controller import asset, maid, player, setting, workflow        # pictures, the pool, a valid player, prompt templates, workflows
+from controller import asset, maid, metro, player, setting, workflow   # pictures, the pool, 2.5D landmarks, a valid player, prompt templates, workflows
 
 from model.era import Era, EraRepo                                   # the era, its sites and Events (reads through EraRepo)
 from model.maid import Maid, MaidRepo                                # her traits; reads through MaidRepo
@@ -63,7 +63,8 @@ def save_upload(data: bytes, filename: str) -> str:                  # an upload
 
 def enqueue(db, maid_ids: list[uuid.UUID], outfit_text: str, ref_path: str | None, player_id: uuid.UUID | None = None,
             ref_mode: str = "strict", era: str | None = None, suit_kind: str | None = None,
-            suit_id: str | None = None, outfit_code: str | None = None) -> dict:   # new outfit, one job per maid; ref_mode: strict / loose
+            suit_id: str | None = None, outfit_code: str | None = None,
+            src_id: uuid.UUID | None = None) -> dict:                # new outfit, one job per maid; ref_mode: strict / loose; src_id: 重畫 from this picture (owner 12-03)
     text = (outfit_text or "").strip()                               # the outfit description
     outfit = None                                                    # a chosen game.outfit (Outfits tab, owner 11-29)
     if outfit_code:                                                  # its words and photo
@@ -99,7 +100,8 @@ def enqueue(db, maid_ids: list[uuid.UUID], outfit_text: str, ref_path: str | Non
     pass_prompt, pass_neg = setting.get(db, "new_maid_prompt"), setting.get(db, "new_maid_negative")   # the 2.5D pass (as new maids)
     jobs, skipped = [], []                                           # queued, and maids without a picture
     for mid in maid_ids:                                             # each selected maid
-        src = next(iter(sorted(asset.approved(db, maid_id=mid), key=lambda a: a.created_at, reverse=True)), None)   # newest approved
+        src = (asset.get(db, src_id) if src_id else                  # 重畫: the picture it was drawn from (owner 12-03)
+               next(iter(sorted(asset.approved(db, maid_id=mid), key=lambda a: a.created_at, reverse=True)), None))   # newest approved
         if src is None:                                              # nothing to edit
             skipped.append(str(mid))                                 # reported, not an error
             continue
@@ -306,11 +308,11 @@ def era_maids(db, era_code: str, player_id: uuid.UUID | None, site: str | None =
     return {"maids": made, "queued": jobs, "pools": pools, "skipped_no_outfit": lacking}   # + each maid's pools
 
 
-GROUPS = {"maid": ("new_maid", "outfit"), "custom": ("poses", "team", "figure")}   # which admin tab each job kind belongs to
+GROUPS = {"maid": ("new_maid", "outfit"), "custom": ("poses", "team", "figure"), "landmark": ("landmark",)}   # which admin tab each job kind belongs to (+ 地標, world map tab)
 
 
 def _running(r) -> list[dict]:                                       # every job being drawn now (one per worker loop)
-    return [json.loads(v) for v in r.hvals(CURRENT)]
+    return [{k: x for k, x in json.loads(v).items() if k != "job"} for v in r.hvals(CURRENT)]   # owner 12-03: the stored whole job stays in Redis (restart), never sent to pages
 
 
 def status() -> dict:                                                # what the admin page shows ("產圖中")
@@ -418,7 +420,7 @@ def pose_sets() -> list[dict]:                                       # for the a
 
 
 def poses(db, maid_ids: list[uuid.UUID], set_code: str, player_id: uuid.UUID | None = None, outfit_code: str | None = None,
-          main: bool = False) -> dict:
+          main: bool = False, src_id: uuid.UUID | None = None, yaws: list[int] | None = None) -> dict:   # src_id / yaws: 重畫 (owner 12-03)
     """A maid's pose pictures (owner 11-29: every maid gets them, both sides): from her newest approved picture, one per
     yaw of the set, through the 3D base body; each registered pending with variant <set>_<yaw> for the owner to approve."""
     ps = next((p for p in json.loads(POSES.read_text(encoding="utf-8"))["pose_sets"] if p["code"] == set_code), None)
@@ -426,6 +428,8 @@ def poses(db, maid_ids: list[uuid.UUID], set_code: str, player_id: uuid.UUID | N
         raise AppError(404, "pose.no_set", "沒有這個姿勢組")
     if main:                                                         # owner 11-29: a new main picture = the set's front view only
         ps = {**ps, "yaws": [0]}
+    if yaws:                                                         # 重畫: only the angles asked for (owner 12-03)
+        ps = {**ps, "yaws": [y for y in ps["yaws"] if y in yaws]}
     if not 1 <= len(maid_ids) <= MAX_MAIDS:
         raise AppError(400, "render.bad_count", f"請勾選 1 到 {MAX_MAIDS} 位女僕")
     pid = player.get(db, player_id, active=True).id
@@ -434,9 +438,10 @@ def poses(db, maid_ids: list[uuid.UUID], set_code: str, player_id: uuid.UUID | N
         mm = MaidRepo(db).get(mid)
         if mm is None or mm.player_id != pid:
             raise AppError(404, "maid.not_found", "這位玩家沒有這位女僕")
-        src = next(iter(sorted((a for a in asset.approved(db, maid_id=mid) if not a.variant
-                                and (outfit_code is None or a.outfit_code == outfit_code)),   # her main picture in this outfit
-                               key=lambda a: a.created_at, reverse=True)), None)   # her newest approved main picture
+        src = (asset.get(db, src_id) if src_id else                  # 重畫: the picture it was drawn from (owner 12-03)
+               next(iter(sorted((a for a in asset.approved(db, maid_id=mid) if not a.variant
+                                 and (outfit_code is None or a.outfit_code == outfit_code)),   # her main picture in this outfit
+                                key=lambda a: a.created_at, reverse=True)), None))   # her newest approved main picture
         if src is None:
             skipped.append(str(mid)); continue
         jobs.append(_push({"id": str(uuid7()), "kind": "poses", "maid_id": str(mid), "src": src.path, "src_asset_id": str(src.id),
@@ -493,6 +498,21 @@ def figure_jobs(era_code: str) -> dict:
     return {"jobs": out}
 
 
+def slot_name(vo: str, ps: dict, yaw: int) -> str:                  # owner 12-03: one job angle -> its slot name (worker + queue check)
+    named = (ps.get("slot_names") or {}).get(str(yaw))               # e.g. fight_b: -30 -> fight_l
+    mid = "" if ps["code"] == "stand" else f"{ps['code']}_"          # stand has no pose word
+    return f"{vo}_{named}" if named else f"{vo}_{mid}{ {0: 'front', -45: 'l45', 45: 'r45'}.get(yaw, yaw) }"
+
+
+def queued_slots(figure_id: str) -> set[str]:                        # owner 12-03: this character's slots waiting or being drawn
+    r = get_redis()                                                  # the queue lives here
+    jobs = [json.loads(x) for x in r.lrange(QUEUE, 0, -1)]           # waiting jobs (whole job)
+    meta = {k: json.loads(v) for k, v in r.hgetall(META).items()}    # summaries (kept after a job ends)
+    jobs += [meta[j["id"]] for j in _running(r) if j.get("id") in meta]   # being drawn now
+    return {slot_name(j["variant_outfit"], j["set"], y) for j in jobs
+            if j.get("figure_id") == figure_id and j.get("variant_outfit") and j.get("set") for y in j["set"].get("yaws") or []}
+
+
 def clear_failed(job_ids: list[str]) -> dict:
     """Owner 12-01: drop these failed jobs from the failed list (the renders page button); other failures stay."""
     r = get_redis()
@@ -516,3 +536,47 @@ def drop_queued(figure_ids: list[str]) -> dict:
             n += r.lrem(QUEUE, 1, x)                                 # off the queue
             r.hdel(META, j.get("id"))                                # and its summary
     return {"dropped": n, "queued": r.llen(QUEUE)}
+
+
+def landmark_25d(db, metro_id: str) -> dict:
+    """產生 2.5D (owner 12-03): one job per 2.5D landmark of this metro, on the shared render queue."""
+    wf = workflow.active(db, "landmark_25d")                          # the workflow in use (graph + config + card)
+    todo = [x for x in metro.gen_list(db, metro_id) if x.get("photo")]   # a landmark without a photo cannot be drawn
+    if not todo:
+        raise AppError(400, "landmark.nothing", "這個都市沒有可產圖的 2.5D 地標（要有照片）")
+    ids = []
+    for x in todo:                                                    # one picture each
+        jid = str(uuid7())                                            # job id
+        _push({"id": jid, "kind": "landmark", "metro": metro_id, "landmark": x["id"],   # whose picture
+               "name": (x.get("name") or {}).get("en") or "landmark",   # {name} in the prompt (owner 12-03: names the subject)
+               "photo": x["photo"], "wf": wf, "seed": random.randrange(1, 2**31)})      # the photo URL, the workflow, a fresh seed
+        ids.append(jid)
+    return {"jobs": ids}                                              # the page polls landmark_status
+
+
+def landmark_status(db, metro_id: str) -> dict:
+    """Per landmark of this metro: queued / running / failed (error type) + its pictures (newest first)."""
+    r = get_redis()
+    mine = lambda j: j.get("kind") == "landmark" and j.get("metro") == metro_id   # noqa: E731 - this metro's landmark jobs
+    queued = {j["landmark"] for j in map(json.loads, r.lrange(QUEUE, 0, -1)) if mine(j)}    # waiting
+    running = {j["job"]["landmark"] for j in map(json.loads, r.hvals(CURRENT)) if mine(j.get("job") or {})}   # drawing now
+    failed = {j["landmark"]: j.get("error") for j in map(json.loads, r.lrange(FAILED, 0, -1)) if mine(j)}     # last error type
+    out = {}
+    for x in metro.gen_list(db, metro_id):                            # every 2.5D landmark of the row
+        pics = asset.landmark_pictures(db, metro_id, x["id"])         # done ones
+        st = "running" if x["id"] in running else "queued" if x["id"] in queued else \
+             "failed" if x["id"] in failed and not pics else "done" if pics else "none"
+        out[x["id"]] = {"state": st, "error": failed.get(x["id"]), "pictures": pics, "image": x.get("image")}
+    return out
+
+
+def landmark_front(metro_id: str, landmark_id: str) -> dict:
+    """Owner 12-03: move this landmark's waiting 2.5D job to the head of the render queue (others' jobs keep their order)."""
+    r = get_redis()
+    for raw in r.lrange(QUEUE, 0, -1):                               # every waiting job, in order
+        j = json.loads(raw)
+        if j.get("kind") == "landmark" and j.get("metro") == metro_id and j.get("landmark") == landmark_id:   # only a landmark job
+            if r.lrem(QUEUE, 1, raw):                                # taken out (0 = a loop just took it: nothing to move)
+                r.lpush(QUEUE, raw)                                  # the worker pops from the head (blpop): next up
+            return {"moved": j["id"]}
+    raise AppError(404, "landmark.not_queued", "這個地標沒有在排隊")

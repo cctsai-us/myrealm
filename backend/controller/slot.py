@@ -1,6 +1,7 @@
 """The slot machine (planning doc 「核心玩法：拉霸機」, owner 11-29). Three reels; the server draws every symbol from each
 reel's own weights; maids do not change the odds. The paytable pays: "three" = three of that symbol, "two" = exactly
-two, "each" = per cell of that symbol (only when no "three" row paid). A bet uses that many spins and multiplies the
+two, "one" = exactly one, "each" = per cell of that symbol (only when no "three" row paid and no "two" / "one" row of
+that symbol paid: owner 12-03, multiples pay, singles are dropped). A bet uses that many spins and multiplies the
 rows marked times_bet. Spins come back every hour (lazy: counted when the player looks or spins).
 Everything is in backend/data/global/slot.json (templates/global/slot.json), checked in; the DB keeps a copy in the
 setting "slot" (import / save on the admin 拉霸機 page write both). Balances are PBL points, each change one ledger row
@@ -19,7 +20,7 @@ from core.redis import get_redis                                     # spin rate
 FILE = Path(__file__).resolve().parents[1] / "data" / "global" / "slot.json"
 KEY = "slot"                                                         # setting key of the DB copy
 KINDS = ("coin", "spin", "talisman", "sortie", "raid", "capsule", "scroll")   # PBL point kinds the slot pays
-MATCHES = ("three", "two", "each")
+MATCHES = ("three", "two", "one", "each")                            # one: owner 12-03 (coin_one)
 
 
 def cfg(db) -> dict:
@@ -49,14 +50,13 @@ def _refill(db, pid, c: dict) -> dict:
 
 
 def pay(c: dict, reels: list[str], bet: int) -> list[tuple[str, int, str]]:
-    """What a draw pays: [(reward kind, amount, paytable row id)]. Owner 12-02: every payout is a combo — gold, plus
-    whatever the paytable gives for the symbols drawn (3 swords -> sortie +1, 3 keys -> raid +1 ...).
-    random mode: the gold is a random amount (random_coin x bet); paytable mode: the gold is the paytable's coin rows."""
-    rows = _paytable(c, reels, bet)                                  # the symbols' prizes by the paytable
-    if c.get("mode") == "random":                                    # until the paytable's gold is set (owner 11-29)
-        lo, hi = c["random_coin"]
-        return [("coin", (lo + secrets.randbelow(hi - lo + 1)) * bet, "random")] + [r for r in rows if r[0] != "coin"]
-    return rows                                                      # paytable mode: gold and prizes as listed
+    """What a draw pays: [(reward kind, amount, paytable row id)] by the paytable (owner 12-03: no random gold)."""
+    return _paytable(c, reels, bet)                                  # gold and prizes as the paytable lists them
+
+
+def _gives(r: dict, k: int, bet: int) -> list[tuple[str, int, str]]:
+    """Every reward of a row that hit: k = cells counted ("each"), else 1; times_bet ones x bet (owner 12-03: B)."""
+    return [(x["reward"], int(x["amount"]) * k * (bet if x.get("times_bet", True) else 1), r["id"]) for x in r["rewards"]]
 
 
 def _paytable(c: dict, reels: list[str], bet: int) -> list[tuple[str, int, str]]:
@@ -65,14 +65,18 @@ def _paytable(c: dict, reels: list[str], bet: int) -> list[tuple[str, int, str]]
     out = []
     for r in rows:                                                   # three alike first: they pay alone
         if r["match"] == "three" and reels.count(r["symbol"]) == 3:
-            out.append((r["reward"], int(r["amount"]) * (bet if r.get("times_bet", True) else 1), r["id"]))
+            out += _gives(r, 1, bet)                                 # every reward of the row
     if out:
         return out
     for r in rows:
         n = reels.count(r["symbol"])
-        if (r["match"] == "two" and n == 2) or (r["match"] == "each" and n):
-            k = n if r["match"] == "each" else 1
-            out.append((r["reward"], int(r["amount"]) * k * (bet if r.get("times_bet", True) else 1), r["id"]))
+        if (r["match"] == "two" and n == 2) or (r["match"] == "one" and n == 1):
+            out += _gives(r, 1, bet)                                 # every reward of the row
+    exact = {r["symbol"] for r in rows if r["id"] in {o[2] for o in out}}   # symbols already paid by an exact count
+    for r in rows:                                                   # owner 12-03: multiples pay, singles are dropped
+        n = reels.count(r["symbol"])
+        if r["match"] == "each" and n and r["symbol"] not in exact:  # "each" only when no exact row of that symbol hit
+            out += _gives(r, n, bet)                                 # x cells
     return out
 
 
@@ -85,25 +89,33 @@ def odds(c: dict) -> dict:
     row_p = {r["id"]: 0.0 for r in c["paytable"]}
     ev: dict[str, float] = {}
     hit = 0.0
+    cnt: dict[tuple[str, str], float] = {}                           # (symbol, match) -> chance of that pattern (the page's 組合 menu)
     for combo in itertools.product(*[list(x) for x in p]):           # all symbol combinations
         pr = p[0][combo[0]] * p[1][combo[1]] * p[2][combo[2]]
-        paid = pay({**c, "mode": "paytable"}, list(combo), 1)
+        for sid in set(combo):                                       # this draw, each symbol in it
+            n = combo.count(sid)                                     # how many of it (1-3)
+            m = {3: "three", 2: "two", 1: "one"}[n]                  # exact count it makes
+            cnt[(sid, m)] = cnt.get((sid, m), 0.0) + pr
+            cnt[(sid, "each")] = cnt.get((sid, "each"), 0.0) + pr    # at least one of it
+        paid = pay(c, list(combo), 1)
         if paid:
             hit += pr
-        for kind, amt, rid in paid:
+        for rid in {x[2] for x in paid}:                             # each row once, however many rewards it gives
             row_p[rid] = row_p.get(rid, 0.0) + pr
+        for kind, amt, rid in paid:                                  # every reward into its kind's average
             ev[kind] = ev.get(kind, 0.0) + pr * amt
     return {"cells": [{"id": s["id"], "p": [p[i][s["id"]] for i in range(3)]} for s in syms],
             "rows": [{"id": r["id"], "p": row_p.get(r["id"], 0.0)} for r in c["paytable"]],
-            "hit": hit, "per_spin": ev}
+            "hit": hit, "per_spin": ev,
+            "combos": [{"symbol": s["id"], "match": m, "p": cnt.get((s["id"], m), 0.0)} for s in syms for m in ("three", "two", "one", "each")]}   # owner 12-03; the page lists only MATCHES
 
 
 def state(db, pid) -> dict:
     c = cfg(db)
     r = _refill(db, pid, c)
     bal = _bal(db, pid)
-    max_win = int(c["random_coin"][1]) if c.get("mode") == "random" else max(
-        [int(x["amount"]) for x in c["paytable"] if x["reward"] == "coin" and x["match"] == "three" and x.get("active", True)] or [0])
+    max_win = max([int(g[1]) for x in c["paytable"] if x["match"] == "three" and x.get("active", True)
+                   for g in _gives(x, 1, 1) if g[0] == "coin"] or [0])   # the biggest gold of a three-alike row
     return {"balances": bal, "next_spin_at": r["next_at"], "max_spins": c["spins"]["max"], "max_win": max_win,
             "bets": [b["x"] for b in c["bets"] if bal["spin"] >= int(b.get("min_spins", 0))] or [c["bets"][0]["x"]],
             "symbols": [s["id"] for s in c["symbols"] if s.get("active", True)], "odds": odds(c)}
@@ -189,12 +201,8 @@ def _int(v, lo: int, hi: int, what: str) -> int:
 
 def _check(c: dict) -> None:
     """Reject anything that could break or abuse the slot: unknown keys, bad numbers, overflowing payouts."""
-    if set(c) - {"mode", "random_coin", "symbols", "paytable", "spins", "bets"}:
+    if set(c) - {"symbols", "paytable", "spins", "bets"}:              # owner 12-03: no mode / random_coin
         raise AppError(400, "slot.keys", "有不認得的欄位")
-    if c.get("mode") not in ("paytable", "random"):
-        raise AppError(400, "slot.mode", "mode 只能是 paytable 或 random")
-    lo, hi = c.get("random_coin") or [None, None]
-    _int(lo, 0, INT_MAX, "random_coin 最少"); _int(hi, lo, INT_MAX, "random_coin 最多")
     ids = [s.get("id") for s in c.get("symbols", [])]
     if not ids or len(set(ids)) != len(ids) or not all(isinstance(i, str) and i.isidentifier() for i in ids):
         raise AppError(400, "slot.symbols", "符號 id 要有、英數底線、不可重複")
@@ -216,11 +224,14 @@ def _check(c: dict) -> None:
     if len(set(rids)) != len(rids):
         raise AppError(400, "slot.rows", "賠率表代碼不可重複")
     for r in c.get("paytable", []):
-        if r.get("match") not in MATCHES or r.get("symbol") not in ids or r.get("reward") not in KINDS:
-            raise AppError(400, "slot.row", f"賠率表 {r.get('id')}：match、symbol、reward 不對")
-        _int(r.get("amount"), 0, INT_MAX // top, f"賠率表 {r.get('id')} 的數量（乘上最大倍率不可溢位）")
-    if c["mode"] == "random" and hi * max(bets) > INT_MAX:
-        raise AppError(400, "slot.overflow", "random_coin 乘上最大倍率會溢位")
+        if set(r) - {"id", "match", "symbol", "rewards", "active"}:  # owner 12-03: rewards list only
+            raise AppError(400, "slot.row", f"賠率表 {r.get('id')}：有不認得的欄位")
+        if r.get("match") not in MATCHES or r.get("symbol") not in ids or not r.get("rewards"):
+            raise AppError(400, "slot.row", f"賠率表 {r.get('id')}：match、symbol 不對，或沒有獎勵")
+        for x in r["rewards"]:
+            if x.get("reward") not in KINDS or set(x) - {"reward", "amount", "times_bet"}:
+                raise AppError(400, "slot.row", f"賠率表 {r.get('id')}：獎勵種類不對")
+            _int(x.get("amount"), 0, INT_MAX // top, f"賠率表 {r.get('id')} 的數量（乘上最大倍率不可溢位）")
     sp = c.get("spins") or {}
     _int(sp.get("initial"), 0, 1_000_000, "初始轉數"); _int(sp.get("per_hour"), 1, 3600, "每小時補"); _int(sp.get("max"), 1, 1_000_000, "轉數上限")
 
@@ -228,6 +239,12 @@ def _check(c: dict) -> None:
 def admin_view(db) -> dict:
     c = cfg(db)
     return {"data": c, "odds": odds(c), "kinds": KINDS, "matches": MATCHES}
+
+
+def preview(c: dict) -> dict:
+    """Odds of a draft setup typed on the 拉霸機 page (owner 12-03: edit weights, see the odds at once); nothing saved."""
+    _check(c)                                                        # same checks as 儲存: bad numbers never reach odds()
+    return odds(c)                                                   # the one exact calculation the page already uses
 
 
 def save(db, data: dict, who: str = "") -> dict:

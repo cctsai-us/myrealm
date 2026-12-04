@@ -49,10 +49,19 @@
 - 拉霸畫面（`home`）的文字 `menu_home`、`menu_maids`、`menu_battlefield`、`menu_agency`、`menu_more`：右上角 ☰ 選單的五行名稱，四種語言（老闆 11-29：分頁收進選單）。
 - 「信」「場景」畫面（`letter`、`scene`）：信封 → 信 → 裂痕 3 頁 → 第 3 頁 GO! 的版面、框圖、`styles.blur_under_overlay`；「場景」的文字 `go`。
 - `figure_prompt`、`figure_negative`（設定頁）：時代人物底圖的文字範本，`{gender}`、`{look}`（look 各欄「欄名: en」）、`{outfit}`（`traits.normal.inner.en`）由 era.json 帶入（老闆 11-30）。
+- 時代自己的產圖文字（era.json 最上層，各時代各一份，4 種語言，產圖只用 `en`；老闆 12-03）：
+  - `style`：這個時代的穿著規則，產圖時接在每個角色服裝文字前面；空白＝不加。
+  - `style_negative`：這個時代「不要畫」的詞，接在 `figure_negative` 後面；空白＝不加。
+  - `anypose_prompt`：人物換姿勢那一步的文字（取代共用設定 `figure_anypose_prompt`，程式不再讀它）；空白＝這個時代不能產人物圖。
+  - `figure_base_workflow`：這個時代角色第一張圖用的 workflow 代碼（例：三國 `figure_base_qwen2512`）；空白＝共用的 Anima。workflow 本身在設定頁匯入。
 - `figure_lora`（設定頁）：人物產圖用不用女僕 LoRA：`head_only` = 只在 2.5D 那一步、`none` = 都不用；產圖請求可帶 `lora` 覆蓋（老闆 11-30 A/B 測試）。
+- `image_check_rules`（設定頁）：「建議移除」掃描時對照的規則，每條有 `code` 與 4 種語言的 `text`；只放老闆訂的規則（老闆 12-03）。
+- `image_check_skip`（設定頁）：「建議移除」不掃描的 assets 底下資料夾，目前 `meshy`、`uploads`、`scenes`、`scene_base`、`models3d`（老闆 12-03：只掃我們程式畫的角色圖，不掃事件圖）；已看過的紀錄保留、只是不顯示（老闆 12-03）。
+- `image_check_every_min`（設定頁）：「建議移除」每隔幾分鐘看下一批圖（老闆 12-03）。
 - `wf_groups`（設定頁）：設定頁「出圖 workflow」表的分組，每組有 `code`、4 種語言的 `name`、`keys`（步驟）；沒列進任何組的步驟自動歸到「其他」（老闆 12-03）。
 - `settings_groups`（設定頁）：設定頁最上方表格的分組，每組有 `code`、4 種語言的 `name`、`keys`；沒列進任何組的設定自動歸到「其他」（老闆 12-03）。
 - `rift_mask_negative`（設定頁）：Rift 戴面具的圖，加在 `figure_negative` 後面的負向文字，例如 `eyeball, pupil, iris, eye white, human eyes`（老闆 12-03 試做 14：面具後面不要眼球）。
+- `rift_mask_words_25d`（設定頁）：Rift 戴面具的圖給 Anima 2.5D 那一步的面具文字，只放肯定的詞（Anima 看標籤，寫「no pupil」反而會畫出瞳孔）；Qwen 換姿勢仍用 `rift_mask_words`（老闆 12-04）。
 - `rift_mask_keep`（設定頁）：Rift 戴面具的其他格子從核准的面具正面開始時，Gemma 先描述圖 1 的面具（`ask`，頭部取高度 `head_share`），用 `words`／`anypose` 取代 `rift_masks.json` 的面具文字，2.5D 加 `negative`（老闆 12-02 試做 6）。
 - 設定 `era_image_sets`：每個時代的圖組數 X（老闆 11-30，預設 5）。每位玩家第一次遇到某個時代時抽一個 k（1..X，存在 `game.player_era`），這個時代的女僕和斷紋都用第 k 套圖；斷紋、事件、等級所有玩家一樣（era.json）；可用時代代碼另設。
 - 設定 `season_months`：月份→季節（老闆 12-01，預設 春 3–5、夏 6–8、秋 9–11、冬 12–2）。`POST /admin/maids/global` 的可選參數 `date` 用它換成季節，新的非時代女僕第一張圖就穿那一季的便服；沒給 date 就從她 4 季裡隨便挑一套。
@@ -75,8 +84,26 @@
 - 玩家 › 分配非時代女僕（owner 12-02）：選時代、數量（預設 setting `starting_maids`）、勾選或隨機；勾選＝持有；沒在遊戲中用過（出擊／搜寶、主要女僕、訓練）的取消勾選即刪除
 - 對戰 › 測試 › 指定結果（owner 12-02，12-03 搬到測試分頁）：測試員設定 `tester_settings.slot_fixed_spins` = [{n, reels}]，測試員勾選後第 n 次轉動固定開出這 3 格（照賠率表發獎），沒列到的轉次照常隨機；一般玩家的 `slot_fixed_spins` 為空；存檔時檢查轉次不重複、3 格都是 slot.json 的符號
 - 玩家 › 測試員（owner 12-02，migration 0046 `player.tester_since`）：勾選＝從現在起重算轉次（下一轉是第 1 轉，配合拉霸機指定結果）；再勾一次重新開始；取消＝一般玩家
-- 出擊準備自動打開：設定 `sortie_after_spin` = all（每轉之後）／sword（轉出出擊時）／none（不自動打開，玩家點出擊徽章；owner 12-02 設為 none）
+- （owner 12-03 移除）出擊準備自動打開 `sortie_after_spin`：拉霸不再觸發出擊；程式已刪，設定值留在 DB 不再讀取。
+- 對戰 › 圓形頭像顏色（owner 12-03）：畫面 battle / raid 的 `styles.avatar` = {bg, ring, text}，在畫面編輯頁改。
 - 對手戰鬥姿勢替代圖：設定 `foe_pose_fallback` = {"mode":"random"}（從已核准的 *battle_fight_l 隨機一張）／{"mode":"fixed","asset_id":"…"}（固定一張）；未設 = 不顯示；對戰畫面不再用設計稿（owner 12-02）
 - 出擊結果福袋數：設定 `battle_rewards.bundles.tiers` 的個數（owner 12-02 改成 3 個：big / mid / small）；可開數 `bundles.pick`
 - 對戰 › 測試（owner 12-03）：設定 `tester_settings` = {設定名稱: 測試員用的值}，例 {"battle_rules": {"minutes": 0.2}, "raid_rules": {"minutes": 0.2}, "slot_fixed_spins": [...]}；勾選測試員的玩家讀設定時（`controller/setting.py for_player`）用這裡的值，物件只覆蓋有寫的欄位，留空 = 照一般設定；測試員和一般玩家只差這些設定值，遊戲邏輯與畫面相同；存檔時每個值照一般設定的檢查
 - 測試員登入碼（owner 12-03）：後台 API `POST /api/v1/admin/players/{id}/tester-login` 發一個 `tst_` 開頭的短效登入碼給已勾選測試員的玩家，測試瀏覽器用它代替 LINE 登入；有效時間 = 設定 `tester_login_minutes`（分鐘）；只在 env `TESTER_LOGIN=1`（dev、qa）有效，prod 不設；取消測試員後登入碼立即失效
+- 對戰 › 測試 › 模擬玩家（owner 12-03，migration 0049 `player.sim`）：設定 `sim_settings` 跟 `tester_settings` 同格式，模擬玩家（script/e2e/sim.py 建立、勾測試員並標 sim）玩遊戲時用它；留空 = 完全照一般玩家設定。
+- 對戰 › 測試 › 測試報告（owner 12-03）：列出每次 e2e／SIM 測試（檢視、刪除）；檢視 = 第 1 欄截圖、第 2 欄問題／內容／次數／玩家／分類／嚴重程度／原因／建議。設定 `e2e_dir` = 測試資料夾（`/media/cctsai/ai-data-02/cctsai/myrealm/e2e`）；問題分類規則 `script/e2e/issues.json`；舊測試重建報告：`script/e2e/run.sh rebuild <測試名稱>`。
+- 商城（老闆 12-03，migration 0051）：admin「遊戲 › 商城」編輯 `game.shop_item`（4 種語言名稱、圖 asset id、
+  真錢價格 `prices` {幣別: 最小單位金額} 或點數價格 `price_kind`＋`price_amount`、`gives`、上架、排序、備註）；
+  「遊戲 › 商城 › 帳務」看 `game.pay_order`（狀態：建立、已付款、失敗、已退款）。設定 `shop_currencies`
+  [{code, decimals}] 決定可用幣別和小數位數。綠界付款與帳本轉帳尚未做。
+- 測試報告 › 編號、狀態、討論（owner 12-03）：編號 = 時間戳（例 20261203-114604），列表照時間新到舊；每個問題的「建議」下面可回覆＋OK，存在該測試資料夾的 replies.jsonl（只增不改，刪測試時一起刪）；你回覆過 = 已審閱；你說「#編號 好了」，Claude 讀回覆並用同一個 API 回覆（who=claude）。
+- 我的莊園 › 莊園範圍（owner 12-03）：setting `estate_area_rules` = {r1_km, r2_km, max_alt_m}（所有都市的預設，現為 6 / 15 / 200）；metros.json 每個都市可填 `estate_area` 蓋過（之後在都市管理頁加欄位）；新玩家的莊園在範圍內隨機抽一點（陸地、內外圈之間、海拔 ≤ 上限）。`metro_rules.must_include` 12-03 加入臺中市 Q245023、高雄市 Q181557、花蓮市 Q713310。
+- 遊戲 › 規則 › 費用（owner 12-03）：setting `activity_rules` = {event|attack|raid: {fee: 公式}}，變數 S I E T（我方）、fS fI fE fT（對手）、L（莊園等級，莊園還沒做前一律 1）、F（Event 的 era.json 經費）。留空＝照舊（Event 收 F，Raid 不收）。頁面 /game/rules/fees 有試算矩陣（列＝莊園等級、欄＝對手等級）；出擊獎勵 `battle_rewards`、Raid `raid_rules` 從對戰頁搬到這裡。程式：backend/controller/fees.py（fee、check、matrix）。
+- 遊戲 › 規則 › 角色屬性（owner 12-03）：`level_stat_ranges`、`stamina_max`、`stamina_regen_per_hour`、`training_rules`、`maid_wage_by_level`、`unpaid_days_to_leave`，頁面 /game/rules/stats。
+- 遊戲 › 規則 › NPC（owner 12-03）：setting `npc_stat_rules` = {rift|fig|starter: "json"|"rule"}（rule＝在 `level_stat_ranges` 該等級範圍內隨機，體力用 `stamina_max`；沒設＝era.json）；setting `npc_rules` = {on, tick_minutes, start_coins, era, p{spin,sortie,raid,hire,train}, p_accept, head_start_days, pause{measure: maid_level|coin, pause_ahead_pct, resume_ahead_pct}}。頁面 /game/rules/npc；目前只有經濟模擬使用（NPC 人數在經濟模擬頁填）。程式：backend/controller/npc_stats.py、econ_sim.py。
+- 我的莊園 › 都市管理 › 世界地圖（owner 12-03）：只列有 2.5D 地標的都市；每列「產生 2.5D」= 每個 2.5D 地標排一張（產圖佇列 render:outfit，kind landmark）；工作流程 `backend/data/workflows/landmark_25d_qwen.json`（步驟 landmark_25d：config.prompt、width/height、photo_px；只給地標照片，不給參考圖），換流程在 active.json / 設定頁；產出的圖全留在素材庫資料夾 `landmarks/<都市 id>`，點大圖「設為地標圖」寫進 metros.json 地標的 `image`。
+- 系統 › 資料範本（owner 12-03）：/system/schemas 只看 `backend/data/templates/**` 的欄位，不能改；列出同名的資料檔。
+- 我的莊園 › 都市管理 › 📌 置頂（owner 12-03）：metros.json 都市的 `top_at`（置頂時間；置頂的排最上面、照置頂先後），重新提案不會蓋掉。
+- 遊戲 › 規則 › 費用 › 依時代設定 SIM 經費（owner 12-03）：setting `econ_fee_overrides` = {時代: {Event id: 金額}}，只有經濟模擬使用，不寫 era.json、不影響遊戲；只存跟 era.json 不同的值，「清除」回到 era.json。存下來的 SIM 結果會在 params.fee_overrides 記下當時的值。
+- 我的莊園 › 都市管理 › 莊園範圍（owner 12-03）：每列 r1／r2／最高海拔（空白＝用 `estate_area_rules`）＋存＋試抽 5 點；`estate_area_rules.tries`＝抽不到合格點時最多重抽幾次（50）；setting `estate_terrain` = {國碼: 地形資料夾（meta.json＋height.npy）}，沒列的國家暫時不能放莊園（選項 1）。
+- 我的莊園 › 世界地圖 › 換照片（owner 12-04）：每個 2.5D 地標可貼照片網址取代 Wikidata 的；photo_at 記時間，重新提案不會蓋掉；空白＝下次提案改回 Wikidata。

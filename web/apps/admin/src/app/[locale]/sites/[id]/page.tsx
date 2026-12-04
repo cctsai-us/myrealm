@@ -47,7 +47,7 @@ export default function SiteEditor() {
 
   return (
     <div className="space-y-6 text-sm">
-      <Breadcrumbs items={[{ label: t('title'), href: '/sites' }, { label: s.era.name.zh ?? s.era.code, href: `/sites?era=${s.era.code}` },
+      <Breadcrumbs extra={[{ label: t('title'), href: '/sites' }, { label: s.era.name.zh ?? s.era.code, href: `/sites?era=${s.era.code}` },
                            { label: `${s.no}. ${s.name.zh ?? s.code}` }]} />
       <h1 className="text-lg font-bold">{s.no}. {s.name.zh} <span className="font-mono text-slate-500">{s.code}</span></h1>
       {error && <div className="rounded bg-red-50 p-2 text-red-700">{error}</div>}

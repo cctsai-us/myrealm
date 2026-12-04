@@ -1,0 +1,27 @@
+{
+ "metros": [
+  {
+   "id": "str（Wikidata id）",
+   "name": {
+    "en": "str",
+    "ja": "str",
+    "zh_tw": "str",
+    "zh_cn": "str"
+   },
+   "country": "str（國碼，例如 TW）",
+   "lat": "float",
+   "lon": "float（Wikidata P625）",
+   "fame": "int（sitelinks 數）",
+   "population": "int",
+   "picked": "bool（後台的選用）",
+   "top_at": "int|null（置頂時間 ms；null＝沒置頂）",
+   "estate_area": {
+    "r1_km": "float（選填；沒填就用 estate_area_rules）",
+    "r2_km": "float",
+    "max_alt_m": "int"
+   },
+   "landmarks": "templates/estates/landmarks.json"
+  }
+ ],
+ "updated_at": "int（ms）"
+}

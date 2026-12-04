@@ -9,11 +9,12 @@ Every DB read / write: BattleRepo, pbl, maid_state (no sqlalchemy here)."""
 import random                                                        # the fight's seed (the stamina curve)
 import uuid                                                          # ids
 
-from controller import live, maid_life, pbl, player, setting         # hints, my maids, ledger, nicknames, settings
+from controller import fees, live, maid_life, pbl, player, setting   # fee formula, hints, my maids, ledger, nicknames, settings
 from helper import formula                                           # raid_rules.formula
 from helper.errors import AppError                                   # 4xx
 from helper.time import now_ms                                       # clocks
 from model.battle import Battle, BattleRepo                          # the record (kind raid)
+from model.era import EraRepo                                         # a random event: F for the raid fee
 
 STATS = ("strength", "intelligence", "endurance", "stamina")         # her four stats
 NAMES = {"coins", "D", "S", "I", "E", "T", "S_max", "I_max", "E_max", "T_max"}   # what raid_rules.formula may use
@@ -57,14 +58,20 @@ def start(db, p, maid_id: str) -> dict:
         raise AppError(404, "raid.none", "現在沒有可以搜寶的對象")
     o = player.get(db, vid)
     full = int(float(rr["minutes"]) * 60_000)                        # read before paying: a missing setting costs nothing
-    pbl.award_many(db, p.id, [("raid", -1, "raid_start", f"raid:{uuid.uuid4().hex}:use")])   # 409 points.insufficient: no raid stored
+    place = EraRepo(db).random_event()                               # F for a raid: a random event's era.json fee (owner 12-03)
+    F = int(place[2].mission_fee or 0) if place else 0
+    fee = fees.fee(setting.get(db, "activity_rules", None), "raid",
+                   {k: m["stats"][k]["value"] or 0 for k in STATS}, {}, F) or 0   # no foe yet (guards: later); no formula: free, as now
+    key = uuid.uuid4().hex                                           # this raid's ledger keys
+    pbl.award_many(db, p.id, [("raid", -1, "raid_start", f"raid:{key}:use")] +
+                   ([("coin", -fee, "raid_fee", f"raid:{key}:fee")] if fee else []))   # 409 points.insufficient when short
     from controller import battle                                    # here: battle imports this module
     mine = {"name": m["name"], "image": m["image"], "pose": maid_life.pic_of(db, maid_id, battle.POSE["me"]), "stats": {k: m["stats"][k] for k in STATS}}
     nick = player.nickname(db, o)
     foe = {"kind": "player", "id": str(vid), "owner": nick, "owner_id": str(vid), "name": {k: nick for k in ("zh_tw", "zh_cn", "ja", "en")},
            "image": o.picture_url, "pose": None, "stats": {}}      # the victim: picture + nickname only, never coins
     me_after = battle.after(setting.get(db, "battle_rules"), mine["stats"], {}, True, 1, None, float(m["stats"]["stamina"]["value"] or 0))
-    b = repo.add(Battle(player_id=p.id, maid_id=uuid.UUID(maid_id), fee=0, me=mine, foe=foe, seed=random.randrange(1, 2**62),
+    b = repo.add(Battle(player_id=p.id, maid_id=uuid.UUID(maid_id), fee=fee, me=mine, foe=foe, seed=random.randrange(1, 2**62),
                         won=True, rounds=1, timeline=[], rewards={"coin": 0, "gem": 0, "egg": 0}, bundles=[], started_at=now,
                         full_ms=full, ends_at=now + full, kind="raid", victim_id=vid, me_after=me_after))
     return battle.view(db, b)

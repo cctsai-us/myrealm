@@ -35,6 +35,7 @@ class Player(IdMixin, AuditMixin, Base):
     kind: Mapped[str] = mapped_column(Text, nullable=False, server_default=sql_text("'human'"))   # human / npc (0039, owner 12-01)
     friend_code: Mapped[Optional[str]] = mapped_column(Text, unique=True)   # 12 letters for 好友碼; empty until first needed (0043, owner 12-02)
     tester_since: Mapped[Optional[int]] = mapped_column(BigInteger)  # 測試員: ticked at (ms); NULL = normal player (0046, owner 12-02)
+    sim: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_text("false"))   # 模擬玩家: plays with sim_settings (0049, owner 12-03)
 
 
 class PlayerConsent(IdMixin, Base):

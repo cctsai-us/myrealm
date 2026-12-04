@@ -42,8 +42,9 @@ def _index(db) -> tuple[list, dict, dict, dict]:
     return eras, scenes, chars, events
 
 
-def recent(db, limit: int = 200, era_code: str | None = None, group: str | None = None, status: str | None = None) -> dict:
-    """{at, eras, jobs, pictures}; filters: era code, group (character / scene / other), status."""
+def recent(db, limit: int = 200, era_code: str | None = None, group: str | None = None, status: str | None = None,
+           kind: str | None = None) -> dict:
+    """{at, eras, jobs, pictures}; filters: era code, group (character / scene / other), status, character kind (owner 12-03)."""
     eras, scenes, chars, events = _index(db)
     where_ev = lambda ids: [{"event_id": i, "event": events[i]["event"], "site": events[i]["site"], "site_id": events[i]["site_id"]}
                             for i in sorted(ids) if i in events]     # Events a character is in
@@ -60,7 +61,7 @@ def recent(db, limit: int = 200, era_code: str | None = None, group: str | None 
             g, at = "scene", {}
         else:
             g, at = "other", {}
-        if (group and g != group) or (era_code and at.get("era") != era_code):
+        if (group and g != group) or (era_code and at.get("era") != era_code) or (kind and at.get("kind") != kind):   # kind = one character kind
             continue
         pics.append({"id": str(a.id), "group": g, "kind": a.kind, "variant": a.variant, "status": a.status, "figure_id": a.figure_code,
                      "url": f"/api/v1/admin/assets/{a.id}/file", "width": a.width, "height": a.height,
@@ -78,8 +79,10 @@ def recent(db, limit: int = 200, era_code: str | None = None, group: str | None 
                 continue
             for j in outfit_render.figure_jobs(e["code"])["jobs"]:   # 07's character jobs of this era
                 c = chars.get(j.get("figure_id") or "", {})
+                if kind and c.get("kind") != kind:                   # only jobs of this kind
+                    continue
                 jobs.append({**j, "group": "character", "era": e["code"], "era_name": e["name"], "name": c.get("name"), "kind": c.get("kind")})
-    if group in (None, "scene"):
+    if group in (None, "scene") and not kind:                      # scene jobs have no character kind
         for i, x in enumerate(get_redis().lrange(SCENE_QUEUE, 0, -1)):   # waiting scene jobs, next one first
             j = json.loads(x); ev = events.get(j.get("event_id") or "", {})
             if era_code and j.get("era") != era_code:

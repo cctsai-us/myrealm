@@ -10,14 +10,14 @@ CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o
 api.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS, allow_credentials=True,
                    allow_methods=["*"], allow_headers=["*"])         # cross-origin calls, if any
 from helper.errors import AppError                                   # noqa: E402 - {"code","message"} errors
-from router import asset, era, figure, label, maid, mansion, pbl, player, screen, slot   # noqa: E402 - game modules (player + admin)
+from router import asset, e2e_report, era, fees, figure, label, maid, mansion, npc_rules, pbl, player, screen, shop, slot   # noqa: E402 - game modules (player + admin)
 from router.liff import router as liff_router                       # noqa: E402 - routers after app setup, as yoii
 from router.line import router as line_router                       # noqa: E402 - LINE webhook
 from router.admin import router as admin_router                     # noqa: E402 - settings, words
 api.include_router(liff_router, prefix="/api/v1")                    # /api/v1/liff/config
 api.include_router(line_router, prefix="/api/v1")                    # /api/v1/line/webhook
 api.include_router(admin_router, prefix="/api/v1")                   # /api/v1/admin/settings/{key}, words
-for mod in (maid, mansion, player, pbl, asset, era, figure, screen, slot, label):                 # /api/v1/maid, /mansion, ..., /admin/eras, /admin/sites
+for mod in (maid, mansion, player, pbl, asset, era, figure, screen, slot, label, e2e_report, shop, fees, npc_rules):               # /api/v1/maid, /mansion, ..., /admin/eras, /admin/sites
     api.include_router(mod.router, prefix="/api/v1")                 # the module's player routes
     api.include_router(mod.admin_router, prefix="/api/v1")           # /api/v1/admin/...
 

@@ -55,7 +55,7 @@ export default function PlayersPage() {
 
   return (
     <div className="space-y-3 text-sm">
-      <Breadcrumbs items={[{ label: t('title') }]} />
+      <Breadcrumbs />
       <div className="flex items-center gap-2">
         <input value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} placeholder={t('search')} className="w-72 rounded border px-2 py-1" />
         <select value={status} onChange={(e) => { setStatus(e.target.value); setPage(0); }} className="rounded border px-2 py-1">

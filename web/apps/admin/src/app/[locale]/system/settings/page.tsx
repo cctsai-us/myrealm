@@ -33,7 +33,8 @@ export default function SettingsPage() {
   const [txt, setTxt] = useState<Record<string, string>>({});        // JSON text in each box, by key
   const [msg, setMsg] = useState('');                                // last result: saved / error
   const [open, setOpen] = useState<Record<string, boolean>>({});     // which cards show their text box (all hidden at first)
-  const lang = useLocale().replace('-', '_').toLowerCase();          // zh-TW -> zh_tw (name keys)
+  const useLocaleTag = useLocale();                                   // zh-TW: for the time of an import
+  const lang = useLocaleTag.replace('-', '_').toLowerCase();          // zh-TW -> zh_tw (name keys)
 
   const load = useCallback(() => {                                   // read every setting from the API
     api<Row[]>('/settings').then((r) => {
@@ -77,11 +78,14 @@ export default function SettingsPage() {
     } catch (e) { setMsg((e as Error).message); }
   };
 
+  const [wfRes, setWfRes] = useState('');                            // owner 12-03: the import result, shown beside its button
   const importWf = async () => {                                     // 匯入: repo workflows/*.json -> settings
+    const at = new Date().toLocaleTimeString(useLocaleTag, { hour: '2-digit', minute: '2-digit' });   // when it was pressed
+    setWfRes(t('importing'));                                        // shows it is running
     try {
       const r = await api<{ imported: string[] }>('/workflows/import', { method: 'POST' });
-      setMsg(t('wfImported', { n: r.imported.length })); load();     // 已匯入 n 個
-    } catch (e) { setMsg((e as Error).message); }
+      setWfRes(`${at} ${t('wfImported', { n: r.imported.length })}：${r.imported.join('、')}`); load();   // e.g. 上午10:05 已匯入 14 個 workflow：…
+    } catch (e) { setWfRes(`${at} ${(e as Error).message}`); }      // the API's message
   };
 
   const [edit, setEdit] = useState<Row | null>(null);                // the setting shown in the pop-up
@@ -99,7 +103,7 @@ export default function SettingsPage() {
 
   return (
     <div className="space-y-4">
-      <Breadcrumbs items={[{ label: m('system') }, { label: m('game_settings') }]} />   {/* 後台 › 系統 › 遊戲設定 (owner 12-01) */}
+      <Breadcrumbs />   {/* 後台 › 系統 › 遊戲設定 (owner 12-01) */}
       {msg && <p className="text-sm text-slate-600">{msg}</p>}       {/* last save result */}
       <table className="w-full rounded border bg-white text-sm">{/* owner 12-03: groups -> keys, top of the page */}
         <thead><tr className="text-left"><th className="w-12 p-1">#</th><th className="p-1">{t('key')}</th><th className="p-1">{t('note')}</th></tr></thead>
@@ -127,6 +131,7 @@ export default function SettingsPage() {
             <h2 className="font-bold">{t('wfTitle')}</h2>
           </div>
           <button onClick={importWf} className="rounded bg-slate-800 px-3 py-1 text-sm text-white">{t('wfImport')}</button>   {/* 匯入 */}
+          <span className="ml-2 text-sm text-slate-600">{wfRes}</span>   {/* owner 12-03: this import's result */}
         </div>
         {open.__wf && <>
         <table className="w-full text-sm">{/* owner 12-03: workflow steps grouped like the settings table */}

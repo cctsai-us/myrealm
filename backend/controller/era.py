@@ -128,9 +128,36 @@ def import_one(db, code: str) -> dict:                               # owner 12-
     data = json.loads(f.read_text(encoding="utf-8"))                 # the whole era
     if "universe" not in data:                                       # the old format
         return {"imported": [], "skipped": [{"code": code, "why": "old"}]}
-    if data == get_data(db, code):                                   # owner 12-02: same as the DB -> nothing to import
-        return {"imported": [], "skipped": [{"code": code, "why": "same"}]}   # no write at all
-    return {"imported": [put_data(db, code, data)], "skipped": []}   # same store as PUT /eras/{code}/data
+    before = get_data(db, code) or {}                                # what the DB holds now
+    if data == before:                                               # owner 12-02: same as the DB -> nothing to import
+        return {"imported": [], "skipped": [{"code": code, "why": "same"}], "diff": []}   # no write at all
+    diff = _diff(before, data)                                       # owner 12-03: what this import changes, in words
+    return {"imported": [put_data(db, code, data)], "skipped": [], "diff": diff}   # same store as PUT /eras/{code}/data
+
+
+def _diff(old: dict, new: dict) -> list[str]:
+    """Owner 12-03: what an import changes, e.g. ["style：改了", "人物：改 1（李肅）"]."""
+    out = [f"{k}：{'新增' if k not in old else '刪除' if k not in new else '改了'}"   # top-level fields, e.g. style：改了
+           for k in sorted(set(old) | set(new)) if k not in ("sites", "universe") and old.get(k) != new.get(k)]
+
+    def by_id(a, b, label):                                          # one list of items with ids: added / removed / changed (names)
+        A, B = {x.get("id"): x for x in a or []}, {x.get("id"): x for x in b or []}
+        nm = lambda x: (x.get("name") or x.get("title") or {}).get("zh_tw") or x.get("id")  # its 繁中 name (Events: title), else its id
+        add = [nm(B[i]) for i in B if i not in A]                    # new ids
+        rem = [nm(A[i]) for i in A if i not in B]                    # gone ids
+        chg = [nm(B[i]) for i in B if i in A and A[i] != B[i]]       # same id, other content
+        if add or rem or chg:                                        # e.g. 人物：改 2（李肅、王允）
+            out.append(f"{label}：" + "，".join(f"{w} {len(L)}（{'、'.join(L[:5])}{'…' if len(L) > 5 else ''}）"
+                                                for w, L in (("增", add), ("刪", rem), ("改", chg)) if L))
+
+    by_id(old.get("sites"), new.get("sites"), "地點")
+    by_id([ev for s in old.get("sites") or [] for ev in s.get("events") or []],
+          [ev for s in new.get("sites") or [] for ev in s.get("events") or []], "Event")
+    ou, nu = old.get("universe") or {}, new.get("universe") or {}
+    by_id(ou.get("figure"), nu.get("figure"), "人物")
+    for k, label in (("maid", "女僕"), ("rift", "Rift"), ("starter", "非時代女僕")):   # lists inside universe
+        by_id((ou.get(k) or {}).get("list"), (nu.get(k) or {}).get("list"), label)
+    return out
 
 
 def get_data(db, code: str) -> dict:
