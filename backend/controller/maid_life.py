@@ -1,13 +1,14 @@
 """A player's maids, start to end (owner 12-01), the same for humans and NPC players:
 - start: the first time a player enters an era, the system gives her starting_maids (5) of that era's non-era maids
-  (era.json universe.starter.list), copies with their own stats; the 54 old maids (game.maid of the super player,
+  (era.json universe.starter.list), each player with her own version (player_maid, owner 12-04); the 54 old maids (game.maid of the super player,
   global/maids.json) are never used (owner 12-01);
 - offer: after a won event, the event's maid or one of the figure maids on its pages 1-2 (picked by the rule below)
   asks to be hired (owner 12-01: always one, fig vs reg by what is left); the offer ends after offer_rules.hours;
 - wage: every day her level's wage (setting maid_wage_by_level) leaves the wallet; Y days in a row unpaid
   (setting unpaid_days_to_leave) and she leaves;
 - training: pay coins, she is in class for some hours (no sortie, no raid), then she is one level up; gems shorten it.
-Every number is a setting (admin). Every DB read / write: MaidRepo, EraRepo, BattleRepo, pbl (no sqlalchemy here)."""
+Every number is a setting (admin). Every DB read / write: MaidRepo, EraRepo, BattleRepo, pbl (no sqlalchemy here).
+A maid is one game.maid row (id = maid_id, 12 letters); a player's maid = PlayerMaid (player_id, maid_id) (0055)."""
 import math                                                          # gems per started hour
 import random                                                        # start picks, offers
 import uuid                                                          # ids
@@ -19,7 +20,8 @@ from helper.errors import AppError                                   # 4xx
 from helper.time import now_ms                                       # clocks
 from model.battle import Battle, BattleRepo                          # the won fight, maids busy in one
 from model.era import Era, EraRepo                                   # era uuid for figure maids
-from model.maid import Maid, MaidOffer, MaidRepo                     # her row, offers
+from model.maid import Maid, MaidOffer, MaidRepo, PlayerMaid         # the maid, offers, a player's version of her
+from model.player import PlayerLog, PlayerRepo                    # 升級紀錄 (maid_level_up)
 from uuid_utils.compat import uuid7                                  # new ids
 
 TZ = ZoneInfo("Asia/Taipei")                                         # the wage day
@@ -44,15 +46,14 @@ def starting(db, p, era: str) -> int:
         return 0                                                     # no starters in this era / already given here
     pool = [m for m in listed if _era_pic(db, p, era, "persona", m["id"])]
     e = EraRepo(db).by_code(Era, era)                                # her era row
-    have = r.source_ids(p.id)
+    have = r.maid_ids(p.id)                                          # maids she has now
     pool = [m for m in pool if m["id"] not in have]
     now, n = now_ms(), int(setting.get(db, "starting_maids"))
     picks = random.sample(pool, min(n, len(pool)))                   # owner 12-01: fully random
     for m in picks:
-        r.add(Maid(id=uuid7(), kind="persona", status="approved", player_id=p.id, era_id=e.id,   # non-era maid: no site / event
-                   data={k: m.get(k) for k in ("id", "name", "nickname", "level", "stats", "weapon", "traits", "persona") if k in m},
-                   source_id=m["id"], hired_at=now, paid_day=day(now)))   # first wage tomorrow
-    r.commit()                                                       # all or none (uq_maid_player_id_source_id)
+        hire(r, p.id, Maid(id=m["id"], kind="persona", status="approved", era_id=e.id,   # non-era maid: no site / event
+                            data=maid_data(m)), now)                     # her row once; this player's version of her
+    r.commit()                                                       # all or none
     return len(picks)
 
 
@@ -69,7 +70,7 @@ def offer_after_win(db, p, b: Battle) -> MaidOffer | None:
         return None                                                  # not set / this event was won before
     d = era_c.get_data(db, b.era_code) or {}                         # era.json
     u, r = d.get("universe") or {}, MaidRepo(db)
-    picked = r.offered_ids(p.id) | r.source_ids(p.id)                # past picks + maids held now
+    picked = r.offered_ids(p.id) | r.maid_ids(p.id)                  # past picks + maids held now
     figs = [f for f in u.get("figure") or [] if f.get("maid")]       # all fig-maids of the era
     regs = (u.get("maid") or {}).get("list") or []                   # all reg-maids of the era
     events = sum(len(s.get("events") or []) for s in d.get("sites") or [])   # total events
@@ -119,22 +120,19 @@ def accept(db, p, offer_id: uuid.UUID) -> dict:
         raise AppError(404, "offer.not_found", "沒有這個邀約")
     if o.status != "open" or o.expires_at <= now_ms():
         r.rollback(); raise AppError(409, "offer.closed", "這個邀約已經結束")
-    if o.source_id in r.source_ids(p.id):
+    if o.source_id in r.maid_ids(p.id):                              # source_id = her maid_id
         r.rollback(); raise AppError(409, "offer.have", "她已經在你身邊")
     d = era_c.get_data(db, o.era_code) or {}
     src = _source(d, o.kind, o.source_id)
     era = EraRepo(db).by_code(Era, o.era_code)
     now = now_ms()
     famous = o.kind == "famous"                                      # fig-maid: era + figure; reg-maid: era + era.json site + event (0040)
-    m = Maid(id=uuid7(), kind=o.kind, status="approved", player_id=p.id, era_id=era.id if era else None,
-             figure_id=o.source_id if famous else None, era_site=None if famous else src.get("site_id"),
-             era_event=None if famous else src.get("event_id"), data={k: src.get(k) for k in
-             ("id", "name", "nickname", "level", "stats", "weapon", "traits", "persona") if k in src},
-             source_id=o.source_id, hired_at=now, paid_day=day(now))
-    r.add(m)
-    o.status, o.maid_id = "hired", m.id
+    pm, m = hire(r, p.id, Maid(id=o.source_id, kind=o.kind, status="approved", era_id=era.id if era else None,
+                                figure_id=o.source_id if famous else None, era_site=None if famous else src.get("site_id"),
+                                era_event=None if famous else src.get("event_id"), data=maid_data(src)), now)
+    o.status, o.maid_id = "hired", m.id                              # the offer names her maid_id
     r.commit()                                                       # maid + offer together; a clash -> Clash -> 409
-    return {"maid": staff_one(db, p, m)}
+    return {"maid": staff_one(db, p, pm, m)}
 
 
 def decline(db, p, offer_id: uuid.UUID) -> dict:
@@ -149,98 +147,103 @@ def decline(db, p, offer_id: uuid.UUID) -> dict:
 
 
 # ---------- training ----------
-def train(db, p, maid_id: uuid.UUID) -> dict:
+def train(db, p, maid_id: str) -> dict:
     """Pay training_rules.levels[her level].fee coins; she is in class training_rules.levels[lv].hours, then one level up."""
     r = MaidRepo(db)
-    m = _mine(db, p, maid_id)
-    _finish(db, m)
-    if m.training_to:
+    pm, m = _mine(db, p, maid_id)                                    # this player's version of her
+    pm = _finish(db, pm)
+    if pm.training_to:
         raise AppError(409, "maid.in_class", "她正在上課")
-    if _busy(db, p, m):
+    if _busy(db, p, pm):
         raise AppError(409, "maid.busy", "她正在出擊或搜寶")
-    lv = int((m.data or {}).get("level") or 1)
+    lv = int((pm.data or {}).get("level") or 1)                      # her level in this player's game
     tr = setting.get(db, "training_rules", None)
     if not tr:
         raise AppError(409, "maid.no_training", "訓練課還沒開")
     step = tr["levels"].get(str(lv))
     if not step:
         raise AppError(409, "maid.top_level", "她已經是最高等級")
-    pbl.award_many(db, p.id, [("coin", -int(step["fee"]), "maid_training", f"train:{m.id}:{lv}")])   # 409 points.insufficient
-    m = r.lock(m.id)
-    m.training_to, m.training_until = lv + 1, now_ms() + int(step["hours"] * 3_600_000)
+    pbl.award_many(db, p.id, [("coin", -int(step["fee"]), "maid_training", f"train:{m.id}:{pm.hired_at}:{lv}")])   # hired_at: a re-hire may train the same level again
+    pm = r.mine(p.id, m.id, lock=True)
+    pm.training_to, pm.training_until = lv + 1, now_ms() + int(step["hours"] * 3_600_000)
     r.commit()
-    return {"maid": staff_one(db, p, m)}
+    return {"maid": staff_one(db, p, pm, m)}
 
 
-def train_skip(db, p, maid_id: uuid.UUID) -> dict:
+def train_skip(db, p, maid_id: str) -> dict:
     """Gems to end the class now: training_rules.gems_per_hour per started hour left."""
     r = MaidRepo(db)
-    m = _mine(db, p, maid_id)
-    if not m.training_to:
+    pm, m = _mine(db, p, maid_id)
+    if not pm.training_to:
         raise AppError(409, "maid.not_in_class", "她沒有在上課")
-    left = m.training_until - now_ms()
+    left = pm.training_until - now_ms()
     if left > 0:
         gems = math.ceil(left / 3_600_000) * int((setting.get(db, "training_rules", None) or {}).get("gems_per_hour") or 0)
         if gems:
-            pbl.award_many(db, p.id, [("gem", -gems, "maid_training_skip", f"train:{m.id}:{m.training_to}:skip")])
-        m = r.lock(m.id)
-        m.training_until = now_ms()
+            pbl.award_many(db, p.id, [("gem", -gems, "maid_training_skip", f"train:{m.id}:{pm.hired_at}:{pm.training_to}:skip")])
+        pm = r.mine(p.id, m.id, lock=True)
+        pm.training_until = now_ms()
         r.commit()
-    _finish(db, m)
-    return {"maid": staff_one(db, p, m)}
+    pm = _finish(db, pm)
+    return {"maid": staff_one(db, p, pm, m)}
 
 
-def _finish(db, m: Maid) -> None:
+def _finish(db, pm: PlayerMaid) -> PlayerMaid:
     """Class over: level = training_to; each stat + training_rules.levels[old level].gain[stat], at most the new level's
-    top (level_stat_ranges); stamina unchanged."""
-    if not m.training_to or m.training_until > now_ms():
-        return
+    top (level_stat_ranges); stamina unchanged. Returns her row as it is now."""
+    if not pm.training_to or pm.training_until > now_ms():
+        return pm
     r = MaidRepo(db)
-    m = r.lock(m.id)
-    if not m.training_to:                                            # another request finished it
-        r.commit(); return
-    lv, d = m.training_to, dict(m.data or {})
+    pm = r.mine(pm.player_id, pm.maid_id, lock=True)                 # locked: one request finishes it
+    if not pm.training_to:                                           # another request finished it
+        r.commit(); return pm
+    lv, d = pm.training_to, dict(pm.data or {})
     gain = (((setting.get(db, "training_rules", None) or {}).get("levels") or {}).get(str(lv - 1)) or {}).get("gain") or {}   # the class lv-1 -> lv
     ranges = setting.get(db, "level_stat_ranges")["stats"]
     st = dict(d.get("stats") or {})
     for k, g in gain.items():
         if k in ranges:
             st[k] = min(ranges[k][str(lv)][1], int(st.get(k) or 0) + int(g))
-    r.set_data(m, {**d, "level": lv, "stats": st})
-    m.training_to = m.training_until = None
-    r.commit()
+    r.set_data(pm, {**d, "level": lv, "stats": st})
+    pm.training_to = pm.training_until = None
+    PlayerRepo(db).add_logs([PlayerLog(id=uuid7(), player_id=pm.player_id, kind="maid_level_up",   # owner 12-04: 玩家等級 counts it
+                                       detail={"maid_id": pm.maid_id, "from": lv - 1, "to": lv})])   # one commit with her new level
+    return pm
 
 
 # ---------- wages ----------
 def daily(db, player_id: uuid.UUID) -> dict:
     """Every maid of this player: each wage day since paid_day (at most 31) — her level's wage from the wallet
-    (idempotent key wage:<maid>:<day>); paid -> unpaid_days 0; short -> unpaid_days + 1, and at unpaid_days_to_leave she
+    (idempotent key wage:<maid_id>:<hired_at>:<day>); paid -> unpaid_days 0; short -> unpaid_days + 1, and at unpaid_days_to_leave she
     leaves (left_reason unpaid). Also finishes classes that ended."""
     r, now = MaidRepo(db), now_ms()
     today, leave_at = day(now), setting.get(db, "unpaid_days_to_leave", None)   # unset: nobody leaves yet
     out = {"paid": 0, "unpaid": 0, "left": 0}
-    for m in r.staff(player_id):
-        _finish(db, m)
-        d0 = datetime.strptime(str(m.paid_day or today), "%Y%m%d")
+    for pm, _m in r.staff(player_id):                                # this player's maids still here
+        pm = _finish(db, pm)
+        d0 = datetime.strptime(str(pm.paid_day or today), "%Y%m%d")
         days = [int((d0 + timedelta(days=i)).strftime("%Y%m%d")) for i in range(1, 32)]
         for dd in [x for x in days if x <= today]:
-            wage = _wage(db, int((m.data or {}).get("level") or 1))
+            wage = _wage(db, int((pm.data or {}).get("level") or 1))
             ok = True
             if wage:
                 try:
-                    pbl.award_many(db, player_id, [("coin", -wage, "maid_wage", f"wage:{m.id}:{dd}")])
+                    pbl.transfer(db, ("player", player_id), ("maid", pm.maid_id, player_id), "coin", wage, "maid_wage",
+                                 f"wage:{pm.maid_id}:{pm.hired_at}:{dd}")   # owner 12-04: her book in this player's game; hired_at: re-hired the same day
                 except AppError as e:
                     if e.code != "points.insufficient":
                         raise
                     ok = False
-            m = r.lock(m.id)
-            m.paid_day, m.unpaid_days = dd, (0 if ok else m.unpaid_days + 1)
+            pm = r.mine(player_id, pm.maid_id, lock=True)
+            pm.paid_day, pm.unpaid_days = dd, (0 if ok else pm.unpaid_days + 1)
             out["paid" if ok else "unpaid"] += 1
-            if leave_at and m.unpaid_days >= int(leave_at):
-                m.left_at, m.left_reason = now, "unpaid"
+            if leave_at and pm.unpaid_days >= int(leave_at):
+                pm.left_at, pm.left_reason = now, "unpaid"
+                r.add(PlayerLog(id=uuid7(), player_id=player_id, kind="maid_left", at=now,   # owner 12-04 (via rule): every leave
+                                detail={"maid_id": pm.maid_id, "reason": pm.left_reason}))   # staged: same commit as left_at
                 out["left"] += 1
             r.commit()
-            if m.left_at:
+            if pm.left_at:
                 break
     return out
 
@@ -249,43 +252,66 @@ def daily(db, player_id: uuid.UUID) -> dict:
 def staff(db, p) -> list[dict]:
     """My maids now (我的女僕, 出擊準備): picture, name, level, wage, four stats (stamina now), class, unpaid days, busy."""
     out = []
-    for m in MaidRepo(db).staff(p.id):
-        _finish(db, m)
-        out.append(staff_one(db, p, m))
+    for pm, m in MaidRepo(db).staff(p.id):
+        out.append(staff_one(db, p, _finish(db, pm), m))
     return out
 
 
-def staff_one(db, p, m: Maid) -> dict:
-    d = m.data or {}
+def staff_one(db, p, pm: PlayerMaid, m: Maid) -> dict:
+    """One of my maids: id = her maid_id; level, stats, wage, class = this player's version of her."""
+    d = pm.data or {}
     lv = int(d.get("level") or 1)
     ranges, smax = setting.get(db, "level_stat_ranges")["stats"], setting.get(db, "stamina_max")
-    st = {**(d.get("stats") or {}), "stamina": maid_state.stamina(db, m.id)}
-    return {"id": str(m.id), "kind": m.kind, "name": d.get("name") or {}, "level": lv, "wage": _wage(db, lv),
-            "image": _main_pic(db, m, p), "unpaid_days": m.unpaid_days,
-            "training": {"to": m.training_to, "until": m.training_until} if m.training_to else None,
-            "busy": _busy(db, p, m),
+    st = {**(d.get("stats") or {}), "stamina": maid_state.stamina(db, p.id, m.id)}
+    return {"id": m.id, "kind": m.kind, "name": d.get("name") or {}, "level": lv, "wage": _wage(db, lv),
+            "image": _main_pic(db, m, p), "unpaid_days": pm.unpaid_days,
+            "training": {"to": pm.training_to, "until": pm.training_until} if pm.training_to else None,
+            "busy": _busy(db, p, pm),
             "stats": {k: {"value": st.get(k), "max": (ranges[k][str(lv)][1] if k in ranges else smax), "level": lv} for k in STATS}}
 
 
 def usable(db, p, maid_id: str) -> dict:
     """One of my maids that may go now (sortie / raid): mine, here, not in class, not busy. 404 / 409 otherwise."""
-    m = _mine(db, p, uuid.UUID(maid_id))
-    _finish(db, m)
-    if m.training_to:
+    pm, m = _mine(db, p, maid_id)
+    pm = _finish(db, pm)
+    if pm.training_to:
         raise AppError(409, "maid.in_class", "她正在上課")
-    return staff_one(db, p, m)
+    return staff_one(db, p, pm, m)
 
 
 # ---------- helpers ----------
-def _mine(db, p, maid_id: uuid.UUID) -> Maid:
-    m = MaidRepo(db).get(maid_id)
-    if m is None or p is None or m.player_id != p.id or m.left_at:
+def _mine(db, p, maid_id: str) -> tuple[PlayerMaid, Maid]:
+    """This player's version of her and her own row; 404 when she is not this player's (or left)."""
+    r = MaidRepo(db)
+    pm = r.mine(p.id, maid_id) if p is not None else None            # (player_id, maid_id)
+    if pm is None or pm.left_at:
         raise AppError(404, "maid.not_found", "沒有這位女僕")
-    return m
+    return pm, r.get(maid_id)
 
 
-def _busy(db, p, m: Maid) -> bool:
-    return any(b.maid_id == m.id for b in BattleRepo(db).running_all(p.id, now_ms()))   # in a sortie or a raid now
+def hire(r: MaidRepo, player_id: uuid.UUID, m: Maid, now: int) -> tuple[PlayerMaid, Maid]:
+    """Her row (made once, the first time any player gets her) + this player's version of her, staged. A maid who
+    left this player comes back on the same row, fresh (owner 12-04: one row per player per maid)."""
+    have = r.get(m.id)                                               # another player may have her already
+    if have is None:
+        r.add(m); have = m                                           # first time anywhere
+    pm = r.mine(player_id, m.id, lock=True)                          # had her before?
+    if pm is None:
+        pm = PlayerMaid(player_id=player_id, maid_id=m.id); r.add(pm)
+    pm.data, pm.hired_at, pm.paid_day = dict(m.data or have.data or {}), now, day(now)   # her start values; first wage tomorrow
+    pm.unpaid_days, pm.training_to, pm.training_until, pm.left_at, pm.left_reason = 0, None, None, None, None
+    r.add(PlayerLog(id=uuid7(), player_id=player_id, kind="maid_hired", at=now,   # owner 12-04 (via rule): every hire, start maids too
+                    detail={"maid_id": m.id}))                      # staged: one commit with her player_maid row
+    return pm, have
+
+
+def maid_data(src: dict) -> dict:
+    """Her own data from era.json (the fields a maid row keeps)."""
+    return {k: src.get(k) for k in ("id", "name", "nickname", "level", "stats", "weapon", "traits", "persona") if k in src}
+
+
+def _busy(db, p, pm: PlayerMaid) -> bool:
+    return any(b.maid_id == pm.maid_id for b in BattleRepo(db).running_all(p.id, now_ms()))   # in a sortie or a raid now
 
 
 def _wage(db, lv: int) -> int:
@@ -304,25 +330,20 @@ def _source(d: dict, kind: str, sid: str) -> dict:
 def _main_pic(db, m: Maid, p=None) -> str | None:
     """Her main picture: era_front of her set (start maids and era maids: s{k}_era_front; figure maids: era_front)."""
     era = _era_of(db, m)
-    return _era_pic(db, p, era, m.kind, m.source_id) if era and p else None
+    return _era_pic(db, p, era, m.kind, m.id) if era and p else None   # her pictures are named by her maid_id
 
 
-def pic_of(db, maid_id: str, slot: str) -> str | None:
-    """Any picture slot of one player's maid (battle_fight_l / _r on the battle screen), in her owner's set k."""
-    m = MaidRepo(db).get(uuid.UUID(maid_id))
+def pic_of(db, player_id: uuid.UUID, maid_id: str, slot: str) -> str | None:
+    """Any picture slot of one player's maid (battle_fight_l / _r on the battle screen), in that player's set k."""
+    from controller import player
+    m = MaidRepo(db).get(maid_id)
     era = _era_of(db, m) if m else None
-    return _era_pic(db, _owner(db, m), era, m.kind, m.source_id, slot) if era else None
+    return _era_pic(db, player.get(db, player_id), era, m.kind, m.id, slot) if era else None
 
 
 def _era_of(db, m: Maid) -> str | None:
     """Her era code (era_id, 0040: every player's maid has one)."""
     return EraRepo(db).get(Era, m.era_id).code if m.era_id else None
-
-
-def _owner(db, m: Maid):
-    """The player who has her (her picture set k is that player's)."""
-    from controller import player
-    return player.get(db, m.player_id)
 
 
 def _era_pic(db, p, era: str, kind: str, sid: str, slot: str = "era_front") -> str | None:

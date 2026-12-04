@@ -11,7 +11,7 @@ type L4 = Record<string, string>;
 type A = { id: string; status: string; variant: string | null; width: number | null; height: number | null; model: string; prompt: string | null;
            created_at: number; review_note: string | null; origin: unknown };
 type D = { id: string; kind: string; status: string; era_id: string | null; figure_id: string | null; created_at: number;
-           player: { id: string; display_name: string | null } | null; look: { key: string; code: string; name: L4 | null }[];
+           players: { id: string; display_name: string | null; left_at: number | null }[]; look: { key: string; code: string; name: L4 | null }[];   // players (0055): everyone who has her
            outfits: Record<string, Record<string, unknown>>; assets: A[];
            data: { id?: string; name?: L4; nickname?: L4; level?: number; stats?: Record<string, number>;
                    persona?: { id: string; expression?: L4; personality?: { traits?: L4; speech?: L4 } } } };
@@ -45,7 +45,7 @@ export default function MaidPage() {
           <div>en {n.en || '—'} · ja {n.ja || '—'} · zh_cn {n.zh_cn || '—'}</div>
           <div className="font-mono text-xs">{d.data.id} · {d.id}</div>
           <div>{t('era')}：{d.era_id ?? t('noEra')}{d.figure_id ? ` · ${t('figure')} ${d.figure_id}` : ''} · {t('status')}：{d.status}</div>
-          <div>{t('player')}：{d.player ? <a className="text-sky-700 underline" href={`/${locale}/players/${d.player.id}`}>{d.player.display_name || d.player.id}</a> : '—'}</div>
+          <div>{t('player')}：{d.players.length ? d.players.map((p, i) => <span key={p.id}>{i ? '、' : ''}<a className="text-sky-700 underline" href={`/${locale}/players/${p.id}`}>{p.display_name || p.id}</a>{p.left_at ? ' ✕' : ''}</span>) : '—'}</div>
           <div>{t('level')}：{d.data.level ?? '—'} · {Object.entries(d.data.stats ?? {}).map(([k, v]) => `${t(`stat.${k}`)} ${v}`).join('、')}</div>
           <div>{t('created')}：{new Date(d.created_at).toLocaleString()}</div>
         </div>

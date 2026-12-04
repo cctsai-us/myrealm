@@ -1,0 +1,172 @@
+[
+ {
+  "id": "str（12 個英文字母）",
+  "metro": "str（都市的 Wikidata id，對到 estates/metros.json，必須是選用的，例如 Q1867）",
+  "region": "str（國碼，取自 estates/metros.json 這個都市的 country，例如 TW；伺服器填入）",
+  "center": {
+   "landmark": "str（中心地標的 Wikidata id，例如 Q83101）",
+   "lat": "float",
+   "lon": "float（Wikidata P625）"
+  },
+  "area": {
+   "radius_m": "int（區域半徑，公尺，以 center 為圓心）",
+   "terrain": "str|null（高度圖素材 id，公尺＝R×256＋G；null＝平地）",
+   "heights": {
+    "n": "int（每邊點數）",
+    "h": [
+     "int（公尺，由北往南、由西往東）"
+    ]
+   },
+   "lod": [
+    {
+     "to_m": "int（這一層畫到離中心幾公尺；由內往外遞增，最後一層＝radius_m）",
+     "detail": "str（full／box／ground）",
+     "shadow": "bool"
+    }
+   ],
+   "hill": {
+    "mode": "str（skip／terrace／follow）",
+    "max_slope_deg": "float"
+   },
+   "slope": {
+    "on": "bool",
+    "from_m": "int（比中心地面高幾公尺以上算山坡）",
+    "max_slope_deg": "float",
+    "every_m": "float（房子間距）",
+    "floors": "[int,int]",
+    "size_m": "[float,float]",
+    "colors": [
+     "#hex"
+    ],
+    "roof": [
+     "#hex"
+    ]
+   }
+  },
+  "weather": {
+   "now": "str（kinds 的一個 key）",
+   "kinds": {
+    "<key>": {
+     "name": {
+      "en": "str",
+      "ja": "str",
+      "zh_tw": "str",
+      "zh_cn": "str"
+     },
+     "sky": "#hex（地平線）",
+     "sky_top": "#hex（天頂）",
+     "fog": "[float,float]（鏡頭距離的倍數）",
+     "clouds": "int",
+     "cloud": "#hex",
+     "sun": "float",
+     "ambient": "float",
+     "rain": "int（0＝不下雨）",
+     "rain_speed": "float"
+    }
+   }
+  },
+  "sky": {
+   "dist": "float（雲離鏡頭）",
+   "el_deg": "[float,float]（雲的仰角）",
+   "size": "float（雲大小倍數）",
+   "drift": "float（雲飄速 rad/s）",
+   "grad": "[float,float]（天空漸層起訖，0–1 的高度）"
+  },
+  "camera": {
+   "fov": "float（視角°）",
+   "fly_s": "float（降落秒數）",
+   "start_x": "float（起點高度，終點距離的倍數）",
+   "end_dir": "[float,float,float]（終點方向）",
+   "margin": "float（畫面留白）",
+   "min_x": "float",
+   "max_x": "float（最近／最遠，終點距離的倍數）",
+   "polar_max_deg": "float（最低仰角°）",
+   "night_exposure": "float（夜晚最暗時的曝光 0–1）",
+   "sky_light": "float（天空散射光的比例，加在環境光上）"
+  },
+  "blocks": {
+   "cell_m": "int（一格幾公尺）",
+   "block_w": "int",
+   "block_d": "int（街區寬、深，格）",
+   "ns_streets": "int",
+   "ew_streets": "int（街區內的南北、東西向街道數）",
+   "buildings_min": "int",
+   "buildings_max": "int（中心街區的建築數）",
+   "highrise_share": "float（高樓比例 0–1）",
+   "highrise_floors": "[int,int]",
+   "shop_floors": "[int,int]",
+   "flat_max_m": "int（比中心地面高幾公尺以上不放街區）"
+  },
+  "street": {
+   "tree_every": "float",
+   "lamp_every": "float（樹、路燈間距，格）",
+   "cars_per_street": "int",
+   "car_speed": "float",
+   "traffic_rings": "int（有車的街區圈數）"
+  },
+  "tower": {
+   "tiers": "int（中心塔節數）",
+   "parts_pct": "[int,int,int,int]（底座／各節／頂／天線，合計 100）"
+  },
+  "window": {
+   "w": "float（窗寬）",
+   "alpha": "float（濃度 0–1）"
+  },
+  "look": {
+   "floor_h": "float（一層樓高，格）",
+   "ground": "#hex",
+   "street": "#hex",
+   "center": "#hex",
+   "highrise": [
+    "#hex"
+   ],
+   "shop": [
+    "#hex"
+   ],
+   "forest": "#hex",
+   "window": "#hex",
+   "tree": "#hex",
+   "trunk": "#hex",
+   "lamp": "#hex",
+   "roof": "#hex",
+   "cars": [
+    "#hex"
+   ]
+  },
+  "map": {
+   "max_zoom": "float",
+   "dive_zoom": "float（點地標拉近倍數）",
+   "dive_s": "float",
+   "fade_s": "float",
+   "label_bg": "#hex",
+   "label_px": "int"
+  },
+  "buildings": [
+   {
+    "id": "str（12 個英文字母）",
+    "name": {
+     "en": "str",
+     "ja": "str",
+     "zh_tw": "str",
+     "zh_cn": "str"
+    },
+    "model": "str|null（glb 素材 id；null＝照參數畫方塊）",
+    "footprint_m": "[float,float]",
+    "floors": "int",
+    "color": "#hex|null",
+    "fit": "str（flat／slope）"
+   }
+  ],
+  "placements": [
+   {
+    "building": "str（buildings 的 id）",
+    "lat": "float",
+    "lon": "float",
+    "rot_deg": "float",
+    "by": "str（admin／player／rule）",
+    "player": "str|null"
+   }
+  ],
+  "updated_at": "int（ms）"
+ }
+]

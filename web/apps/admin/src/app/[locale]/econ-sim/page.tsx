@@ -10,13 +10,18 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 type Names = Record<string, string>;
 type Scenario = { id: string; name: Names; visits: number; bet: number; away: number[][]; maids: Record<string, number>;
                   hires: { day: number; level: number }[]; trains: { day: number; from: number; count: number }[];
-                  share?: number; gem_skip?: number };   // owner 12-03: players of this type in the crowd, share of them who skip with gems
+                  share?: number; gem_skip?: number;   // owner 12-03: players of this type in the crowd, share of them who skip with gems
+                  gem_packs?: Pack[] };                // owner 12-04: 寶石包 bought a day, from 商城
+type Pack = { item: string; per_day: number; currency: string };
+type ShopItem = { id: string; name: Names; prices: Record<string, number> | null; active: boolean };   // GET /admin/shop/items
+type Lv = { mean: number; p10: number; p90: number };      // 玩家等級 at the end of a day
 type Day = { mean: number; p10: number; p90: number; maids: number };
 type Params = { wages: Record<string, number>; unpaid_days: number; days: number; runs: number; players?: number; npcs?: number; events_per_day?: number | null; win_rates?: number[] };   // win_rates: runs saved before 12-03
 type NpcDay = { ahead_pct: number | null; paused: number };   // econ_sim.run npc_days
 type Saved = { id: string; name: string; created_at: number; params: Params };   // the list carries every parameter (no results)
 type Result = { scenario: string; name: Names; players?: number; win_rate?: number; days: Day[]; totals: Record<string, number>; left: number;
-                fights_a_day?: number; event_loss?: number | null; coin_per_min?: number | null; gem_in_coins?: number | null };   // ? = runs saved before 12-03 lack it
+                fights_a_day?: number; event_loss?: number | null; coin_per_min?: number | null; gem_in_coins?: number | null;
+                levels?: Lv[] | null; xp_by_code?: Record<string, number> };   // 玩家等級 (owner 12-04)   // ? = runs saved before 12-03 lack it
 const LEVELS = ['1', '2', '3', '4', '5'];
 const TOT = ['slot', 'battle', 'raid', 'robbed', 'fee', 'wage', 'training', 'gem_in', 'gem_out'] as const;   // per day, in this order
 const inp = 'rounded border px-2 py-1 w-24';
@@ -51,6 +56,7 @@ export default function EconSimPage() {
   const [saved, setSaved] = useState<Saved[]>([]);                   // 已儲存 list
   const [name, setName] = useState('');                              // the name to save under
   const [openId, setOpenId] = useState<string | null>(null);         // the saved run shown now
+  const [packs, setPacks] = useState<ShopItem[]>([]);                // 寶石包 on sale (real money)
   const loadSaved = () => api<Saved[]>('/econ-sim/runs').then(setSaved).catch(() => {});
 
   useEffect(() => {                                                  // start from what is saved
@@ -59,6 +65,7 @@ export default function EconSimPage() {
     api<{ value: number }>('/settings/events_per_day').then((r) => setEpd(r.value)).catch(() => {});   // the game's value to start from
     api<{ value: Scenario[] }>('/settings/econ_scenarios').then((r) => setSc(r.value)).catch((e) => setMsg(e.message));
     loadSaved();
+    api<ShopItem[]>('/shop/items').then((r) => setPacks(r.filter((x) => x.active && x.prices))).catch(() => setPacks([]));
   }, []);
   const edit = (i: number, patch: Partial<Scenario>) => setSc(sc.map((x, j) => (j === i ? { ...x, ...patch } : x)));
   const add = () => setSc([...sc, { ...(sc[sc.length - 1] ?? {} as Scenario), id: Math.random().toString(36).slice(2, 8),
@@ -129,7 +136,7 @@ export default function EconSimPage() {
 
     <section className="space-y-2 overflow-x-auto">{/* the scenarios */}
       <h2 className="font-semibold">{t('scenarios')}</h2>
-      <table className="text-sm"><thead><tr>{['name', 'share', 'visits', 'bet', 'away', 'hires', 'trains', 'gem_skip', ''].map((k) =>
+      <table className="text-sm"><thead><tr>{['name', 'share', 'visits', 'bet', 'away', 'hires', 'trains', 'gem_skip', 'gem_packs', ''].map((k) =>
         <th key={k} className="px-1 text-left">{k.startsWith('lv') ? t('level', { lv: k.slice(2) }) : k ? t(`col_${k}`) : ''}</th>)}</tr></thead>
       <tbody>{sc.map((s, i) => <tr key={s.id}>
         <td><input className="rounded border px-1 w-28" value={s.name[loc] ?? ''} onChange={(e) => edit(i, { name: { ...s.name, [loc]: e.target.value } })} /></td>
@@ -140,6 +147,7 @@ export default function EconSimPage() {
         <td><input className="rounded border px-1 w-24" defaultValue={hireTxt(s.hires)} onBlur={(e) => edit(i, { hires: hireOf(e.target.value) })} /></td>
         <td><input className="rounded border px-1 w-24" defaultValue={trainTxt(s.trains)} onBlur={(e) => edit(i, { trains: trainOf(e.target.value) })} /></td>
         <td><input className="rounded border px-1 w-16" type="number" step="0.01" value={s.gem_skip ?? 0} onChange={(e) => edit(i, { gem_skip: Number(e.target.value) })} /></td>{/* 0.01 = 1% */}
+        <td><Packs list={s.gem_packs ?? []} items={packs} loc={loc} t={t} set={(v) => edit(i, { gem_packs: v })} /></td>
         <td><button onClick={() => setSc(sc.filter((_, j) => j !== i))} className="text-red-600">{t('remove')}</button></td>
       </tr>)}</tbody></table>
       <p className="text-xs text-slate-500">{t('formats')}</p>
@@ -175,10 +183,42 @@ export default function EconSimPage() {
         <thead><tr><th className="px-2 text-left">{t('npc_day')}</th><th className="px-2 text-right">{t('npc_ahead')}</th><th className="px-2 text-right">{t('npc_paused')}</th></tr></thead>
         <tbody>{npcDays.map((d, i) => <tr key={i}><td className="px-2">{i + 1}</td>
           <td className="px-2 text-right">{d.ahead_pct != null ? `${d.ahead_pct.toFixed(1)}%` : '–'}</td><td className="px-2 text-right">{Math.round(d.paused * 100)}%</td></tr>)}</tbody></table>}
+      {res.some((r) => r.levels) && <div className="overflow-x-auto"><table className="text-sm"><caption className="text-left font-semibold">{t('levels_title')}</caption>
+        <thead><tr><th className="px-2 text-left">{t('r_name')}</th>{(res.find((r) => r.levels)?.levels ?? []).map((_, d) => <th key={d} className="px-2 text-right">{d + 1}</th>)}</tr></thead>
+        <tbody>{res.filter((r) => r.levels).map((r) => <tr key={`lv${r.scenario}`}><td className="px-2">{r.name[loc]}</td>
+          {(r.levels ?? []).map((d, i) => <td key={i} className="px-2 text-right whitespace-nowrap" title={`p10 ${d.p10} / p90 ${d.p90}`}>{d.mean.toFixed(1)}</td>)}</tr>)}</tbody></table>
+        <p className="text-xs text-slate-500">{t('levels_help')}</p></div>}
+      {res.some((r) => r.xp_by_code && Object.keys(r.xp_by_code).length) && (() => {
+        const codes = [...new Set(res.flatMap((r) => Object.keys(r.xp_by_code ?? {})))].sort();   // codes that gave xp
+        return <div className="overflow-x-auto"><table className="text-sm"><caption className="text-left font-semibold">{t('xp_title')}</caption>
+          <thead><tr><th className="px-2 text-left">{t('r_name')}</th>{codes.map((c) => <th key={c} className="px-2 text-right font-mono">{c}</th>)}</tr></thead>
+          <tbody>{res.map((r) => <tr key={`xp${r.scenario}`}><td className="px-2">{r.name[loc]}</td>
+            {codes.map((c) => <td key={c} className="px-2 text-right">{r.xp_by_code?.[c] != null ? n0(r.xp_by_code[c]) : '–'}</td>)}</tr>)}</tbody></table>
+          <p className="text-xs text-slate-500">{t('xp_help')}</p></div>; })()}
       <p className="text-sm text-slate-600">{t('chart_help')}</p>
       <div className="grid gap-4 md:grid-cols-2">{res.map((r) => <Chart key={`${r.scenario}${r.win_rate}`} r={r} t={t}
         title={r.players != null ? t('chart_title_n', { name: r.name[loc], n: r.players }) : t('chart_title', { name: r.name[loc], rate: Math.round((r.win_rate ?? 0) * 100) })} />)}</div>
     </section>}
+  </div>;
+}
+
+function Packs({ list, items, loc, t, set }: { list: Pack[]; items: ShopItem[]; loc: string;
+                 t: ReturnType<typeof useTranslations>; set: (v: Pack[]) => void }) {
+  // owner 12-04: a scenario's 寶石包 a day: which 商城 item, how many a day, which currency (from the item's prices)
+  const up = (i: number, patch: Partial<Pack>) => set(list.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+  return <div className="space-y-1">{list.map((x, i) => { const it = items.find((y) => y.id === x.item);
+    return <div key={i} className="flex items-center gap-1">
+      <select className="rounded border px-1" value={x.item} onChange={(e) => { const n = items.find((y) => y.id === e.target.value);
+        up(i, { item: e.target.value, currency: Object.keys(n?.prices ?? {})[0] ?? '' }); }}>
+        {!it && <option value={x.item}>{t('pack_gone')}</option>}
+        {items.map((y) => <option key={y.id} value={y.id}>{y.name[loc] ?? y.id}</option>)}</select>
+      <input className="rounded border px-1 w-12" type="number" min={0} value={x.per_day} onChange={(e) => up(i, { per_day: Number(e.target.value) })} />
+      <span className="text-xs">{t('pack_per_day')}</span>
+      <select className="rounded border px-1" value={x.currency} onChange={(e) => up(i, { currency: e.target.value })}>
+        {Object.keys(it?.prices ?? {}).map((c) => <option key={c} value={c}>{c}</option>)}</select>
+      <button onClick={() => set(list.filter((_, j) => j !== i))} className="text-red-600">×</button></div>; })}
+    {items.length > 0 && <button onClick={() => set([...list, { item: items[0].id, per_day: 1, currency: Object.keys(items[0].prices ?? {})[0] ?? '' }])}
+      className="rounded bg-slate-100 px-2 text-xs">{t('pack_add')}</button>}
   </div>;
 }
 

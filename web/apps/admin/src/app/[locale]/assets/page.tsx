@@ -1,14 +1,15 @@
 'use client';                                                        // admin page runs in the browser
-// 女僕素材: one row per maid. Filters (all / approved / rejected, counted in maids), a "new outfit" block (text,
-// uniform photo, OK), and per row: #, tick, headshot (click = Embla gallery with approve/reject on each picture),
-// registry no, persona, default name, outfit count, status counts, latest time, action on the ticked maids.
+// 女僕素材: one row per maid. Filters (all / approved / rejected, counted in maids), and per row: #, tick, headshot
+// (click = Embla gallery with approve/reject on each picture), registry no, persona, default name, outfit count, status
+// counts, latest time, action on the ticked maids (owner 12-04: the outfit renders are removed; pose sets restored).
 import { useCallback, useEffect, useMemo, useState } from 'react';  // state, memo
 import { useLocale, useTranslations } from 'next-intl';             // ui text, the page language
 import { api } from '@/lib/api';                                     // same-origin admin API
 import MaidGallery from '@/components/MaidGallery';                  // the pop-up carousel
 import Breadcrumbs from '@/components/Breadcrumbs';
 import OutfitsTab from './OutfitsTab';
-import PoseStatus from './PoseStatus';                               // custom tab: who has which pose pictures (owner 11-29)
+import TeamPicker from './TeamPicker';                               // 合照: any characters (owner 12-04)
+import PoseStatus from './PoseStatus';                               // custom tab: who has which pose pictures (owner 11-29; restored 12-04)
 import Link from 'next/link';
 import Pager, { pageOf, usePageSize } from '@/components/Pager';   // paging (setting admin_page_size)
 import HeadshotBox from './HeadshotBox';                            // 大頭照產女僕 (owner 12-02)
@@ -34,10 +35,7 @@ export default function AssetsPage() {                               // the page
   const [maids, setMaids] = useState<Record<string, Maid>>({});      // pool by id
   const [filter, setFilter] = useState<Filter>('all');               // default = all
   const [ticked, setTicked] = useState<Set<string>>(new Set());      // ticked maid ids
-  const [outfit, setOutfit] = useState('');                          // "new outfit" text
   const [suits, setSuits] = useState<{ code: string; name: string; names?: Record<string, string>; kind: string; active: boolean }[]>([]);   // Outfits tab rows
-  const [uniformCode, setUniformCode] = useState('');              // chosen uniform ('' = none)
-  const [battleCode, setBattleCode] = useState('');                // chosen battle suit ('' = none)
   const [sets, setSets] = useState(1);                               // "new maids": sets of 4
   type G = { queued: number; running: number };
   const [queue, setQueue] = useState<{ maid: G; custom: G } | null>(null);   // the queue by tab (owner 11-29: shown once)
@@ -167,32 +165,7 @@ export default function AssetsPage() {                               // the page
     send(ids, action).then(() => setTicked(new Set()));              // done with these
   };
 
-  const [sending, setSending] = useState(false);                   // between OK and the reply
-  const [skipped, setSkipped] = useState<string[]>([]);              // maids left out (no approved picture)
-  const generate = async () => {                                     // OK: new outfit for the ticked maids
-    const maidIds = [...ticked];                                     // ticked rows are maids
-    if (!maidIds.length) { setError(t('noneTicked')); return; }      // tick first
-    const codes = [uniformCode, battleCode].filter(Boolean);         // chosen uniform and / or battle suit (owner 11-29)
-    if (!outfit.trim() && !codes.length) { setError(t('noOutfit')); return; }   // words or an outfit needed
-    setError(''); setMsg(''); setSkipped([]); setSending(true);      // fresh; OK off until queued (owner 11-30: no double click)
-    try {
-      const ids: string[] = [], sk: string[] = [];                   // queued job ids, skipped maid ids (over the outfits)
-      for (const outfit_code of (codes.length ? codes : [null])) {   // one call per chosen outfit; none = the typed words only
-        const r = await api<{ queued: string[]; skipped: string[] }>('/maids/render', {   // queue the jobs
-          method: 'POST', body: JSON.stringify({ maid_ids: maidIds, outfit_text: outfit.trim(), ref_path: null, outfit_code }) });
-        ids.push(...r.queued); sk.push(...r.skipped);
-      }
-      outfitJobs.start(ids);                                         // progress bar (owner 11-30)
-      setSkipped([...new Set(sk)]);                                  // who was left out, by name
-      setTicked(new Set());                                          // done with these
-    } catch (e) { setError((e as Error).message); }                  // show it
-    finally { setSending(false); }                                   // OK on again
-  };
-
   const done = (k: string) => (n: number, f: number) => setMsg(t('jobsDone', { what: t(k), n, f }));   // 完成 n、失敗 f
-  const outfitJobs = useJobs('outfit', () => load(), done('outfitWhat'));   // 換服裝 (owner 11-30: a bar like the others)
-  const outfitBar = (d: number, n: number, _a: unknown, f: number, b: { runningN?: number; queuedN?: number }) =>
-    t('outfitBar', { n, d, r: b.runningN ?? 0, q: b.queuedN ?? 0, f });   // 換服裝：共 2 張｜已完成 0｜繪製中 1｜排隊中 1
   const genJobs = useJobs('gen', () => load(), done('generate'));    // 產生新女僕
   const poseJobs = useJobs('poses', () => load(), done('poseGo'));   // 產姿勢圖
   const teamJobs = useJobs('team', () => load(), done('teamGo'));    // 合照
@@ -220,22 +193,11 @@ export default function AssetsPage() {                               // the page
   const genPoses = async () => {                                     // POST /maids/poses (07): pictures of the ticked maids in a pose set
     setError(''); setMsg('');
     try {
-      const r = await api<{ queued: string[]; skipped: string[] }>('/maids/poses', { method: 'POST', body: JSON.stringify({ maid_ids: [...ticked], set: poseSet, outfit_code: teamOutfit || null }) });   // from her main picture in the picked outfit
+      const r = await api<{ queued: string[]; skipped: string[] }>('/maids/poses', { method: 'POST', body: JSON.stringify({ maid_ids: [...ticked], set: poseSet }) });   // from her main picture in the picked outfit
       setMsg(t('poseQueued', { n: r.queued.length, m: r.skipped.length }));
       poseJobs.start(r.queued);                                      // progress of these jobs
     } catch (e) { setError((e as Error).message); }
   };
-  const genTeam = async () => {                                      // 產合照: the ticked maids, in tick order = slot order
-    const ids = [...ticked];                                         // Set keeps tick order
-    if (ids.length !== slots) { setError(t('teamCount', { n: slots })); return; }   // one maid per slot
-    setError(''); setMsg('');                                        // fresh
-    try {
-      const r = await api<{ queued: string | string[] }>('/maids/team', { method: 'POST', body: JSON.stringify({ maid_ids: ids, layout, outfit_code: teamOutfit || null }) });   // everyone in the picked outfit
-      setMsg(t('teamQueued'));                                       // 已排入合照
-      teamJobs.start(([] as string[]).concat(r.queued));             // progress of this job
-    } catch (e) { setError((e as Error).message); }                  // show it
-  };
-
   const toggleLabel = (id: string) => {                              // pick / unpick a label in the pop-up (owner 11-29)
     const on = !want.has(id);
     const next = new Set(want); if (on) next.add(id); else next.delete(id); setWant(next);
@@ -300,74 +262,12 @@ export default function AssetsPage() {                               // the page
           {gen || starting ? t('generating') : t('generate')}</button>
         {gen && <JobBar b={gen} label={bar} />}                     {/* progress */}
       </div>
-      <div className="mb-3 flex flex-wrap items-center gap-3 rounded border bg-white p-3 text-sm">   {/* row 3: new outfit */}
-        <label className="flex items-center gap-2">{t('newOutfit')}   {/* 新服裝 */}
-          <input value={outfit} onChange={(e) => setOutfit(e.target.value)} className="w-80 rounded border px-2 py-1" />
-        </label>
-        {(['uniform', 'battle_suit'] as const).map((k) => (         // 制服 / 戰鬥服 dropdowns (owner 11-29), from the Outfits tab
-          <label key={k} className="flex items-center gap-2">{t(`outfits.kind.${k}`)}
-            <select value={k === 'uniform' ? uniformCode : battleCode} onChange={(e) => (k === 'uniform' ? setUniformCode : setBattleCode)(e.target.value)}
-                    className="rounded border px-2 py-1">
-              <option value="">{t('outfitNone')}</option>
-              {suits.filter((o) => o.kind === k && o.active).map((o) => <option key={o.code} value={o.code}>{o.names?.[lang] || o.name}</option>)}
-            </select>
-          </label>))}
-        <button onClick={generate} disabled={sending} className="rounded bg-sky-700 px-4 py-1 text-white disabled:opacity-40">OK</button>   {/* queue renders */}
-        {outfitJobs.batch && <JobBar b={outfitJobs.batch} label={outfitBar} />}   {/* progress (owner 11-30) */}
-        {skipped.length > 0 && <span className="text-red-700">{t('skippedWho', { n: skipped.length,
-          who: skipped.map((id) => maids[id]?.default_name || maids[id]?.registry_no || id.slice(0, 8)).join('、') })}</span>}
-      </div>
       </>)}
-      {tab === 'shots' && (                                          /* 選女僕: pop-up list with a search box (owner 11-29) */
-      <div className="mb-3 flex flex-wrap items-center gap-3 rounded border bg-white p-3 text-sm">
-        <button onClick={() => setPickOpen(true)} className="rounded bg-slate-800 px-4 py-1 text-white">{t('pickMaids')}</button>
-        <span className="text-slate-600">{[...ticked].map((id, k) => `${k + 1}. ${maids[id]?.default_name || maids[id]?.registry_no || id.slice(0, 8)}`).join('  ') || '—'}</span>
-      </div>)}
-      {pickOpen && (<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50" onClick={() => setPickOpen(false)}>   {/* outside click closes */}
-        <div className="relative max-h-[85vh] w-[34rem] overflow-auto rounded bg-white p-4 pt-10 text-sm" onClick={(e) => e.stopPropagation()}>
-          <button onClick={() => setPickOpen(false)} aria-label="close"
-                  className="absolute right-2 top-2 rounded px-2 text-lg text-slate-500 hover:bg-slate-100">×</button>
-          <div className="mb-2 flex flex-wrap gap-1">                {/* labels: pick one or more (none = every maid) */}
-            {labels.map((l) => <button key={l.id} onClick={() => toggleLabel(l.id)}
-                     className={`rounded-full px-3 py-1 ${want.has(l.id) ? 'bg-sky-700 text-white' : 'border bg-white'}`}>{l.name[lang] || l.name.zh_tw}（{l.count}）</button>)}
-            {!labels.length && <span className="text-slate-500">{t('noLabels')}</span>}
-          </div>
-          {(() => { const list = byMaid.filter((r) => r.n.approved && (!want.size || (maids[r.maid]?.labels ?? []).some((x) => want.has(x)))); return (<>   {/* approved main picture + any picked label */}
-            {pageOf(list, pp, size).map((r) => { const k = [...ticked].indexOf(r.maid); const a = r.pics.find((x) => x.status === 'approved') ?? r.head; return (
-              <label key={r.maid} className="flex cursor-pointer items-center gap-2 border-b py-1">
-                <input type="checkbox" checked={k >= 0} onChange={() => tick(r.maid)} />
-                <img src={`/api/v1/admin/assets/${a.id}/thumb?size=96&crop=head`} alt="" loading="lazy" className="h-10 w-10 rounded-full object-cover object-top" />
-                <span>{maids[r.maid]?.default_name || '—'}</span><span className="font-mono text-xs text-slate-400">{maids[r.maid]?.registry_no}</span>
-                {k >= 0 && <span className="ml-auto rounded bg-sky-600 px-1 text-white">{k + 1}</span>}   {/* slot no. */}
-              </label>); })}
-            <Pager page={pp} size={size} total={list.length} onPage={setPp} />
-          </>); })()}
-        </div></div>)}
-      {tab === 'shots' && (                                          /* tab 2: custom shots (team now, fight scenes later) */
-      <div className="mb-3 flex flex-wrap items-center gap-3 rounded border bg-white p-3 text-sm">   {/* row 4: team picture */}
-        <span>{t('teamTitle')}</span>                                 {/* 合照 */}
-        <select value={teamOutfit} onChange={(e) => setTeamOutfit(e.target.value)} className="rounded border px-2 py-1">   {/* 服裝 (owner 11-29) */}
-          <option value="">{t('teamAnyOutfit')}</option>
-          <option value="casual">{t('clothes.casual')} ({wearCount.casual ?? 0})</option>
-          {suits.filter((o) => o.active).map((o) => <option key={o.code} value={o.code}>{t(`clothes.${o.kind}`)}：{o.names?.[lang] || o.name} ({wearCount[o.code] ?? 0})</option>)}
-        </select>
-        <select value={layout} onChange={(e) => setLayout(e.target.value)} className="rounded border px-2 py-1">   {/* 版面 */}
-          {teamOpts.layouts.map((l) => <option key={l.code} value={l.code}>{l.name[lang] || l.code}</option>)}
-        </select>
-        <span className="text-slate-600">{[...ticked].map((id, k) => `${k + 1}. ${maids[id]?.default_name || maids[id]?.registry_no || id.slice(0, 8)}`).join('  ')}</span>   {/* tick order = slot order */}
-        <button onClick={genTeam} disabled={ticked.size !== slots || !!teamJobs.batch} className="rounded bg-sky-700 px-4 py-1 text-white disabled:opacity-40">{t('teamGo')}</button>
-        <span className="text-slate-500">{t('teamHint', { n: slots })}</span>   {/* 依勾選順序；第 2 位在中間 */}
-        {teamJobs.batch && <JobBar b={teamJobs.batch} label={bar} />}   {/* progress */}
-        {teamOutfit && (<div className="basis-full">                    {/* maids who wear it: click to tick (tick order = slot order) */}
-          <span className="mr-2 text-slate-500">{t('teamWearers', { n: wearers.length })}</span>
-          {wearers.map((w) => (
-            <button key={w.maid_id} onClick={() => setTicked((s0) => { const n = new Set(s0); if (n.has(w.maid_id)) n.delete(w.maid_id); else n.add(w.maid_id); return n; })}
-                    className={`mb-1 mr-1 rounded-full border px-2 ${ticked.has(w.maid_id) ? 'border-sky-700 bg-sky-700 text-white' : ''}`}>
-              {maids[w.maid_id]?.default_name || maids[w.maid_id]?.registry_no || w.maid_id.slice(0, 8)}
-              <span className="ml-1 text-xs opacity-70">{w.variants.join(' ')}</span></button>))}
-        </div>)}
-      </div>)}
-      {tab === 'shots' && (                                          /* 產姿勢組 (07): stand / fight × 3 angles per ticked maid */
+      {tab === 'shots' && (<>                                        {/* 合照: any characters (owner 12-04) */}
+        <TeamPicker layouts={teamOpts.layouts} busy={!!teamJobs.batch} onQueued={(ids) => { setMsg(t('teamQueued')); teamJobs.start(ids); }} />
+        {teamJobs.batch && <div className="mb-3"><JobBar b={teamJobs.batch} label={bar} /></div>}   {/* progress */}
+      </>)}
+      {tab === 'gen' && (                                            /* 產姿勢組 (07), non-era maids (owner 12-04: maids tab): stand / fight × 3 angles per ticked maid */
       <div className="mb-3 flex flex-wrap items-center gap-3 rounded border bg-white p-3 text-sm">
         <span>{t('poseTitle')}</span>
         <select value={poseSet} onChange={(e) => setPoseSet(e.target.value)} className="rounded border px-2 py-1">
@@ -462,7 +362,7 @@ export default function AssetsPage() {                               // the page
                      onReview={(id, action) => send([id], action)}
                      onClose={() => setTeamAt(null)} />)}
       {/* custom tab: who has which approved / pending pose pictures */}
-      {tab === 'shots' && <PoseStatus />}
+      {tab === 'gen' && <PoseStatus />}
       {/* tab 3: uniforms + battle suits */}
       {tab === 'outfits' && <OutfitsTab />}
     </div>

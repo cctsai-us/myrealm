@@ -19,6 +19,8 @@
   "height_m": "int|null（Wikidata P2048）",
   "photo": "str（Wikimedia 照片網址）",
   "photo_at": "int|null（老闆換照片的時間 ms；null＝Wikidata 原本的照片，重新提案時會更新）",
+  "gen_keep": "str|null（2.5D 一定要保留的特徵，英文，例如 both of its towers；null＝不加）",
+  "gen_lawn": "str|null（2.5D 草地形狀，英文，例如 long narrow strip of lawn；null＝用工作流程 config.lawn）",
   "image": "str|null（地圖上的 2.5D 建築圖；POST /api/v1/admin/uploads 回的路徑）",
   "removed": "bool（後台按 x 移除）",
   "gen": "bool|null（後台選了要產圖）",

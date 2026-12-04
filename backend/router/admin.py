@@ -7,7 +7,7 @@ from fastapi import APIRouter, Body, Depends, Query
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-from controller import battle, econ_sim, estate_area, metro, raid, schema, gpu_status, image_check, maid, outfit_render, render_log, maid_life, npc, screen, setting, theme, workflow   # + render workflows, game screens, themes (11-29); 我的莊園 › 都市管理 metro (12-02); GPU status, maid life, NPC players (12-01)
+from controller import battle, econ_sim, estate_area, metro, metro_view, weather, raid, schema, gpu_status, image_check, maid, outfit_render, render_log, maid_life, npc, screen, setting, theme, workflow   # + render workflows, game screens, themes (11-29); 我的莊園 › 都市管理 metro (12-02); GPU status, maid life, NPC players (12-01)
 from core.database import get_db
 from dependency.admin import admin
 
@@ -67,11 +67,6 @@ def image_checks_reopen(check_id: uuid.UUID, db: Session = Depends(get_db)) -> d
 @router.get("/image-checks/{check_id}/preview")                      # owner 12-03 (A): the confirm box numbers
 def image_checks_preview(check_id: uuid.UUID, db: Session = Depends(get_db)) -> dict:
     return image_check.preview(db, check_id)                         # HTTP only
-
-
-@router.post("/image-checks/{check_id}/delete")                      # owner 12-03: 刪除 (maid pictures that cannot be redrawn)
-def image_checks_delete(check_id: uuid.UUID, db: Session = Depends(get_db)) -> dict:
-    return image_check.delete(db, check_id)                          # HTTP only
 
 
 @router.post("/image-checks/{check_id}/redraw")                      # owner 12-03: 重畫
@@ -352,6 +347,21 @@ def metro_area_try(metro_id: str, n: int = Query(5, ge=1, le=20), db: Session = 
     return {"rule": estate_area.rule(db, metro_id), "points": [estate_area.pick(db, metro_id) for _ in range(n)]}
 
 
+@router.get("/metros/{metro_id}/view")                               # Metros page: one metro's 3D params (owner 12-04)
+def metro_view_get(metro_id: str, db: Session = Depends(get_db)) -> dict:
+    return {"view": metro_view.get(db, metro_id)}                    # null = not saved yet
+
+
+@router.put("/metros/{metro_id}/view")                               # save them; 400 with the field's path when wrong
+def metro_view_put(metro_id: str, body: dict = Body(...), db: Session = Depends(get_db)) -> dict:
+    return {"view": metro_view.put(db, metro_id, body)}              # what the file holds after the write
+
+
+@router.post("/metros/{metro_id}/weather/refresh")                   # drop the cached weather, fetch it again (owner 12-04)
+def metro_weather_refresh(metro_id: str, db: Session = Depends(get_db)) -> dict:
+    return {"weather": weather.refresh(db, metro_id)}                # null = no params or Open-Meteo down
+
+
 class TopIn(BaseModel):
     top: bool                                                        # true = pin to the top, false = unpin
 
@@ -406,6 +416,26 @@ class ImageIn(BaseModel):
 @router.put("/metros/{metro_id}/landmarks/{landmark_id}/image")      # click a result = the landmark's image
 def landmark_image(metro_id: str, landmark_id: str, body: ImageIn, db: Session = Depends(get_db)) -> dict:
     return metro.set_image(db, metro_id, landmark_id, body.asset_id)
+
+
+@router.put("/metros/{metro_id}/landmarks/{landmark_id}/latest")     # the render worker, after registering a result (owner 12-04)
+def landmark_latest(metro_id: str, landmark_id: str, body: ImageIn, db: Session = Depends(get_db)) -> dict:
+    return metro.keep_latest(db, metro_id, landmark_id, body.asset_id or "")
+
+
+@router.delete("/metros/{metro_id}/landmarks/{landmark_id}/pictures/{asset_id}")   # [x] on a result (owner 12-04)
+def landmark_picture_delete(metro_id: str, landmark_id: str, asset_id: str, db: Session = Depends(get_db)) -> dict:
+    return metro.delete_picture(db, metro_id, landmark_id, asset_id)
+
+
+class GenHintIn(BaseModel):
+    keep: str | None = Field(None, max_length=200)                   # what must stay
+    lawn: str | None = Field(None, max_length=200)                   # lawn shape
+
+
+@router.put("/metros/{metro_id}/landmarks/{landmark_id}/gen_hint")   # 2.5D 設定 (owner 12-04)
+def landmark_gen_hint(metro_id: str, landmark_id: str, body: GenHintIn, db: Session = Depends(get_db)) -> dict:
+    return metro.set_gen_hint(db, metro_id, landmark_id, body.keep, body.lawn)
 
 
 @router.get("/schemas")                                              # 系統 › 資料範本 (owner 12-03): every template file

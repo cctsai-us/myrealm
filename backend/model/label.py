@@ -3,7 +3,7 @@ filters by them. Name in 4 languages (zh_tw first, others later). The only place
 import uuid
 from typing import Optional
 
-from sqlalchemy import ForeignKey, delete, func, select
+from sqlalchemy import ForeignKey, Text, delete, func, select
 from sqlalchemy.dialects.postgresql import JSONB, UUID, insert
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
@@ -21,7 +21,7 @@ class Label(IdMixin, AuditMixin, Base):
 class MaidLabel(Base):
     __tablename__ = "maid_label"
     __table_args__ = {"schema": SCHEMA}
-    maid_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("game.maid.id", ondelete="CASCADE"), primary_key=True)
+    maid_id: Mapped[str] = mapped_column(Text, ForeignKey("game.maid.id", ondelete="CASCADE"), primary_key=True)
     label_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("game.label.id", ondelete="CASCADE"), primary_key=True)
 
 

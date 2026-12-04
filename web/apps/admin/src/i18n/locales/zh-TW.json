@@ -35,7 +35,10 @@
     "stats": "角色屬性",
     "fees": "費用",
     "npc": "NPC",
-    "schemas": "資料範本"
+    "schemas": "資料範本",
+    "books": "帳本",
+    "level": "玩家等級",
+    "metro_view": "Metros"
   },
   "assets": {
     "title": "女僕素材",
@@ -157,7 +160,20 @@
     "teamWearers": "穿這套、有核准姿勢圖的女僕 {n} 位（點一下勾選）：",
     "outfitWhat": "換服裝",
     "outfitBar": "換服裝：共 {n} 張｜已完成 {d}｜繪製中 {r}｜排隊中 {q}｜失敗 {f}",
-    "skippedWho": "略過 {n} 位：{who}（還沒有核准的圖）"
+    "skippedWho": "略過 {n} 位：{who}（還沒有核准的圖）",
+    "teamScope": {
+      "global": "非時代",
+      "era": "時代"
+    },
+    "teamType": {
+      "fig": "人物",
+      "fig_maid": "人物女僕",
+      "reg_maid": "一般女僕",
+      "era_maid": "時代女僕",
+      "rift": "rift"
+    },
+    "teamListCount": "有正面＋左右 45° 的：{n} 位",
+    "teamPicked": "隊伍"
   },
   "maids": {
     "title": "女僕池",
@@ -1158,7 +1174,15 @@
     "npc_day": "第幾天",
     "npc_ahead": "領先真人",
     "npc_paused": "暫停的 run",
-    "fee_overrides": "這次有 {n} 個 Event 用了 SIM 經費（費用頁設定，不是 era.json）"
+    "fee_overrides": "這次有 {n} 個 Event 用了 SIM 經費（費用頁設定，不是 era.json）",
+    "col_gem_packs": "每天買寶石包",
+    "pack_add": "＋ 寶石包",
+    "pack_per_day": "次／天",
+    "pack_gone": "（商品已下架）",
+    "levels_title": "每天的玩家等級（平均；滑鼠移上去看 p10 / p90）",
+    "levels_help": "依 player_level_rules 算：每個代號的次數或數量 × 點數 = 經驗值，再照升級公式換成等級。",
+    "xp_title": "經驗值來源（每位玩家、整段期間）",
+    "xp_help": "只列有設點數的代號。數字大的代號就是等級主要靠它升的。"
   },
   "headshot": {
     "title": "大頭照產女僕",
@@ -1207,7 +1231,9 @@
     "area_save": "存",
     "area_try": "試抽",
     "photo_change": "換照片",
-    "photo_owner": "已換"
+    "photo_owner": "已換",
+    "gen_hint": "2.5D 設定",
+    "pic_delete_q": "刪除這張圖？"
   },
   "starters": {
     "title": "分配非時代女僕",
@@ -1288,7 +1314,10 @@
     "status": "GPU、執行中的工作、佇列",
     "stats": "能力範圍、體力、訓練、薪水",
     "fees": "經費公式、出擊獎勵、Raid",
-    "npc": "NPC 角色的屬性規則、NPC 玩家的行為與暫停開關"
+    "npc": "NPC 角色的屬性規則、NPC 玩家的行為與暫停開關",
+    "books": "央行、玩家、女僕的帳與對帳",
+    "level": "動作與結果的經驗值、升級公式",
+    "metro_view": "選一個在都市管理選用的都市，編輯它的 3D 參數"
   },
   "stats": {
     "save": "儲存",
@@ -1391,5 +1420,88 @@
     "data_files": "資料檔",
     "no_data": "尚無資料檔",
     "pick": "請從左邊選一個範本"
+  },
+  "books": {
+    "help": "每一筆轉帳都記兩邊（一邊 −、一邊 +），所以每一種點數全部加起來要是 0；央行的負數＝發出去的總量。對不上的會標紅。",
+    "ok": "全部對得上",
+    "bad": "有對不上的帳",
+    "recheck": "重新對帳",
+    "kind": "點數",
+    "bank": "央行",
+    "player": "玩家",
+    "maid": "女僕",
+    "sum": "加總",
+    "books": "帳戶數",
+    "holder": "持有者",
+    "balance": "餘額",
+    "entries": "帳目加總",
+    "book": "新帳本",
+    "ledger": "舊帳",
+    "vs_entries": "餘額跟帳目加總不一樣的帳戶",
+    "vs_ledger": "跟舊帳不一樣的玩家帳",
+    "broken": "不是兩筆或加總不是 0 的轉帳"
+  },
+  "player_level": {
+    "help": "每一列填「做一次（或每 1 單位）給幾點經驗」，空白＝不給，可填負數。升到 Lv.N 要的總經驗由公式算。只有經濟模擬在用；正式遊戲的等級之後才接上。",
+    "acts": "動作（以次數算）",
+    "wins": "結果（以次數算）",
+    "sums": "結果（以數量算）",
+    "per_time": "點／次",
+    "per_unit": "點／每 1 單位",
+    "pay": "買寶石包花的真錢（{cur}，最小單位）",
+    "curve": "升級曲線",
+    "need": "升到 Lv.N 要的總經驗",
+    "need_help": "公式只能用數字、N、+ - * / ( )、min、max、round；例如 100 * N * N。",
+    "max": "最高等級",
+    "preview": "預覽每一級",
+    "save": "儲存",
+    "saved": "已儲存",
+    "xp_needed": "總經驗",
+    "c_visit": "進遊戲（登入）",
+    "c_spin": "拉霸一次",
+    "c_event": "出戰 Event",
+    "c_attack": "⚔ Attack（打玩家）",
+    "c_raid": "搜寶",
+    "c_claim": "領取戰利品",
+    "c_train": "開始訓練女僕",
+    "c_hire": "聘用女僕",
+    "c_skip": "用寶石跳過",
+    "c_wage": "付一次薪水",
+    "c_gift": "送禮給女僕",
+    "c_buy_gems": "買寶石包",
+    "c_buy_goods": "買遊戲內商品",
+    "c_event_win": "Event 打贏",
+    "c_event_lose": "Event 打輸",
+    "c_attack_win": "Attack 打贏",
+    "c_first_win": "第一次打贏某個 Event",
+    "c_offer": "收到女僕邀請",
+    "c_level_up": "女僕升一級",
+    "c_raid_hit": "搜寶有搶到金幣",
+    "c_maid_left": "女僕離開（沒付薪水）",
+    "c_coin_slot": "拉霸贏到的金幣",
+    "c_coin_battle": "戰鬥贏到的金幣",
+    "c_coin_raid": "搜寶搶到的金幣",
+    "c_gem_in": "得到的寶石",
+    "c_prize_tokens": "拉霸贏到的次數券",
+    "c_coin_fee": "花掉的經費",
+    "c_coin_training": "花掉的訓練費",
+    "c_coin_wage": "花掉的薪水",
+    "c_gem_out": "花掉的寶石",
+    "c_coin_goods": "買商品花的金幣",
+    "c_gem_goods": "買商品花的寶石",
+    "one": "試算一位玩家",
+    "one_help": "從正式遊戲的紀錄（帳本、對戰、登入、女僕、訂單）算這位玩家每個代號的數量，用「已儲存」的規則算經驗和等級。",
+    "one_id": "玩家 id",
+    "one_go": "試算",
+    "one_sum": "總經驗 {xp}，等級 {level}",
+    "one_unset": "還沒儲存規則：只列數量，算不出經驗和等級。",
+    "code": "代號",
+    "count": "數量",
+    "xp": "經驗"
+  },
+  "metro_view": {
+    "pick": "選擇都市",
+    "save": "儲存",
+    "saved": "已儲存"
   }
 }

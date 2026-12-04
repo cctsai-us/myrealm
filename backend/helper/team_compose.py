@@ -36,12 +36,18 @@ def _placed(pics: list[bytes], lay: dict):                           # each slot
     for i in sorted(range(len(lay["slots"])), key=lambda i: lay["slots"][i]["z"]):   # back to front
         s = lay["slots"][i]                                          # this slot
         im = Image.open(io.BytesIO(pics[i])).convert("RGBA")         # her cut-out
-        if lay.get("fit") == "frame":                                # owner 11-29: fixed place and distance, same 3D camera for all
-            k = s["h"] * H / (im.height * lay["body_frac"])          # whole picture, one scale per slot (body_frac from the 3D render)
-        else:                                                        # each figure fitted by its own outline
-            x0, y0, x1, y1 = im.getchannel("A").getbbox()            # the figure inside her picture
-            im = im.crop((x0, y0, x1, y0 + round((y1 - y0) * s["crop"])))   # top part of the figure (1.0 = whole)
-            k = s["h"] * H / im.height                               # scale to the slot height
+        if lay.get("fit") == "frame":                                # owner 12-04: every character by its own outline (era pictures
+            x0, y0, x1, y1 = im.getchannel("A").getbbox()            # leave room by height; non-era maids fill the frame)
+            im = im.crop((x0, y0, x1, y1))                           # the figure only
+            k = s["h"] * H / im.height                               # figure height = slot height (as a non-era maid's)
+            im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)   # resized
+            im = _clean(im, int(lay.get("edge_erode_px", 0)))        # no light fringe (owner 11-29)
+            foot = s["y"] * H + s["h"] * H / (2 * lay["body_frac"])  # where a non-era maid's feet land in this slot
+            yield im, (round(s["x"] * W - im.width / 2), round(foot - im.height))   # feet on that line, centred on x
+            continue
+        x0, y0, x1, y1 = im.getchannel("A").getbbox()                # each figure fitted by its own outline
+        im = im.crop((x0, y0, x1, y0 + round((y1 - y0) * s["crop"])))   # top part of the figure (1.0 = whole)
+        k = s["h"] * H / im.height                                   # scale to the slot height
         im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)   # resized
         im = _clean(im, int(lay.get("edge_erode_px", 0)))            # no light fringe (owner 11-29)
         yield im, (round(s["x"] * W - im.width / 2), round(s["y"] * H - im.height / 2))   # centre on x, y

@@ -1,9 +1,9 @@
 // Four languages (zh-TW first). Screen texts come from the API; these are only the app's own labels.
 const L = {
-  zh_tw: { home: '主畫面', maids: '我的女僕', battlefield: '我的戰場', agency: '介紹所', more: '更多', soon: '即將推出', spinning: '轉動中…', error: '連線失敗' },
-  zh_cn: { home: '主画面', maids: '我的女仆', battlefield: '我的战场', agency: '介绍所', more: '更多', soon: '即将推出', spinning: '转动中…', error: '连接失败' },
-  en: { home: 'Home', maids: 'My maids', battlefield: 'Battlefield', agency: 'Agency', more: 'More', soon: 'Coming soon', spinning: 'Spinning…', error: 'Connection failed' },
-  ja: { home: 'ホーム', maids: 'メイド', battlefield: '戦場', agency: '紹介所', more: 'その他', soon: '近日公開', spinning: '回転中…', error: '接続エラー' },
+  zh_tw: { district_center: '中心', district_highrise: '高樓', district_shop: '店面', home: '主畫面', maids: '我的女僕', battlefield: '我的戰場', agency: '介紹所', more: '更多', soon: '即將推出', spinning: '轉動中…', error: '連線失敗' },
+  zh_cn: { district_center: '中心', district_highrise: '高楼', district_shop: '店面', home: '主画面', maids: '我的女仆', battlefield: '我的战场', agency: '介绍所', more: '更多', soon: '即将推出', spinning: '转动中…', error: '连接失败' },
+  en: { district_center: 'Center', district_highrise: 'High-rise', district_shop: 'Shop', home: 'Home', maids: 'My maids', battlefield: 'Battlefield', agency: 'Agency', more: 'More', soon: 'Coming soon', spinning: 'Spinning…', error: 'Connection failed' },
+  ja: { district_center: '中心', district_highrise: '高層ビル', district_shop: '店舗', home: 'ホーム', maids: 'メイド', battlefield: '戦場', agency: '紹介所', more: 'その他', soon: '近日公開', spinning: '回転中…', error: '接続エラー' },
 };
 export type Lang = keyof typeof L;
 export function lang(): Lang {                                       // owner 11-29: the language will be a player setting;

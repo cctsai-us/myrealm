@@ -121,7 +121,8 @@ class RenderJob(IdMixin, AuditMixin, Base):
     __tablename__ = "render_job"                                     # one picture = one job
     __table_args__ = {"schema": SCHEMA}                              # game.render_job
     kind: Mapped[str] = mapped_column(Text, nullable=False)          # new_maid, rift_mask, battle_pose ...
-    maid_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("game.maid.id", ondelete="CASCADE"))   # owner (one of 4)
+    maid_id: Mapped[Optional[str]] = mapped_column(Text, ForeignKey("game.maid.id", ondelete="CASCADE"))   # owner (one of 4) (0055: text)
+    player_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("game.player.id", ondelete="CASCADE"))   # per-player picture (0055, art 12-04)
     rift_member_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("game.rift_member.id", ondelete="CASCADE"))
     player_era_weapon_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("game.player_era_weapon.id", ondelete="CASCADE"))
     rift_era_weapon_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("game.rift_era_weapon.id", ondelete="CASCADE"))

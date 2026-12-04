@@ -222,3 +222,9 @@ era
 ### 2026-11-28（第 44 段）
 > THEN JUST PICK 1) 1 WORD FOR FEMALE, 2) 2 WORDS FOR MALE. QUICK!!!!
 - 名字字數：女性 1 個字、男性 2 個字（設定 `char_name_len`）。
+
+### 2026-12-04（第 45 段）三種女僕
+> non-era maids gets everything except for outfits from global. they use the outfit and battle suits from era!!!!!
+- 一般女僕（reg-maid）：era.json `universe.maid.list`，每個 Event 一位（老闆 12-01 用語）。
+- 人物女僕（fig-maid）：era.json `universe.figure[].maid`（老闆 12-01 用語）。
+- 非時代女僕（non-era maid）：除了服裝以外，全部從 global 來（外觀、persona、名字、能力值）；一般服裝和戰鬥服用所在時代的（era.json `universe.maid.traits_pool.<性別>.normal` / `battle_suit`）。

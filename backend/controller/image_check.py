@@ -6,7 +6,7 @@ from __future__ import annotations
 import re                                                            # set number from the slot name
 import uuid
 
-from controller import asset, era_figure, maid_redraw, setting       # pictures (get / review), slot redraw, maid pictures, image_check_skip
+from controller import asset, era_figure, setting                    # pictures (get / review), slot redraw, image_check_skip
 from helper.errors import AppError                                   # {"code","message"} errors
 from helper.time import now_ms
 from model.asset import Refused
@@ -37,8 +37,6 @@ def _action(db, a, era) -> dict:
         return {"action": "none", "why": "gone"}                     # already removed
     if era and a.variant:
         return {"action": "redraw", "why": None}                     # era character slot
-    if maid_redraw.is_maid(a):
-        return maid_redraw.action(db, a)                             # maid pictures
     return {"action": "none", "why": "not_ours"}                     # scenes / others: 保留 only (not built)
 
 
@@ -46,7 +44,7 @@ def _plan(db, a, era, act: dict) -> dict | None:
     """What 重畫 would take with it (era character slots / maid pictures)."""
     if act["action"] != "redraw":
         return None
-    return era_figure.cascade_plan(db, era, a.figure_code, a.variant) if era and a.variant else maid_redraw.plan(db, a)
+    return era_figure.cascade_plan(db, era, a.figure_code, a.variant) if era and a.variant else None
 
 
 def flags(db, state: str) -> list[dict]:
@@ -108,14 +106,6 @@ def redraw(db, check_id: uuid.UUID) -> dict:
     c = _open(db, check_id)
     a = asset.get(db, c.asset_id) if c.asset_id else None
     era = era_figure.era_of(a.figure_code) if a is not None and a.figure_code else None
-    if a is not None and maid_redraw.is_maid(a) and not era:        # owner 12-03: maid pictures
-        out = maid_redraw.redraw(db, a, lambda ids: ImageCheckRepo(db).close_assets(ids, now_ms()))   # queued, then old + children removed; their suggestions closed first
-        if not out["queued"]:
-            return {**out, "state": c.state}                         # nothing changed
-        if out["redo"]:
-            ImageCheckRepo(db).set_redo(c, out["redo"])              # pose pictures wait for the new outfit picture
-        ImageCheckRepo(db).decide(c, "redrawn", now_ms())
-        return {"queued": out["queued"], "removed": out["removed"], "state": c.state}
     if era is None or not a.variant:
         raise AppError(400, "check.no_redraw", "這張不是時代角色的圖，不能重畫")
     was, code, slot = a.status, a.figure_code, a.variant             # kept: the row goes in era_figure.redraw
@@ -140,9 +130,6 @@ def redraw(db, check_id: uuid.UUID) -> dict:
 def after_approve(db, a) -> list[str]:
     """Owner 12-03 (A): a new picture approved -> draw the removed slots that are drawn straight from it.
     Masked era fronts: era_figure.mask_followups queued them already, so only the record is updated."""
-    if maid_redraw.is_maid(a) and a.maid_id:                         # owner 12-03: her removed pose pictures
-        for c in ImageCheckRepo(db).open_maid_redo(str(a.maid_id)):
-            ImageCheckRepo(db).set_redo(c, maid_redraw.after_approve(db, a, c.redo))
     if not a.figure_code or not a.variant:
         return []
     queued = []
@@ -157,14 +144,3 @@ def after_approve(db, a) -> list[str]:
         ImageCheckRepo(db).set_redo(c, {**r, "slots": [s for s in r["slots"] if s not in mine]})   # the rest waits
     return queued
 
-
-def delete(db, check_id: uuid.UUID) -> dict:
-    """刪除 (owner 12-03): a maid picture that cannot be drawn again -> its row, files and S3 copies."""
-    c = _open(db, check_id)
-    a = asset.get(db, c.asset_id) if c.asset_id else None
-    if a is None or not maid_redraw.is_maid(a):
-        raise AppError(400, "check.no_delete", "只有女僕圖可以在這裡刪除")
-    if maid_redraw.action(db, a)["action"] != "delete":              # checked before anything changes
-        raise AppError(400, "check.no_delete", "這張要用重畫，不是刪除")
-    ImageCheckRepo(db).decide(c, "deleted", now_ms())                # this suggestion: done (before the row goes)
-    return {"id": str(c.id), "state": c.state, **maid_redraw.delete(db, a)}

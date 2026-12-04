@@ -5,13 +5,13 @@ import uuid                                                          # maid ids
 
 import pytest                                                        # fixtures
 from fastapi.testclient import TestClient                            # call the API in-process
-from sqlalchemy import delete                                        # cleanup
+from sqlalchemy import delete, select                                # cleanup
 
 from conftest import tkey                                            # unique catalog keys
 from core.database import SessionLocal                               # DB session
 from main import api                                                 # the app (and its route list)
 from model.maid import Maid, Outfit                                  # secrets source, cleanup
-from model.pbl import PointKind                                      # cleanup
+from model.pbl import Account, PointKind                             # cleanup; books are never deleted
 
 client = TestClient(api)                                             # one client for the module
 SECRET_KEYS = {"backstory", "cover", "deepened", "ch7_secret", "affiliation", "relation_to_former_master"}   # never sent
@@ -46,7 +46,7 @@ def board(admin_h):                                                  # outfit + 
     yield k, lb, o                                                   # the test uses them
     client.delete(f"/api/v1/admin/leaderboards/{lb}", headers=admin_h)   # cleanup board
     with SessionLocal() as db:                                       # cleanup the rest
-        db.execute(delete(PointKind).where(PointKind.key == k))      # point kind
+        db.execute(delete(PointKind).where(PointKind.key == k, PointKind.key.not_in(select(Account.kind))))   # point kind, unless it has a book
         db.execute(delete(Outfit).where(Outfit.code == o))          # its maid_outfit rows went with the player
         db.commit()                                                  # done
 

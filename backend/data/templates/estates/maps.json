@@ -1,0 +1,22 @@
+[
+ {
+  "id": "str（12 個英文字母）",
+  "country": "str（國家代碼，例如 TW）",
+  "name": {
+   "en": "str",
+   "ja": "str",
+   "zh_tw": "str",
+   "zh_cn": "str"
+  },
+  "image": "str（地圖圖片的素材 id；POST /api/v1/admin/assets/upload 回的 id）",
+  "sea": "str（外海和頁面底色，例如 #76c1ff）",
+  "points": [
+   {
+    "landmark": "str（地標的 Wikidata id，例如 Q83101）",
+    "x": "float（在圖上的橫向位置，0–1，從左邊算）",
+    "y": "float（在圖上的縱向位置，0–1，從上面算）"
+   }
+  ],
+  "updated_at": "int（ms）"
+ }
+]

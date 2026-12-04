@@ -22,7 +22,7 @@ def _g(**over) -> dict:
             "stamina_regen_per_hour": None, "training_rules": None, "starting_maids": 2, "events_per_day": 6, "activity_rules": None, "npc_stat_rules": None, "unset": [], "slot": c,
             "all": {k: get(u) for k, get in npc_stats.KINDS.items()},
             "figs": [x for x in npc_stats.KINDS["fig"](u) if x.get("stats")], "n_events": sum(len(x["events"]) for x in d["sites"]),
-            "offer_rules": None, "npc_rules": None,
+            "offer_rules": None, "npc_rules": None, "player_level_rules": None, "shop": {},
             "events": [e for s in d["sites"] for e in s["events"] if e.get("mission_fee")], "rifts": u["rift"]["list"],
             "starters": u["starter"]["list"], "hires": u["maid"]["list"],
             "pools": [[s["id"] for s in syms for _ in range(int(s["weights"][i]))] for i in range(3)], **over}
@@ -129,8 +129,42 @@ def test_sim_fees_override_era_json(monkeypatch):
     monkeypatch.setattr(econ_sim.setting, "get", lambda db, k, *a: vals.get(k, a[0] if a else None))
     monkeypatch.setattr(econ_sim.era_c, "get_data", lambda db, code: d)
     monkeypatch.setattr(econ_sim.slot, "cfg", lambda db: _g()["slot"])
+    monkeypatch.setattr(econ_sim.shop, "items", lambda db: [])      # no 商城 in this test
     g = econ_sim._game(None, "honnoji_1582")
     fees = {e["id"]: e["mission_fee"] for e in g["events"]}
     assert fees[first] == 12345 and g["fee_overrides"] == 1
     assert all(fees[e["id"]] == e["mission_fee"] for s in d["sites"] for e in s["events"] if e["id"] != first and e.get("mission_fee"))
     assert d["sites"][0]["events"][0]["mission_fee"] != 12345        # era.json data itself unchanged
+
+
+LVL = {"xp": {"spin": 1, "buy_gems": 0, "pay:TWD": 0}, "need": "10 * N", "max": 99}   # test-only: 1 point a spin, Lv.N at 10 * N
+
+
+def test_no_level_rule_same_as_before():
+    """player_level_rules unset: no levels, and the run is exactly what it was."""
+    g = _g()
+    people, _, _ = econ_sim._one(random.Random(5), g, [SC], 2, 4, 0, {}, 0)
+    assert econ_sim._levels(people, 2) is None and econ_sim._xp_by_code(people, g) == {}
+    assert all(p["lvl"] == [None, None] for p in people)
+
+
+def test_levels_count_spins():
+    """Every spin = 1 xp: each day's level = the spins so far // 10 (at least 1), as player_level.level says."""
+    g = _g(player_level_rules=LVL)
+    people, _, _ = econ_sim._one(random.Random(5), g, [SC], 2, 3, 0, {}, 0)
+    for p in people:
+        assert p["cnt"]["spin"] > 0 and p["lvl"][-1] == max(1, min(99, int(p["cnt"]["spin"] // 10)))
+        assert econ_sim._counts(p)["coin_slot"] == p["tot"]["slot"]   # amounts come from the totals
+    assert econ_sim._xp_by_code(people, g) == {"spin": sum(p["cnt"]["spin"] for p in people) / len(people)}
+    assert econ_sim._levels(people, 2)[-1]["mean"] == sum(p["lvl"][-1] for p in people) / len(people)
+
+
+def test_gem_packs_from_the_shop():
+    """A scenario buys a 寶石包 twice a day at its first visit: gems in, buy_gems and pay:TWD counted; no price = no buy."""
+    item = {"id": "pk", "prices": {"TWD": 500}, "gives": [{"kind": "gem", "amount": 100}], "active": True}
+    g = _g(player_level_rules=LVL, shop={"pk": item})
+    sc = {**SC, "gem_packs": [{"item": "pk", "per_day": 2, "currency": "TWD"}, {"item": "pk", "per_day": 1, "currency": "JPY"}]}
+    p = econ_sim._player(random.Random(1), sc, g)
+    econ_sim._visit(random.Random(1), 0, p, [p], g)                  # day 1, first visit
+    assert p["cnt"]["buy_gems"] == 2 and p["cnt"]["pay:TWD"] == 1000 and "pay:JPY" not in p["cnt"]
+    assert p["bought"] == 200 and econ_sim._counts(p)["gem_in"] == 200 + p["tot"]["gem_in"]

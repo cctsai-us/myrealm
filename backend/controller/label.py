@@ -48,7 +48,7 @@ def remove(db, label_id: uuid.UUID) -> dict:
     return {"deleted": str(label_id)}
 
 
-def tag(db, maid_ids: list[uuid.UUID], label_id: uuid.UUID, on: bool) -> dict:
+def tag(db, maid_ids: list[str], label_id: uuid.UUID, on: bool) -> dict:
     """Put a label on (on=True) or take it off (on=False) the given maids."""
     r = LabelRepo(db)
     if r.get(label_id) is None:

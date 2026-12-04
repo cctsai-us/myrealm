@@ -38,7 +38,7 @@ class AssetIn(BaseModel):
     kind: str
     path: str
     sha256: str | None = None
-    maid_id: uuid.UUID | None = None
+    maid_id: str | None = None                                       # 0055: her 12-letter id
     outfit_id: uuid.UUID | None = None
     mansion_id: uuid.UUID | None = None
     model: str
@@ -103,7 +103,7 @@ def register(body: AssetIn, db: Session = Depends(get_db)) -> dict:
 
 
 @admin_router.get("/assets")
-def search(status: str | None = Query(None), maid_id: uuid.UUID | None = Query(None),
+def search(status: str | None = Query(None), maid_id: str | None = Query(None),
            mansion_id: uuid.UUID | None = Query(None), outfit_id: uuid.UUID | None = Query(None),
            kind: str | None = Query(None), limit: int = Query(100), db: Session = Depends(get_db)) -> list[dict]:
     return [asset.admin_view(a) for a in asset.search(db, status, maid_id, mansion_id, outfit_id, limit, kind)]

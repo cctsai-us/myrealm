@@ -66,12 +66,12 @@ def start(db, p, maid_id: str) -> dict:
     pbl.award_many(db, p.id, [("raid", -1, "raid_start", f"raid:{key}:use")] +
                    ([("coin", -fee, "raid_fee", f"raid:{key}:fee")] if fee else []))   # 409 points.insufficient when short
     from controller import battle                                    # here: battle imports this module
-    mine = {"name": m["name"], "image": m["image"], "pose": maid_life.pic_of(db, maid_id, battle.POSE["me"]), "stats": {k: m["stats"][k] for k in STATS}}
+    mine = {"name": m["name"], "image": m["image"], "pose": maid_life.pic_of(db, p.id, maid_id, battle.POSE["me"]), "stats": {k: m["stats"][k] for k in STATS}}
     nick = player.nickname(db, o)
     foe = {"kind": "player", "id": str(vid), "owner": nick, "owner_id": str(vid), "name": {k: nick for k in ("zh_tw", "zh_cn", "ja", "en")},
            "image": o.picture_url, "pose": None, "stats": {}}      # the victim: picture + nickname only, never coins
     me_after = battle.after(setting.get(db, "battle_rules"), mine["stats"], {}, True, 1, None, float(m["stats"]["stamina"]["value"] or 0))
-    b = repo.add(Battle(player_id=p.id, maid_id=uuid.UUID(maid_id), fee=fee, me=mine, foe=foe, seed=random.randrange(1, 2**62),
+    b = repo.add(Battle(player_id=p.id, maid_id=maid_id, fee=fee, me=mine, foe=foe, seed=random.randrange(1, 2**62),
                         won=True, rounds=1, timeline=[], rewards={"coin": 0, "gem": 0, "egg": 0}, bundles=[], started_at=now,
                         full_ms=full, ends_at=now + full, kind="raid", victim_id=vid, me_after=me_after))
     return battle.view(db, b)
@@ -86,8 +86,7 @@ def settle(db, b: Battle) -> None:
     have = next((x["balance"] for x in pbl.balances(db, b.victim_id)["balances"] if x["kind"] == "coin"), 0)
     n = take(rr, b.me["stats"], have)
     if n > 0:
-        pbl.award_many(db, b.victim_id, [("coin", -n, "robbed", f"raid:{b.id}:out")])   # their wallet first (never below 0)
-        pbl.award_many(db, b.player_id, [("coin", n, "stolen", f"raid:{b.id}:in")])     # then mine; a retry writes nothing new
+        pbl.transfer(db, ("player", b.victim_id), ("player", b.player_id), "coin", n, "raid", f"raid:{b.id}")   # owner 12-04: one transfer, victim -> me; a retry writes nothing new
     b.stolen, b.rewards = n, {"coin": n, "gem": 0, "egg": 0}        # the result shows 偷到 n
     BattleRepo(db).save(b)
     if n > 0:

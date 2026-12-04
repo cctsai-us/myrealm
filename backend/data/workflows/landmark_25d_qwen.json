@@ -152,12 +152,13 @@
    }
   }
  },
- "params": "提示詞＝config.prompt，{name}＝地標英文名（metros.json）；image 1＝地標照片；沒有參考圖（owner 12-03）",
+ "params": "提示詞＝config.prompt，{name}＝地標英文名（metros.json）；image 1＝地標照片；沒有參考圖（owner 12-03）；{keep}＝「 and 」＋地標 gen_keep（空＝不加）；{lawn}＝地標 gen_lawn，空＝config.lawn（owner 12-04）",
  "config": {
-  "prompt": "Turn the {name} in image 1 into a small isometric miniature game landmark asset, keep its shape, materials and colors, standing on a small diamond-shaped patch of lawn. Smooth hand-painted surfaces with soft gradients, not voxel, not made of cubes or blocks, no Lego look; no extra objects. bright Japanese anime mobile game art, painterly soft lighting, clean detailed shading, isometric 2:1 view from the front-left corner at 30 degrees, the whole object visible, centered, on a plain pure white background, no shadow on the background, no people, no animals, no text",
+  "prompt": "Turn the {name} in image 1 into a small isometric miniature game landmark asset, keep its shape{keep}, materials and colors, standing on a {lawn}. Smooth hand-painted surfaces with soft gradients, not voxel, not made of cubes or blocks, no Lego look; no extra objects. bright Japanese anime mobile game art, painterly soft lighting, clean detailed shading, isometric 2:1 view from the front-left corner at 30 degrees, the whole object visible, centered, on a plain pure white background, no shadow on the background, no people, no animals, no text",
   "width": 1024,
   "height": 1024,
-  "photo_px": 1024
+  "photo_px": 1024,
+  "lawn": "small diamond-shaped patch of lawn"
  },
  "status": "test_only",
  "proven": {

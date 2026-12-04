@@ -86,13 +86,29 @@ def _outfit(e: dict, kind: str, c: dict, g: str | None, suit: str, as_maid: bool
     return (inner.get("en") if isinstance(inner, dict) else inner or "").strip()
 
 
-def render(db, era_code: str, figure_ids: list[str], yaws: list[int] | None, lora: str | None,
-           src_asset_id=None, as_maid: bool = False, suit: str = "normal", pose: str = "stand",
-           prefix: str = "", mask: int | None = None, wear: dict | None = None) -> dict:   # wear: a uniform {code, words, photo, worn} (owner 12-02)          # mask: rift mask level 1..5 (owner 12-01: his 10 rigged glbs)                                 # prefix: s{k}_ / s{k}_nomask_ for era maids and rifts (owner 12-01)   # as_maid: her maid version; suit: normal / battle_suit; pose: a pose set code (owner 12-01)
-    path = ERAS / era_code / "era.json"                              # the template, as era_maids reads it
+GLOBAL_ERA = "global"                                                # owner 12-04: maids not in any era (global/maids.json)
+
+
+def _source(db, era_code: str) -> tuple[dict, float | None]:
+    """(era data, tallest cm). An era: its era.json, tallest = its tallest character (None here: worked out below).
+    global: global/maids.json in era.json shape (its traits_pool and list as universe.maid), tallest = the top of its
+    tallest height range (owner 12-04: any maid may roll it)."""
+    if era_code == GLOBAL_ERA:
+        g = _g("maids.json")                                         # pools + every non-era maid
+        hs = g["traits_pool"]["female"]["look"].get("height") or []  # the height options
+        tall = max((max(o["cm"]) for o in hs if o.get("cm")), default=None)
+        return {"universe": {"maid": {"traits_pool": g["traits_pool"], "list": g["list"]}}}, tall
+    path = ERAS / era_code / "era.json"                              # the template
     if EraRepo(db).by_code(Era, era_code) is None or not path.is_file():
         raise AppError(404, "era.not_found", "沒有這個時代")
-    e = json.loads(path.read_text(encoding="utf-8"))                 # the era
+    return json.loads(path.read_text(encoding="utf-8")), None
+
+
+def render(db, era_code: str, figure_ids: list[str], yaws: list[int] | None, lora: str | None,
+           src_asset_id=None, as_maid: bool = False, suit: str = "normal", pose: str = "stand",
+           prefix: str = "", mask: int | None = None, wear: dict | None = None,
+           outfit_text: str = "", job_extra: dict | None = None) -> dict:   # outfit_text: her outfit words when given (global maids: the season's suit); job_extra: merged into each job (headshot)   # wear: a uniform {code, words, photo, worn} (owner 12-02)          # mask: rift mask level 1..5 (owner 12-01: his 10 rigged glbs)                                 # prefix: s{k}_ / s{k}_nomask_ for era maids and rifts (owner 12-01)   # as_maid: her maid version; suit: normal / battle_suit; pose: a pose set code (owner 12-01)
+    e, tall = _source(db, era_code)                                  # the era, or global/maids.json
     lora = lora or setting.get(db, "figure_lora")                    # request (A/B test) or the setting
     if lora not in LORA:
         raise AppError(400, "figure.bad_lora", "lora 只能是 head_only 或 none")
@@ -119,7 +135,7 @@ def render(db, era_code: str, figure_ids: list[str], yaws: list[int] | None, lor
     sn = ((e.get("style_negative") or {}).get("en") or "").strip()   # owner 12-03: the era's "never draw" words (era.json style_negative)
     neg = f"{neg}, {sn}" if sn else neg                              # empty = the shared negative unchanged (honnoji)
     ap = ((e.get("anypose_prompt") or {}).get("en") or "").strip()  # owner 12-03: each era owns its AnyPose text (era.json); maids keep wf.pose_anypose
-    if not ap:                                                       # never fall back to a text shared by every era
+    if not ap and era_code != GLOBAL_ERA:                            # never fall back to a text shared by every era (global: wf.pose_anypose's card)
         raise AppError(400, "era.no_anypose", "這個時代沒有換姿勢文字（era.json anypose_prompt）")
     bw = (e.get("figure_base_workflow") or "").strip()              # owner 12-03: the era's own first-picture workflow; empty = the shared Anima graph
     base_wf = setting.get(db, f"wf.{bw}", None) if bw else None      # the workflow's DB copy (imported on the settings page)
@@ -129,12 +145,14 @@ def render(db, era_code: str, figure_ids: list[str], yaws: list[int] | None, lor
     u = e.get("universe") or {}
     every = [("figure", f) for f in u.get("figure") or []] + [(k, x) for k in ("maid", "rift") for x in (u.get(k) or {}).get("list") or []] \
         + [("maid", x) for x in (u.get("starter") or {}).get("list") or []]   # owner 12-01: starter maids count too
-    tall = max((h for h in (_who(e, k, x)[2] for k, x in every) if h), default=None)   # the era's tallest character fills the canvas
+    tall = tall or max((h for h in (_who(e, k, x)[2] for k, x in every) if h), default=None)   # the era's tallest character fills the canvas
     todo, lacking = [], []                                           # ready characters, ids with missing data
     for fid in figure_ids:
         kind, f = _find(e, fid)                                      # None: not in this era
         g, look, cm = _who(e, kind, f, set(setting.get(db, "rift_mask_hidden_look")) if mask else None) if f else (None, "", None)
-        outfit = wear["words"] if wear else (_outfit(e, kind, f, g, suit, as_maid) if f else "")   # a uniform: its own words
+        if era_code == GLOBAL_ERA and f:                             # non-era maids: + her persona's expression (global_maids, owner 12-04)
+            look = ", ".join(x for x in (look, ((f.get("persona") or {}).get("expression") or {}).get("en", "")) if x)
+        outfit = wear["words"] if wear else outfit_text.strip() or (_outfit(e, kind, f, g, suit, as_maid) if f else "")   # a uniform: its own words
         style = ((e.get("style") or {}).get("en") or "").strip()     # owner 12-03: the era's dress rules (era.json style)
         outfit = f"{style}: {outfit}" if style and outfit else outfit   # every character of the era; empty style = unchanged
         if not f or g not in ("male", "female") or not look or not outfit or not cm:   # height is required (owner 11-30)
@@ -169,9 +187,10 @@ def render(db, era_code: str, figure_ids: list[str], yaws: list[int] | None, lor
                            "hires": workflow.active(db, "maid_base").get("config"),   # same hi-res as a maid's first picture
                            "src": src,                               # None: start from text; else his chosen picture
                            "base_wf": base_wf,                       # owner 12-03: None = Anima (new_maid graph); else the era's own workflow
-                           "variant_outfit": f"{prefix}uniform_{wear['code']}" if wear else f"{prefix}{'battle' if suit == 'battle_suit' else 'era'}",   # uniform_<code>_<angle> (owner 12-02)   # owner 12-01: [s{k}_[nomask_]]<outfit>_<pose>
+                           "variant_outfit": f"{prefix}uniform_{wear['code']}" if wear and not wear.get("battle") else f"{prefix}{'battle' if suit == 'battle_suit' else 'era'}",   # uniform_<code>_<angle> (owner 12-02)   # owner 12-01: [s{k}_[nomask_]]<outfit>_<pose>
                            "height": {"cm": cm, "tallest_cm": tall, **hc},   # owner 11-30: not all the same height
-                           **_three_d(db)}))                         # AnyPose + head-kept 2.5D workflows
+                           **({"maid_id": f["id"]} if era_code == GLOBAL_ERA else {}),   # non-era maids: also filed under her maid id
+                           **_three_d(db), **(job_extra or {})}))    # AnyPose + head-kept 2.5D workflows; + headshot
     return {"queued": jobs}
 
 
@@ -212,10 +231,7 @@ def _slots(sets: list[dict]) -> dict:
 def _table(db, era_code: str, char_id: str, set_k: int | None) -> tuple:
     """One character's slots: (kind, era.json entry, prefix, slot -> (outfit, pose, yaw), slot -> mask level, sets x).
     AppError when the era or the character is missing (moved from render_slots)."""
-    path = ERAS / era_code / "era.json"
-    if EraRepo(db).by_code(Era, era_code) is None or not path.is_file():
-        raise AppError(404, "era.not_found", "沒有這個時代")
-    kind, f = _find(json.loads(path.read_text(encoding="utf-8")), char_id)
+    kind, f = _find(_source(db, era_code)[0], char_id)               # an era's era.json, or global/maids.json
     if f is None:
         raise AppError(404, "character.not_found", "這個時代沒有這個角色")
     prefix, x = "", None                                             # figures: one set, no prefix
@@ -285,11 +301,21 @@ def render_slots(db, era_code: str, char_id: str, slots: list[str], set_k: int |
             if o is None or o.kind != "uniform" or not o.active:
                 skipped.append({"slot": slot, "code": "no_uniform", "message": "沒有這套制服，或它沒有啟用"}); continue
             spec = ("uniform", "stand", ANGLE[u[1]])                 # stand pose, this angle
-            wear = {"code": o.code, "words": o.description or "", "photo": o.reference_path, "worn": u[1] != "front"}   # front: from her era picture + the uniform photo
+            wear = {"code": o.code, "words": o.description or "", "photo": o.reference_path, "worn": u[1] != "front",   # front: from her era picture + the uniform photo
+                    "edit_prompt": setting.get(db, "outfit_render_prompt").format(outfit=o.description or "the outfit shown in image 2")}   # owner 12-04: dress her first (old outfit step words)
         if spec is None:                                             # unknown names
             skipped.append({"slot": slot, "code": "no_api", "message": "這一格還不能產"}); continue
         outfit, pose, yaw = spec
-        src, need = None, _need(slot, spec, lvl, prefix, set_k, wear and wear["code"])   # the approved slot this one starts from
+        if era_code == GLOBAL_ERA and outfit == "battle":            # owner 12-04: non-era maids' battle suit = her Outfits-tab battle suit
+            bc = ((f.get("traits") or {}).get("battle_suit") or {}).get("outfit")
+            o = MaidRepo(db).outfit(bc) if bc else None
+            if o is None or o.kind != "battle_suit" or not o.active:
+                skipped.append({"slot": slot, "code": "no_battle_suit", "message": "她沒有戰鬥服，或那套沒有啟用"}); continue
+            front = slot == f"{prefix}battle_front"                  # front: from her era front + the suit photo (as a uniform front)
+            wear = {"code": o.code, "words": o.description or "", "photo": o.reference_path, "worn": not front, "battle": True,
+                    "edit_prompt": setting.get(db, "outfit_render_prompt_battle").format(outfit=o.description or "the outfit shown in image 2")}   # owner 12-04: dress her first, photo only as an idea
+        src, need = None, (f"{prefix}era_front" if wear and wear.get("battle") and slot == f"{prefix}battle_front"
+                           else _need(slot, spec, lvl, prefix, set_k, wear and not wear.get("battle") and wear["code"]))   # the approved slot this one starts from
         if need:
             front = approved.get(need)
             if front is None:
@@ -309,7 +335,9 @@ def render_slots(db, era_code: str, char_id: str, slots: list[str], set_k: int |
 
 
 def era_of(figure_code: str) -> str | None:
-    """The era whose era.json has this character (maid / rift / figure); None when none."""
+    """The era whose era.json has this character (maid / rift / figure); "global" for a non-era maid; None when none."""
+    if any(c["id"] == figure_code for c in _g("maids.json")["list"]):   # owner 12-04: non-era maids, same slots
+        return GLOBAL_ERA
     for p in sorted(ERAS.glob("*/era.json")):                        # every era folder
         if _find(json.loads(p.read_text(encoding="utf-8")), figure_code)[0] is not None:
             return p.parent.name                                     # the folder = the era code
@@ -318,7 +346,9 @@ def era_of(figure_code: str) -> str | None:
 
 def name_of(era_code: str, figure_code: str) -> dict | None:
     """The character's 4-language name in that era."""
-    return (_find(json.loads((ERAS / era_code / "era.json").read_text(encoding="utf-8")), figure_code)[1] or {}).get("name")
+    e = ({"universe": {"maid": {"list": _g("maids.json")["list"]}}} if era_code == GLOBAL_ERA
+         else json.loads((ERAS / era_code / "era.json").read_text(encoding="utf-8")))   # global/maids.json or the era.json
+    return (_find(e, figure_code)[1] or {}).get("name")
 
 
 MASK_FRONT = re.compile(r"^s(\d+)_lv(\d+)_mask_era_front$")          # s1_lv1_mask_era_front -> set 1, Lv.1

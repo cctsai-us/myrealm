@@ -105,5 +105,10 @@
 - 系統 › 資料範本（owner 12-03）：/system/schemas 只看 `backend/data/templates/**` 的欄位，不能改；列出同名的資料檔。
 - 我的莊園 › 都市管理 › 📌 置頂（owner 12-03）：metros.json 都市的 `top_at`（置頂時間；置頂的排最上面、照置頂先後），重新提案不會蓋掉。
 - 遊戲 › 規則 › 費用 › 依時代設定 SIM 經費（owner 12-03）：setting `econ_fee_overrides` = {時代: {Event id: 金額}}，只有經濟模擬使用，不寫 era.json、不影響遊戲；只存跟 era.json 不同的值，「清除」回到 era.json。存下來的 SIM 結果會在 params.fee_overrides 記下當時的值。
+- 玩家等級（owner 12-04）：setting `player_level_rules` = {xp: {代號: 每次或每單位的點數}, need: 升到 Lv.N 要的總經驗（公式，變數 N）, max: 最高等級}；代號清單在 `backend/controller/player_level.py`（動作、結果次數、結果數量、`pay:<幣別>`），格式不對會被擋（400）。經濟模擬用它算每天的等級與經驗值來源。
+- 經濟模擬情境的寶石包（owner 12-04）：`econ_scenarios[].gem_packs` = [{item: 商城商品 id, per_day, currency}]，在經濟模擬頁的情境表選；商品只列商城上架、有真錢價格的。
+- 帳本（owner 12-04）：`game.account`（央行 / 玩家 / 女僕〔maid_id + 哪位玩家的分身〕，每種點數一本）+ `game.entry`（雙邊、只能新增）；對帳頁 `/game/merch/books`（`GET /admin/books/check`）。
 - 我的莊園 › 都市管理 › 莊園範圍（owner 12-03）：每列 r1／r2／最高海拔（空白＝用 `estate_area_rules`）＋存＋試抽 5 點；`estate_area_rules.tries`＝抽不到合格點時最多重抽幾次（50）；setting `estate_terrain` = {國碼: 地形資料夾（meta.json＋height.npy）}，沒列的國家暫時不能放莊園（選項 1）。
 - 我的莊園 › 世界地圖 › 換照片（owner 12-04）：每個 2.5D 地標可貼照片網址取代 Wikidata 的；photo_at 記時間，重新提案不會蓋掉；空白＝下次提案改回 Wikidata。
+- 我的莊園 › 世界地圖 › 2.5D 設定（owner 12-04）：每個 2.5D 地標 gen_keep（一定要保留的特徵）、gen_lawn（草地形狀；空＝workflow config.lawn）；產圖只留最新 1 張（自動設為地標圖、舊的刪除），[x] 可刪；地標經緯度一旦有值，重新提案不會改。
+- 我的莊園 › 世界地圖 › 商業區（owner 12-04）：範本 backend/data/templates/estates/districts.json，資料 backend/data/estates/districts.json；每個商業區 = 都市 metro + 中心地標 center（中心經緯度＝地標的 lat／lon）+ radius_m／cell_m（null＝用 setting `district_rules`，數值由老闆給）+ style + 格子 cells（road／lot／store）+ open。第一個：臺北 Q1867 › 台北101 Q83101。 setting `district_rules`（12-04 已寫入 dev，數值是暫定、等老闆看過再調）= {ew_streets 2, ns_streets 4, buildings_min 30, buildings_max 50, block_w 4, block_d 5, highrise_share 0.2, highrise_floors [10,30], shop_floors [1,3], look {floor_h, ground, street, center, highrise[], shop[]}}；玩家 app 我的莊園 = 3D 商業區（three.js），讀 GET /api/v1/player/districts/current。

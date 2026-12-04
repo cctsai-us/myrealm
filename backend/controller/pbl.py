@@ -13,7 +13,7 @@ from controller import mansion
 from helper import period as periods
 from helper.errors import AppError
 from helper.time import now_ms
-from model.pbl import Badge, Leaderboard, PblClash, PblRepo, PointKind, PointTxn
+from model.pbl import Badge, Entry, Leaderboard, PblClash, PblRepo, PointKind, PointTxn
 
 RECENT = 20                                                          # ledger rows shown to the player
 
@@ -61,6 +61,80 @@ def txn_view(t: PointTxn) -> dict:
             "at": t.at}
 
 
+BANK = ("bank", None)                                                # the other side unless a caller names one (A 第 3 段)
+
+
+def _acct(r, side: tuple, kind: str):
+    """A side's book: ("bank", None) / ("player", player_id) / ("maid", maid_id, player_id) (owner 12-04: her 分身)."""
+    return r.account(side[0], side[1], kind, side[2] if len(side) > 2 else None)
+
+
+def _book(r, player_id, rows: list, others: dict | None = None) -> list:
+    """Each ledger row -> one transfer of 2 entries: the player's book and the other side, transfer_id = the row's id."""
+    out = []
+    for i, t in enumerate(rows):
+        me, ot = _acct(r, ("player", player_id), t.kind), _acct(r, (others or {}).get(i) or BANK, t.kind)
+        for a, b, d in ((me, ot, t.delta), (ot, me, -t.delta)):      # one side +, the other side -
+            out.append(Entry(id=uuid7(), transfer_id=t.id, account_id=a.id, other_id=b.id, delta=d, balance_after=r.move(a.id, d),
+                             reason=t.reason, idem_key=t.idem_key if a is me else None, at=t.at))
+    return out
+
+
+def transfer(db, src: tuple, dst: tuple, kind: str, n: int, reason: str, idem: str) -> dict:
+    """owner 12-04: n of kind from src to dst (("bank", None) / ("player", player_id) / ("maid", maid_id, player_id)) as ONE transfer, one commit (raids, wages,
+    gifts). Player sides also get their old-ledger row (idem <idem>:out / <idem>:in); a retry writes nothing; the payer
+    short -> 409 and nothing is written."""
+    if n <= 0 or not 1 <= len(reason or "") <= 200 or not 1 <= len(idem or "") <= 190:
+        raise AppError(400, "points.bad_txn", "數量要大於 0；reason 1–200 字、idem 1–190 字")
+    r, tid, at = PblRepo(db), uuid7(), now_ms()
+    k = r.kind(kind)
+    if k is None or not k.active:
+        raise AppError(404, "points.no_kind", f"沒有點數種類 {kind}")
+    for pid in sorted({x[1] for x in (src, dst) if x[0] == "player"}):   # lock both players, always in id order (no deadlock)
+        if not r.lock_player(pid):
+            r.rollback()
+            raise AppError(404, "player.not_found", "沒有這位玩家")
+    a, b = _acct(r, src, kind), _acct(r, dst, kind)                  # both books (made on first use)
+    if r.entry_by_idem(a.id, f"{idem}:out"):                         # already written (a retry)
+        r.rollback()
+        return {"duplicate": True}
+    rows = []
+    for side, d, key in ((src, -n, f"{idem}:out"), (dst, n, f"{idem}:in")):
+        if side[0] == "player":                                      # the old ledger: players only
+            bal = r.balance(side[1], kind) + d
+            if bal < 0:
+                r.rollback()
+                raise AppError(409, "points.insufficient", f"{k.name}不足")
+            rows.append(PointTxn(id=uuid7(), player_id=side[1], kind=kind, delta=d, balance_after=bal, reason=reason, idem_key=key, at=at))
+    try:
+        es = [Entry(id=uuid7(), transfer_id=tid, account_id=x.id, other_id=y.id, delta=d, balance_after=r.move(x.id, d),
+                    reason=reason, idem_key=key, at=at) for x, y, d, key in ((a, b, -n, f"{idem}:out"), (b, a, n, f"{idem}:in"))]
+    except PblClash:                                                 # a maid's book would go below 0
+        raise AppError(409, "points.insufficient", f"{k.name}不足") from None
+    try:
+        r.add_txns(rows, es)                                         # one commit: old ledger + both book sides
+    except PblClash:                                                 # the same transfer committed meanwhile
+        return {"duplicate": True}
+    return {"duplicate": False, "transfer_id": str(tid)}
+
+
+def maid_entries(db, maid_id: str, before: int | None, limit: int) -> dict:
+    """owner 12-04: every 分身's book of one maid, read only (the store owner's view); player_id = whose 分身."""
+    n = min(max(limit, 1), 200)
+    rows = PblRepo(db).entries_of("maid", maid_id, before, n)
+    return {"rows": [{"player_id": str(a.of_player), "kind": a.kind, "delta": e.delta, "balance_after": e.balance_after,
+                      "reason": e.reason, "at": e.at} for e, a in rows],
+            "next_before": rows[-1][0].at if len(rows) == n else None}   # paging like pbl.ledger
+
+
+def maid_wallets(db, maid_id: str) -> dict:
+    """owner 12-04: each 分身's wallet {player_id: {kind: balance}}, read only (the store owner sees them all)."""
+    out: dict = {}
+    for a in PblRepo(db).books_of("maid", maid_id):
+        out.setdefault(str(a.of_player), {})[a.kind] = a.balance
+    return out
+
+
 def award_points(db, player_id: uuid.UUID, kind: str, delta: int, reason: str,
                  idem_key: str | None = None) -> dict:
     """Append one ledger row. The player row is locked, so balance_after is exact and never negative.
@@ -85,7 +159,7 @@ def award_points(db, player_id: uuid.UUID, kind: str, delta: int, reason: str,
         raise AppError(409, "points.insufficient", f"{k.name}不足")
     t = PointTxn(id=uuid7(), player_id=player_id, kind=kind, delta=delta, balance_after=bal + delta, reason=reason,
                  idem_key=idem_key, at=now_ms())
-    r.add_txns([t])
+    r.add_txns([t], _book(r, player_id, [t]))                       # + both sides in the books
     return {**txn_view(t), "duplicate": False}
 
 
@@ -121,7 +195,7 @@ def award_many(db, player_id: uuid.UUID, items: list[tuple[str, int, str, str]])
         rows.append(PointTxn(id=uuid7(), player_id=player_id, kind=kind, delta=delta, balance_after=bal[kind],
                              reason=reason, idem_key=idem, at=now_ms()))
     try:
-        r.add_txns(rows)
+        r.add_txns(rows, _book(r, player_id, rows))                  # + both sides in the books
     except PblClash:                                                 # the same request committed meanwhile (unique idem)
         return stored()
     return {"duplicate": False, "rows": [txn_view(x) for x in rows]}

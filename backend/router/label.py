@@ -20,7 +20,7 @@ class NameIn(BaseModel):
 
 class TagIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    maid_ids: list[uuid.UUID]
+    maid_ids: list[str]                                              # 0055: 12-letter ids
     label_id: uuid.UUID
     on: bool                                                         # True = put on, False = take off
 

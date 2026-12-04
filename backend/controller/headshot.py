@@ -11,7 +11,7 @@ KEYS = ("headshot_look_prompt", "headshot_edit_prompt", "headshot_outfit_prompt"
         "headshot_negative_extra")                                   # settings the worker needs
 
 
-def make(db, photo_path: str, player_id=None) -> dict:
+def make(db, photo_path: str) -> dict:
     p = Path(photo_path)                                             # where the uploads route saved it
     if p.parent != asset.root() / outfit_render.UPLOADS or not p.is_file():   # only our own uploads
         raise AppError(400, "headshot.bad_photo", "照片要先用上傳功能上傳")
@@ -23,4 +23,4 @@ def make(db, photo_path: str, player_id=None) -> dict:
     hp.write_bytes(head)
     asset.to_s3(hp)                                                  # owner rule: every asset local + S3
     hs = {"photo": str(p), "head": str(hp), **{k: setting.get(db, k) for k in KEYS}}   # what the worker needs
-    return outfit_render.global_maids(db, 1, player_id=player_id, headshot=hs)   # 1) the new maid + her first picture, 2) the head
+    return outfit_render.global_maids(db, 1, headshot=hs)   # 1) the new maid + her first picture, 2) the head

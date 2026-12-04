@@ -8,7 +8,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';                  // 後台 �
 import WorldMap, { type Focus, type Pin } from '@/components/WorldMap';   // 世界地圖 tab (owner 12-02)
 
 type Names = Record<string, string>;                                 // {zh_tw, zh_cn, ja, en}
-type Landmark = { id: string; name: Names; desc: Names; fame: number; height_m: number | null; photo: string; photo_at?: number | null; removed: boolean; gen?: boolean;   // gen: in the 2.5D column
+type Landmark = { id: string; name: Names; desc: Names; fame: number; height_m: number | null; photo: string; photo_at?: number | null; gen_keep?: string | null; gen_lawn?: string | null; removed: boolean; gen?: boolean;   // gen: in the 2.5D column
                  lat: number | null; lon: number | null; pin?: { lat: number; lon: number; at: number } | null; image?: string | null };   // pin: exact Wikidata lat/lon; image: the picked 2.5D picture (asset id)
 type Metro = { id: string; name: Names; country: string; population: number; fame: number; picked: boolean; landmarks: Landmark[]; lat: number | null; lon: number | null; top_at?: number | null; estate_area?: Area | null };   // top_at: 📌 time, null = not pinned
 type Data = { metros: Metro[]; updated_at: number };                 // shape of controller/metro.data()
@@ -50,9 +50,9 @@ export default function MetrosPage() {
   useEffect(() => { poll(); const id = setInterval(poll, 5000); return () => clearInterval(id); }, [poll]);   // every 5 s
   const busy = st.queued > 0 || !!st.running;                        // owner 12-02: no second run while one waits or runs
 
-  const call = async (path: string, body?: unknown, ok?: string) => {   // one write, then show the saved state
+  const call = async (path: string, body?: unknown, ok?: string, method?: string) => {   // one write, then show the saved state
     try {
-      const r = await api<Data & { queued?: string }>(path, { method: body === undefined ? 'POST' : 'PUT', body: body === undefined ? undefined : JSON.stringify(body) });
+      const r = await api<Data & { queued?: string }>(path, { method: method ?? (body === undefined ? 'POST' : 'PUT'), body: body === undefined ? undefined : JSON.stringify(body) });   // DELETE for [x]
       if (r.metros) setD(r);                                         // saves return the whole data
       setMsg(ok ?? t('saved'));                                      // tell the operator
     } catch (e) { setMsg((e as Error).message); }
@@ -90,6 +90,7 @@ export default function MetrosPage() {
     const i = setInterval(() => loadGen(ids), 5000); return () => clearInterval(i); }, [tab, genKey, loadGen]);   // every 5 s on the map tab
   const gen = (id: string) => call(`/metros/${id}/gen25d`, undefined, t('gen_queued')).then(() => loadGen([id]));   // 產生 2.5D
   const [photo, setPhoto] = useState<Record<string, string>>({});   // pasted URL per landmark (before 存)
+  const [hint, setHint] = useState<Record<string, { keep: string; lawn: string }>>({});   // 2.5D 設定 typed per landmark (before 存)
   const genTable = () => (                                           // 世界地圖 tab's list (owner 12-03): 2.5D landmarks, state, results, button
     <table className="w-fit border-collapse bg-white text-sm"><thead><tr className="border-b text-left text-slate-500">
       <th className="p-2">{t('col_metro')}</th><th className="p-2">{t('col_country')}</th><th className="p-2">{t('col_gen')}</th><th className="p-2"></th></tr></thead>
@@ -111,9 +112,24 @@ export default function MetrosPage() {
                     <button className="rounded border px-1 text-xs" onClick={() => call(`/metros/${c.id}/landmarks/${x.id}/photo`, { url: photo[x.id] })
                       .then(() => setPhoto(({ [x.id]: _, ...p }) => p))}>{t('area_save')}</button></span>}   {/* 存, then close */}
                 {x.photo_at ? <span className="whitespace-nowrap text-xs text-amber-700">{t('photo_owner')}</span> : null}   {/* 已換 */}
+                {hint[x.id] === undefined
+                  ? <button className="whitespace-nowrap rounded border px-1 text-xs"   // open the 2 boxes with the saved values
+                      onClick={() => setHint((h) => ({ ...h, [x.id]: { keep: x.gen_keep ?? '', lawn: x.gen_lawn ?? '' } }))}>{t('gen_hint')}</button>
+                  : <span className="flex gap-1">
+                      <input className="w-40 rounded border px-1 text-xs" placeholder="both of its towers" value={hint[x.id].keep}   // 保留特徵
+                        onChange={(e) => setHint((h) => ({ ...h, [x.id]: { ...h[x.id], keep: e.target.value } }))} />
+                      <input className="w-48 rounded border px-1 text-xs" placeholder="long narrow strip of lawn" value={hint[x.id].lawn}   // 草地形狀
+                        onChange={(e) => setHint((h) => ({ ...h, [x.id]: { ...h[x.id], lawn: e.target.value } }))} />
+                      <button className="rounded border px-1 text-xs" onClick={() => call(`/metros/${c.id}/landmarks/${x.id}/gen_hint`, hint[x.id])
+                        .then(() => setHint(({ [x.id]: _, ...h }) => h))}>{t('area_save')}</button></span>}   {/* 存, then close */}
+                {x.gen_keep || x.gen_lawn ? <span className="whitespace-nowrap text-xs text-slate-500">{[x.gen_keep, x.gen_lawn].filter(Boolean).join('・')}</span> : null}   {/* saved hints */}
                 <span className="w-24 shrink-0 text-xs text-slate-500">{t(`gen_${s?.state ?? 'none'}`)}{s?.error ? `（${s.error}）` : ''}</span>   {/* 未產圖／排隊中／產圖中／完成／失敗 */}
-                {(s?.pictures ?? []).map((p) => <img key={p.id} src={`/api/v1/admin/assets/${p.id}/thumb?size=128&crop=fit`} alt="" onClick={() => setBig({ url: p.url, id: p.id, metro: c.id, lid: x.id })}   // every result kept; click = large
-                  className={`h-16 w-16 cursor-pointer rounded border object-contain ${s?.image === p.id ? 'ring-2 ring-amber-500' : ''}`} />)}   {/* gold ring = the landmark's image */}
+                {(s?.pictures ?? []).map((p) => <span key={p.id} className="relative inline-block">
+                  <img src={`/api/v1/admin/assets/${p.id}/thumb?size=128&crop=fit`} alt="" onClick={() => setBig({ url: p.url, id: p.id, metro: c.id, lid: x.id })}   // click = large
+                    className={`h-16 w-16 cursor-pointer rounded border object-contain ${s?.image === p.id ? 'ring-2 ring-amber-500' : ''}`} />   {/* gold ring = the landmark's image */}
+                  <button className="absolute -right-1 -top-1 h-4 w-4 rounded-full bg-white text-[10px] leading-4 shadow"   // [x] (owner 12-04)
+                    onClick={(e) => { e.stopPropagation(); if (confirm(t('pic_delete_q'))) call(`/metros/${c.id}/landmarks/${x.id}/pictures/${p.id}`, undefined, undefined, 'DELETE')
+                      .then(() => loadGen([c.id])); }}>×</button></span>)}
               </div>; })}</td>
             <td className="p-2"><button disabled={busyRow} onClick={() => gen(c.id)}
               className="whitespace-nowrap rounded border px-2 py-1 disabled:cursor-not-allowed disabled:opacity-40">{t('gen_btn')}</button></td>
@@ -222,8 +238,7 @@ export default function MetrosPage() {
       </table>)}                                                         {/* 都市 × 地標 only; the map tab shows its 2.5D list (owner 12-03) */}
       {big ? <div onClick={() => setBig(null)} className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 bg-black/60">   {/* click outside = close */}
         <img src={big.url} alt="" className="max-h-[85vh] rounded bg-[repeating-conic-gradient(#ddd_0_25%,#fff_0_50%)] bg-[length:20px_20px]" />   {/* checkerboard shows the cut-out */}
-        <button onClick={(e) => { e.stopPropagation(); call(`/metros/${big.metro}/landmarks/${big.lid}/image`, { asset_id: big.id }).then(() => { setBig(null); loadGen([big.metro]); }); }}
-          className="rounded bg-amber-500 px-3 py-1 text-white">{t('gen_use')}</button></div> : null}   {/* 設為地標圖 */}
+        </div> : null}   {/* only one version (owner 12-04): the newest is the 地標圖 by itself, so no 設為地標圖 button */}
     </div>
   );
 }

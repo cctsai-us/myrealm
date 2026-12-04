@@ -85,6 +85,22 @@ class Figure(IdMixin, AuditMixin, Base):
     bust_crop: Mapped[Optional[Any]] = mapped_column(JSONB)          # {x, y, w, h}
 
 
+class Fig(AuditMixin, Base):
+    __tablename__ = "fig"                                            # game.fig (0058): one era figure
+    __table_args__ = {"schema": SCHEMA}
+    id: Mapped[str] = mapped_column(Text, primary_key=True)          # era.json id (12 letters)
+    era_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("game.era.id", ondelete="RESTRICT"), nullable=False)
+    data: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("{}"))   # its era.json entry
+
+
+class Rift(AuditMixin, Base):
+    __tablename__ = "rift"                                           # game.rift (0058): one era rift; same columns
+    __table_args__ = {"schema": SCHEMA}
+    id: Mapped[str] = mapped_column(Text, primary_key=True)          # era.json id (12 letters)
+    era_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("game.era.id", ondelete="RESTRICT"), nullable=False)
+    data: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=J("{}"))   # its era.json entry
+
+
 class Clash(Exception):
     """A unique code or foreign key refused the write; .what is "duplicate" or "in_use"."""
     def __init__(self, what: str):
@@ -106,6 +122,28 @@ class EraRepo:
 
     def get(self, cls, row_id: uuid.UUID):
         return self.db.get(cls, row_id)                              # None when missing
+
+    def characters(self, era_id, typ: str) -> list[tuple[str, str, dict]]:
+        """(id, column, data) of one era's characters of one type (owner 12-04 team filter); era_id None = non-era maids."""
+        from model.maid import Maid                                  # here: model.maid imports model.era
+        if era_id is None:
+            return [(m.id, "maid_id", m.data) for m in self.db.scalars(select(Maid).where(Maid.era_id.is_(None)))]
+        if typ in ("fig", "rift"):
+            t = Fig if typ == "fig" else Rift
+            q = select(t).where(t.era_id == era_id)
+            if typ == "fig":
+                q = q.where(t.id.not_in(select(Maid.id)))            # figures that are not fig-maids
+            return [(x.id, f"{typ}_id", x.data) for x in self.db.scalars(q)]
+        kind = {"fig_maid": "famous", "reg_maid": "commoner", "era_maid": "persona"}[typ]
+        return [(m.id, "maid_id", m.data) for m in self.db.scalars(select(Maid).where(Maid.era_id == era_id, Maid.kind == kind))]
+
+    def character_of(self, code: str) -> dict:
+        """Which character a picture shows (0058): {"maid_id" | "fig_id" | "rift_id": code}; {} = in no table."""
+        from model.maid import Maid                                  # here: model.maid imports model.era
+        for col, t in (("maid_id", Maid), ("fig_id", Fig), ("rift_id", Rift)):
+            if self.db.get(t, code) is not None:
+                return {col: code}
+        return {}
 
     def by_code(self, cls, code: str):
         return self.db.scalars(select(cls).where(cls.code == code)).first()   # None when missing

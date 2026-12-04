@@ -14,7 +14,8 @@ HOST = "https://mymaid-admin-dev1.yoii.ai"                           # the dev a
 H = {"CF-Access-Client-Id": os.environ["CF_ACCESS_E2E_ID"],          # service token: only ever sent to HOST
      "CF-Access-Client-Secret": os.environ["CF_ACCESS_E2E_SECRET"]}
 OUT = sys.argv[1]                                                    # where screenshots go
-READ_ONLY = ("/api/v1/admin/slot/odds", "/api/v1/admin/fees/preview", "/api/v1/admin/raid/test", "/api/v1/admin/econ-sim/run")   # POSTs that only calculate
+READ_ONLY = ("/api/v1/admin/slot/odds", "/api/v1/admin/fees/preview", "/api/v1/admin/raid/test", "/api/v1/admin/econ-sim/run",
+             "/api/v1/admin/player-level/preview")   # POSTs that only calculate
 caught: list[tuple[str, str, dict]] = []                             # (method, path, body) of every write the page tried
 results: list[tuple[bool, str]] = []                                 # (passed, what)
 
@@ -58,7 +59,7 @@ with sync_playwright() as p:
     # ----- 1. menu group pages + breadcrumbs -----
     pg.goto(HOST + "/zh-TW/game/rules", wait_until="networkidle")
     links = pg.locator("main table a").all_inner_texts()
-    check(links == ["拉霸機", "經濟模擬", "角色屬性", "費用", "NPC"], f"規則頁列出 5 頁：{links}")
+    check(links == ["拉霸機", "經濟模擬", "角色屬性", "費用", "NPC", "玩家等級"], f"規則頁列出 6 頁：{links}")
     for name, url, crumb in (("拉霸機", "/zh-TW/slot", "MyM8›遊戲›規則›拉霸機"), ("角色屬性", "/zh-TW/game/rules/stats", "MyM8›遊戲›規則›角色屬性"),
                              ("費用", "/zh-TW/game/rules/fees", "MyM8›遊戲›規則›費用")):
         pg.goto(HOST + "/zh-TW/game/rules", wait_until="networkidle")
@@ -201,11 +202,87 @@ with sync_playwright() as p:
     check(body.get("npcs") == 5 and names[-1:] == ["NPC"], f"送出 npcs=5，結果最後一列是 NPC：{names}")
     check(pg.locator("main table tbody tr", has_text="NPC").count() >= 1, "頁面結果表有 NPC 這一列")
     pg.screenshot(path=f"{OUT}/econ_npc.png", full_page=True)
+    # 玩家等級 (owner 12-04): unset on dev -> no levels, named in 沒有值; with a rule the run carries levels / xp_by_code
+    lv_set = "player_level_rules" in [r["key"] for r in pg.evaluate("fetch('/api/v1/admin/settings').then(r => r.json())")]
+    if lv_set:
+        check(all(r.get("levels") for r in out["results"]), "有 player_level_rules：每一列都有每天的等級")
+    else:
+        check(all(r.get("levels") is None for r in out["results"]) and "player_level_rules" in out.get("unset", []),
+              f"沒設 player_level_rules：沒有等級，而且列在「沒有值」：{out.get('unset')}")
+    # 寶石包: the column lists 商城 items on sale; adding one and 儲存情境 sends gem_packs (caught, never stored)
+    items = [i for i in pg.evaluate("fetch('/api/v1/admin/shop/items').then(r => r.json())") if i.get("active") and i.get("prices")]
+    add = pg.get_by_role("button", name="＋ 寶石包")
+    sct = pg.locator("main table", has=pg.locator("th", has_text="每天買寶石包"))   # the scenarios table
+    check(add.count() == (sct.locator("tbody tr").count() if items else 0),
+          f"每個情境都有「＋ 寶石包」（商城上架的寶石包 {len(items)} 個）")
+    if items:
+        add.first.click()
+        row = sct.locator("tbody tr").first
+        row.locator("td").nth(-2).locator("input[type=number]").fill("2")
+        caught.clear()
+        pg.get_by_role("button", name="儲存情境").click()
+        pg.wait_for_timeout(500)
+        gp = (caught[0][2] or {}).get("value", [{}])[0].get("gem_packs") if caught else None
+        cur = list(items[0]["prices"])[0]
+        check(caught and caught[0][1] == "/api/v1/admin/settings/econ_scenarios" and gp == [{"item": items[0]["id"], "per_day": 2, "currency": cur}],
+              f"儲存情境送出 gem_packs：{gp}")
+        pg.screenshot(path=f"{OUT}/econ_packs.png", full_page=True)
 
     # ----- 5. 對戰: 獎勵 / Raid moved out, 測試 kept -----
     pg.goto(HOST + "/zh-TW/battle", wait_until="networkidle")
     tabs = pg.locator("main button.rounded.px-3").all_inner_texts()
     check("獎勵" not in "".join(tabs) and "測試" in "".join(tabs), f"對戰頁分頁：{tabs}")
+
+    # ----- 5b. 規則 › 玩家等級: every code has a row, preview = the formula, 儲存 sends player_level_rules -----
+    pg.goto(HOST + "/zh-TW/game/rules/level", wait_until="networkidle")
+    codes = pg.evaluate("fetch('/api/v1/admin/player-level/codes').then(r => r.json())")
+    every = codes["acts"] + codes["wins"] + codes["sums"] + codes["pay"]
+    check(all(pg.get_by_label(c, exact=True).count() == 1 for c in every), f"每個代號一格（{len(every)} 個）")
+    check(pg.locator("main").get_by_text("拉霸一次").count() == 1 and pg.locator("main").get_by_text("Event 打贏").count() == 1, "代號有中文名稱")
+    pg.get_by_label("spin", exact=True).fill("1"); pg.get_by_label("coin_slot", exact=True).fill("0.01")
+    pg.get_by_label("need", exact=True).fill("100 * N * N"); pg.get_by_label("max", exact=True).fill("4")
+    with pg.expect_response(lambda r: r.url.endswith("/player-level/preview")) as rs:
+        pg.get_by_role("button", name="預覽每一級").click()
+    pg.wait_for_timeout(300)
+    cells = [c.split("\t") for c in pg.locator("main table").last.locator("tbody tr").all_inner_texts()]
+    check([[x.strip() for x in c] for c in cells] == [["1", "100"], ["2", "400"], ["3", "900"], ["4", "1,600"]], f"預覽＝100·N·N：{cells}")
+    pg.get_by_label("need", exact=True).fill("N ^ 2")
+    pg.get_by_role("button", name="預覽每一級").click(); pg.wait_for_timeout(500)
+    check(pg.locator("main").get_by_text("公式只能用").count() >= 1, "不合法的公式：顯示伺服器的原因")
+    pg.get_by_label("need", exact=True).fill("100 * N * N")
+    caught.clear()
+    pg.get_by_role("button", name="儲存", exact=True).click(); pg.wait_for_timeout(500)
+    check([c[1] for c in caught] == ["/api/v1/admin/settings/player_level_rules"]
+          and caught[0][2] == {"value": {"xp": {"spin": 1, "coin_slot": 0.01}, "need": "100 * N * N", "max": 4}}, f"儲存的內容：{caught[:1]}")
+    pg.screenshot(path=f"{OUT}/level.png", full_page=True)
+    # 試算一位玩家: the dev player with the most spins; spin / coin_slot = the 玩家 page's slot totals (another query)
+    ps = pg.evaluate("fetch('/api/v1/admin/players?limit=200').then(r => r.json())")["players"]
+    best = max(((x["id"], pg.evaluate(f"fetch('/api/v1/admin/players/{x['id']}/slot').then(r => r.json())")) for x in ps[:40]),
+               key=lambda y: y[1]["spins"])
+    pg.get_by_label("player_id", exact=True).fill(best[0])
+    with pg.expect_response(lambda r: "/player-level/player/" in r.url) as rs:
+        pg.get_by_role("button", name="試算", exact=True).click()
+    one = rs.value.json(); pg.wait_for_timeout(300)
+    n = {r["code"]: r["n"] for r in one["rows"]}
+    check(n["spin"] == best[1]["spins"] and n["coin_slot"] == best[1]["paid"].get("coin", 0),
+          f"試算：拉霸 {n['spin']} 次、贏 {n['coin_slot']} 金幣＝玩家頁的拉霸統計 {best[1]['spins']} / {best[1]['paid'].get('coin', 0)}")
+    page_n = {r.get_attribute("data-code"): r.locator("td").nth(1).inner_text() for r in pg.locator("tr[data-code]").all()}
+    check(all(page_n[k] == f"{int(v):,}" for k, v in n.items() if float(v).is_integer()), "頁面每一列的數量＝API")
+    check(pg.get_by_test_id("one-sum").inner_text().startswith("還沒儲存規則") == (not one["rules_set"]), "沒存規則時只列數量")
+    pg.screenshot(path=f"{OUT}/level_one.png", full_page=True)
+
+    # ----- 6. 商城 › 帳本: 對帳 (read only), numbers = the API's -----
+    with pg.expect_response(lambda r: r.url.endswith("/admin/books/check")) as rs:
+        pg.goto(HOST + "/zh-TW/game/merch/books", wait_until="networkidle")
+    ck = rs.value.json()
+    pg.wait_for_timeout(500)
+    check(ck.get("ok") is True and all(k["sum"] == 0 for k in ck["kinds"]), f"對帳全部對得上：ok={ck.get('ok')}")
+    coin = next((k for k in ck["kinds"] if k["kind"] == "coin"), None)
+    row = pg.locator("main table tbody tr", has_text="coin").first.locator("td").all_inner_texts()
+    check(coin is not None and [num(x) for x in row[1:5]] == [coin["bank"], coin["player"], coin["maid"], 0], f"金幣列＝API：{row} / {coin}")
+    check(pg.get_by_test_id("books-ok").inner_text() == "全部對得上", "頁面顯示「全部對得上」")
+    check(pg.locator("main").get_by_text("帳本").count() >= 1, "麵包屑有「帳本」")
+    pg.screenshot(path=f"{OUT}/books.png", full_page=True)
 
     check(not errs, f"瀏覽器沒有其他錯誤：{errs[:3]}")
     unset = sorted({m for m in miss})

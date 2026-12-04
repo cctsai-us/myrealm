@@ -390,9 +390,12 @@
       "zh_cn": "金门大桥",
       "zh_tw": "金門大橋"
      },
+     "image": "01a24067-c9f5-75e0-a634-c642ca872a62",
      "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Golden-Gate-Panorama-047_stitch.jpg",
      "gen_at": 1796253539188,
      "removed": false,
+     "gen_keep": "both of its towers",
+     "gen_lawn": "long narrow strip of lawn",
      "height_m": 227,
      "photo_at": 1796374619746
     },
@@ -14045,6 +14048,7 @@
       "zh_cn": "高雄85大楼",
       "zh_tw": "高雄85大樓"
      },
+     "image": "01a241b8-c976-7520-bba8-cc1764cc3098",
      "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Kaohsiung%2085%20Sky%20Tower%2001.jpg",
      "gen_at": 1796364700627,
      "removed": false,
@@ -14341,6 +14345,7 @@
       "zh_cn": "鳳山龍山寺",
       "zh_tw": "鳳山龍山寺"
      },
+     "image": "01a241ba-87be-71d2-a9d4-69159d77181c",
      "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/%E9%B3%B3%E5%B1%B1%E9%BE%8D%E5%B1%B1%E5%AF%BA.jpg",
      "gen_at": 1796364706237,
      "removed": false,
@@ -14469,7 +14474,8 @@
      "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/%E8%B7%AF%E6%80%9D%E7%BE%A9%E7%9A%84%E7%90%86%E5%BF%B5.jpg",
      "gen_at": 1796364753447,
      "removed": false,
-     "height_m": null
+     "height_m": null,
+     "image": "01a24226-0aeb-7332-be0e-8c9dd8189658"
     },
     {
      "id": "Q9572540",
@@ -14573,6 +14579,7 @@
       "zh_cn": "大甲镇澜宫",
       "zh_tw": ""
      },
+     "image": "01a241bd-9bc9-7812-9f62-72fcbec8e6b5",
      "photo": "http://commons.wikimedia.org/wiki/Special:FilePath/Dajia%20Jenn%20Lann%20Temple-02.2024-08-27.jpg",
      "gen_at": 1796364738235,
      "removed": false,
@@ -15022,5 +15029,5 @@
    "population": 97077
   }
  ],
- "updated_at": 1796374619746
+ "updated_at": 1796406119190
 }

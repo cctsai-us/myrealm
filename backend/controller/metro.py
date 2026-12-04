@@ -3,6 +3,7 @@ backend/data/estates/metros.json + a DB copy (setting "metros"); every save writ
 file with removed=true, so a new proposal never brings it back (owner: "keep track of my edit in json").
 Proposals: worker/metro.py (Wikidata -> Gemma) posts its result to merge(). Rules: setting metro_rules (admin)."""
 import json                                                          # the file
+import uuid                                                          # asset ids
 from pathlib import Path                                             # backend/data/estates
 
 from controller import asset, setting                               # landmark pictures (media pool); game.setting (Repo inside)
@@ -66,7 +67,9 @@ def merge(db, found: list[dict]) -> dict:
         lm = {x["id"]: x for x in m["landmarks"]}                    # its landmarks by Q-id
         for x in f["landmarks"]:
             if x["id"] in lm:                                        # known: facts only; removed stays as it is
-                keep = ("removed", "gen", "gen_at", "pin") + (("photo",) if lm[x["id"]].get("photo_at") else ())   # a photo the owner replaced stays too
+                keep = ("removed", "gen", "gen_at", "pin", "gen_keep", "gen_lawn") \
+                       + (("lat", "lon") if lm[x["id"]].get("lat") is not None else ()) \
+                       + (("photo",) if lm[x["id"]].get("photo_at") else ())   # lat/lon persist once known (owner 12-04); replaced photo stays
                 lm[x["id"]].update({k: v for k, v in x.items() if k not in keep})   # the owner's edits stay
             else:
                 m["landmarks"].append({**x, "removed": False})       # new one
@@ -168,6 +171,42 @@ def set_photo(db, metro_id: str, landmark_id: str, url: str | None) -> dict:
     else:
         x["photo_at"] = None                                         # Wikidata's photo returns on the next 提案
     return _save(db, d)
+
+
+def set_gen_hint(db, metro_id: str, landmark_id: str, keep: str | None, lawn: str | None) -> dict:
+    """世界地圖 › 2.5D 設定 (owner 12-04): what must stay + the lawn shape for this landmark; empty = none / default."""
+    d = data(db)
+    _, x = _landmark(d, metro_id, landmark_id)                       # 404 when missing
+    x["gen_keep"] = (keep or "").strip() or None                     # e.g. both of its towers
+    x["gen_lawn"] = (lawn or "").strip() or None                     # e.g. long narrow strip of lawn
+    return _save(db, d)
+
+
+def delete_picture(db, metro_id: str, landmark_id: str, asset_id: str) -> dict:
+    """[x] on a 2.5D result (owner 12-04): delete that picture; if it was the landmark's image, the landmark has none."""
+    d = data(db)
+    _, x = _landmark(d, metro_id, landmark_id)                       # 404 when missing (also an empty id)
+    if asset_id not in {a["id"] for a in asset.landmark_pictures(db, metro_id, landmark_id)}:   # only its own: media, landmarks/<metro>, variant = it
+        raise AppError(400, "metro.not_its_picture", "這張圖不是這個地標的")
+    asset.delete(db, uuid.UUID(asset_id))                            # the row, its file on ai-02 and on S3 (existing code)
+    if x.get("image") == asset_id:                                   # it was the chosen 地標圖
+        x["image"] = None                                            # no image until a new one is drawn
+        return _save(db, d)                                          # metros.json + DB copy
+    return d
+
+
+def keep_latest(db, metro_id: str, landmark_id: str, asset_id: str) -> dict:
+    """A new 2.5D result is in (owner 12-04: only one version): it becomes the landmark's image; every older picture is deleted."""
+    d = data(db)
+    _, x = _landmark(d, metro_id, landmark_id)                       # 404 when missing (also an empty id)
+    pics = {a["id"] for a in asset.landmark_pictures(db, metro_id, landmark_id)}   # its pictures: media, landmarks/<metro>, variant = it
+    if asset_id not in pics:                                         # only its own, registered picture can win
+        raise AppError(400, "metro.not_its_picture", "這張圖不是這個地標的")
+    x["image"] = asset_id                                            # the newest is the 地標圖 (set first)
+    d = _save(db, d)                                                 # metros.json + DB copy
+    for old in pics - {asset_id}:                                    # then every older version; never the new one
+        asset.delete(db, uuid.UUID(old))                             # row + file on ai-02 + S3 (existing code)
+    return d
 
 
 def remove_landmark(db, metro_id: str, landmark_id: str, removed: bool = True) -> dict:

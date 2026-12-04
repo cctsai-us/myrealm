@@ -70,6 +70,9 @@ def _check(db, key: str, value: Any) -> None:
     if key == "npc_rules":                                           # owner 12-03: head start + pause / resume
         from controller import npc_stats
         npc_stats.check_npc_rules(value)
+    if key == "player_level_rules":                                  # owner 12-04: 玩家等級 xp + curve
+        from controller import player_level                          # pure: no settings read
+        player_level.check(value)
     if key == "slot_fixed_spins":                                    # owner 12-02: 指定結果, checked against slot.json
         from controller import slot                                  # here: slot reads settings
         slot.check_fixed(db, value)

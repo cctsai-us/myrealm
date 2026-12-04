@@ -15,7 +15,7 @@ class Battle(IdMixin, Base):
     __tablename__ = "battle"                                         # one per sortie fight
     __table_args__ = {"schema": SCHEMA}                              # game.battle
     player_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey(PLAYER_FK, ondelete="CASCADE"), nullable=False)   # attacker
-    maid_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("game.maid.id", ondelete="CASCADE"), nullable=False)   # maid sent
+    maid_id: Mapped[str] = mapped_column(Text, nullable=False)       # maid sent; FK (player_id, maid_id) -> player_maid (0055)
     era_code: Mapped[Optional[str]] = mapped_column(Text)            # era.json code
     event_id: Mapped[Optional[str]] = mapped_column(Text)            # era.json event id
     prefer: Mapped[Optional[str]] = mapped_column(Text)              # the event's preferred stat

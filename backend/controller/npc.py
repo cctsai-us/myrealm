@@ -71,7 +71,7 @@ def _hire(db, p, rr) -> None:
 def _train(db, p, rr) -> None:
     free = [m for m in maid_life.staff(db, p) if not m["training"] and not m["busy"]]
     if free:
-        maid_life.train(db, p, uuid.UUID(random.choice(free)["id"]))
+        maid_life.train(db, p, random.choice(free)["id"])          # her maid_id (0055: text)
 
 
 def _sortie(db, p, rr) -> None:

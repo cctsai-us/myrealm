@@ -1,9 +1,7 @@
 """Render worker (owner 2026-11-24): pops jobs that controller/outfit_render.py queued in Redis and runs each through
-gpu_mgmt: "outfit" = Qwen-Image-Edit on her approved picture (templates/render/outfit_edit.json; kind comfyui_edit pinned to ai-02/0,
-the card that keeps the edit model loaded — 0050tech 2026-11-26),
-"new_maid" = Anima + our LoRA txt2img (templates/render/new_maid.json). Every outfit edit then gets the 2.5D pass
-(templates/render/style_25d.json: Anima + LoRA img2img, denoise 0.55, RMBG; owner rule). Saves the picture under
-ASSET_ROOT/maids/<maid_id>/ and registers it as a pending asset through the admin API. One job at a time.
+gpu_mgmt (owner 12-04: one path per kind): "figure" = every character picture (txt2img or a source picture, 3D AnyPose,
+head-kept 2.5D, by height; graphs templates/render/new_maid.json + outfit_edit.json), "team" = approved pictures put
+together, "landmark" = 2.5D landmarks. Each picture is registered as a pending asset through the admin API. One job at a time.
 Run: python ../script/env_run.py ../envs/.env.dev python -m worker.render  [--once]"""
 import base64                                                        # input pictures travel with the job
 import copy                                                          # one fresh graph per job
@@ -31,9 +29,6 @@ log = logging.getLogger("render")                                    # logger
 TEMPLATES = Path(__file__).resolve().parents[1] / "data" / "templates" / "render"   # outfit_edit.json, new_maid.json
 API = os.getenv("MYREALM_API_URL", "http://127.0.0.1:4800").rstrip("/")   # this project's API
 WAIT_S = float(os.getenv("RENDER_WAIT_S", "1800"))                   # a job may queue behind other projects
-MODEL = {"outfit": "qwen_image_edit_2511_lightning", "new_maid": "anima_merge+mymaid25d_anima_c_e3@0.5"}   # recorded per asset
-STYLE = {"outfit": "outfit_edit", "new_maid": "mymaid25d"}           # recorded per asset (as the first 4 maids)
-TEMPLATE = {"outfit": "outfit_edit", "new_maid": "new_maid"}         # graph template per kind (in the record)
 
 
 def template(name: str) -> dict:                                     # a graph template without its notes
@@ -41,33 +36,6 @@ def template(name: str) -> dict:                                     # a graph t
     for node in g.values():                                          # every node
         node.pop("_note", None)                                      # notes are not for ComfyUI
     return g                                                         # ready to fill
-
-
-def outfit_graph(job: dict, src_name: str, ref_name: str | None) -> dict:   # Qwen-Image-Edit, one maid's new outfit
-    g = template("outfit_edit")                                      # the edit graph
-    g["21"]["inputs"]["image"] = src_name                            # image 1: the maid
-    g["5"]["inputs"]["prompt"] = job["prompt"]                       # the instruction
-    if ref_name:                                                     # a uniform photo was given
-        g["22"]["inputs"]["image"] = ref_name                        # image 2
-    else:                                                            # text only
-        del g["22"]                                                  # no image 2 node
-        for n in ("5", "6"):                                         # both encoders
-            g[n]["inputs"].pop("image2")                             # without image 2
-    return g                                                         # ready
-
-
-def style_graph(job: dict, edit_name: str, seed: int, st: dict) -> dict:   # 2.5D pass on a Qwen-Image-Edit result
-    g = template("new_maid")                                         # Anima + mymaid25d LoRA (same as new maids)
-    g["5"]["inputs"]["text"] = job["pass_prompt"]                    # trigger word + her looks + the new outfit
-    g["6"]["inputs"]["text"] = f"{job['pass_negative']}, {st['negative_extra']}"   # + flat color etc.
-    del g["7"]                                                       # no empty latent: start from the edit
-    g["20"] = {"class_type": "LoadImage", "inputs": {"image": edit_name}}   # the edit result
-    g["21"] = {"class_type": "VAEEncode", "inputs": {"pixels": ["20", 0], "vae": ["3", 0]}}   # into latent
-    g["8"]["inputs"].update(latent_image=["21", 0], denoise=st["denoise"], seed=seed)   # img2img (0.55 proven)
-    g["30"] = {"class_type": st["rmbg"]["class_type"], "inputs": {**st["rmbg"]["inputs"], "image": ["9", 0]}}   # cut out
-    g["10"]["inputs"]["images"] = ["30", 0]                          # save the cut-out (RGBA)
-    return g                                                         # ready
-
 
 def _hires(g: dict, cfg: dict | None, sampler: str = "8") -> dict | None:   # owner 11-29: second pass at a bigger size
     if not cfg or not cfg.get("hires_scale"):                        # not configured: one pass as before
@@ -195,6 +163,31 @@ def _no_lora(g: dict) -> dict:                                       # owner 11-
     g["8"]["inputs"]["model"] = ["1", 0]                             # the sampler takes the plain model
     return g
 
+def outfit_graph(job: dict, src_name: str, ref_name: str | None) -> dict:   # Qwen-Image-Edit, one maid's new outfit
+    g = template("outfit_edit")                                      # the edit graph
+    g["21"]["inputs"]["image"] = src_name                            # image 1: the maid
+    g["5"]["inputs"]["prompt"] = job["prompt"]                       # the instruction
+    if ref_name:                                                     # a uniform photo was given
+        g["22"]["inputs"]["image"] = ref_name                        # image 2
+    else:                                                            # text only
+        del g["22"]                                                  # no image 2 node
+        for n in ("5", "6"):                                         # both encoders
+            g[n]["inputs"].pop("image2")                             # without image 2
+    return g                                                         # ready
+
+
+def style_graph(job: dict, edit_name: str, seed: int, st: dict) -> dict:   # 2.5D pass on a Qwen-Image-Edit result
+    g = template("new_maid")                                         # Anima + mymaid25d LoRA (same as new maids)
+    g["5"]["inputs"]["text"] = job["pass_prompt"]                    # trigger word + her looks + the new outfit
+    g["6"]["inputs"]["text"] = f"{job['pass_negative']}, {st['negative_extra']}"   # + flat color etc.
+    del g["7"]                                                       # no empty latent: start from the edit
+    g["20"] = {"class_type": "LoadImage", "inputs": {"image": edit_name}}   # the edit result
+    g["21"] = {"class_type": "VAEEncode", "inputs": {"pixels": ["20", 0], "vae": ["3", 0]}}   # into latent
+    g["8"]["inputs"].update(latent_image=["21", 0], denoise=st["denoise"], seed=seed)   # img2img (0.55 proven)
+    g["30"] = {"class_type": st["rmbg"]["class_type"], "inputs": {**st["rmbg"]["inputs"], "image": ["9", 0]}}   # cut out
+    g["10"]["inputs"]["images"] = ["30", 0]                          # save the cut-out (RGBA)
+    return g                                                         # ready
+
 
 def new_maid_graph(job: dict) -> dict:                               # Anima + LoRA, a new maid's first picture
     g = template("new_maid")                                         # the txt2img graph
@@ -309,7 +302,6 @@ def run_team(job: dict) -> None:                                     # kind "tea
     r.raise_for_status()                                             # registered
     log.info("job %s (team): registered", job["id"])                 # ids only
 
-
 def run_poses(job: dict) -> None:                                    # kind "poses" (owner 11-29): a maid's pose pictures, both sides
     st = json.loads((TEMPLATES / "style_25d.json").read_text(encoding="utf-8"))   # negative extra
     pw, hw, ps = job["pose_3d"], job["pass_25d_head"], job["set"]   # AnyPose, head-kept 2.5D, the pose set
@@ -347,6 +339,8 @@ def run_poses(job: dict) -> None:                                    # kind "pos
         log.info("job %s (poses) maid %s: %s registered", job["id"], job["maid_id"], variant)
 
 
+
+
 def by_height(fin: bytes, h: dict) -> tuple[bytes, dict]:          # owner 11-30: figures differ in height (as era_height.py 11-27)
     """Scale the cut-out person by his height / the era's tallest and stand him on the shared ground line."""
     import io                                                        # picture bytes
@@ -369,7 +363,8 @@ def run_figure(job: dict) -> None:                                   # kind "fig
     st = json.loads((TEMPLATES / "style_25d.json").read_text(encoding="utf-8"))   # negative extra
     pw, hw, ps = job["pose_3d"], job["pass_25d_head"], job["set"]   # AnyPose, head-kept 2.5D, stand set
     c = {**pw["config"], **ps["pose"], **(job.get("model3d") or {})}   # base_{gender}_idle / Idle_Armature / 1; rifts: mask glb (owner 12-01)
-    d = asset.root() / "figures" / job["era"] / job["figure_id"]; d.mkdir(parents=True, exist_ok=True)
+    mid = job.get("maid_id")                                         # owner 12-04: a maid not in any era, drawn like an era character
+    d = (asset.root() / "maids" / mid) if mid else (asset.root() / "figures" / job["era"] / job["figure_id"]); d.mkdir(parents=True, exist_ok=True)
     if job.get("src"):                                               # owner 11-30: other angles from his chosen picture
         base = Path(job["src"]["path"]).read_bytes()                 # image 1 of AnyPose
         s0 = {"step": "src", "asset_id": job["src"]["asset_id"], "path": job["src"]["path"]}
@@ -398,6 +393,16 @@ def run_figure(job: dict) -> None:                                   # kind "fig
         (d / f"figure_{job['id']}_base.png").write_bytes(base)       # kept, never registered (not 3D-controlled)
         s0 = {"step": "txt2img", "gpu_job_id": o.get("job_id"), "seed": seed, "lora": job["lora"], "workflow": g,
               **({"hires": hs} if hs else {})}
+    ow = job.get("outfit") or {}                                     # the suit to wear
+    if job.get("src") and ow.get("photo") and not ow.get("worn") and ow.get("edit_prompt"):   # owner 12-04: dress her first (old outfit step), AnyPose never sees the photo
+        g = outfit_graph({"prompt": ow["edit_prompt"]}, "ed_src.png", "ed_ref.png")   # image 1 = her, image 2 = the photo
+        seed0 = random.randint(1, 2**31 - 1); g["8"]["inputs"]["seed"] = seed0
+        g["10"]["inputs"]["filename_prefix"] = f"figure_{job['id']}_edit"
+        o = gpu_mgmt.run("comfyui_edit", {"workflow": g, "images": {"ed_src.png": base64.b64encode(base).decode(),
+                         "ed_ref.png": base64.b64encode(Path(ow["photo"]).read_bytes()).decode()}}, WAIT_S, gpu_id="ai-02/0")   # same card as the old outfit step
+        base = gpu_mgmt.fetch(_first(o))                             # she now wears it
+        s0 = {**s0, "edit": {"gpu_job_id": o.get("job_id"), "seed": seed0, "prompt": ow["edit_prompt"]}}   # recorded in the picture's .json
+        job = {**job, "outfit": {**ow, "worn": True}}                # AnyPose and 2.5D: worn, no photo
     neg = f"{job['negative']}, {st['negative_extra']}"
     mk = job.get("mask_keep")                                        # owner 12-02 (probe 6)
     if mk and job.get("src"):                                        # describe the mask of image 1, put it in both prompts
@@ -425,9 +430,9 @@ def run_figure(job: dict) -> None:                                   # kind "fig
         ep = int(pw["config"].get("edge_erode_px", 0))               # owner 12-01: pull the cut-out edge in (white rim), no outline from the pose step
         if ep > 0:
             import io                                                # picture bytes
-            from PIL import ImageFilter                              # min filter = erode
-            ei = Image.open(io.BytesIO(fin)).convert("RGBA"); ei.putalpha(ei.getchannel("A").filter(ImageFilter.MinFilter(2 * ep + 1)))
-            eb = io.BytesIO(); ei.save(eb, "PNG"); fin = eb.getvalue(); s2.append({"step": "edge_erode", "px": ep})
+            from helper.team_compose import _clean                   # owner 12-04: same clean-up as team shots (erode + edge colour, no light fringe)
+            ei = _clean(Image.open(io.BytesIO(fin)).convert("RGBA"), ep)   # alpha pulled in by ep, half-transparent edge takes the solid colour
+            eb = io.BytesIO(); ei.save(eb, "PNG"); fin = eb.getvalue(); s2.append({"step": "edge_clean", "px": ep})
         fin, s4 = by_height(fin, job["height"]); s2.append(s4)       # owner 11-30: his own height on the shared canvas
         p = d / f"{tag}.png"; p.write_bytes(fin)
         with Image.open(p) as im:
@@ -444,9 +449,12 @@ def run_figure(job: dict) -> None:                                   # kind "fig
         model = ("qwen_image_2512" if job.get("base_wf") and not job.get("src") else "anima") + ("" if job["lora"] == "none" else "+mymaid25d@head") + "+anypose+pose3d+head25d+hires"   # owner 12-03: first-picture model recorded
         r = httpx.post(f"{API}/api/v1/admin/assets", headers={"X-Admin-Key": os.environ["ADMIN_KEY"]}, timeout=120,
                        json={"path": str(p), "kind": "figure", "figure_code": job["figure_id"], "variant": variant,
+                             **({"maid_id": mid} if mid else {}),   # owner 12-04: maid_id is her key (0056 allows it on figure)
                              "prompt": job["prompt"], "model": model, "seed": s, "style": f"figure_{job['lora']}",
                              "width": W, "height": H, "gpu_job_id": s2[0]["gpu_job_id"]})   # pending; local -> S3 -> DB
         r.raise_for_status()
+        if mid and job.get("headshot"):                              # owner 12-02: then put the photo's face + hair on this picture
+            run_headshot(job, p)
         log.info("job %s (figure) %s: %s registered", job["id"], job["figure_id"], variant)
 
 
@@ -464,7 +472,10 @@ def run_landmark(job: dict) -> None:                                 # kind "lan
     tag = f"landmark_{job['id']}"
     g = copy.deepcopy(wf["graph"])                                   # fresh graph
     g["21"]["inputs"]["image"] = f"{tag}_src.png"                    # image 1 = the photo only (owner 12-03: a style picture leaked into the result)
-    g["5"]["inputs"]["prompt"] = c["prompt"].replace("{name}", job.get("name") or "landmark")   # the workflow's prompt with the landmark's English name
+    keep = job.get("keep") or ""                                     # this landmark's must-keep feature (owner 12-04)
+    g["5"]["inputs"]["prompt"] = (c["prompt"].replace("{name}", job.get("name") or "landmark")   # the landmark's English name
+                                  .replace("{keep}", f" and {keep}" if keep else "")         # "keep its shape and both of its towers"
+                                  .replace("{lawn}", job.get("lawn") or c["lawn"]))          # its lawn, else the default
     g["7"]["inputs"].update(width=c["width"], height=c["height"])    # size
     g["8"]["inputs"]["seed"] = job["seed"]; g["10"]["inputs"]["filename_prefix"] = tag   # seed; traceable in ComfyUI
     o = gpu_mgmt.run(wf["gpu_kind"], {"workflow": g, "images": {f"{tag}_src.png": _png_b64(im)}},
@@ -485,101 +496,78 @@ def run_landmark(job: dict) -> None:                                 # kind "lan
         "landmark": job["landmark"], "photo": job["photo"], "seed": job["seed"], "step": wf.get("step"), "prompt": g["5"]["inputs"]["prompt"],
         "gpu_job_ids": [o.get("job_id"), o2.get("job_id")], "created_at": int(time.time() * 1000)},
         ensure_ascii=False, indent=1), encoding="utf-8")             # every id and setting of this picture
-    httpx.post(f"{API}/api/v1/admin/assets", headers={"X-Admin-Key": os.environ["ADMIN_KEY"]}, timeout=120,
+    reg = httpx.post(f"{API}/api/v1/admin/assets", headers={"X-Admin-Key": os.environ["ADMIN_KEY"]}, timeout=120,
                json={"path": str(p), "kind": "media", "variant": job["landmark"], "model": "qwen_image_edit_2511_lightning+rmbg",
                      "seed": job["seed"], "prompt": g["5"]["inputs"]["prompt"], "width": W, "height": H, "gpu_job_id": o.get("job_id"),
-                     "pool": {"folder": f"landmarks/{job['metro']}", "source": "landmark_25d"}}).raise_for_status()   # media pool row
+                     "pool": {"folder": f"landmarks/{job['metro']}", "source": "landmark_25d"}})   # media pool row
+    reg.raise_for_status()
+    httpx.put(f"{API}/api/v1/admin/metros/{job['metro']}/landmarks/{job['landmark']}/latest",   # only one version (owner 12-04): it becomes the image, older ones go
+              json={"asset_id": reg.json()["id"]}, headers={"X-Admin-Key": os.environ["ADMIN_KEY"]}, timeout=60).raise_for_status()
     log.info("job %s (landmark) %s/%s: registered", job["id"], job["metro"], job["landmark"])   # ids only
 
 
-def run_one(job: dict) -> None:                                      # one job, one picture
-    kind = job.get("kind", "outfit")                                 # jobs queued before "kind" existed are outfits
+def run_one(job: dict) -> None:                                      # one job
+    kind = job.get("kind")                                           # owner 12-04: figure (every character), team, landmark
     if kind == "landmark":                                           # 地標 2.5D (owner 12-03)
         return run_landmark(job)
     if kind == "team":                                               # several maids -> one picture
         return run_team(job)
-    if kind == "poses":                                              # her pose pictures (stand / fight, both sides)
+    if kind == "poses":                                              # her pose pictures (stand / fight, both sides); restored 12-04
         return run_poses(job)
-    if kind == "figure":                                             # an era figure (owner 11-30)
+    if kind == "figure":                                             # every character picture, maids included (owner 12-04)
         return run_figure(job)
-    src = f"outfit_{job['id']}_src{Path(job['src']).suffix}" if kind == "outfit" else None   # her picture's name
-    ref = f"outfit_{job['id']}_ref{Path(job['ref']).suffix}" if job.get("ref") else None   # the photo's name
-    images = {n: base64.b64encode(Path(job[k]).read_bytes()).decode()   # sent with the job: any machine can run it
-              for n, k in ((src, "src"), (ref, "ref")) if n}         # (0050tech: ai-01 cannot read ai-02's input/)
-    g = outfit_graph(job, src, ref) if kind == "outfit" else new_maid_graph(job)   # by kind
-    seed = random.randint(1, 2**31 - 1)                          # a new picture each time
-    g["8"]["inputs"]["seed"] = seed                              # KSampler is node 8 in both graphs
-    hs = _hires(g, job.get("hires")) if kind == "new_maid" else None   # hi-res second pass (same seed), owner 11-29
-    g["10"]["inputs"]["filename_prefix"] = f"{kind}_{job['id']}"  # traceable in ComfyUI's output
-    if kind == "outfit":                                         # Qwen-Image-Edit: the card that keeps the 20 GB edit model loaded
-        out = gpu_mgmt.run("comfyui_edit", {"workflow": g, "images": images}, WAIT_S, gpu_id="ai-02/0")   # ~10-20 s instead of ~3 min
-    else:                                                        # new_maid txt2img: unchanged
-        out = gpu_mgmt.run("comfyui_image", {"workflow": g, "images": images}, WAIT_S)   # waits for a GPU and the picture
-    f = (out.get("files") or [{}])[0]                            # the one saved image
-    if not f.get("url"):                                         # nothing came back
+    if kind == "new_maid":                                           # owner 12-04 "revert that datouzhao code": head-shot maids (c213b33)
+        return run_new_maid(job)
+    raise RuntimeError(f"unknown job kind {kind}")                   # outfit jobs: removed
+
+
+def run_new_maid(job: dict) -> None:                                 # c213b33 run_one, new_maid part only: txt2img -> 3D pose -> 2.5D -> headshot
+    g = new_maid_graph(job)                                          # Anima + LoRA txt2img
+    seed = random.randint(1, 2**31 - 1)                              # a new picture each time
+    g["8"]["inputs"]["seed"] = seed                                  # KSampler is node 8
+    hs = _hires(g, job.get("hires"))                                 # hi-res second pass (same seed), owner 11-29
+    g["10"]["inputs"]["filename_prefix"] = f"new_maid_{job['id']}"   # traceable in ComfyUI's output
+    out = gpu_mgmt.run("comfyui_image", {"workflow": g, "images": {}}, WAIT_S)   # waits for a GPU and the picture
+    f = (out.get("files") or [{}])[0]                                # the one saved image
+    if not f.get("url"):                                             # nothing came back
         raise RuntimeError("no image in the result")
-    steps = [{"step": "edit" if kind == "outfit" else "txt2img", "gpu_job_id": out.get("job_id"), "seed": seed,
-              "template": TEMPLATE[kind], **{k: f.get(k) for k in ("filename", "machine")}, "exec_ms": out.get("exec_ms")}]
-    if kind == "outfit" and job.get("pass_prompt") and not job.get("pose_3d"):   # old 2.5D pass (3D jobs use pass_25d_head below)
-        st = json.loads((TEMPLATES / "style_25d.json").read_text(encoding="utf-8"))   # recipe (myrealm_01, proven)
-        en = f"outfit_{job['id']}_edit.png"                      # the edit result, sent with the pass job
-        sg = style_graph(job, en, seed + 1, st)                  # edit seed + 1 (as myrealm_01)
-        hs2 = _hires(sg, job.get("pass_hires"))                  # hi-res 2.5D pass: the edit is 832x1216 (owner 11-29)
-        sg["10"]["inputs"]["filename_prefix"] = f"{kind}_{job['id']}_25d"   # traceable in ComfyUI's output
-        edit_png = gpu_mgmt.fetch(f["url"])                      # the edit picture
-        out = gpu_mgmt.run(st["kind"], {"workflow": sg, "images": {en: base64.b64encode(edit_png).decode()}}, WAIT_S,
-                           gpu_id=None)                  # Anima card ai-02/2
-        f = (out.get("files") or [{}])[0]                        # the 2.5D picture
-        if not f.get("url"):
-            raise RuntimeError("no image in the 2.5D result")
-        steps.append({"step": "style_25d", "gpu_job_id": out.get("job_id"), "seed": seed + 1, "denoise": st["denoise"],
-                      "template": "style_25d", **{k: f.get(k) for k in ("filename", "machine")}, "exec_ms": out.get("exec_ms")})
-        g = {"edit": g, "style_25d": sg}                         # both graphs go into the record
-    body = None                                                  # the body3d record (owner 11-29: every pic must use 3d)
-    final = None                                                 # picture bytes after the 3D steps
-    if job.get("pose_3d"):                                       # AnyPose on the base body, then 2.5D with the head kept + hi-res
-        pw, hw = job["pose_3d"], job["pass_25d_head"]            # the active workflows (config inside)
+    steps = [{"step": "txt2img", "gpu_job_id": out.get("job_id"), "seed": seed, "template": "new_maid",
+              **{k: f.get(k) for k in ("filename", "machine")}, "exec_ms": out.get("exec_ms")}]
+    body = final = None                                              # the body3d record, picture bytes after the 3D steps
+    if job.get("pose_3d"):                                           # AnyPose on the base body, then 2.5D with the head kept + hi-res
+        pw, hw = job["pose_3d"], job["pass_25d_head"]                # the active workflows (config inside)
         c = pw["config"]
         body = body3d.render(c["model"].format(gender=job.get("gender", "female")), c["animation"], c["frame"],
                              c["body_yaw"], c["width"], c["height"])   # raises: unknown body / sha256 -> job failed
-        posed, s1 = pose_3d(gpu_mgmt.fetch(f["url"]), body, pw, seed + 2, f"{kind}_{job['id']}", "", job.get("outfit"))
+        posed, s1 = pose_3d(gpu_mgmt.fetch(f["url"]), body, pw, seed + 2, f"new_maid_{job['id']}", "", job.get("outfit"))
         st = json.loads((TEMPLATES / "style_25d.json").read_text(encoding="utf-8"))   # negative extra
-        words = job.get("pass_prompt") or job["prompt"]           # her own words (outfit: the 2.5D words)
-        neg = f"{job.get('pass_negative') or job.get('negative')}, {st['negative_extra']}"
-        final, s2 = head_keep_pass(posed, words, neg, hw, seed + 3, (c["width"], c["height"]), f"{kind}_{job['id']}", job.get("outfit"))
-        final, s3 = trim_rim(posed, final, pw, f"{kind}_{job['id']}"); s2.append(s3)   # no white rim (owner 11-29)
+        neg = f"{job.get('negative')}, {st['negative_extra']}"
+        final, s2 = head_keep_pass(posed, job["prompt"], neg, hw, seed + 3, (c["width"], c["height"]), f"new_maid_{job['id']}", job.get("outfit"))
+        final, s3 = trim_rim(posed, final, pw, f"new_maid_{job['id']}"); s2.append(s3)   # no white rim (owner 11-29)
         steps += [s1, *s2]
-    styled = any(x.get("step") == "style_25d" for x in steps)    # the 2.5D pass ran
-    if kind == "outfit" and styled and hs2:                      # hi-res inside the 2.5D pass
-        steps.append(hs2)
-    if hs:                                                       # hi-res inside the first picture
+    if hs:                                                           # hi-res inside the first picture
         steps.append(hs)
-    model = MODEL[kind] + ("+style_25d" if styled else "") + ("+hires" if (hs or (styled and hs2)) else "") + ("+pose3d+head25d+hires" if body else "")   # recorded on the asset
-    d = asset.root() / "maids" / job["maid_id"]                  # her folder on ai-02
-    d.mkdir(parents=True, exist_ok=True)                         # first one: create it
-    p = d / f"{kind}_{job['id']}.png"                            # one file per job
-    p.write_bytes(final if final is not None else gpu_mgmt.fetch(f["url"]))   # downloaded from gpu_mgmt (no base64 any more)
-    with Image.open(p) as im:                                    # the real size (hi-res: not 832x1216 any more)
+    model = "anima_merge+mymaid25d_anima_c_e3@0.5" + ("+hires" if hs else "") + ("+pose3d+head25d+hires" if body else "")   # recorded on the asset
+    d = asset.root() / "maids" / job["maid_id"]                      # her folder on ai-02
+    d.mkdir(parents=True, exist_ok=True)                             # first one: create it
+    p = d / f"new_maid_{job['id']}.png"                              # one file per job
+    p.write_bytes(final if final is not None else gpu_mgmt.fetch(f["url"]))   # downloaded from gpu_mgmt
+    with Image.open(p) as im:                                        # the real size
         W, H = im.size
-    record = {"image": p.name, "render_job_id": job["id"], "gpu_job_id": out.get("job_id"), "kind": kind,
-              "maid_id": job["maid_id"], "src": job.get("src"), "ref": job.get("ref"), "prompt": job["prompt"],
-              "negative": job.get("negative"), "model": model, "style": STYLE[kind], "seed": seed,
-              "width": W, "height": H, "template": TEMPLATE[kind], "workflow": g,
+    record = {"image": p.name, "render_job_id": job["id"], "gpu_job_id": out.get("job_id"), "kind": "new_maid",
+              "maid_id": job["maid_id"], "prompt": job["prompt"], "negative": job.get("negative"), "model": model,
+              "style": "mymaid25d", "seed": seed, "width": W, "height": H, "template": "new_maid", "workflow": g,
               "gpu": {**{k: f.get(k) for k in ("filename", "mime", "bytes", "machine")}, "exec_ms": out.get("exec_ms")},
-              "steps": steps, "pass_prompt": job.get("pass_prompt"),   # edit + 2.5D pass, each with its gpu job id
-              "body3d": body,                                    # the base body render that set her pose (owner 11-29)
-              "outfit_code": job.get("outfit_code"), "outfit_kind": job.get("outfit_kind"),   # the outfit she wears (Outfits tab)
-              "created_at": int(time.time() * 1000)}             # every id and setting of this picture
+              "steps": steps, "body3d": body, "created_at": int(time.time() * 1000)}   # every id and setting of this picture
     p.with_suffix(".json").write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")   # next to it
     r = httpx.post(f"{API}/api/v1/admin/assets", headers={"X-Admin-Key": os.environ["ADMIN_KEY"]}, timeout=120,
                    json={"path": str(p), "kind": "full_body", "maid_id": job["maid_id"], "prompt": job["prompt"],
-                         "model": model, "seed": seed, "style": STYLE[kind], "width": W, "height": H,
-                         "outfit_kind": "casual" if kind == "new_maid" else job.get("outfit_kind"),   # clothing class (0032): first picture = casual
-                         "outfit_code": "casual" if kind == "new_maid" else job.get("outfit_code"),   # the outfit (0033): first picture = her own casual
-                         "gpu_job_id": out.get("job_id")})       # pending; the API copies it (and the .json) to S3
-    r.raise_for_status()                                         # registered
-    log.info("job %s (%s) maid %s: registered", job["id"], kind, job["maid_id"])   # ids only
-    if kind == "new_maid" and job.get("headshot"):               # owner 12-02: then put the photo's face + hair on this picture
+                         "model": model, "seed": seed, "style": "mymaid25d", "width": W, "height": H,
+                         "outfit_kind": "casual", "outfit_code": "casual",   # first picture = her own casual (0032/0033)
+                         "gpu_job_id": out.get("job_id")})           # pending; the API copies it (and the .json) to S3
+    r.raise_for_status()                                             # registered
+    log.info("job %s (new_maid) maid %s: registered", job["id"], job["maid_id"])   # ids only
+    if job.get("headshot"):                                          # owner 12-02: then put the photo's face + hair on this picture
         run_headshot(job, p)
 
 

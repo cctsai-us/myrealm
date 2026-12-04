@@ -35,7 +35,10 @@
     "stats": "Character stats",
     "fees": "Fees",
     "npc": "NPC",
-    "schemas": "Data schemas"
+    "schemas": "Data schemas",
+    "books": "Books",
+    "level": "Player level",
+    "metro_view": "Metros"
   },
   "assets": {
     "title": "Maid Assets",
@@ -157,7 +160,20 @@
     "teamWearers": "{n} maids with approved pose pictures in this outfit (click to tick):",
     "outfitWhat": "Outfit change",
     "outfitBar": "Outfit change: {n} total | done {d} | drawing {r} | waiting {q} | failed {f}",
-    "skippedWho": "Skipped {n}: {who} (no approved picture yet)"
+    "skippedWho": "Skipped {n}: {who} (no approved picture yet)",
+    "teamScope": {
+      "global": "Non-era",
+      "era": "Era"
+    },
+    "teamType": {
+      "fig": "Figures",
+      "fig_maid": "Figure maids",
+      "reg_maid": "Regular maids",
+      "era_maid": "Era maids",
+      "rift": "Rifts"
+    },
+    "teamListCount": "With front + both 45°: {n}",
+    "teamPicked": "Team"
   },
   "maids": {
     "title": "Maid pool",
@@ -1158,7 +1174,15 @@
     "npc_day": "Day",
     "npc_ahead": "Ahead of people",
     "npc_paused": "Runs paused",
-    "fee_overrides": "{n} events used a SIM fee (set on the fees page, not era.json)"
+    "fee_overrides": "{n} events used a SIM fee (set on the fees page, not era.json)",
+    "col_gem_packs": "Gem packs a day",
+    "pack_add": "+ Gem pack",
+    "pack_per_day": "/ day",
+    "pack_gone": "(off sale)",
+    "levels_title": "Player level each day (mean; hover for p10 / p90)",
+    "levels_help": "From player_level_rules: each code's count or amount × its points = xp, then the level formula.",
+    "xp_title": "Where the xp came from (per player, whole run)",
+    "xp_help": "Only codes with points. The biggest ones drive the level."
   },
   "headshot": {
     "title": "Maid from a head shot",
@@ -1207,7 +1231,9 @@
     "area_save": "Save",
     "area_try": "Try",
     "photo_change": "Change photo",
-    "photo_owner": "Replaced"
+    "photo_owner": "Replaced",
+    "gen_hint": "2.5D hints",
+    "pic_delete_q": "Delete this picture?"
   },
   "starters": {
     "title": "Assign non-era maids",
@@ -1288,7 +1314,10 @@
     "status": "GPUs, running jobs, queue",
     "stats": "Stat ranges, stamina, training, wages",
     "fees": "Fee formulas, sortie rewards, raids",
-    "npc": "NPC character stats by rule, NPC players and the pause switch"
+    "npc": "NPC character stats by rule, NPC players and the pause switch",
+    "books": "Central bank, player and maid books, reconciled",
+    "level": "XP for actions and results, the level formula",
+    "metro_view": "Pick a metro selected in Metro Management and edit its 3D params"
   },
   "stats": {
     "save": "Save",
@@ -1391,5 +1420,88 @@
     "data_files": "Data files",
     "no_data": "No data file yet",
     "pick": "Pick a template on the left"
+  },
+  "books": {
+    "help": "Every transfer records both sides (one −, one +), so each point kind sums to 0 across all books; the bank's minus = the total issued. Anything that does not add up is shown in red.",
+    "ok": "All books add up",
+    "bad": "Some books do not add up",
+    "recheck": "Check again",
+    "kind": "Point kind",
+    "bank": "Bank",
+    "player": "Players",
+    "maid": "Maids",
+    "sum": "Sum",
+    "books": "Books",
+    "holder": "Holder",
+    "balance": "Balance",
+    "entries": "Entries sum",
+    "book": "Book",
+    "ledger": "Old ledger",
+    "vs_entries": "Books whose balance is not their entries' sum",
+    "vs_ledger": "Player books that differ from the old ledger",
+    "broken": "Transfers not 2 entries or not summing to 0"
+  },
+  "player_level": {
+    "help": "Each row: xp per time (or per 1 unit); empty = none, negative allowed. The xp a level needs comes from the formula. Only the economy SIM uses it for now.",
+    "acts": "Actions (counts)",
+    "wins": "Results (counts)",
+    "sums": "Results (amounts)",
+    "per_time": "pt / time",
+    "per_unit": "pt / unit",
+    "pay": "Real money on gem packs ({cur}, minor units)",
+    "curve": "Level curve",
+    "need": "Total xp for Lv.N",
+    "need_help": "Numbers, N, + - * / ( ), min, max, round only; e.g. 100 * N * N.",
+    "max": "Top level",
+    "preview": "Preview each level",
+    "save": "Save",
+    "saved": "Saved",
+    "xp_needed": "Total xp",
+    "c_visit": "Visit (login)",
+    "c_spin": "Slot spin",
+    "c_event": "Event fight",
+    "c_attack": "⚔ Attack (on a player)",
+    "c_raid": "Raid",
+    "c_claim": "Claim loot",
+    "c_train": "Start a class",
+    "c_hire": "Hire a maid",
+    "c_skip": "Skip with gems",
+    "c_wage": "Pay a wage",
+    "c_gift": "Gift a maid",
+    "c_buy_gems": "Buy a gem pack",
+    "c_buy_goods": "Buy an in-game item",
+    "c_event_win": "Event won",
+    "c_event_lose": "Event lost",
+    "c_attack_win": "Attack won",
+    "c_first_win": "First win of an Event",
+    "c_offer": "Maid offer",
+    "c_level_up": "Maid level up",
+    "c_raid_hit": "Raid took coins",
+    "c_maid_left": "Maid left (unpaid)",
+    "c_coin_slot": "Coins from the slot",
+    "c_coin_battle": "Coins from fights",
+    "c_coin_raid": "Coins from raids",
+    "c_gem_in": "Gems in",
+    "c_prize_tokens": "Tickets from the slot",
+    "c_coin_fee": "Fees paid",
+    "c_coin_training": "Training paid",
+    "c_coin_wage": "Wages paid",
+    "c_gem_out": "Gems spent",
+    "c_coin_goods": "Coins on items",
+    "c_gem_goods": "Gems on items",
+    "one": "Check one player",
+    "one_help": "Counts every code for this player from the game's records (ledger, fights, logins, maids, orders); xp and level use the SAVED rules.",
+    "one_id": "Player id",
+    "one_go": "Check",
+    "one_sum": "Total xp {xp}, level {level}",
+    "one_unset": "No rules saved yet: counts only, no xp or level.",
+    "code": "Code",
+    "count": "Count",
+    "xp": "XP"
+  },
+  "metro_view": {
+    "pick": "Pick a metro",
+    "save": "Save",
+    "saved": "Saved"
   }
 }

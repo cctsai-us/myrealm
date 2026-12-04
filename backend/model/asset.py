@@ -4,7 +4,7 @@ never deleted; a review may switch approved <-> rejected; owner links may be cut
 import uuid
 from typing import Any, Optional
 
-from sqlalchemy import BigInteger, ForeignKey, Index, Integer, Text, select
+from sqlalchemy import BigInteger, ForeignKey, Index, Integer, Text, or_, select
 from sqlalchemy import func as sql_func                               # counts (media pool)
 from sqlalchemy import text as sql_text
 from sqlalchemy.dialects.postgresql import JSONB, UUID
@@ -23,7 +23,9 @@ class Asset(IdMixin, AuditMixin, Base):
                       {"schema": SCHEMA})
     kind: Mapped[str] = mapped_column(Text, nullable=False)        # full_body, face, outfit, exterior, floor_plan, room
     # owners: links are cut (SET NULL), never the row, when an owner is deleted; origin remembers whose it was
-    maid_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("game.maid.id", ondelete="SET NULL"))
+    maid_id: Mapped[Optional[str]] = mapped_column(Text, ForeignKey("game.maid.id", ondelete="SET NULL"))
+    fig_id: Mapped[Optional[str]] = mapped_column(Text, ForeignKey("game.fig.id", ondelete="SET NULL"))     # 0058: a figure's picture
+    rift_id: Mapped[Optional[str]] = mapped_column(Text, ForeignKey("game.rift.id", ondelete="SET NULL"))   # 0058: a rift's picture
     outfit_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("game.outfit.id", ondelete="SET NULL"))
     mansion_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("game.mansion.id", ondelete="SET NULL"))
     origin: Mapped[Any] = mapped_column(JSONB, nullable=False, server_default=sql_text("'{}'::jsonb"))
@@ -102,6 +104,12 @@ class AssetRepo:
         self.db.refresh(a)                                           # what the DB holds now
         return a
 
+    def angle_pics(self, col: str, ids: list[str]) -> list[Asset]:
+        """Approved angle pictures of these characters (col = maid_id / fig_id / rift_id), newest first (owner 12-04 team)."""
+        return list(self.db.scalars(select(Asset).where(getattr(Asset, col).in_(ids), Asset.status == "approved",
+                    Asset.variant.op("~")(r"^(s\d+_)?(nomask_)?era_(front|l45|r45)$|^stand_(-45|0|45)$"))   # owner 12-04: only front + 2x45
+                    .order_by(Asset.created_at.desc())))
+
     def approved_poses_in(self, outfit_code: str) -> list[Asset]:
         """Approved pose pictures (variant set) of maids wearing this outfit, oldest first (team shot by outfit)."""
         return list(self.db.scalars(select(Asset).where(Asset.outfit_code == outfit_code, Asset.status == "approved",
@@ -163,9 +171,10 @@ class AssetRepo:
         q = select(Asset).where(Asset.figure_code.in_(codes)).order_by(Asset.created_at.desc()).limit(limit)
         return list(self.db.scalars(q))
 
-    def of_maid(self, maid_id: uuid.UUID) -> list[Asset]:
-        """Every asset of one maid, any status (to delete her)."""
-        return list(self.db.scalars(select(Asset).where(Asset.maid_id == maid_id)))   # pending, approved, rejected
+    def of_maid(self, maid_id: str) -> list[Asset]:                  # 0055: her 12-letter id
+        """Every asset of one maid, any status (to delete her): maid_id, or figure_code = her id (0055: the same 12 letters;
+        figure pictures carry no maid_id, ck_asset_owner)."""
+        return list(self.db.scalars(select(Asset).where(or_(Asset.maid_id == maid_id, Asset.figure_code == maid_id))))
 
     def purge(self, rows: list[Asset]) -> None:
         """Delete these rows even when approved; only the maid delete API (0027). Staged: the caller commits."""

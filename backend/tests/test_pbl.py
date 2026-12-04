@@ -12,7 +12,7 @@ from conftest import tkey                                            # unique ca
 from core.database import SessionLocal                               # DB session for read-back
 from helper import period                                            # leaderboard windows
 from main import api                                                 # the app
-from model.pbl import Badge, Leaderboard, PlayerBadge, PointKind, PointTxn   # rows to read / clean
+from model.pbl import Account, Badge, Entry, Leaderboard, PlayerBadge, PointKind, PointTxn   # rows to read / clean
 
 client = TestClient(api)                                             # one client for the module
 
@@ -28,7 +28,8 @@ def catalog(admin_h):                                                # catalog r
         ids = select(Badge.id).where(Badge.key.in_(made["badges"]))  # our badge ids
         db.execute(delete(PlayerBadge).where(PlayerBadge.badge_id.in_(ids)))   # awards first
         db.execute(delete(Badge).where(Badge.key.in_(made["badges"])))   # then badges
-        db.execute(delete(PointKind).where(PointKind.key.in_(made["kinds"])))   # point kinds
+        booked = select(Account.kind).where(Account.kind.in_(made["kinds"]))   # books are never deleted (append-only entries)
+        db.execute(delete(PointKind).where(PointKind.key.in_(made["kinds"]), PointKind.key.not_in(booked)))   # point kinds without books
         db.commit()                                                  # done
 
 
@@ -173,3 +174,99 @@ def test_periods():                                                  # window ma
     assert period.window("all_time", "Asia/Taipei")[0] == "all"      # one window
     with pytest.raises(ValueError):                                  # bad month
         period.window("monthly", "Asia/Taipei", key="2026-13")       # refused
+
+
+def test_books_double_entry(kind, players, admin_h):                 # owner 12-04: bank + player books in sync
+    """Every ledger row = 2 entries (player +, bank -) summing to 0; a retry adds none; a refused spend writes nothing."""
+    _, pid = players()                                               # one player
+    _award(admin_h, pid, kind, 10, idem="b-1")                       # +10
+    _award(admin_h, pid, kind, 10, idem="b-1")                       # retry: nothing new
+    _award(admin_h, pid, kind, -4)                                   # -4
+    assert _award(admin_h, pid, kind, -99).status_code == 409        # refused: nothing written anywhere
+    with SessionLocal() as db:                                       # read back
+        me = db.scalars(select(Account).where(Account.holder == "player", Account.holder_id == str(pid), Account.kind == kind)).one()
+        bank = db.scalars(select(Account).where(Account.holder == "bank", Account.kind == kind)).one()
+        assert me.balance == 6 and bank.balance == -6                # the test kind is ours alone: the bank issued 6
+        es = db.scalars(select(Entry).where(Entry.account_id.in_([me.id, bank.id])).order_by(Entry.at, Entry.account_id == bank.id)).all()
+        assert len(es) == 4                                          # 2 rows x 2 sides; the retry and the 409 added none
+        assert [(e.delta, e.balance_after) for e in es if e.account_id == me.id] == [(10, 10), (-4, 6)]
+        assert [(e.delta, e.balance_after) for e in es if e.account_id == bank.id] == [(-10, -10), (4, -6)]
+        txns = {t.id for t in db.scalars(select(PointTxn).where(PointTxn.player_id == pid, PointTxn.kind == kind))}
+        assert {e.transfer_id for e in es} == txns                   # each transfer = one ledger row
+        assert all(sum(e.delta for e in es if e.transfer_id == t) == 0 for t in txns)   # each transfer sums to 0
+        tid = es[0].id                                               # one entry
+    for sql in ("UPDATE game.entry SET delta = 99 WHERE id = :i", "DELETE FROM game.entry WHERE id = :i"):   # tamper
+        with SessionLocal() as db, pytest.raises(DBAPIError, match="append-only"):   # the DB refuses
+            db.execute(text(sql), {"i": tid})
+
+
+def _book(db, holder, hid, kind, of=None):                            # one book's balance (0 when none yet)
+    same = Account.holder_id.is_(None) if hid is None else Account.holder_id == str(hid)
+    mine = Account.of_player.is_(None) if of is None else Account.of_player == of
+    a = db.scalars(select(Account).where(Account.holder == holder, same, mine, Account.kind == kind)).first()
+    return a.balance if a else 0
+
+
+def test_transfers_raid_wage_gift(kind, players, admin_h):           # owner 12-04: player -> player / maid, not via the bank
+    """One transfer = 2 entries; a retry writes nothing; the payer short (player or maid) -> 409, nothing written."""
+    from controller import pbl                                       # the code under test
+    from helper.errors import AppError                               # 409
+    (_, p1), (_, p2), maid = players(), players(), tkey("m")[:12]     # 2 players, 1 maid_id (books need no maid row)
+    _award(admin_h, p1, kind, 100)                                   # p1 gets 100 from the bank
+    t = f"t{uuid.uuid4().hex[:8]}-"                                  # retry keys unique to this run
+    with SessionLocal() as db:
+        assert pbl.transfer(db, ("player", p1), ("player", p2), kind, 30, "raid", t + "raid")["duplicate"] is False   # 搜寶
+        assert pbl.transfer(db, ("player", p1), ("player", p2), kind, 30, "raid", t + "raid")["duplicate"] is True    # retry
+        pbl.transfer(db, ("player", p1), ("maid", maid, p1), kind, 20, "maid_wage", t + "wage")                         # 薪水
+        pbl.transfer(db, ("player", p2), ("maid", maid, p1), kind, 5, "gift", t + "gift")                                # 送禮
+        with pytest.raises(AppError) as e:
+            pbl.transfer(db, ("player", p1), ("maid", maid, p1), kind, 51, "gift", t + "big")                            # p1 has 50
+        assert e.value.code == "points.insufficient"
+        with pytest.raises(AppError) as e:
+            pbl.transfer(db, ("maid", maid, p1), ("player", p1), kind, 26, "gift", t + "maid")                           # she has 25
+        assert e.value.code == "points.insufficient"
+    with SessionLocal() as db:                                       # read back
+        got = {x[0]: _book(db, x[1], x[2], kind, *x[3:]) for x in (("p1", "player", p1), ("p2", "player", p2), ("maid", "maid", maid, p1),
+                                                                  ("bank", "bank", None))}
+        assert got == {"p1": 50, "p2": 25, "maid": 25, "bank": -100}   # the bank only issued the first 100
+        es = db.scalars(select(Entry).where(Entry.idem_key.in_([t + "raid:out", t + "raid:in", t + "big:out", t + "maid:out"]))).all()
+        assert sorted(e.delta for e in es) == [-30, 30]              # the raid once; the refused ones wrote nothing
+        old = db.scalars(select(PointTxn).where(PointTxn.idem_key.in_([t + "raid:out", t + "raid:in", t + "wage:out"]))).all()
+        assert sorted((t.delta, t.reason) for t in old) == [(-30, "raid"), (-20, "maid_wage"), (30, "raid")]   # players' old ledger
+
+
+def test_books_check(kind, players, admin_h):                        # 對帳 finds a book that does not add up
+    _, pid = players()
+    _award(admin_h, pid, kind, 7)
+    ours = lambda c: [x for x in c["book_vs_entries"] if x["kind"] == kind]   # noqa: E731 - only this test's kind
+    c = client.get("/api/v1/admin/books/check", headers=admin_h).json()
+    assert {"kind": kind, "bank": -7, "player": 7, "maid": 0, "books": 2, "sum": 0} in c["kinds"] and not ours(c)
+    with SessionLocal() as db:                                       # break our own book on purpose
+        db.execute(text("UPDATE game.account SET balance = balance + 1 WHERE holder = 'player' AND holder_id = CAST(:p AS text) AND kind = :k"),
+                   {"p": str(pid), "k": kind}); db.commit()
+    c = client.get("/api/v1/admin/books/check", headers=admin_h).json()
+    assert ours(c) == [{"holder": "player", "holder_id": str(pid), "of_player": None, "kind": kind, "balance": 8, "entries": 7}] and c["ok"] is False
+    with SessionLocal() as db:                                       # put it back
+        db.execute(text("UPDATE game.account SET balance = balance - 1 WHERE holder = 'player' AND holder_id = CAST(:p AS text) AND kind = :k"),
+                   {"p": str(pid), "k": kind}); db.commit()
+
+
+def test_store_owner_sees_every_copy(kind, players, admin_h):        # owner 12-04: 店主 sees all 分身 books + wallets
+    """A maid's books are (maid_id, player): 2 players gift maid C -> 2 books; the store owner reads both, not maid D's."""
+    from controller import pbl                                       # the code under test
+    from helper.errors import AppError                               # a maid book without its player
+    (_, p1), (_, p2) = players(), players()
+    c, d = tkey("c")[:12], tkey("d")[:12]                            # maid C, maid D (12-letter style ids)
+    t = f"s{uuid.uuid4().hex[:8]}-"                                  # retry keys unique to this run
+    _award(admin_h, p1, kind, 10); _award(admin_h, p2, kind, 10)
+    with SessionLocal() as db:
+        pbl.transfer(db, ("player", p1), ("maid", c, p1), kind, 3, "gift", t + "a")   # A -> her C
+        pbl.transfer(db, ("player", p2), ("maid", c, p2), kind, 4, "gift", t + "b")   # B -> his C
+        pbl.transfer(db, ("player", p2), ("maid", d, p2), kind, 5, "gift", t + "c")   # B -> his D
+        got = pbl.maid_entries(db, c, None, 50)
+        assert [(r["player_id"], r["delta"], r["reason"]) for r in got["rows"]] == [(str(p2), 4, "gift"), (str(p1), 3, "gift")]   # newest first, not D
+        assert pbl.maid_entries(db, c, None, 1)["next_before"] is not None   # paging
+        assert pbl.maid_wallets(db, c) == {str(p1): {kind: 3}, str(p2): {kind: 4}}   # one wallet per 分身
+        assert pbl.maid_wallets(db, tkey("x")[:12]) == {}            # a maid with no books yet
+    with SessionLocal() as db, pytest.raises(Exception):             # ck_account_of_player: a maid book needs its player
+        pbl.transfer(db, ("player", p1), ("maid", c), kind, 1, "gift", t + "d")

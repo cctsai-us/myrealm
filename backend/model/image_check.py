@@ -87,12 +87,6 @@ class ImageCheckRepo:
                                      func.jsonb_array_length(ImageCheck.redo["slots"]) > 0)  # something left to draw
         return list(self.db.scalars(q))
 
-    def open_maid_redo(self, maid_id: str) -> list[ImageCheck]:
-        """Rows whose removed pose pictures of this maid still wait for her new outfit picture."""
-        q = select(ImageCheck).where(ImageCheck.redo["maid_id"].astext == maid_id,
-                                     ImageCheck.redo["poses"] != sql_text("'{}'::jsonb"))   # something left
-        return list(self.db.scalars(q))
-
     def set_redo(self, c: ImageCheck, redo: dict) -> ImageCheck:
         c.redo = redo                                                # a new dict, so SQLAlchemy sees the change
         self.db.commit()

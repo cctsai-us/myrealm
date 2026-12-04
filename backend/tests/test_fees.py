@@ -43,3 +43,44 @@ def test_econ_fee_overrides_check():
     for bad in ([], {"e": []}, {"e": {"a": -1}}, {"e": {"a": 1.5}}, {"e": {"a": "9"}}, {"e": {"a": True}}):
         with pytest.raises(AppError):
             setting._check(None, "econ_fee_overrides", bad)
+
+
+def test_player_level_page(admin_h, put_setting):                    # owner 12-04: 玩家等級 form codes + curve preview
+    from fastapi.testclient import TestClient
+    from main import api
+    c = TestClient(api)
+    put_setting("shop_currencies", [{"code": "TWD"}, {"code": "JPY"}])   # test-only currencies
+    k = c.get("/api/v1/admin/player-level/codes", headers=admin_h).json()
+    assert "spin" in k["acts"] and "event_win" in k["wins"] and "coin_slot" in k["sums"] and k["pay"] == ["pay:TWD", "pay:JPY"]
+    r = c.post("/api/v1/admin/player-level/preview", json={"xp": {"spin": 1}, "need": "100 * N * N", "max": 3}, headers=admin_h)
+    assert r.json() == [{"level": 1, "xp": 100}, {"level": 2, "xp": 400}, {"level": 3, "xp": 900}]
+    assert c.post("/api/v1/admin/player-level/preview", json={"need": "N ^ 2", "max": 3}, headers=admin_h).status_code == 400
+    assert c.post("/api/v1/admin/player-level/preview", json={"xp": {"nope": 1}}, headers=admin_h).status_code == 400
+
+
+def test_player_level_of_player(admin_h, players, put_setting):       # owner 12-04: one player's level from the DB
+    """3 spins (cost + coin payout), a battle fee, 2 logins -> counts, xp and level by the saved rules."""
+    import uuid
+    from fastapi.testclient import TestClient
+    from controller import pbl
+    from core.database import SessionLocal
+    from main import api
+    from model.player import PlayerLog, PlayerRepo
+    from uuid_utils.compat import uuid7
+    c = TestClient(api)
+    for k in ("coin", "spin"):                                       # the game's kinds (kept: books are never deleted)
+        assert c.put(f"/api/v1/admin/point-kinds/{k}", json={"name": k}, headers=admin_h).status_code == 200
+    _, pid = players()
+    put_setting("player_level_rules", {"xp": {"spin": 10, "coin_slot": 0.5, "visit": 1, "coin_fee": -0.1}, "need": "100 * N", "max": 9})
+    with SessionLocal() as db:
+        pbl.award_many(db, pid, [("spin", 3, "test", f"t:{uuid.uuid4()}"), ("coin", 100, "test", f"t:{uuid.uuid4()}")])   # a start
+        for i in range(3):                                           # 3 spins: cost + a coin payout, keys as slot.py writes them
+            s = uuid.uuid4()
+            pbl.award_many(db, pid, [("spin", -1, "draw:a,b,c", f"spin:{s}:cost"), ("coin", 20, "slot pay", f"spin:{s}:pay0")])
+        pbl.award_many(db, pid, [("coin", -30, "battle_fee", f"t:{uuid.uuid4()}")])
+        PlayerRepo(db).add_logs([PlayerLog(id=uuid7(), player_id=pid, kind="login", detail={}) for _ in range(2)])
+    r = c.get(f"/api/v1/admin/player-level/player/{pid}", headers=admin_h).json()
+    n = {x["code"]: x["n"] for x in r["rows"]}
+    assert (n["spin"], n["coin_slot"], n["coin_fee"], n["visit"], n["event"]) == (3, 60, 30, 3, 0)   # visit: her sign-in + 2
+    assert r["xp"] == 3 * 10 + 60 * 0.5 + 3 * 1 - 30 * 0.1 and r["level"] == 1   # 60 xp < 100 * 2: Lv.1
+    assert c.get(f"/api/v1/admin/player-level/player/{uuid.uuid4()}", headers=admin_h).status_code == 404

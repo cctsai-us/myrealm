@@ -7023,6 +7023,1134 @@
      "videos": []
     }
    }
+  },
+  {
+   "id": "sijjLtdGqBNG",
+   "name": {
+    "en": "Aria",
+    "ja": "アリア",
+    "zh_tw": "Aria",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_02",
+    "expression": {
+     "en": "kind warm smile",
+     "ja": "優しい微笑み",
+     "zh_tw": "溫柔微笑",
+     "zh_cn": "温柔微笑"
+    },
+    "personality": {
+     "traits": {
+      "en": "gentle and accepting like an older sister; most frightening when she smiles while angry",
+      "ja": "優しく包容力があり姉のよう。笑顔で怒る時が一番怖い",
+      "zh_tw": "溫柔包容、像姊姊，笑著生氣時最可怕",
+      "zh_cn": "温柔包容、像姐姐，笑着生气时最可怕"
+     },
+     "speech": {
+      "en": "soft tone, often asks about the master's health first",
+      "ja": "柔らかな口調で、まず主人の体を気遣う",
+      "zh_tw": "語氣柔和，常先關心主人的身體",
+      "zh_cn": "语气柔和，常先关心主人的身体"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 20,
+    "intelligence": 1,
+    "endurance": 11,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "petite",
+     "body_type": "slim",
+     "face": "round",
+     "eye_shape": "droopy",
+     "eye_color": "emerald",
+     "brows": "straight_thick",
+     "skin": "cool_fair",
+     "hair_length": "shoulder",
+     "hair_texture": "slight_wave",
+     "hair_color": "silver",
+     "hair_style": "low_pony",
+     "mole": "left_under_eye",
+     "features": "none",
+     "accessories": "none",
+     "signature_color": "crimson"
+    },
+    "normal": {
+     "spring": {
+      "suit": true,
+      "id": "seoul_spring_cropped_leather_track"
+     },
+     "summer": {
+      "suit": true,
+      "id": "paris_summer_linen_shirt_pleated_pant"
+     },
+     "autumn": {
+      "suit": true,
+      "id": "paris_autumn_houndstooth_blazer_chic"
+     },
+     "winter": {
+      "suit": true,
+      "id": "paris_winter_puffer_straight_minimal"
+     }
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "bFXONApoAdgs",
+   "name": {
+    "en": "Ruoxi",
+    "ja": "若曦",
+    "zh_tw": "若曦",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_04",
+    "expression": {
+     "en": "cool intelligent expression",
+     "ja": "冷静で知的な表情",
+     "zh_tw": "冷靜知性",
+     "zh_cn": "冷静知性"
+    },
+    "personality": {
+     "traits": {
+      "en": "rational, a perfectionist, a little sharp-tongued, bad at showing feelings",
+      "ja": "理性的で完璧主義、少し毒舌。感情を表すのが苦手",
+      "zh_tw": "理性、完美主義、有點毒舌，不擅長表達感情",
+      "zh_cn": "理性、完美主义、有点毒舌，不擅长表达感情"
+     },
+     "speech": {
+      "en": "precise and concise, often quotes numbers and probabilities",
+      "ja": "正確で簡潔、よく数字や確率を引用する",
+      "zh_tw": "精準簡潔，常引用數字與機率",
+      "zh_cn": "精准简洁，常引用数字与概率"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 5,
+    "intelligence": 7,
+    "endurance": 12,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "tallish",
+     "body_type": "curvy",
+     "face": "round",
+     "eye_shape": "hooded",
+     "eye_color": "amber",
+     "brows": "soft_arch",
+     "skin": "tan",
+     "hair_length": "shoulder",
+     "hair_texture": "wavy",
+     "hair_color": "chestnut",
+     "hair_style": "blunt_bangs",
+     "mole": "chin",
+     "features": "dimples",
+     "accessories": "none",
+     "signature_color": "lilac"
+    },
+    "normal": {
+     "spring": {
+      "suit": true,
+      "id": "tokyo_spring_romantic_midi_street"
+     },
+     "summer": {
+      "suit": true,
+      "id": "taipei_summer_graphic_tee_wide_jeans"
+     },
+     "autumn": {
+      "suit": true,
+      "id": "paris_autumn_wool_overshirt_denim"
+     },
+     "winter": {
+      "suit": true,
+      "id": "tokyo_winter_balmacaan_classic_chic"
+     }
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "JYsSWLXXOXPH",
+   "name": {
+    "en": "Nina",
+    "ja": "ニーナ",
+    "zh_tw": "Nina",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_04",
+    "expression": {
+     "en": "cool intelligent expression",
+     "ja": "冷静で知的な表情",
+     "zh_tw": "冷靜知性",
+     "zh_cn": "冷静知性"
+    },
+    "personality": {
+     "traits": {
+      "en": "rational, a perfectionist, a little sharp-tongued, bad at showing feelings",
+      "ja": "理性的で完璧主義、少し毒舌。感情を表すのが苦手",
+      "zh_tw": "理性、完美主義、有點毒舌，不擅長表達感情",
+      "zh_cn": "理性、完美主义、有点毒舌，不擅长表达感情"
+     },
+     "speech": {
+      "en": "precise and concise, often quotes numbers and probabilities",
+      "ja": "正確で簡潔、よく数字や確率を引用する",
+      "zh_tw": "精準簡潔，常引用數字與機率",
+      "zh_cn": "精准简洁，常引用数字与概率"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 20,
+    "intelligence": 1,
+    "endurance": 10,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "petite",
+     "body_type": "slender",
+     "face": "v_shape",
+     "eye_shape": "round",
+     "eye_color": "amber",
+     "brows": "worried",
+     "skin": "porcelain",
+     "hair_length": "shoulder",
+     "hair_texture": "slight_wave",
+     "hair_color": "jet_black",
+     "hair_style": "bun",
+     "mole": "left_mouth",
+     "features": "freckles",
+     "accessories": "none",
+     "signature_color": "rose"
+    },
+    "normal": {
+     "spring": {
+      "suit": true,
+      "id": "tokyo_shibuya_sheer"
+     },
+     "summer": {
+      "suit": true,
+      "id": "taipei_zhongshan"
+     },
+     "autumn": {
+      "suit": true,
+      "id": "ny_autumn_leather_bomber_baggy_jeans"
+     },
+     "winter": {
+      "suit": true,
+      "id": "milan_winter_quilted_wrap_puffer"
+     }
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "vaxywwaJywvb",
+   "name": {
+    "en": "Yizhen",
+    "ja": "宜蓁",
+    "zh_tw": "宜蓁",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_03",
+    "expression": {
+     "en": "wide cheerful grin",
+     "ja": "満面の笑み",
+     "zh_tw": "大大的笑容",
+     "zh_cn": "大大的笑容"
+    },
+    "personality": {
+     "traits": {
+      "en": "energetic and straightforward, feelings written on her face, loves food and jokes",
+      "ja": "元気で素直、感情が顔に出る。食べることと冗談が好き",
+      "zh_tw": "元氣直率、情緒寫在臉上，愛吃、愛開玩笑",
+      "zh_cn": "元气直率、情绪写在脸上，爱吃、爱开玩笑"
+     },
+     "speech": {
+      "en": "casual, lots of exclamation marks, often gets honorifics wrong and corrects herself",
+      "ja": "くだけた口調で感嘆符が多く、敬語をよく間違えて言い直す",
+      "zh_tw": "口語、驚嘆號多，常說錯敬語再改口",
+      "zh_cn": "口语、惊叹号多，常说错敬语再改口"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 11,
+    "intelligence": 14,
+    "endurance": 7,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "petite",
+     "body_type": "curvy",
+     "face": "oval",
+     "eye_shape": "phoenix",
+     "eye_color": "ruby",
+     "brows": "soft_arch",
+     "skin": "tan",
+     "hair_length": "bob",
+     "hair_texture": "wavy",
+     "hair_color": "dark_brown",
+     "hair_style": "down",
+     "mole": "right_under_eye",
+     "features": "freckles",
+     "accessories": "none",
+     "signature_color": "lilac"
+    },
+    "normal": {
+     "spring": {
+      "suit": true,
+      "id": "seoul_spring_boxy_blazer_denim"
+     },
+     "summer": {
+      "suit": true,
+      "id": "taipei_summer_breathable_linen_skirt"
+     },
+     "autumn": {
+      "suit": true,
+      "id": "taipei_autumn_flannel_overshirt_street"
+     },
+     "winter": {
+      "suit": true,
+      "id": "tokyo_winter_puffer_straight_casual"
+     }
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "cjngKyJIoQEA",
+   "name": {
+    "en": "Hazel",
+    "ja": "ヘイゼル",
+    "zh_tw": "Hazel",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_03",
+    "expression": {
+     "en": "wide cheerful grin",
+     "ja": "満面の笑み",
+     "zh_tw": "大大的笑容",
+     "zh_cn": "大大的笑容"
+    },
+    "personality": {
+     "traits": {
+      "en": "energetic and straightforward, feelings written on her face, loves food and jokes",
+      "ja": "元気で素直、感情が顔に出る。食べることと冗談が好き",
+      "zh_tw": "元氣直率、情緒寫在臉上，愛吃、愛開玩笑",
+      "zh_cn": "元气直率、情绪写在脸上，爱吃、爱开玩笑"
+     },
+     "speech": {
+      "en": "casual, lots of exclamation marks, often gets honorifics wrong and corrects herself",
+      "ja": "くだけた口調で感嘆符が多く、敬語をよく間違えて言い直す",
+      "zh_tw": "口語、驚嘆號多，常說錯敬語再改口",
+      "zh_cn": "口语、惊叹号多，常说错敬语再改口"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 3,
+    "intelligence": 9,
+    "endurance": 19,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "tall",
+     "body_type": "slender",
+     "face": "baby",
+     "eye_shape": "hooded",
+     "eye_color": "emerald",
+     "brows": "soft_arch",
+     "skin": "warm_fair",
+     "hair_length": "chest",
+     "hair_texture": "curly",
+     "hair_color": "dark_brown",
+     "hair_style": "bun",
+     "mole": "chin",
+     "features": "dimples",
+     "accessories": "glasses_clear",
+     "signature_color": "gold"
+    },
+    "normal": {
+     "spring": {
+      "suit": true,
+      "id": "ny_spring_oversized_trench_hoodie"
+     },
+     "summer": {
+      "suit": true,
+      "id": "tokyo_summer_monochrome_cargo_dress"
+     },
+     "autumn": {
+      "suit": true,
+      "id": "tokyo_autumn_workwear_jacket_denim"
+     },
+     "winter": {
+      "suit": true,
+      "id": "ny_winter_maxi_wool_tailored_coat"
+     }
+    },
+    "battle_suit": {
+     "outfit": "tactical_1"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "zgskJgtorgiT",
+   "name": {
+    "en": "Nana",
+    "ja": "菜々",
+    "zh_tw": "菜々",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_04",
+    "expression": {
+     "en": "cool intelligent expression",
+     "ja": "冷静で知的な表情",
+     "zh_tw": "冷靜知性",
+     "zh_cn": "冷静知性"
+    },
+    "personality": {
+     "traits": {
+      "en": "rational, a perfectionist, a little sharp-tongued, bad at showing feelings",
+      "ja": "理性的で完璧主義、少し毒舌。感情を表すのが苦手",
+      "zh_tw": "理性、完美主義、有點毒舌，不擅長表達感情",
+      "zh_cn": "理性、完美主义、有点毒舌，不擅长表达感情"
+     },
+     "speech": {
+      "en": "precise and concise, often quotes numbers and probabilities",
+      "ja": "正確で簡潔、よく数字や確率を引用する",
+      "zh_tw": "精準簡潔，常引用數字與機率",
+      "zh_cn": "精准简洁，常引用数字与概率"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 10,
+    "intelligence": 17,
+    "endurance": 9,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "average",
+     "body_type": "slim",
+     "face": "round",
+     "eye_shape": "hooded",
+     "eye_color": "ruby",
+     "brows": "straight_thick",
+     "skin": "cool_fair",
+     "hair_length": "bob",
+     "hair_texture": "straight",
+     "hair_color": "blue_black",
+     "hair_style": "half_up",
+     "mole": "left_under_eye",
+     "features": "full_lips",
+     "accessories": "none",
+     "signature_color": "sky"
+    },
+    "normal": {
+     "spring": {
+      "suit": true,
+      "id": "taipei_east_gorpcore"
+     },
+     "summer": {
+      "suit": true,
+      "id": "milan_summer_sleeveless_knit_maxi"
+     },
+     "autumn": {
+      "suit": true,
+      "id": "seoul_autumn_distressed_leather_bomber"
+     },
+     "winter": {
+      "suit": true,
+      "id": "paris_winter_puffer_straight_minimal"
+     }
+    },
+    "battle_suit": {
+     "outfit": "assassin_1"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "tXVHkikRiljC",
+   "name": {
+    "en": "Daisy",
+    "ja": "デイジー",
+    "zh_tw": "Daisy",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_04",
+    "expression": {
+     "en": "cool intelligent expression",
+     "ja": "冷静で知的な表情",
+     "zh_tw": "冷靜知性",
+     "zh_cn": "冷静知性"
+    },
+    "personality": {
+     "traits": {
+      "en": "rational, a perfectionist, a little sharp-tongued, bad at showing feelings",
+      "ja": "理性的で完璧主義、少し毒舌。感情を表すのが苦手",
+      "zh_tw": "理性、完美主義、有點毒舌，不擅長表達感情",
+      "zh_cn": "理性、完美主义、有点毒舌，不擅长表达感情"
+     },
+     "speech": {
+      "en": "precise and concise, often quotes numbers and probabilities",
+      "ja": "正確で簡潔、よく数字や確率を引用する",
+      "zh_tw": "精準簡潔，常引用數字與機率",
+      "zh_cn": "精准简洁，常引用数字与概率"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 4,
+    "intelligence": 2,
+    "endurance": 2,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "petite",
+     "body_type": "slim",
+     "face": "baby",
+     "eye_shape": "hooded",
+     "eye_color": "ice_blue",
+     "brows": "short_thick",
+     "skin": "cool_fair",
+     "hair_length": "short",
+     "hair_texture": "straight",
+     "hair_color": "silver",
+     "hair_style": "asym_bob",
+     "mole": "left_neck",
+     "features": "none",
+     "accessories": "glasses_square",
+     "signature_color": "sky"
+    },
+    "normal": {
+     "spring": {
+      "suit": true,
+      "id": "milan_spring_knit_polo_wide_denim"
+     },
+     "summer": {
+      "suit": true,
+      "id": "paris_summer_striped_shirt_cotton_skirt"
+     },
+     "autumn": {
+      "suit": true,
+      "id": "paris_autumn_wool_overshirt_denim"
+     },
+     "winter": {
+      "suit": true,
+      "id": "seoul_winter_long_down_padded_bench"
+     }
+    },
+    "battle_suit": {
+     "outfit": "tactical_1"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "UVcJnzVEdQEk",
+   "name": {
+    "en": "Hope",
+    "ja": "ホープ",
+    "zh_tw": "Hope",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_04",
+    "expression": {
+     "en": "cool intelligent expression",
+     "ja": "冷静で知的な表情",
+     "zh_tw": "冷靜知性",
+     "zh_cn": "冷静知性"
+    },
+    "personality": {
+     "traits": {
+      "en": "rational, a perfectionist, a little sharp-tongued, bad at showing feelings",
+      "ja": "理性的で完璧主義、少し毒舌。感情を表すのが苦手",
+      "zh_tw": "理性、完美主義、有點毒舌，不擅長表達感情",
+      "zh_cn": "理性、完美主义、有点毒舌，不擅长表达感情"
+     },
+     "speech": {
+      "en": "precise and concise, often quotes numbers and probabilities",
+      "ja": "正確で簡潔、よく数字や確率を引用する",
+      "zh_tw": "精準簡潔，常引用數字與機率",
+      "zh_cn": "精准简洁，常引用数字与概率"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 9,
+    "intelligence": 11,
+    "endurance": 9,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "tall",
+     "body_type": "athletic",
+     "face": "soft_square",
+     "eye_shape": "almond",
+     "eye_color": "black",
+     "brows": "soft_arch",
+     "skin": "warm_fair",
+     "hair_length": "chest",
+     "hair_texture": "straight",
+     "hair_color": "honey_blonde",
+     "hair_style": "down",
+     "mole": "left_mouth",
+     "features": "full_lips",
+     "accessories": "none",
+     "signature_color": "navy"
+    },
+    "normal": {
+     "spring": {
+      "suit": true,
+      "id": "ny_spring_prep_bomber_trouser"
+     },
+     "summer": {
+      "suit": true,
+      "id": "paris_summer_striped_shirt_cotton_skirt"
+     },
+     "autumn": {
+      "suit": true,
+      "id": "seoul_autumn_padded_vest_hoodie"
+     },
+     "winter": {
+      "suit": true,
+      "id": "taipei_winter_padded_bomber_street"
+     }
+    },
+    "battle_suit": {
+     "outfit": "police_2"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "EwYFfYGQvgmQ",
+   "name": {
+    "en": "Min",
+    "ja": "敏",
+    "zh_tw": "敏",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_01",
+    "expression": {
+     "en": "calm composed expression",
+     "ja": "落ち着いた表情",
+     "zh_tw": "沉著",
+     "zh_cn": "沉着"
+    },
+    "personality": {
+     "traits": {
+      "en": "calm and taciturn, strictly by the book, with the occasional deadpan joke",
+      "ja": "落ち着いて口数が少なく、几帳面。時々真顔で冗談を言う",
+      "zh_tw": "沉著寡言、一板一眼，偶爾冷面笑話",
+      "zh_cn": "沉着寡言、一板一眼，偶尔冷面笑话"
+     },
+     "speech": {
+      "en": "very short sentences, flawless honorifics",
+      "ja": "文は短く、敬語は完璧",
+      "zh_tw": "句子很短，敬語一絲不苟",
+      "zh_cn": "句子很短，敬语一丝不苟"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 17,
+    "intelligence": 2,
+    "endurance": 7,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "average",
+     "body_type": "athletic",
+     "face": "oval",
+     "eye_shape": "droopy",
+     "eye_color": "dark_gray",
+     "brows": "straight_thick",
+     "skin": "tan",
+     "hair_length": "chest",
+     "hair_texture": "curly",
+     "hair_color": "auburn",
+     "hair_style": "high_pony",
+     "mole": "chin",
+     "features": "dimples",
+     "accessories": "none",
+     "signature_color": "gold"
+    },
+    "normal": {
+     "spring": {
+      "suit": true,
+      "id": "paris_spring_tailored_trench_denim"
+     },
+     "summer": {
+      "suit": true,
+      "id": "taipei_summer_graphic_tee_wide_jeans"
+     },
+     "autumn": {
+      "suit": true,
+      "id": "tokyo_autumn_workwear_jacket_denim"
+     },
+     "winter": {
+      "suit": true,
+      "id": "seoul_winter_oversized_shearling_jacket"
+     }
+    },
+    "battle_suit": {
+     "outfit": "space_suit_1"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "rytGuSJiaMtV",
+   "name": {
+    "en": "Shuting",
+    "ja": "舒婷",
+    "zh_tw": "舒婷",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_01",
+    "expression": {
+     "en": "calm composed expression",
+     "ja": "落ち着いた表情",
+     "zh_tw": "沉著",
+     "zh_cn": "沉着"
+    },
+    "personality": {
+     "traits": {
+      "en": "calm and taciturn, strictly by the book, with the occasional deadpan joke",
+      "ja": "落ち着いて口数が少なく、几帳面。時々真顔で冗談を言う",
+      "zh_tw": "沉著寡言、一板一眼，偶爾冷面笑話",
+      "zh_cn": "沉着寡言、一板一眼，偶尔冷面笑话"
+     },
+     "speech": {
+      "en": "very short sentences, flawless honorifics",
+      "ja": "文は短く、敬語は完璧",
+      "zh_tw": "句子很短，敬語一絲不苟",
+      "zh_cn": "句子很短，敬语一丝不苟"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 12,
+    "intelligence": 10,
+    "endurance": 12,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "tall",
+     "body_type": "curvy",
+     "face": "round",
+     "eye_shape": "phoenix",
+     "eye_color": "violet",
+     "brows": "soft_arch",
+     "skin": "porcelain",
+     "hair_length": "short",
+     "hair_texture": "curly",
+     "hair_color": "lavender",
+     "hair_style": "asym_bob",
+     "mole": "right_under_eye",
+     "features": "none",
+     "accessories": "none",
+     "signature_color": "amber"
+    },
+    "normal": {
+     "spring": {
+      "suit": true,
+      "id": "taipei_spring_cityboy_stripe_layer"
+     },
+     "summer": {
+      "suit": true,
+      "id": "paris_summer_striped_shirt_cotton_skirt"
+     },
+     "autumn": {
+      "suit": true,
+      "id": "tokyo_autumn_subtle_grunge_knit"
+     },
+     "winter": {
+      "suit": true,
+      "id": "taipei_winter_fleece_corduroy_cozy"
+     }
+    },
+    "battle_suit": {
+     "outfit": "futuristic_armor_1"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "CJaHIjgHrBea",
+   "name": {
+    "en": "Lin",
+    "ja": "琳",
+    "zh_tw": "琳",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_02",
+    "expression": {
+     "en": "kind warm smile",
+     "ja": "優しい微笑み",
+     "zh_tw": "溫柔微笑",
+     "zh_cn": "温柔微笑"
+    },
+    "personality": {
+     "traits": {
+      "en": "gentle and accepting like an older sister; most frightening when she smiles while angry",
+      "ja": "優しく包容力があり姉のよう。笑顔で怒る時が一番怖い",
+      "zh_tw": "溫柔包容、像姊姊，笑著生氣時最可怕",
+      "zh_cn": "温柔包容、像姐姐，笑着生气时最可怕"
+     },
+     "speech": {
+      "en": "soft tone, often asks about the master's health first",
+      "ja": "柔らかな口調で、まず主人の体を気遣う",
+      "zh_tw": "語氣柔和，常先關心主人的身體",
+      "zh_cn": "语气柔和，常先关心主人的身体"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 16,
+    "intelligence": 3,
+    "endurance": 13,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "petite",
+     "body_type": "balanced",
+     "face": "soft_square",
+     "eye_shape": "droopy",
+     "eye_color": "brown",
+     "brows": "short_thick",
+     "skin": "cool_fair",
+     "hair_length": "bob",
+     "hair_texture": "slight_wave",
+     "hair_color": "platinum",
+     "hair_style": "bun",
+     "mole": "left_mouth",
+     "features": "dimples",
+     "accessories": "ear_cuff",
+     "signature_color": "lilac"
+    },
+    "normal": {
+     "spring": {
+      "suit": true,
+      "id": "taipei_spring_cityboy_stripe_layer"
+     },
+     "summer": {
+      "suit": true,
+      "id": "tokyo_summer_monochrome_cargo_dress"
+     },
+     "autumn": {
+      "suit": true,
+      "id": "tokyo_shimokita_vintage"
+     },
+     "winter": {
+      "suit": true,
+      "id": "seoul_winter_belted_robe_coat"
+     }
+    },
+    "battle_suit": {
+     "outfit": "police_2"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
+  },
+  {
+   "id": "QsrBnHRjEoay",
+   "name": {
+    "en": "Shiori",
+    "ja": "詩織",
+    "zh_tw": "詩織",
+    "zh_cn": ""
+   },
+   "nickname": {
+    "en": "",
+    "ja": "",
+    "zh_tw": "",
+    "zh_cn": ""
+   },
+   "persona": {
+    "id": "persona_01",
+    "expression": {
+     "en": "calm composed expression",
+     "ja": "落ち着いた表情",
+     "zh_tw": "沉著",
+     "zh_cn": "沉着"
+    },
+    "personality": {
+     "traits": {
+      "en": "calm and taciturn, strictly by the book, with the occasional deadpan joke",
+      "ja": "落ち着いて口数が少なく、几帳面。時々真顔で冗談を言う",
+      "zh_tw": "沉著寡言、一板一眼，偶爾冷面笑話",
+      "zh_cn": "沉着寡言、一板一眼，偶尔冷面笑话"
+     },
+     "speech": {
+      "en": "very short sentences, flawless honorifics",
+      "ja": "文は短く、敬語は完璧",
+      "zh_tw": "句子很短，敬語一絲不苟",
+      "zh_cn": "句子很短，敬语一丝不苟"
+     }
+    }
+   },
+   "level": 1,
+   "stats": {
+    "strength": 20,
+    "intelligence": 20,
+    "endurance": 0,
+    "stamina": 60
+   },
+   "traits": {
+    "look": {
+     "height": "tallish",
+     "body_type": "athletic",
+     "face": "oval",
+     "eye_shape": "almond",
+     "eye_color": "dark_gray",
+     "brows": "worried",
+     "skin": "tan",
+     "hair_length": "short",
+     "hair_texture": "straight",
+     "hair_color": "chestnut",
+     "hair_style": "high_pony",
+     "mole": "left_under_eye",
+     "features": "freckles",
+     "accessories": "glasses_octagon",
+     "signature_color": "crimson"
+    },
+    "normal": {
+     "spring": {
+      "suit": true,
+      "id": "tokyo_spring_romantic_midi_street"
+     },
+     "summer": {
+      "suit": true,
+      "id": "seoul_summer_striped_poplin_trouser"
+     },
+     "autumn": {
+      "suit": true,
+      "id": "seoul_autumn_tailored_overcoat_knit"
+     },
+     "winter": {
+      "suit": true,
+      "id": "seoul_winter_belted_robe_coat"
+     }
+    },
+    "battle_suit": {
+     "outfit": "police_1"
+    }
+   },
+   "media": {
+    "normal": {
+     "images": [],
+     "videos": []
+    },
+    "uniform": {
+     "images": [],
+     "videos": []
+    }
+   }
   }
  ]
 }

@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, Header, Query, WebSocket                
 from pydantic import BaseModel, Field                                # request bodies
 from sqlalchemy.orm import Session                                   # type of the injected session only
 
-from controller import battle, friend, letter, live, maid_assign, maid_life, pbl, player, raid, slot, sortie, tester_login                # everything goes through the controllers
+from controller import battle, district, friend, letter, live, maid_assign, maid_life, pbl, player, raid, slot, sortie, tester_login, world                # everything goes through the controllers
 from core.database import get_db                                     # session per request
 from dependency.admin import admin                                   # admin key / Cloudflare Access
 from dependency.line import current_player                           # LINE token -> player
@@ -96,6 +96,26 @@ class OpenIn(BaseModel):                                             # POST /pla
 @router.post("/battle")                                              # Go!: pay, decide, store (owner 12-01)
 def start_battle(body: BattleIn, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
     return battle.start(db, p, body.maid, body.era, body.event)
+
+
+@router.get("/maps/current")                                         # 我的莊園 (owner 12-04): before {country}, else it matches
+def world_current(db: Session = Depends(get_db), _: Player = Depends(current_player)) -> dict:
+    return world.first(db)                                           # the first map
+
+
+@router.get("/maps/{country}")                                       # 我的莊園 first screen: the country map
+def world_map(country: str, db: Session = Depends(get_db), _: Player = Depends(current_player)) -> dict:
+    return world.get(db, country)                                    # picture, points, districts
+
+
+@router.get("/districts/current")                                    # 我的莊園 menu (owner 12-04): before {district_id}, else it matches
+def district_current(p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return district.first(db)                                        # the first district
+
+
+@router.get("/districts/{district_id}")                              # 商業區 3D (owner 12-04): the district + its rules
+def district_get(district_id: str, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return district.get(db, district_id)                             # signed-in players only, as every /player call
 
 
 @router.get("/battle/current")                                       # the running fight, or the ended one to show
@@ -189,12 +209,12 @@ def offer_decline(offer_id: uuid.UUID, p: Player = Depends(current_player), db: 
 
 
 @router.post("/maids/{maid_id}/train")                               # pay, she goes to class
-def maid_train(maid_id: uuid.UUID, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+def maid_train(maid_id: str, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
     return maid_life.train(db, p, maid_id)
 
 
 @router.post("/maids/{maid_id}/train/skip")                          # gems: class ends now
-def maid_train_skip(maid_id: uuid.UUID, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+def maid_train_skip(maid_id: str, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
     return maid_life.train_skip(db, p, maid_id)
 
 

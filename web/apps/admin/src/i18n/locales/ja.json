@@ -35,7 +35,10 @@
     "stats": "キャラ属性",
     "fees": "費用",
     "npc": "NPC",
-    "schemas": "データテンプレート"
+    "schemas": "データテンプレート",
+    "books": "帳簿",
+    "level": "プレイヤーレベル",
+    "metro_view": "Metros"
   },
   "assets": {
     "title": "メイド素材",
@@ -157,7 +160,20 @@
     "teamWearers": "この衣装で承認済みポーズ画像があるメイド {n} 人（クリックで選択）：",
     "outfitWhat": "衣装替え",
     "outfitBar": "衣装替え：全 {n} 枚｜完了 {d}｜描画中 {r}｜待機 {q}｜失敗 {f}",
-    "skippedWho": "{n} 人スキップ：{who}（承認済み画像なし）"
+    "skippedWho": "{n} 人スキップ：{who}（承認済み画像なし）",
+    "teamScope": {
+      "global": "時代外",
+      "era": "時代"
+    },
+    "teamType": {
+      "fig": "人物",
+      "fig_maid": "人物メイド",
+      "reg_maid": "一般メイド",
+      "era_maid": "時代メイド",
+      "rift": "rift"
+    },
+    "teamListCount": "正面＋左右45°あり：{n} 人",
+    "teamPicked": "チーム"
   },
   "maids": {
     "title": "メイドプール",
@@ -1158,7 +1174,15 @@
     "npc_day": "日",
     "npc_ahead": "先行度",
     "npc_paused": "停止中の run",
-    "fee_overrides": "今回 {n} 件の Event が SIM 費用（費用ページの設定、era.json ではない）を使用"
+    "fee_overrides": "今回 {n} 件の Event が SIM 費用（費用ページの設定、era.json ではない）を使用",
+    "col_gem_packs": "毎日買う宝石パック",
+    "pack_add": "＋ 宝石パック",
+    "pack_per_day": "回／日",
+    "pack_gone": "（販売終了）",
+    "levels_title": "日ごとのプレイヤーレベル（平均。カーソルで p10 / p90）",
+    "levels_help": "player_level_rules で計算：各コードの回数・量 × ポイント = 経験値、それを昇級式でレベルに換算。",
+    "xp_title": "経験値の内訳（1 人あたり・全期間）",
+    "xp_help": "ポイントを設定したコードだけ表示。大きいものがレベルを主に上げています。"
   },
   "headshot": {
     "title": "顔写真からメイド",
@@ -1207,7 +1231,9 @@
     "area_save": "保存",
     "area_try": "試し抽選",
     "photo_change": "写真を変更",
-    "photo_owner": "変更済み"
+    "photo_owner": "変更済み",
+    "gen_hint": "2.5D 設定",
+    "pic_delete_q": "この画像を削除しますか？"
   },
   "starters": {
     "title": "非時代メイドの割り当て",
@@ -1288,7 +1314,10 @@
     "status": "GPU・実行中のジョブ・キュー",
     "stats": "能力範囲・体力・訓練・給料",
     "fees": "費用の式・出撃報酬・Raid",
-    "npc": "NPC キャラの能力ルール、NPC プレイヤーの行動と一時停止"
+    "npc": "NPC キャラの能力ルール、NPC プレイヤーの行動と一時停止",
+    "books": "中央銀行・プレイヤー・メイドの帳簿と照合",
+    "level": "行動と結果の経験値、昇級式",
+    "metro_view": "都市管理で選んだ都市を選び、その 3D パラメータを編集"
   },
   "stats": {
     "save": "保存",
@@ -1391,5 +1420,88 @@
     "data_files": "データファイル",
     "no_data": "データファイルなし",
     "pick": "左からテンプレートを選んでください"
+  },
+  "books": {
+    "help": "すべての振替は両側（片方 −、片方 +）を記録するため、各ポイントの全口座の合計は 0 になります。中央銀行のマイナス＝発行総量。合わないものは赤で表示します。",
+    "ok": "すべて一致",
+    "bad": "合わない帳簿があります",
+    "recheck": "再照合",
+    "kind": "ポイント",
+    "bank": "中央銀行",
+    "player": "プレイヤー",
+    "maid": "メイド",
+    "sum": "合計",
+    "books": "口座数",
+    "holder": "保有者",
+    "balance": "残高",
+    "entries": "明細合計",
+    "book": "新帳簿",
+    "ledger": "旧台帳",
+    "vs_entries": "残高と明細合計が合わない口座",
+    "vs_ledger": "旧台帳と合わないプレイヤー口座",
+    "broken": "2 行でない、または合計が 0 でない振替"
+  },
+  "player_level": {
+    "help": "各行に「1 回（または 1 単位）あたりの経験値」を入力。空欄＝なし、マイナス可。Lv.N に必要な累計経験値は式で計算。今は経済シミュレーションのみで使用。",
+    "acts": "行動（回数）",
+    "wins": "結果（回数）",
+    "sums": "結果（量）",
+    "per_time": "pt／回",
+    "per_unit": "pt／1 単位",
+    "pay": "宝石パックに払った実費（{cur}、最小単位）",
+    "curve": "昇級カーブ",
+    "need": "Lv.N までの累計経験値",
+    "need_help": "使えるのは数字、N、+ - * / ( )、min、max、round。例：100 * N * N。",
+    "max": "最高レベル",
+    "preview": "各レベルを表示",
+    "save": "保存",
+    "saved": "保存しました",
+    "xp_needed": "累計経験値",
+    "c_visit": "ログイン",
+    "c_spin": "スロット 1 回",
+    "c_event": "Event 出撃",
+    "c_attack": "⚔ Attack（対プレイヤー）",
+    "c_raid": "宝探し",
+    "c_claim": "戦利品の受け取り",
+    "c_train": "メイドの訓練開始",
+    "c_hire": "メイドを雇う",
+    "c_skip": "宝石でスキップ",
+    "c_wage": "給料を払う",
+    "c_gift": "メイドに贈り物",
+    "c_buy_gems": "宝石パック購入",
+    "c_buy_goods": "ゲーム内アイテム購入",
+    "c_event_win": "Event 勝利",
+    "c_event_lose": "Event 敗北",
+    "c_attack_win": "Attack 勝利",
+    "c_first_win": "Event 初勝利",
+    "c_offer": "メイドのお誘い",
+    "c_level_up": "メイドのレベルアップ",
+    "c_raid_hit": "宝探しで金貨獲得",
+    "c_maid_left": "メイドが去った（未払い）",
+    "c_coin_slot": "スロットの金貨",
+    "c_coin_battle": "戦闘の金貨",
+    "c_coin_raid": "宝探しの金貨",
+    "c_gem_in": "得た宝石",
+    "c_prize_tokens": "スロットのチケット",
+    "c_coin_fee": "支払った経費",
+    "c_coin_training": "支払った訓練費",
+    "c_coin_wage": "支払った給料",
+    "c_gem_out": "使った宝石",
+    "c_coin_goods": "アイテムに使った金貨",
+    "c_gem_goods": "アイテムに使った宝石",
+    "one": "プレイヤー 1 人を試算",
+    "one_help": "本番の記録（帳簿・対戦・ログイン・メイド・注文）からこのプレイヤーの各コードの数を集計し、保存済みのルールで経験値とレベルを計算します。",
+    "one_id": "プレイヤー id",
+    "one_go": "試算",
+    "one_sum": "累計経験値 {xp}、レベル {level}",
+    "one_unset": "ルール未保存：数のみ表示（経験値・レベルは計算できません）。",
+    "code": "コード",
+    "count": "数",
+    "xp": "経験値"
+  },
+  "metro_view": {
+    "pick": "都市を選択",
+    "save": "保存",
+    "saved": "保存しました"
   }
 }

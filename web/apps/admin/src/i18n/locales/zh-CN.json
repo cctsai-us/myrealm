@@ -35,7 +35,10 @@
     "stats": "角色属性",
     "fees": "费用",
     "npc": "NPC",
-    "schemas": "数据模板"
+    "schemas": "数据模板",
+    "books": "账本",
+    "level": "玩家等级",
+    "metro_view": "Metros"
   },
   "assets": {
     "title": "女仆素材",
@@ -157,7 +160,20 @@
     "teamWearers": "穿这套、有核准姿势图的女仆 {n} 位（点一下勾选）：",
     "outfitWhat": "换服装",
     "outfitBar": "换服装：共 {n} 张｜已完成 {d}｜绘制中 {r}｜排队中 {q}｜失败 {f}",
-    "skippedWho": "略过 {n} 位：{who}（还没有核准的图）"
+    "skippedWho": "略过 {n} 位：{who}（还没有核准的图）",
+    "teamScope": {
+      "global": "非时代",
+      "era": "时代"
+    },
+    "teamType": {
+      "fig": "人物",
+      "fig_maid": "人物女仆",
+      "reg_maid": "一般女仆",
+      "era_maid": "时代女仆",
+      "rift": "rift"
+    },
+    "teamListCount": "有正面＋左右 45° 的：{n} 位",
+    "teamPicked": "队伍"
   },
   "maids": {
     "title": "女仆池",
@@ -1158,7 +1174,15 @@
     "npc_day": "第几天",
     "npc_ahead": "领先真人",
     "npc_paused": "暂停的 run",
-    "fee_overrides": "这次有 {n} 个 Event 用了 SIM 经费（费用页设定，不是 era.json）"
+    "fee_overrides": "这次有 {n} 个 Event 用了 SIM 经费（费用页设定，不是 era.json）",
+    "col_gem_packs": "每天买宝石包",
+    "pack_add": "＋ 宝石包",
+    "pack_per_day": "次／天",
+    "pack_gone": "（商品已下架）",
+    "levels_title": "每天的玩家等级（平均；鼠标移上去看 p10 / p90）",
+    "levels_help": "依 player_level_rules 计算：每个代号的次数或数量 × 点数 = 经验值，再按升级公式换成等级。",
+    "xp_title": "经验值来源（每位玩家、整段期间）",
+    "xp_help": "只列有设点数的代号。数字大的代号就是等级主要靠它升的。"
   },
   "headshot": {
     "title": "大头照产女仆",
@@ -1207,7 +1231,9 @@
     "area_save": "存",
     "area_try": "试抽",
     "photo_change": "换照片",
-    "photo_owner": "已换"
+    "photo_owner": "已换",
+    "gen_hint": "2.5D 设定",
+    "pic_delete_q": "删除这张图？"
   },
   "starters": {
     "title": "分配非时代女仆",
@@ -1288,7 +1314,10 @@
     "status": "GPU、执行中的工作、队列",
     "stats": "能力范围、体力、训练、薪水",
     "fees": "经费公式、出击奖励、Raid",
-    "npc": "NPC 角色的属性规则、NPC 玩家的行为与暂停开关"
+    "npc": "NPC 角色的属性规则、NPC 玩家的行为与暂停开关",
+    "books": "央行、玩家、女仆的账与对账",
+    "level": "动作与结果的经验值、升级公式",
+    "metro_view": "选一个在都市管理选用的都市，编辑它的 3D 参数"
   },
   "stats": {
     "save": "保存",
@@ -1391,5 +1420,88 @@
     "data_files": "数据文件",
     "no_data": "暂无数据文件",
     "pick": "请从左边选一个模板"
+  },
+  "books": {
+    "help": "每一笔转账都记两边（一边 −、一边 +），所以每一种点数全部加起来要是 0；央行的负数＝发出去的总量。对不上的会标红。",
+    "ok": "全部对得上",
+    "bad": "有对不上的账",
+    "recheck": "重新对账",
+    "kind": "点数",
+    "bank": "央行",
+    "player": "玩家",
+    "maid": "女仆",
+    "sum": "合计",
+    "books": "账户数",
+    "holder": "持有者",
+    "balance": "余额",
+    "entries": "账目合计",
+    "book": "新账本",
+    "ledger": "旧账",
+    "vs_entries": "余额与账目合计不一致的账户",
+    "vs_ledger": "与旧账不一致的玩家账",
+    "broken": "不是两笔或合计不是 0 的转账"
+  },
+  "player_level": {
+    "help": "每一行填「做一次（或每 1 单位）给几点经验」，空白＝不给，可填负数。升到 Lv.N 要的总经验由公式算。只有经济模拟在用；正式游戏的等级之后才接上。",
+    "acts": "动作（以次数算）",
+    "wins": "结果（以次数算）",
+    "sums": "结果（以数量算）",
+    "per_time": "点／次",
+    "per_unit": "点／每 1 单位",
+    "pay": "买宝石包花的真钱（{cur}，最小单位）",
+    "curve": "升级曲线",
+    "need": "升到 Lv.N 要的总经验",
+    "need_help": "公式只能用数字、N、+ - * / ( )、min、max、round；例如 100 * N * N。",
+    "max": "最高等级",
+    "preview": "预览每一级",
+    "save": "保存",
+    "saved": "已保存",
+    "xp_needed": "总经验",
+    "c_visit": "进游戏（登录）",
+    "c_spin": "拉霸一次",
+    "c_event": "出战 Event",
+    "c_attack": "⚔ Attack（打玩家）",
+    "c_raid": "搜宝",
+    "c_claim": "领取战利品",
+    "c_train": "开始训练女仆",
+    "c_hire": "聘用女仆",
+    "c_skip": "用宝石跳过",
+    "c_wage": "付一次薪水",
+    "c_gift": "送礼给女仆",
+    "c_buy_gems": "买宝石包",
+    "c_buy_goods": "买游戏内商品",
+    "c_event_win": "Event 打赢",
+    "c_event_lose": "Event 打输",
+    "c_attack_win": "Attack 打赢",
+    "c_first_win": "第一次打赢某个 Event",
+    "c_offer": "收到女仆邀请",
+    "c_level_up": "女仆升一级",
+    "c_raid_hit": "搜宝有抢到金币",
+    "c_maid_left": "女仆离开（没付薪水）",
+    "c_coin_slot": "拉霸赢到的金币",
+    "c_coin_battle": "战斗赢到的金币",
+    "c_coin_raid": "搜宝抢到的金币",
+    "c_gem_in": "得到的宝石",
+    "c_prize_tokens": "拉霸赢到的次数券",
+    "c_coin_fee": "花掉的经费",
+    "c_coin_training": "花掉的训练费",
+    "c_coin_wage": "花掉的薪水",
+    "c_gem_out": "花掉的宝石",
+    "c_coin_goods": "买商品花的金币",
+    "c_gem_goods": "买商品花的宝石",
+    "one": "试算一位玩家",
+    "one_help": "从正式游戏的记录（账本、对战、登录、女仆、订单）算这位玩家每个代号的数量，用「已保存」的规则算经验和等级。",
+    "one_id": "玩家 id",
+    "one_go": "试算",
+    "one_sum": "总经验 {xp}，等级 {level}",
+    "one_unset": "还没保存规则：只列数量，算不出经验和等级。",
+    "code": "代号",
+    "count": "数量",
+    "xp": "经验"
+  },
+  "metro_view": {
+    "pick": "选择都市",
+    "save": "保存",
+    "saved": "已保存"
   }
 }

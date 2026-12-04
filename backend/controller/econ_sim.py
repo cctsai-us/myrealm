@@ -8,7 +8,7 @@ starting maids at once (the game: at her first letter)."""
 import math                                                          # started hours (training skip)
 import random                                                        # seeded runs
 
-from controller import battle, era as era_c, fees, npc_stats, raid, setting, slot   # the game's own rules; NPC stats by rule
+from controller import battle, era as era_c, fees, npc_stats, player_level, raid, setting, shop, slot   # the game's own rules; NPC stats by rule; 玩家等級; 商城
 from helper.errors import AppError                                   # 4xx
 from model.econ_run import EconRun, EconRunRepo                      # saved runs (0041)
 
@@ -16,7 +16,7 @@ STATS = battle.STATS                                                 # strength,
 NPC = {"id": "npc", "name": {k: "NPC" for k in ("en", "ja", "zh_tw", "zh_cn")}, "visits": 0, "bet": 1, "gem_skip": 0}   # NPC players: npc_rules acts for them, no gem skips
 TOT = ("slot", "battle", "fee", "raid", "robbed", "wage", "training", "gem_in", "gem_out")   # per player, whole run
 KEYS = ("battle_rules", "battle_rewards", "raid_rules", "level_stat_ranges", "stamina_max",
-        "stamina_regen_per_hour", "training_rules", "starting_maids", "events_per_day", "activity_rules", "npc_stat_rules", "offer_rules", "npc_rules")   # every setting the game reads for these steps
+        "stamina_regen_per_hour", "training_rules", "starting_maids", "events_per_day", "activity_rules", "npc_stat_rules", "offer_rules", "npc_rules", "player_level_rules")   # every setting the game reads for these steps
 
 
 def run(db, wages: dict, unpaid_days: int, days: int, runs: int, era: str, players: int, events_per_day: int | None = None,
@@ -66,13 +66,14 @@ def _one(rnd, g: dict, scs: list, days: int, players: int, npcs: int, wages: dic
         _hour(rnd, h, now, g, wages, unpaid_days, everyone=everyone, H0=H0, payers=now + ([] if paused else bots))
         if h >= H0 and h % 24 == 23:
             for b in bots:
-                b["line"].append(_line(b))                           # end of day, as people
+                b["line"].append(_line(b)); b["lvl"].append(_lv(b, g))   # end of day, as people
     return people, bots, gaps
 
 
 def _reset(bots: list) -> None:
     """The NPCs' totals start again when people join: the head start is not counted in the NPC row."""
     for b in bots:
+        b["tot0"] = {k: b["tot0"].get(k, 0) + b["tot"][k] for k in TOT}   # 玩家等級 keeps the head start (a level is never lost)
         b["tot"] = {k: 0 for k in TOT}
         b.update(fights=0, fight_min=0.0, lost_fee=0, left=0, ev_fights=0, ev_lost=0)
 
@@ -116,6 +117,7 @@ def _game(db, era: str) -> dict:
              pools=[[s["id"] for s in syms for _ in range(int(s["weights"][i]))] for i in range(3)])   # as slot.spin draws
     g["all"] = {k: get(u) for k, get in npc_stats.KINDS.items()}     # by rule: incl. those without stats
     g["n_events"] = sum(len(s.get("events") or []) for s in d.get("sites") or [])   # every event (the offer X)
+    g["shop"] = {i["id"]: i for i in shop.items(db) if i.get("active") and i.get("prices")}   # 寶石包 on sale for real money (owner 12-04)
     rule_st = (g["npc_stat_rules"] or {}).get("starter") == "rule"   # starters by rule need no era.json stats
     if not events or not (g["all"]["starter"] if rule_st else g["starters"]) or not g["battle_rules"] or not g["battle_rewards"] or not g["raid_rules"]:
         raise AppError(409, "econ.not_ready", "這個時代缺任務經費或起始女僕，或對戰、獎勵、Raid 設定是空的")
@@ -146,7 +148,8 @@ def _player(rnd, sc: dict, g: dict, join: int = 0, coin: int = 0) -> dict:
             "maids": maids, "pending": [], "battle_end": 0, "raid_end": 0, "robbed_at": None, "line": [],
             "tot": {k: 0 for k in TOT}, "fights": 0, "fight_min": 0.0, "lost_fee": 0, "left": 0,
             "skip": rnd.random() < float(sc.get("gem_skip") or 0),   # owner 12-03: share of this type who skip with gems
-            "deck": [], "todo": [], "carry": [], "ev_fights": 0, "ev_lost": 0}   # unseen events / today's / lost twice
+            "deck": [], "todo": [], "carry": [], "ev_fights": 0, "ev_lost": 0,   # unseen events / today's / lost twice
+            "cnt": {}, "tot0": {}, "bought": 0, "lvl": []}             # 玩家等級: counts, totals before a reset, gems bought, level a day
 
 
 def _top(g: dict, m: dict, k: str) -> float:
@@ -176,15 +179,17 @@ def _hour(rnd, h: int, crowd: list, g: dict, wages: dict, unpaid_days: int, ever
         if v and not away and h % 24 in {24 * i // v for i in range(v)}:   # visits spread over the day
             _visit(rnd, h, p, everyone, g)
         if h % 24 == 23:
-            p["line"].append(_line(p))                               # end of day: wallet + not claimed
+            p["line"].append(_line(p)); p["lvl"].append(_lv(p, g))   # end of day: wallet + not claimed; her level
 
 
 def _visit(rnd, h: int, p: dict, crowd: list, g: dict) -> None:
     """One visit, in the order of doc 5: claim, spin all, fights, a raid, classes."""
+    _c(p, "visit")
     _claim(h, p, g)
     v = int(p["sc"].get("visits") or 0)
     if v and h % 24 == min(24 * i // v for i in range(v)):           # her first visit of the day
         _today(rnd, p, g)
+        _buy(p, g)                                                   # owner 12-04: her 寶石包 for the day
     _spin(rnd, h, p, g)
     _fights(rnd, h, p, crowd, g)
     _raid(rnd, h, p, crowd, g)
@@ -201,6 +206,7 @@ def _claim(h: int, p: dict, g: dict) -> None:
             continue                                                 # too late: gone (battle.py 410)
         p["coin"] += x["coin"]; p["gem"] += x["gem"]
         p["tot"]["battle"] += x["coin"]; p["tot"]["gem_in"] += x["gem"]
+        _c(p, "claim")
 
 
 def _spin(rnd, h: int, p: dict, g: dict, times: int | None = None) -> None:
@@ -211,12 +217,13 @@ def _spin(rnd, h: int, p: dict, g: dict, times: int | None = None) -> None:
     p["last"] = h
     n = 0
     while p["spins"] >= bet and (times is None or n < times):        # she spins all she has (an NPC: times)
-        p["spins"] -= bet; n += 1
+        p["spins"] -= bet; n += 1; _c(p, "spin")
         for kind, amt, _ in slot.pay(g["slot"], [rnd.choice(x) for x in g["pools"]], bet):
             if kind == "coin":
                 p["coin"] += amt; p["tot"]["slot"] += amt
             elif kind in ("spin", "sortie", "raid"):
                 p[kind + ("s" if kind == "spin" else "")] += amt     # spins / sortie / raid counts
+                _c(p, "prize_tokens", amt)
 
 
 def _npc_tick(rnd, h: int, p: dict, crowd: list, g: dict, rr: dict) -> None:
@@ -245,6 +252,7 @@ def _offer(rnd, h: int, p: dict, g: dict) -> None:
     if not won or not hours or e["id"] in p.setdefault("won", set()):
         return                                                       # lost / offer_rules not set / won before
     p["won"].add(e["id"]); got = p.setdefault("picked", set())       # offered before or held
+    _c(p, "first_win")
     figs, regs = g["figs"], g["hires"]
     x = int(len(figs) / max(1, len(figs) + len(regs)) * g["n_events"])   # the owner's X
     rem_f = [f for f in figs if f["id"] not in got]; rem_r = [m for m in regs if m["id"] not in got]
@@ -253,14 +261,14 @@ def _offer(rnd, h: int, p: dict, g: dict) -> None:
     else:
         m = next((r for r in rem_r if r.get("event_id") == e["id"]), None)   # this event's reg-maid
     if m:
-        got.add(m["id"]); p.setdefault("offers", []).append({"m": m, "until": h + float(hours)})
+        got.add(m["id"]); p.setdefault("offers", []).append({"m": m, "until": h + float(hours)}); _c(p, "offer")
 
 
 def _npc_hire(rnd, h: int, p: dict, g: dict, rr: dict) -> None:
     """npc._hire: each offer not expired is taken by p_accept, else declined."""
     for o in [o for o in p.pop("offers", []) if o["until"] > h]:
         if rnd.random() < float(rr.get("p_accept") or 0):
-            p["maids"].append(_maid(o["m"]))                         # era.json stats, or drawn by rule
+            p["maids"].append(_maid(o["m"])); _c(p, "hire")          # era.json stats, or drawn by rule
 
 
 def _npc_train(rnd, h: int, p: dict, g: dict) -> None:
@@ -270,6 +278,7 @@ def _npc_train(rnd, h: int, p: dict, g: dict) -> None:
     step = (tr.get("levels") or {}).get(str((m := rnd.choice(free))["lv"])) if free else None
     if step and p["coin"] >= int(step["fee"]):
         p["coin"] -= int(step["fee"]); p["tot"]["training"] += int(step["fee"]); m["class_until"] = h + float(step["hours"])
+        _c(p, "train")
 
 
 def _ticks(h: int, rr: dict) -> int:
@@ -327,9 +336,11 @@ def _fights(rnd, h: int, p: dict, crowd: list, g: dict, npc: bool = False) -> No
         if t:
             p["todo"].pop(0)
         p["sortie"] -= 1; p["coin"] -= fee; p["tot"]["fee"] += fee   # paid after the foe is found (battle.py start)
+        _c(p, "attack" if attack else "event")                       # attack = ⚔ Attack on a player (battle.kind pvp)
         prefer = None if attack else e.get("prefer")
         r = battle.simulate(br, {k: me[k]["value"] for k in STATS}, {k: fs[k]["value"] for k in STATS}, prefer, rnd.randrange(1, 2**62))
         end = r["timeline"][-1]                                      # [round, my stamina, foe stamina]
+        _c(p, ("attack_win" if r["won"] else None) if attack else ("event_win" if r["won"] else "event_lose"))
         m["s"], m["at"] = battle.after(br, me, fs, r["won"], r["rounds"], prefer, end[1]), h
         if fm:
             fm["s"], fm["at"] = battle.after(br, fs, me, not r["won"], r["rounds"], prefer, end[2]), h   # the defender too
@@ -348,7 +359,7 @@ def _fights(rnd, h: int, p: dict, crowd: list, g: dict, npc: bool = False) -> No
         p["fights"] += 1; p["fight_min"] += mins; p["battle_end"] = now + mins
         cost = math.ceil(mins) * spm                                 # battle.skip: minutes left x skip_gems_per_min
         if p["skip"] and spm and p["gem"] >= cost:
-            p["gem"] -= cost; p["tot"]["gem_out"] += cost; p["battle_end"] = now   # ended now: claimed at once
+            p["gem"] -= cost; p["tot"]["gem_out"] += cost; p["battle_end"] = now; _c(p, "skip")   # ended now: claimed at once
             p["coin"] += x["coin"]; p["gem"] += x["gem"]; p["tot"]["battle"] += x["coin"]; p["tot"]["gem_in"] += x["gem"]
         else:
             p["pending"].append(x)                                   # claimed at a later visit
@@ -365,6 +376,8 @@ def _raid(rnd, h: int, p: dict, crowd: list, g: dict) -> None:
         p["raids"].remove(x); o = x["victim"]
         n = raid.take(rr, x["stats"], int(o["coin"]))                # 0 while raid_rules.formula is unset
         o["coin"] -= n; o["tot"]["robbed"] += n; p["coin"] += n; p["tot"]["raid"] += n
+        if n > 0:
+            _c(p, "raid_hit")
     if p["raid"] < 1 or p["raid_end"] > now or not (ready := _ready(g, p, h)):
         return
     vs = [o for o in crowd if o is not p and o["coin"] >= int(rr["min_coins"])
@@ -377,12 +390,12 @@ def _raid(rnd, h: int, p: dict, crowd: list, g: dict) -> None:
     if p["coin"] < fee:
         return                                                       # 409 points.insufficient: nothing happens
     p["coin"] -= fee; p["tot"]["fee"] += fee
-    p["raid"] -= 1; o["robbed_at"] = h
+    p["raid"] -= 1; o["robbed_at"] = h; _c(p, "raid")
     m["s"], m["at"] = battle.after(br, me, {}, True, 1, None, me["stamina"]["value"]), h   # raid.py:66
     end = now + mins
     cost = math.ceil(mins) * float(br.get("skip_gems_per_min") or 0)
     if p["skip"] and cost and p["gem"] >= cost:                      # battle.skip works for raids too (doc 2)
-        p["gem"] -= cost; p["tot"]["gem_out"] += cost; end = now
+        p["gem"] -= cost; p["tot"]["gem_out"] += cost; end = now; _c(p, "skip")
     p["raid_end"] = end
     p["raids"].append({"end": end, "victim": o, "stats": me})        # settled at her next visit (first read)
 
@@ -392,7 +405,7 @@ def _classes(rnd, h: int, p: dict, g: dict) -> None:
     tr, r = g["training_rules"] or {}, (g["level_stat_ranges"] or {}).get("stats") or {}
     for m in p["maids"]:
         if m["class_until"] is not None and m["class_until"] <= h:
-            m["lv"] += 1; m["class_until"] = None
+            m["lv"] += 1; m["class_until"] = None; _c(p, "level_up")
             for k, add in (((tr.get("levels") or {}).get(str(m["lv"] - 1)) or {}).get("gain") or {}).items():
                 if k in r:
                     m["s"][k] = min(float(r[k][str(m["lv"])][1]), m["s"][k] + float(add))   # never above the new top
@@ -402,16 +415,16 @@ def _classes(rnd, h: int, p: dict, g: dict) -> None:
         for m in [m for m in p["maids"] if m["lv"] == int(t_["from"]) and m["class_until"] is None][: int(t_.get("count") or 1)]:
             step = tr["levels"].get(str(m["lv"]))
             if step and p["coin"] >= int(step["fee"]):
-                p["coin"] -= int(step["fee"]); p["tot"]["training"] += int(step["fee"])
+                p["coin"] -= int(step["fee"]); p["tot"]["training"] += int(step["fee"]); _c(p, "train")
                 gems = math.ceil(float(step["hours"])) * int(tr.get("gems_per_hour") or 0)   # train_skip
                 if p["skip"] and gems and p["gem"] >= gems:
-                    p["gem"] -= gems; p["tot"]["gem_out"] += gems; m["class_until"] = h   # ends now: levels up next visit
+                    p["gem"] -= gems; p["tot"]["gem_out"] += gems; m["class_until"] = h; _c(p, "skip")   # ends now: levels up next visit
                 else:
                     m["class_until"] = h + float(step["hours"])
     for x in [x for x in p["sc"].get("hires") or [] if x["day"] == day and first]:
         pool = [m for m in g["hires"] if int(m.get("level") or 1) == int(x["level"])]   # era.json reg-maids of that level
         if pool:
-            p["maids"].append(_maid(rnd.choice(pool)))
+            p["maids"].append(_maid(rnd.choice(pool))); _c(p, "hire")
 
 
 def _wages(crowd: list, wages: dict, unpaid_days: int) -> None:
@@ -421,10 +434,73 @@ def _wages(crowd: list, wages: dict, unpaid_days: int) -> None:
             w = int(wages.get(str(m["lv"])) or 0)                    # typed on the page (not saved)
             if p["coin"] >= w:
                 p["coin"] -= w; p["tot"]["wage"] += w; m["unpaid"] = 0
+                if w:
+                    _c(p, "wage")
             else:
                 m["unpaid"] += 1
                 if unpaid_days and m["unpaid"] >= unpaid_days:
-                    p["maids"].remove(m); p["left"] += 1
+                    p["maids"].remove(m); p["left"] += 1; _c(p, "maid_left")
+
+
+SUMS = {"coin_slot": "slot", "coin_battle": "battle", "coin_raid": "raid", "gem_out": "gem_out", "coin_fee": "fee",
+        "coin_training": "training", "coin_wage": "wage"}           # 玩家等級 amount codes read from the totals
+
+
+def _c(p: dict, code: str | None, n: float = 1) -> None:
+    """owner 12-04: one 玩家等級 code happened n times (or n units); same codes as controller/player_level."""
+    if code:
+        p["cnt"][code] = p["cnt"].get(code, 0) + n
+
+
+def _counts(p: dict) -> dict:
+    """Every 玩家等級 code for this player so far: the counts, plus the amounts from her totals (head start included)."""
+    t = {k: p["tot"][k] + p["tot0"].get(k, 0) for k in TOT}
+    return {**p["cnt"], **{code: t[k] for code, k in SUMS.items()}, "gem_in": t["gem_in"] + p["bought"]}   # bought gems are gems in, as the ledger
+
+
+def _lv(p: dict, g: dict):
+    """Her 玩家等級 now (None while player_level_rules has no need / max)."""
+    r = g["player_level_rules"]
+    return player_level.level(r, player_level.xp(r, _counts(p))) if r else None
+
+
+def _buy(p: dict, g: dict) -> None:
+    """owner 12-04: her scenario's 寶石包 (gem_packs: [{item, per_day, currency}]) from the 商城 list; gives into her wallet."""
+    for b in p["sc"].get("gem_packs") or []:
+        it, cur = g["shop"].get(b.get("item")), b.get("currency")
+        price = ((it or {}).get("prices") or {}).get(cur)
+        for _ in range(int(b.get("per_day") or 0) if price else 0):  # not on sale / no price in that currency: nothing
+            for x in it["gives"]:
+                k, n = x["kind"], int(x["amount"])
+                if k in ("coin", "gem", "sortie", "raid"):
+                    p[k] += n
+                elif k == "spin":
+                    p["spins"] += n
+                if k == "gem":
+                    p["bought"] += n
+            _c(p, "buy_gems"); _c(p, f"pay:{cur}", int(price))       # amount in minor units, as pay_order.amount
+
+
+def _levels(ps: list, days: int) -> list | None:
+    """Mean / p10 / p90 of the players' 玩家等級 at the end of each day; None when no level rule is set."""
+    if not ps or all(x is None for p in ps for x in p["lvl"]):
+        return None
+    out = []
+    for i in range(days):
+        v = sorted(p["lvl"][i] or 0 for p in ps)
+        out.append({"mean": sum(v) / len(v), "p10": v[int(0.1 * len(v))], "p90": v[min(len(v) - 1, int(0.9 * len(v)))]})
+    return out
+
+
+def _xp_by_code(ps: list, g: dict) -> dict:
+    """xp each code gave, per player over the whole run (codes with points only)."""
+    pts = ((g["player_level_rules"] or {}).get("xp")) or {}
+    tot: dict = {}
+    for p in ps:
+        for k, n in _counts(p).items():
+            if pts.get(k):
+                tot[k] = tot.get(k, 0) + float(pts[k]) * float(n)
+    return {k: v / len(ps) for k, v in tot.items()} if ps else {}
 
 
 def _summary(sc: dict, ps: list, days: int, g: dict) -> dict:
@@ -443,6 +519,7 @@ def _summary(sc: dict, ps: list, days: int, g: dict) -> dict:
             "fights_a_day": sum(p["fights"] for p in ps) / n / days,
             "event_loss": (sum(p["ev_lost"] for p in ps) / ev) if (ev := sum(p["ev_fights"] for p in ps)) else None,   # what simulate() gave "lost_fee": sum(p["lost_fee"] for p in ps) / n,
             "left": sum(p["left"] for p in ps) / n,
+            "levels": _levels(ps, days), "xp_by_code": _xp_by_code(ps, g),   # 玩家等級 (owner 12-04)
             "coin_per_min": c, "gem_in_coins": c / spm if c is not None and spm else None}   # 1 gem ≈ C / skip_gems_per_min
 
 

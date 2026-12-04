@@ -1,0 +1,29 @@
+[
+ {
+  "id": "str（12 個英文字母）",
+  "name": {
+   "en": "str",
+   "ja": "str",
+   "zh_tw": "str",
+   "zh_cn": "str"
+  },
+  "metro": "str（所屬都市的 Wikidata id，例如 Q1867）",
+  "center": "str（中心地標的 Wikidata id，例如 Q83101；中心經緯度＝這個地標的 lat／lon）",
+  "radius_m": "int|null（範圍半徑；null＝用 district_rules）",
+  "cell_m": "int|null（一格幾公尺；null＝用 district_rules）",
+  "style": "str|null（2.5D 街景的風格字句，英文；null＝用工作流程的預設）",
+  "cells": [
+   {
+    "x": "int（格子座標，以中心為 0,0）",
+    "y": "int",
+    "kind": "str（road／lot／store）",
+    "store": "str|null（kind＝store 時，店的 id）",
+    "image": "str|null（這一格的 2.5D 圖）"
+   }
+  ],
+  "terrain": "str|null（中心周圍的高度 PNG，公尺＝R×256＋G；素材 id，POST /api/v1/admin/assets/upload 回的 id；null＝平地）",
+  "terrain_m": "int|null（地形高度圖的邊長，公尺，例如 6000；script/district_terrain.py 的 2×half-m）",
+  "open": "bool（開放給玩家）",
+  "updated_at": "int（ms）"
+ }
+]

@@ -1,0 +1,22 @@
+[
+ {
+  "id": "TwyznCYnUWNn",
+  "country": "TW",
+  "name": {
+   "en": "Taiwan",
+   "ja": "台湾",
+   "zh_tw": "臺灣",
+   "zh_cn": "台湾"
+  },
+  "image": "01a24251-0e40-77b2-a95e-ddd30b0007e2",
+  "sea": "#76c1ff",
+  "points": [
+   {
+    "landmark": "Q83101",
+    "x": 0.4967,
+    "y": 0.1148
+   }
+  ],
+  "updated_at": 1796408954436
+ }
+]

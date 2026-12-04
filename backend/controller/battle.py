@@ -147,7 +147,7 @@ def start(db, p, maid_id: str, era: str | None, event: str | None) -> dict:
     if not foe.get("pose"):                                          # owner 12-02: no fight picture -> a stand-in, fixed for this fight
         foe["pose"] = asset.fight_fallback(db)
     seed = random.randrange(1, 2**62)
-    mine = {"name": me["name"], "image": me["image"], "pose": maid_life.pic_of(db, maid_id, POSE["me"]), "stats": {k: me["stats"][k] for k in STATS}}
+    mine = {"name": me["name"], "image": me["image"], "pose": maid_life.pic_of(db, p.id, maid_id, POSE["me"]), "stats": {k: me["stats"][k] for k in STATS}}
     f = simulate(rules, {k: mine["stats"][k]["value"] or 0 for k in STATS}, {k: foe["stats"][k]["value"] or 0 for k in STATS},
                  (ev or {}).get("prefer"), seed)
     rewards, bundles = _rewards(rw, f["won"], fee, random.Random(seed + 1))
@@ -155,7 +155,7 @@ def start(db, p, maid_id: str, era: str | None, event: str | None) -> dict:
     foe_after = after(rules, foe["stats"], mine["stats"], not f["won"], f["rounds"], (ev or {}).get("prefer"), f["timeline"][-1][2]) \
         if foe["kind"] == "maid" else None                           # a rift: era.json, never changes
     full = int(rules["minutes"] * 60_000)                            # the whole clock
-    b = repo.add(Battle(player_id=p.id, maid_id=uuid.UUID(maid_id), era_code=era, event_id=event, prefer=(ev or {}).get("prefer"),
+    b = repo.add(Battle(player_id=p.id, maid_id=maid_id, era_code=era, event_id=event, prefer=(ev or {}).get("prefer"),
                         fee=fee, me=mine, foe=foe, seed=seed, won=f["won"], rounds=f["rounds"], timeline=f["timeline"],
                         rewards=rewards, bundles=bundles, started_at=now, full_ms=full, me_after=me_after, foe_after=foe_after,
                         ends_at=now + full))                         # owner 12-02: always the whole clock (an early stop would tell the result)
@@ -353,17 +353,20 @@ def _credit(db, p, b: Battle) -> None:
 def _apply_stats(db, b: Battle) -> None:
     """Owner 12-02: every game changes the maids' four stats by the formula; applied as (after - before) to what each
     has now. The foe maid's owner hears "maids" (no numbers). A rift never changes."""
-    for st, aft, mid in ((b.me, b.me_after, b.maid_id), (b.foe, b.foe_after, b.foe.get("id") if b.foe.get("kind") == "maid" else None)):
+    foe_maid = b.foe.get("kind") == "maid" and b.foe.get("player_id")   # another player's maid (0055: her owner is in foe)
+    for st, aft, pid, mid in ((b.me, b.me_after, b.player_id, b.maid_id),
+                              (b.foe, b.foe_after, uuid.UUID(b.foe["player_id"]) if foe_maid else None,
+                               b.foe.get("id") if foe_maid else None)):   # (player_id, maid_id) of each side
         if not mid:
             continue
         before = {k: float((st["stats"].get(k) or {}).get("value") or 0) for k in STATS}
         if aft:
             change = {k: aft[k] - before[k] for k in STATS}
-        elif mid == b.maid_id:
+        elif pid == b.player_id and mid == b.maid_id:
             change = {"stamina": b.timeline[-1][1] - before["stamina"]}   # a fight from before 0044: stamina as before
         else:
             continue
-        owner = maid_state.apply_change(db, uuid.UUID(str(mid)), change)
+        owner = maid_state.apply_change(db, pid, mid, change)        # this player's version of her
         if owner and owner != b.player_id:
             live.to_player(owner, "maids")                           # the defender's game reads her maids again
 
@@ -377,8 +380,9 @@ def _foe(db, p, era: str | None, d: dict | None, event: str | None) -> dict:
             team = [m for m in maid_life.staff(db, o) if m["image"] and not m["training"]] if o else []
             if team:
                 m = random.choice(team)
-                return {"kind": "maid", "id": m["id"], "name": m["name"], "image": m["image"], "owner": player.nickname(db, o),
-                        "pose": maid_life.pic_of(db, m["id"], POSE["foe"]), "stats": {k: dict(m["stats"][k]) for k in STATS}}
+                return {"kind": "maid", "id": m["id"], "player_id": str(o.id),   # (player_id, maid_id): her owner's version
+                        "name": m["name"], "image": m["image"], "owner": player.nickname(db, o),
+                        "pose": maid_life.pic_of(db, o.id, m["id"], POSE["foe"]), "stats": {k: dict(m["stats"][k]) for k in STATS}}
     rf = letter.rift(db, p, era, d, event) if d is not None else None
     if rf is None and d is not None:
         pool = ((d.get("universe") or {}).get("rift") or {}).get("list") or []

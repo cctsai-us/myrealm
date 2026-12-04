@@ -20,6 +20,7 @@ from uuid_utils.compat import uuid7
 from helper.errors import AppError
 from helper.time import now_ms
 from model.asset import Asset, AssetRepo, Refused                   # Repo only; no sqlalchemy here
+from model.era import EraRepo                                       # 0058: which character a figure picture shows
 from controller import setting                                      # image_sizes (admin-managed, owner 12-01)
 from provider import file_store                                     # S3 copy + CloudFront signed URLs
 from provider import meshy                                           # Meshy task lists + files (read only)
@@ -61,7 +62,7 @@ def put_small(db, key: str, raw: bytes, widths: list[int]) -> list[int]:
 
 
 FIELDS = ("kind", "maid_id", "outfit_id", "mansion_id", "model", "seed", "prompt", "style", "variant",
-          "width", "height", "gpu_job_id", "outfit_kind", "outfit_code", "figure_code")   # + outfit_kind (0032), outfit_code (0033), figure_code (0034)
+          "width", "height", "gpu_job_id", "outfit_kind", "outfit_code", "figure_code", "fig_id", "rift_id")   # + fig_id / rift_id (0058)   # + outfit_kind (0032), outfit_code (0033), figure_code (0034)
 REVIEW_MOVES = {("pending", "approved"), ("pending", "rejected"),    # first review
                 ("approved", "rejected"), ("rejected", "approved")}   # owner 2026-11-24: review can be changed
 
@@ -121,7 +122,12 @@ def register(db, data: dict) -> Asset:
     digest = sha256_of(path)                                         # the file decides, not the caller
     if data.get("sha256") and data["sha256"].lower() != digest:
         raise AppError(400, "asset.sha256_mismatch", "sha256 與檔案不符")
-    key = to_s3(path)                                                # S3 before the DB row
+    if data.get("kind") == "figure" and data.get("figure_code") and not data.get("maid_id"):
+        who = EraRepo(db).character_of(data["figure_code"])              # 0058: maid / fig / rift by its id
+        if not who:                                                  # in no table: refuse before S3
+            raise AppError(409, "asset.no_character", "這個 id 不在女僕、人物或 rift 表裡")
+        data = {**data, **who}                                       # e.g. {"fig_id": "qIUHIEmFJiKj"}
+    key = to_s3(path)                                              # S3 before the DB row
     s3 = {"storage": "s3", "s3_key": key, "s3_at": now_ms()} if key else {}   # where it is kept
     a = Asset(id=uuid7(), path=str(path), sha256=digest, origin=origin(db, data), **s3,
               **{k: data.get(k) for k in FIELDS})
