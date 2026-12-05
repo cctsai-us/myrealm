@@ -71,7 +71,14 @@ def _hire(db, p, rr) -> None:
 def _train(db, p, rr) -> None:
     free = [m for m in maid_life.staff(db, p) if not m["training"] and not m["busy"]]
     if free:
-        maid_life.train(db, p, random.choice(free)["id"])          # her maid_id (0055: text)
+        mid = random.choice(free)["id"]                              # her maid_id (0055: text)
+        for stat in random.sample(maid_life.TRAINABLE, 3):           # owner 12-05: a class is for one stat; one with classes left
+            try:
+                maid_life.train(db, p, mid, stat)
+                return
+            except AppError as e:
+                if e.code != "maid.train_limit":
+                    raise
 
 
 def _sortie(db, p, rr) -> None:

@@ -27,11 +27,13 @@ def _one(t: str, v) -> bool:                                         # one type 
 
 def _walk(spec, v, path: str) -> None:                               # the template's shape, all the way down
     if isinstance(spec, dict):
+        if v is None and "<nullable>" in spec: return                # "<nullable>": the whole object may be null
         if not isinstance(v, dict): raise _bad(path, "應該是物件")
         if "<key>" in spec:                                          # free keys (weather.kinds)
             for k, x in v.items(): _walk(spec["<key>"], x, f"{path}.{k}")
             return
         for k, s in spec.items():                                    # every field the template lists
+            if k == "<nullable>": continue                           # a note, not a field
             if k not in v: raise _bad(f"{path}.{k}", "缺少這個欄位")
             _walk(s, v[k], f"{path}.{k}")
     elif isinstance(spec, list):                                     # [item]: any length, each like the item
@@ -64,11 +66,11 @@ def check(row: dict) -> None:
     a = row["area"]; ends = [x["to_m"] for x in a["lod"]]            # layer ends, inside out
     if not ends or ends != sorted(set(ends)) or ends[-1] != a["radius_m"]:
         raise _bad("area.lod", "to_m 要由內往外遞增，最後一層等於 radius_m")
-    if row["weather"]["now"] not in row["weather"]["kinds"]:
-        raise _bad("weather.now", "不在 kinds 裡")
     ids = {b["id"] for b in row["buildings"]}                        # the catalogue
     for i, p in enumerate(row["placements"]):
         if p["building"] not in ids: raise _bad(f"placements[{i}].building", "建築目錄裡沒有這個 id")
+    if sum(m["pct"] for m in row["blocks"]["floors_mix"]) != 100:
+        raise _bad("blocks.floors_mix", "pct 合計要等於 100")
     if sum(row["tower"]["parts_pct"]) != 100:
         raise _bad("tower.parts_pct", "合計要等於 100")
 

@@ -8,7 +8,10 @@ import ScreenView, { Screen, ScreenBox } from './ScreenView';
 import { assetUrl, playerApi } from './api';
 import { lang } from './i18n';
 import Store from './Store';
+import Inbox from './Inbox';                                         // the envelope's inbox (owner 12-04)
+import { dimStyle, useDim } from './overlay';                        // owner 12-05: the same darkening for every pop-up
 import Battle from './Battle';
+import Avatar, { AvatarStyle } from './Avatar';                      // owner 12-05: the foe's round picture in the Attack pop-up
 import { hud } from './TopBar';
 import { useFonts } from 'expo-font';
 
@@ -18,6 +21,7 @@ type Stat = (typeof STATS)[number];
 type M = { id: string; image: string; name: Record<string, string>; stats: Record<Stat, { value: number | null; max: number; level?: number }> };
 type N4 = Record<string, string | null> | null;
 type Foe = { nickname: string; picture: string | null; era: N4; site: N4; event: N4; prefer?: string | null } | null;
+type Pop = { preview: string; foe: { nickname: string | null; picture: string | null }; payout: number; fee: number; coin: number; short: boolean };   // POST /battle/preview (owner 12-05)
 type Data = { maids: M[]; foe: Foe; after_spin: string; cost: number | null; balances: { coin: number; gem: number; sortie?: number } };   // sortie: attacks left
 const FRAMES = new Set(['foe_frame', 'supply_button', 'hud_coin_frame', 'hud_gem_frame', 'envelope', 'cost_box', 'card', 'close', 'portrait', 'member_tray', 'go_button', 'back_button']);
 const STANDIN: Record<string, object> = {                            // until a frame picture is picked (sketchboard)
@@ -36,37 +40,53 @@ const STANDIN: Record<string, object> = {                            // until a 
   close: { backgroundColor: '#5a2a1a', borderColor: '#e3c26a', borderWidth: 2, borderRadius: 999 },
 };
 
-export default function Sortie({ onClose, target, raid }: { onClose: () => void; target?: { era: string; event: string }; raid?: boolean }) {   // raid: 搜寶 mode (owner 12-02: the game picks the victim)   // target: that event's sortie (its scene's 3rd page)   // drawn over the home tab (no route: static hosting opens index.html)
+export default function Sortie({ onClose, target, raid }: { onClose: () => void; target?: { era: string; event: string; rift?: string | null; level?: number | null }; raid?: boolean }) {   // raid: 搜寶 mode (owner 12-02: the game picks the victim)   // target: that event's sortie (its scene's 3rd page)   // drawn over the home tab (no route: static hosting opens index.html)
   useFonts({ AoyagiReishoTitle: require('../assets/fonts/AoyagiReishoTitle.ttf'), LuckiestGuy: require('../assets/fonts/LuckiestGuy.ttf') });   // + Go! button font (owner 11-29: Luckiest Guy, Google Fonts, Apache-2.0)
     // 隸書 title: only the letters of era/site names (script/font_subset.py)
   const [d, setD] = useState<Data | null>(null);
   const [pick, setPick] = useState(0);
   const [msg, setMsg] = useState('');
-  const [dim, setDim] = useState(0);                                 // owner 12-02: the slot behind goes darker (screen style bg_dim, 0-1)
+  const dim = useDim();                                              // the slot behind goes darker (owner 12-05: overlay_rules.dim, was the screen's bg_dim)
   const [store, setStore] = useState(false);                         // 商店 over this screen
+  const [inbox, setInbox] = useState(false);                         // the envelope's inbox over this screen (owner 12-04)
   const [fight, setFight] = useState<string | null>(null);           // 對戰中: the maid sent (owner 11-30: Go! opens it)
   const texts = useRef<Record<string, string>>({});                  // the sortie screen's texts (admin)
+  const scr = useRef<Screen | null>(null);                           // the screen (fonts, avatar colours) for the pop-up
+  const [pop, setPop] = useState<Pop | null>(null);                  // owner 12-05: the Attack pop-up (foe, payout, fee)
+  const attackMode = !raid && !target;                               // ⚔ Attack (no event): Go! opens the pop-up first
   const goFight = async () => {                                       // owner 12-01: Go! pays the fee and one attack; the server decides the fight
     if (!m) return;
     if (noAtk) { setMsg(texts.current.no_attacks ?? ''); return; }  // 沒有出擊次數 (screen text, admin)
+    if (attackMode) {                                                // owner 12-05: Go! draws the foe and shows what it costs / pays
+      try { setPop(await playerApi<Pop>('/api/v1/player/battle/preview', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ maid: m.id }) })); }
+      catch (e) { setMsg((e as Error).message); }
+      return;
+    }
     try {
       await playerApi(raid ? '/api/v1/player/raid' : '/api/v1/player/battle', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(raid ? { maid: m.id } : { maid: m.id, era: target?.era ?? null, event: target?.event ?? null }) });
+        body: JSON.stringify(raid ? { maid: m.id } : { maid: m.id, era: target?.era ?? null, event: target?.event ?? null, rift_id: target?.rift ?? null, rift_level: target?.level ?? null }) });
       hud.refresh();                                                   // counters went down
       setFight(m.id);                                                  // the battle screen reads /battle/current (owner 12-03: a raid too, on its raid screen)
     } catch (e) { setMsg((e as Error).message); }                     // a fight still on / not enough coins or attacks
+  };
+  const attackGo = async () => {                                     // Attack! in the pop-up: the fight with the foe shown
+    if (!m || !pop || pop.short) return;
+    try {
+      await playerApi('/api/v1/player/battle', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ maid: m.id, preview: pop.preview }) });
+      hud.refresh(); setPop(null); setFight(m.id);
+    } catch (e) { setPop(null); setMsg((e as Error).message); }       // e.g. the draw timed out: Go! again
   };
   const strip = useRef<any>(null);  // eslint-disable-line @typescript-eslint/no-explicit-any
                                   // the carousel
   const [itemW, setItemW] = useState(0);                             // one carousel item + gap (px)
   const [slots, setSlots] = useState<{ off: string | null; on: string | null }>({ off: null, on: null });   // member frame pictures
-  useEffect(() => { playerApi<Data>(target ? `/api/v1/player/sortie?era=${encodeURIComponent(target.era)}&event=${encodeURIComponent(target.event)}` : '/api/v1/player/sortie').then(setD).catch((e) => setMsg((e as Error).message)); }, []);
+  useEffect(() => { playerApi<Data>(target ? `/api/v1/player/sortie?era=${encodeURIComponent(target.era)}&event=${encodeURIComponent(target.event)}${target.rift ? `&rift=${encodeURIComponent(target.rift)}&level=${target.level ?? ''}` : ''}` : '/api/v1/player/sortie').then(setD).catch((e) => setMsg((e as Error).message)); }, []);
   const m = d?.maids[pick];
   const nm = (x: N4) => (x ? x[lang()] || x.zh_tw || x.zh || '' : '');   // era / site / event names
   const name = (x?: M) => (x ? x.name[lang()] || x.name.zh_tw || '' : '');
   const home = onClose;                                              // back to the slot
   const noAtk = !raid && !!d && (d.balances.sortie ?? 0) < 1;        // owner 12-02: no attacks left -> grey Go!, a tap says why
-  const short = noAtk || (!raid && !!d && d.cost != null && d.balances.coin < d.cost) || (!!raid && !!m && (m.stats.stamina.value ?? 0) <= 0);   // not enough coins (sortie) / no stamina (raid): grey Go!
+  const short = noAtk || (!raid && !attackMode && !!d && d.cost != null && d.balances.coin < d.cost) || (!!raid && !!m && (m.stats.stamina.value ?? 0) <= 0);   // not enough coins (sortie) / no stamina (raid): grey Go!
   const go = (i: number) => {                                        // ‹ › : the next maid onto the card, the carousel follows
     if (!d?.maids.length) return;
     const k = (i + d.maids.length) % d.maids.length; setPick(k);
@@ -77,8 +97,8 @@ export default function Sortie({ onClose, target, raid }: { onClose: () => void;
   const [pics, setPics] = useState<Record<string, string | null>>({});   // frame pictures picked on the sketchboard
   const has = (id: string) => !!pics[id];                            // its frame has a picture: no stand-in text
   const renderBox = (b: ScreenBox, s: Screen) => {
-    const dd = (s.styles as { bg_dim?: number } | undefined)?.bg_dim ?? 0; if (dd !== dim) setTimeout(() => setDim(dd), 0);   // like the battle screen
     texts.current = s.texts;                                         // for Go!'s message outside the boxes
+    scr.current = s;                                                 // the pop-up's fonts / colours
     if (pics[b.id] === undefined) setTimeout(() => setPics((x) => ({ ...x, [b.id]: b.image })), 0);
     if (b.id === 'member_slot' || b.id === 'member_slot_on') {       // used by the carousel, not drawn here
       if ((b.id === 'member_slot' ? slots.off : slots.on) !== b.image) setTimeout(() => setSlots((x) => ({ ...x, [b.id === 'member_slot' ? 'off' : 'on']: b.image })), 0);
@@ -129,7 +149,7 @@ export default function Sortie({ onClose, target, raid }: { onClose: () => void;
         <Text numberOfLines={1} style={{ textAlign: 'center', fontSize: 15, fontWeight: '800', color: '#3a2a1a' }}>{name(m)}</Text></View> : null;
       case 'hud_coin': case 'hud_gem':                                 // top bar: gold (from the slot), gems (hard currency)
         return <View style={{ flex: 1, justifyContent: 'center' }}><Text adjustsFontSizeToFit numberOfLines={1} style={{ textAlign: 'right', textAlignVertical: 'center', color: '#fff', fontSize: 13, fontWeight: '800' }}>{d ? d.balances[b.id === 'hud_coin' ? 'coin' : 'gem'].toLocaleString() : ''}</Text></View>;
-      case 'mail': return <Pressable onPress={() => setMsg(s.texts.soon)} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>{has('envelope') ? null : <Text style={{ fontSize: 20 }}>✉</Text>}</Pressable>;   // envelope: letters later
+      case 'mail': return <Pressable onPress={() => setInbox(true)} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>{has('envelope') ? null : <Text style={{ fontSize: 20 }}>✉</Text>}</Pressable>;   // owner 12-04: the inbox (no 即將推出)
       case 'close': return <Pressable onPress={home} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>   {/* its picture is the button */}
         {b.image ? <Image source={{ uri: assetUrl(b.image)! }} resizeMode="contain" style={{ width: '100%', height: '100%' }} /> : <Text style={{ color: '#fff', fontSize: 20, fontWeight: '900' }}>×</Text>}</Pressable>;                                // its picture is drawn; tapping is the box below
       case 'go': return <Pressable disabled={short && !noAtk} onPress={goFight} style={{ flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 999, backgroundColor: short && !has('go_button_off') ? 'rgba(90,90,90,0.85)' : 'transparent' }}>   {/* grey: not enough coins */}
@@ -151,13 +171,40 @@ export default function Sortie({ onClose, target, raid }: { onClose: () => void;
   };
   return (
     <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 100 }} pointerEvents="box-none">   {/* over the slot: its coins / gems / menu stay visible */}
-      {dim > 0 && <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: `rgba(0,0,0,${dim})` }} />}   {/* owner 12-02: darker behind 出擊準備 */}
+      {(dim.dim > 0 || dim.blur > 0) && <View pointerEvents="none" style={dimStyle(dim)} />}   {/* darker behind 出擊準備 (overlay_rules.dim) */}
       <ScreenView code="sortie" transparent top renderBox={renderBox}
         overlay={<>
           {store && <Store onClose={() => setStore(false)} />}
+          {inbox && <Inbox onClose={() => setInbox(false)} />}
           {msg ? <Pressable onPress={() => setMsg('')} style={{ position: 'absolute', left: '15%', right: '15%', top: '45%', zIndex: 30, padding: 14, borderRadius: 10, backgroundColor: 'rgba(0,0,0,0.8)' }}><Text style={{ color: '#fff', textAlign: 'center', fontSize: 16 }}>{msg}</Text></Pressable> : null}
         </>} />
+      {pop && !store && <AttackPop pop={pop} s={scr.current} dim={dim} onCancel={() => setPop(null)} onGold={() => setStore(true)} onAttack={attackGo} />}{/* whole screen, as Battle */}
       {fight && <Battle maid={fight} target={target} raid={raid} onClose={() => { setFight(null); onClose(); }} />}   {/* full screen, not inside the card's stage; 先避開: back to the slot */}
     </View>
   );
+}
+
+// owner 12-05: the Attack pop-up. The foe's round picture, nickname, the payout (large), the fee; short of coins: [+] gold
+// (the shop, to buy gems) and Attack! greyed. Tap outside: back to the Attack screen (nothing paid).
+function AttackPop({ pop, s, dim, onCancel, onGold, onAttack }: { pop: Pop; s: Screen | null; dim: { dim: number; blur: number };
+                     onCancel: () => void; onGold: () => void; onAttack: () => void }) {
+  const t = (k: string) => s?.texts[k] ?? '';
+  const f = s?.styles?.fonts ?? {};
+  return <Pressable onPress={onCancel} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 150, alignItems: 'center', justifyContent: 'center' }}>
+    <View pointerEvents="none" style={dimStyle(dim)} />{/* the same darkening as every pop-up (overlay_rules) */}
+    <Pressable onPress={() => {}} style={{ width: '78%', alignItems: 'center', gap: 10, paddingVertical: 18, paddingHorizontal: 14, borderRadius: 14,
+      backgroundColor: '#fbf6ea', borderColor: '#8b1a1a', borderWidth: 4 }}>
+      <View style={{ height: 84 }}><Avatar name={pop.foe.nickname} picture={pop.foe.picture} style={(s?.styles as { avatar?: AvatarStyle } | undefined)?.avatar} /></View>
+      <Text numberOfLines={1} style={{ fontSize: 18, fontWeight: '800', color: '#3a2a1a' }}>{pop.foe.nickname ?? ''}</Text>
+      <Text style={{ fontSize: 14, color: '#6b5a40' }}>{t('pop_payout')}</Text>
+      <Outlined size={34} font={f.number} fill="#ffd34d" stroke="#321404" width={2.5} drop="#210d02">{`$${pop.payout.toLocaleString('en-US')}`}</Outlined>
+      <Text style={{ fontSize: 16, color: pop.short ? '#c0392b' : '#3a2a1a', fontWeight: '700' }}>{`${t('pop_fee')} $${pop.fee.toLocaleString('en-US')}`}</Text>
+      {pop.short && <Pressable onPress={onGold} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 4, paddingHorizontal: 12, borderRadius: 999,
+        backgroundColor: '#3a2a1a', borderWidth: 1.5, borderColor: '#c9a227' }}>
+        <Text style={{ color: '#ffd36a', fontSize: 18, fontWeight: '900' }}>＋</Text><Text style={{ color: '#fff9d2', fontSize: 15, fontWeight: '800' }}>{t('pop_gold')}</Text></Pressable>}
+      <Pressable disabled={pop.short} onPress={onAttack} style={{ marginTop: 4, alignSelf: 'stretch', paddingVertical: 10, borderRadius: 999, alignItems: 'center',
+        backgroundColor: pop.short ? 'rgba(90,90,90,0.85)' : '#9f1d1d', borderColor: '#e3c26a', borderWidth: 2 }}>
+        <Outlined size={26} font={f.button} fill={pop.short ? '#e6e6e6' : '#fff9d2'} stroke="#321404" width={2.5} drop="#210d02">{t('pop_attack')}</Outlined></Pressable>
+    </Pressable>
+  </Pressable>;
 }

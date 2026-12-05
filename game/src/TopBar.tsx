@@ -12,14 +12,14 @@ import ScreenView, { Screen, ScreenBox } from './ScreenView';
 import Outlined from './Outlined';
 import { assetUrl, playerApi } from './api';
 import { MenuPanel } from './Menu';
-import Letter from './Letter';
+import Inbox from './Inbox';                                         // the envelope's inbox (owner 12-04)
 import { listen } from './live';                                 // 即時推播: a raid took my coins (owner 12-02)
 import Store from './Store';
 import Sortie from './Sortie';
 import Battle from './Battle';
 
 const IDS = new Set(['hud_bar_coin', 'hud_coin_icon', 'coins', 'coin_plus', 'hud_bar_gem', 'hud_gem_icon', 'gem', 'gem_plus', 'envelope', 'menu',
-                     'hud_attacks', 'hud_capsules', 'hud_raids']);   // the home boxes that make the bar (owner 12-01: + attacks available, mystery eggs)
+                     'hud_attacks', 'hud_capsules', 'hud_raids', 'hud_shields']);   // owner 12-04: + shields (talisman)   // the home boxes that make the bar (owner 12-01: + attacks available, mystery eggs)
 const EGG = '🥚';
 const FLY = 36;                                                      // a flying icon's size (px) at the start                                                    // until the mystery-egg picture exists (Meshy sheet)
 const fmt = (n: number) => n.toLocaleString('en-US');
@@ -59,6 +59,9 @@ export default function TopBar() {
   const [gems, setGems] = useState<number | null>(null);
   const [attacks, setAttacks] = useState<number | null>(null);       // attacks available (balances.sortie: the slot's three swords)
   const [eggs, setEggs] = useState<number | null>(null);
+  const [shields, setShields] = useState<number | null>(null);       // shields held (balances.talisman, owner 12-04)
+  const [unread, setUnread] = useState(0);                           // letters never opened (owner 12-05: 0 = envelope without the red dot)
+  const [pollS, setPollS] = useState<number | null>(null);           // ask the server again every … s (letter_rules.poll_seconds, owner 12-05: 30)
   const [raids, setRaids] = useState<number | null>(null);           // raids stored (balances.raid: the slot's three keys, owner 12-01)             // mystery eggs held (balances.capsule until the inventory proposal)
   const [msg, setMsg] = useState('');
   const [fight, setFight] = useState<{ starts_at: number; ends_at: number } | null>(null);   // owner 12-01: a sortie on the clock (⚔ ring)
@@ -78,7 +81,7 @@ export default function TopBar() {
   const targets = useRef<Record<string, { x: number; y: number }>>({});   // each counter's centre on screen (px)
   const views = useRef<Record<string, any>>({});   // eslint-disable-line @typescript-eslint/no-explicit-any
   const [flyers, setFlyers] = useState<{ id: number; kind: Kind; icon: string | null; from: { x: number; y: number }; to: { x: number; y: number }; delay: number; first: boolean; total: number }[]>([]);
-  const [bump, setBump] = useState<Record<string, Animated.Value>>({ coin: new Animated.Value(1), attack: new Animated.Value(1), egg: new Animated.Value(1), raid: new Animated.Value(1) });
+  const [bump, setBump] = useState<Record<string, Animated.Value>>({ coin: new Animated.Value(1), attack: new Animated.Value(1), egg: new Animated.Value(1), raid: new Animated.Value(1), shield: new Animated.Value(1) });
   const seq = useRef(0);
   const homeRef = useRef<Screen | null>(null);                       // the latest home screen, for the fly listener (set once at mount)
   const roll = (set: (n: number) => void, from: number, to: number) => {   // the number counts up over 0.8 s
@@ -101,10 +104,14 @@ export default function TopBar() {
     const px = Math.ceil(insets.top + (bottom / 100) * (stageW * 16) / 9);
     if (px !== barPx) { barPx = px; listeners.forEach((l) => l.height?.(px)); }
   }, [home, stageW, insets.top]);
+  const letters = () => playerApi<{ unread: number; poll_s?: number | null }>('/api/v1/player/letters')
+    .then((x) => { setUnread(x.unread); setPollS(x.poll_s ?? null); }).catch(() => {});   // unread count + how often to ask
+  useEffect(() => { if (!pollS) return; const t = setInterval(letters, pollS * 1000); return () => clearInterval(t); }, [pollS]);   // owner 12-05: check the server every 30 s
   const load = () => {
-    playerApi<{ balances: { coin: number; sortie?: number; capsule?: number; raid?: number } }>('/api/v1/player/slot')
-      .then((x) => { setCoins(x.balances.coin); setAttacks(x.balances.sortie ?? 0); setEggs(x.balances.capsule ?? 0); setRaids((x.balances as { raid?: number }).raid ?? 0); }).catch(() => {});
+    playerApi<{ balances: { coin: number; sortie?: number; capsule?: number; raid?: number; talisman?: number } }>('/api/v1/player/slot')
+      .then((x) => { setCoins(x.balances.coin); setAttacks(x.balances.sortie ?? 0); setEggs(x.balances.capsule ?? 0); setRaids((x.balances as { raid?: number }).raid ?? 0); setShields(x.balances.talisman ?? 0); }).catch(() => {});
     playerApi<{ balances?: { gem: number } }>('/api/v1/player/sortie').then((x) => setGems(x.balances?.gem ?? 0)).catch(() => {});
+    letters();                                                       // the envelope's red dot
   };
   useEffect(() => {
     load();
@@ -129,8 +136,8 @@ export default function TopBar() {
     <Pressable onPress={onPress} style={{ flex: 1 }}>{u ? <Image source={{ uri: assetUrl(u)! }} resizeMode="contain" style={{ width: '100%', height: '100%' }} /> : null}</Pressable>);
   const mark = (k: string) => (r: unknown) => { views.current[k] = r; };   // where a counter is, for the flying icons
   const measure = (k: string) => () => views.current[k]?.measureInWindow((x: number, y: number, w: number, h: number) => { targets.current[k] = { x: x + w / 2, y: y + h / 2 }; });
-  const chip = (k: 'attack' | 'egg' | 'raid', b: ScreenBox, s: Screen, n: number | null, onPress?: () => void) => {   // ⚔ / 🥚: symbol + count badge
-    const icon = s.boxes.find((x) => x.id === (k === 'attack' ? 'hud_attack_icon' : k === 'raid' ? 'symbol_key' : 'hud_egg_icon'))?.image;   // raid: the slot's key
+  const chip = (k: 'attack' | 'egg' | 'raid' | 'shield', b: ScreenBox, s: Screen, n: number | null, onPress?: () => void) => {   // ⚔ / 🥚: symbol + count badge
+    const icon = s.boxes.find((x) => x.id === (k === 'attack' ? 'hud_attack_icon' : k === 'raid' ? 'symbol_key' : k === 'shield' ? 'symbol_talisman' : 'hud_egg_icon'))?.image;   // shield: the slot's talisman (as raid uses symbol_key, owner 12-04)   // raid: the slot's key
     const outline = (s.styles as { outlines?: Record<string, string> } | undefined)?.outlines ?? {};   // per counter outline colour (admin)   // owner 12-01: Meshy medallion / mystery egg, same style as the coin and gem
     return <Pressable disabled={!onPress} onPress={onPress} style={{ flex: 1 }}>   {/* owner 12-01: a symbol with a count badge, small; always fully visible (none left: grey badge) */}
       <Animated.View ref={mark(k) as never} onLayout={measure(k)} style={{ flex: 1, alignItems: 'center', justifyContent: 'center', transform: [{ scale: bump[k] }] }}>
@@ -153,12 +160,14 @@ export default function TopBar() {
       case 'hud_coin_icon': return <Animated.View ref={mark('coin') as never} onLayout={measure('coin')} style={{ flex: 1, transform: [{ scale: bump.coin }] }}>
         {b.image ? <Image source={{ uri: assetUrl(b.image)! }} resizeMode="contain" style={{ width: '100%', height: '100%' }} /> : null}</Animated.View>;   // coins fly here
       case 'hud_attacks': return chip('attack', b, s, attacks, fight ? () => setBattleOpen(true) : attacks ? () => setOpen('sortie') : undefined);   // tap: the running fight, else 出擊準備
+      case 'hud_shields': return chip('shield', b, s, shields);   // owner 12-04: shown only; no screen
       case 'hud_raids': return chip('raid', b, s, raids, raidRun ? undefined : raids ? () => setOpen('raid') : undefined);   // owner 12-02: a running raid has no screen (its ring counts down)   // tap: pick a maid, Go!; the game picks the victim (owner 12-02)
-      case 'hud_capsules': return chip('egg', b, s, eggs, () => setMsg(s.texts.soon ?? ''));   // tap: the gacha screen (not built yet)
+      case 'hud_capsules': return chip('egg', b, s, eggs);   // owner 12-04: no 即將推出 pop-up; tap: the gacha screen (not built yet)
       case 'gem': return num(gems);
       case 'coin_plus': case 'gem_plus': return pic(b.image, () => setOpen('store'));   // the gold ＋: the store
       case 'menu': return pic(b.image, () => setOpen('menu'));        // ☰ -> the tabs
-      case 'envelope': return pic(s.boxes.find((x) => x.id === 'envelope_dot')?.image ?? b.image, () => setOpen('letter'));   // red dot: a letter waits
+      case 'envelope': return pic((unread > 0 ? s.boxes.find((x) => x.id === 'envelope_dot')?.image : null) ?? b.image,
+        () => { if (open === 'letter') { setOpen(null); load(); } else setOpen('letter'); });   // red dot: an unread letter waits; all read: the plain envelope (owner 12-05)   // owner 12-05: tap again = close the inbox / letter
       default: return undefined;                                      // bars and icons: their pictures
     }
   };
@@ -168,7 +177,7 @@ export default function TopBar() {
       <ScreenView code="home" transparent top renderBox={box} />      {/* the slot's own bar boxes, at the top of the screen */}
     </SafeAreaView>
     {/* what the bar opens sits under it (zIndex 400 < 500): the bar stays on top everywhere */}
-    {open === 'letter' && <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 400 }}><Letter start="letter" onClose={() => setOpen(null)} /></View>}
+    {open === 'letter' && <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 400 }}><Inbox onClose={() => { setOpen(null); load(); }} /></View>}
     {open === 'menu' && <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 400 }}><MenuPanel dot={home?.boxes.find((x) => x.id === 'envelope_dot')?.image} texts={home?.texts} onClose={() => setOpen(null)} /></View>}
     {(open === 'sortie' || open === 'raid') && <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 400 }}><Sortie raid={open === 'raid'} onClose={() => { setOpen(null); load(); }} /></View>}
     {battleOpen && <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 400 }}><Battle maid="" onClose={() => { setBattleOpen(false); load(); }} /></View>}

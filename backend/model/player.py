@@ -38,6 +38,15 @@ class Player(IdMixin, AuditMixin, Base):
     sim: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_text("false"))   # 模擬玩家: plays with sim_settings (0049, owner 12-03)
 
 
+class PlayerIdentity(Base):
+    __tablename__ = "player_identity"                                # one row per sign-in account (0064)
+    __table_args__ = {"schema": SCHEMA}                              # game.player_identity
+    provider: Mapped[str] = mapped_column(Text, primary_key=True)    # line / google / facebook / threads / apple
+    sub: Mapped[str] = mapped_column(Text, primary_key=True)         # the provider's user id
+    player_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey(PLAYER_FK, ondelete="CASCADE"), nullable=False)
+    created_at: Mapped[int] = mapped_column(BigInteger, nullable=False, server_default=NOW_MS)   # unix ms
+
+
 class PlayerConsent(IdMixin, Base):
     """Append-only: the current state of a kind is its latest row."""
     __tablename__ = "player_consent"                                 # was member_consent (0012)
@@ -88,16 +97,26 @@ class PlayerRepo:
         return self.db.scalar(select(PlayerLog.detail["os"].astext).where(PlayerLog.player_id == player_id,
                               PlayerLog.detail.has_key("os")).order_by(PlayerLog.at.desc()).limit(1))
 
-    def upsert_sign_in(self, line_user_id: str, name: Optional[str], now: int, picture: Optional[str] = None) -> Player:
-        """Create or refresh in one statement (two first requests at once never collide); commit; read back."""
-        stmt = insert(Player).values(id=uuid7(), line_user_id=line_user_id, display_name=name, picture_url=picture, last_seen_at=now)   # new row
-        stmt = stmt.on_conflict_do_update(                           # already there: refresh name + last_seen
-            index_elements=[Player.line_user_id],                    # matched by the LINE id
-            set_={"last_seen_at": now, "updated_at": now, **({"display_name": name} if name else {}), **({"picture_url": picture} if picture else {})})   # keep old name / picture if none
-        pid = self.db.execute(stmt.returning(Player.id)).scalar_one()   # race-free
-        self.db.commit()                                             # one sign-in per call
+    def upsert_sign_in(self, provider: str, sub: str, name: Optional[str], now: int, picture: Optional[str] = None) -> Player:
+        """Find the player by (provider, sub) or create one; refresh name / picture / last_seen; commit; read back."""
+        pid = self.db.scalars(select(PlayerIdentity.player_id).where(
+            PlayerIdentity.provider == provider, PlayerIdentity.sub == sub)).first()   # known account?
+        if pid is None:                                              # first sign-in: new player + its account
+            new = uuid7()                                            # the new player's id
+            self.db.execute(insert(Player).values(id=new, display_name=name, picture_url=picture, last_seen_at=now,
+                            **({"line_user_id": sub} if provider == "line" else {})))   # old column until 0065
+            got = self.db.execute(insert(PlayerIdentity).values(provider=provider, sub=sub, player_id=new)
+                                  .on_conflict_do_nothing().returning(PlayerIdentity.player_id)).scalar()   # race-free
+            if got is None:                                          # another request made it first
+                self.db.rollback()                                   # drop our extra player
+                return self.upsert_sign_in(provider, sub, name, now, picture)   # take theirs
+            pid = new                                                # ours
         p = self.db.get(Player, pid)                                 # the row
-        self.db.refresh(p)                                           # DB values (created_at)
+        p.last_seen_at, p.updated_at = now, now                      # seen now
+        if name: p.display_name = name                               # keep old name if none
+        if picture: p.picture_url = picture                          # keep old picture if none
+        self.db.commit()                                             # one sign-in per call
+        self.db.refresh(p)                                           # DB values
         return p                                                     # signed-in player
 
     def nickname_taken(self, nick: str) -> bool:

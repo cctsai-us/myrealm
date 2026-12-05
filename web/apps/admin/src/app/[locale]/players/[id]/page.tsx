@@ -7,6 +7,7 @@ import { useParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { api } from '@/lib/api';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import MaidHistory from '@/components/players/MaidHistory';   // 女僕履歷 (owner 12-05)
 
 type Player = { id: string; display_name: string | null; status: string; locale: string; joined_at: number; last_active_at: number | null;
                 notify_push: boolean; consents: Record<string, { version: string; granted: boolean; at: number }> };
@@ -120,6 +121,8 @@ export default function PlayerPage() {
           <button disabled={!st.reason.trim() || st.status === p.status} onClick={doStatus} className="ml-2 rounded bg-rose-700 px-3 text-white disabled:opacity-40">{t('apply')}</button>
         </div>
       </div>
+
+      <MaidHistory playerId={id} />                                     {/* 女僕履歷 (owner 12-05) */}
 
       <div className={card}>                                             {/* action log */}
         <div className="mb-2 flex items-center gap-2"><h2 className="font-bold">{t('log')}</h2>

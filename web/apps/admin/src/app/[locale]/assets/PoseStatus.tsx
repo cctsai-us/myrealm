@@ -22,7 +22,7 @@ export default function PoseStatus({ refresh }: { refresh?: number }) {   // ref
   const [gallery, setGallery] = useState<{ maid: string; start: number } | null>(null);   // open pop-up: maid + first picture
 
   const load = useCallback(() => {                                   // pictures, maids, sets
-    api<Asset[]>('/assets?kind=full_body&limit=5000').then((xs) => setPics(xs.filter((a) => a.variant && a.maid_id))).catch((e) => setErr(e.message));
+    api<Asset[]>('/maids/global/pictures').then((xs) => setPics(xs.filter((a) => a.kind === 'full_body' && a.variant))).catch((e) => setErr(e.message));   // owner 12-04: no cap
     api<Maid[]>('/maids?limit=2000').then((ms) => setMaids(Object.fromEntries(ms.map((m) => [m.id, m])))).catch((e) => setErr(e.message));
     api<PoseSet[]>('/pose-sets').then(setSets).catch((e) => setErr(e.message));
   }, []);

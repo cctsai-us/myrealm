@@ -161,7 +161,7 @@ export default function Home() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: '#0f1016' }} edges={['top']}>
-      <View style={[{ flex: 1 }, (sortieOpen || letterOpen === 'letter') && screen?.styles?.blur_under_overlay ? ({ filter: `blur(${screen.styles.blur_under_overlay}px)` } as object) : null]}>   {/* the slot blurs under 出擊準備 */}
+      <View style={{ flex: 1 }}>   {/* owner 12-05: the pop-ups blur it themselves (overlay_rules.blur_px) */}
         <ScreenView code="home" renderBox={renderBox} overlay={screen?.theme === 'japan_torii' ? <Petals /> : null} onReady={() => setBgReady(true)} />
       </View>
       {!(bgReady && (st || msg)) && (                                 // cover until the skin and the player's slot are ready: never a bare machine

@@ -1,0 +1,35 @@
+[
+ {
+  "id": "str（12 個英文字母）",
+  "commerce": "str（commerce.json 的 id）",
+  "address": "str|null（第一格的 square_id＋'_'＋占幾格，例如 市府路12_3；null＝不在格子上）",
+  "lat": "float",
+  "lon": "float",
+  "rot_deg": "float（正面朝向，0＝朝北）",
+  "w_m": "float",
+  "d_m": "float（寬、深，公尺）",
+  "floors": "int",
+  "style": "int（Metros look.styles 的第幾種）",
+  "model": "str|null（glb 素材 id；null＝用可愛建築套件）",
+  "sign": {
+   "text": {
+    "en": "str",
+    "ja": "str",
+    "zh_tw": "str",
+    "zh_cn": "str"
+   },
+   "bg": "#hex",
+   "fg": "#hex",
+   "<nullable>": "null＝招租中"
+  },
+  "status": "str（vacant／leased／closed）",
+  "leasing": "bool（招租中，可以承租；匯入時樓層 <4＝true）",
+  "lessee": {
+   "kind": "str（maid／company）",
+   "id": "str",
+   "<nullable>": "null＝沒有人承租"
+  },
+  "built_at": "int（ms）",
+  "updated_at": "int（ms）"
+ }
+]

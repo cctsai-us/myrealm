@@ -10,7 +10,7 @@ from pathlib import Path                                             # files
 
 from uuid_utils.compat import uuid7                                  # job ids
 
-from controller import asset, era, workflow                          # register pictures; store era.data; active scene workflows
+from controller import asset, era, setting, workflow                 # register pictures; store era.data; shared rules (owner 12-05); active scene workflows
 from core.redis import get_redis                                     # the scene queue
 from helper.errors import AppError                                   # {"code","message"} errors
 from helper.time import now_ms                                       # review time
@@ -263,6 +263,30 @@ def pick_screen(db, code: str, slot: str, asset_id: str, who: str) -> dict:
         s.pop(slot, None)
     _store(db, code, f, d)
     return {"code": code, "screens": s}
+
+
+def rule_keys() -> list[str]:
+    """Owner 12-05: the by-era rules = the keys of templates/era/rules.json (never a list in code)."""
+    from controller import schema                                    # the templates folder
+    return [k for k in json.loads((schema.ROOT / "era" / "rules.json").read_text(encoding="utf-8")) if not k.startswith("_")]
+
+
+def rules_view(db, code: str) -> dict:
+    """費用 page (owner 12-05): this era's rules, each {value, shared}: shared = not set in its era.json, the shared setting shown."""
+    mine = (era.get_data(db, code) or {}).get("rules") or {}         # the DB copy of the era's era.json
+    return {k: {"value": mine[k], "shared": False} if mine.get(k) is not None else {"value": setting.get(db, k, None), "shared": True}
+            for k in rule_keys()}
+
+
+def put_rule(db, code: str, key: str, value, who: str) -> dict:
+    """One rule of one era -> its era.json rules[key] (checked as the setting PUT checks it), file first, then the DB copy."""
+    if key not in rule_keys():
+        raise AppError(404, "era.no_rule", f"沒有這個規則：{key}")
+    setting._check(db, key, value)                                   # the setting PUT's own check: a bad formula / odds = 400, never stored
+    f, d = _load(code)
+    d.setdefault("rules", {})[key] = value
+    _store(db, code, f, d)
+    return {"code": code, "key": key, "value": value}
 
 
 def register_base(db, code: str, page_id: str, path: str, who: str) -> dict:

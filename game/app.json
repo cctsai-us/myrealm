@@ -7,7 +7,8 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "mym8"
     },
     "android": {
       "adaptiveIcon": {
@@ -29,7 +30,8 @@
     "plugins": [
       "expo-router",
       "expo-localization",
-      "expo-font"
+      "expo-font",
+      "expo-asset"
     ],
     "scheme": "mym8"
   }

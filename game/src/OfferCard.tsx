@@ -8,13 +8,12 @@ import { Screen } from './ScreenView';
 import Outlined from './Outlined';
 import { assetUrl, playerApi } from './api';
 import { lang } from './i18n';
+import MaidInfo from './MaidInfo';                               // level, stats, wage (shared with 我的女僕, owner 12-05)
 import { hud } from './TopBar';
 
 type T4 = Record<string, string | null | undefined>;
 type St = { value: number | null; max: number; level?: number };
 export type Offer = { id: string; kind: string; name: T4; level: number; stats: Record<string, St>; intro: T4; wage: number | null; image: string | null; expires_at: number };
-const STATS = ['strength', 'intelligence', 'endurance', 'stamina'] as const;
-const COLOR: Record<string, string> = { strength: '#c0392b', intelligence: '#2f6fb5', endurance: '#2e8b57', stamina: '#d08a1e' };   // same as the battle panels
 const tx = (x?: T4 | null) => (x ? x[lang()] || x.zh_tw || '' : '');            // one language of a 4-language text
 const hms = (ms: number) => { const s = Math.max(0, Math.floor(ms / 1000)); const p = (n: number) => String(n).padStart(2, '0');
   return `${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`; };   // 23:59:12
@@ -37,13 +36,6 @@ export default function OfferCard({ offer, s, frame, onDone }: { offer: Offer; s
         a.start(() => onDone(yes ? name : null)); })
       .catch((e) => { setMsg((e as Error).message); setBusy(false); }); };
 
-  const row = (k: string) => { const v = offer.stats[k]; if (!v) return null; const pct = v.value != null && v.max ? Math.min(1, v.value / v.max) : 0;
-    return <View key={k} style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
-      <Text style={{ color: '#fff3d6', fontSize: 14, width: 34 }}>{t(k)}</Text>
-      <View style={{ width: 28, alignItems: 'flex-end' }}><Outlined size={14} font={s.styles?.fonts?.number} fill="#fff9d2" stroke="#1a0d04" width={1.2}>{String(v.value ?? '—')}</Outlined></View>
-      <View style={{ flex: 1, height: 11, borderRadius: 999, backgroundColor: 'rgba(0,0,0,0.55)', borderWidth: 1, borderColor: 'rgba(214,178,94,0.7)', overflow: 'hidden' }}>
-        <View style={{ width: `${pct * 100}%`, height: '100%', backgroundColor: COLOR[k] }} /></View>
-    </View>; };
   const button = (label: string, gold: boolean, onPress: () => void) => <Pressable disabled={busy} onPress={onPress}
     style={{ width: '42%', paddingVertical: 10, borderRadius: 10, alignItems: 'center', borderWidth: 2, borderColor: '#d6b25e',
              backgroundColor: gold ? '#c9932b' : 'rgba(40,24,12,0.9)', opacity: busy ? 0.6 : 1 }}>
@@ -58,16 +50,9 @@ export default function OfferCard({ offer, s, frame, onDone }: { offer: Offer; s
         <View style={{ flex: 1, flexDirection: 'row', gap: 10 }}>
           <View style={{ width: '45%', borderRadius: 10, overflow: 'hidden', backgroundColor: 'rgba(0,0,0,0.35)', borderWidth: 1, borderColor: 'rgba(214,178,94,0.6)' }}>
             {offer.image ? <Image source={{ uri: assetUrl(offer.image)! }} resizeMode="contain" style={{ width: '100%', height: '100%' }} /> : null}</View>   {/* her era picture (07) */}
-          <View style={{ flex: 1, justifyContent: 'center', gap: 8 }}>
-            <View style={{ alignSelf: 'flex-start', paddingHorizontal: 10, paddingVertical: 2, borderRadius: 999, backgroundColor: '#7a4a12', borderWidth: 1.5, borderColor: '#ffd36a' }}>
-              <Outlined size={15} font={s.styles?.fonts?.number} fill="#fff9d2" stroke="#2a1205" width={1.2}>{`${t('level')} ${offer.level}`}</Outlined></View>
-            {STATS.map(row)}
-            {offer.wage != null && <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 }}>   {/* setting maid_wage_by_level */}
-              <Text style={{ color: '#fff3d6', fontSize: 14 }}>{t('offer_wage')}</Text>
-              {s.boxes.find((b) => b.id === 'reward_coins')?.image ? <Image source={{ uri: assetUrl(s.boxes.find((b) => b.id === 'reward_coins')!.image!)! }} resizeMode="contain" style={{ width: 22, height: 22 }} /> : null}
-              <Outlined size={15} font={s.styles?.fonts?.number} fill="#fff9d2" stroke="#321404" width={1.2}>{offer.wage.toLocaleString('en-US')}</Outlined>
-              <Text style={{ color: '#fff3d6', fontSize: 14 }}>{t('offer_per_day')}</Text></View>}
-          </View>
+          <View style={{ flex: 1, justifyContent: 'center' }}>
+            <MaidInfo level={offer.level} stats={offer.stats} wage={offer.wage} s={s}
+              words={{ level: t('level'), wage: t('offer_wage'), per_day: t('offer_per_day') }} coin={s.boxes.find((b) => b.id === 'reward_coins')?.image ?? null} /></View>
         </View>
         {tx(offer.intro) ? <Text numberOfLines={2} style={{ color: '#f1e2bf', fontSize: 14, lineHeight: 20 }}>{tx(offer.intro)}</Text> : null}   {/* her persona line; none = no line */}
         <Text style={{ color: '#ffd36a', fontSize: 13, textAlign: 'center' }}>{t('offer_left').replace('{time}', hms(left))}</Text>

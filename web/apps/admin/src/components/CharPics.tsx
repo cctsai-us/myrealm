@@ -8,7 +8,7 @@ import { useTranslations } from 'next-intl';                         // labels
 import { api } from '@/lib/api';                                     // same-origin admin API
 import { useJobs } from '@/components/useJobs';                      // progress of the jobs one click queued (every 10 s)
 
-export type Pic = { id: string; variant: string; status: string; url: string; width: number; height: number; created_at: number; head?: { x: number; y: number; w: number; h: number } | null };   // head: 07's head box (shares)
+export type Pic = { id: string; variant: string; status: string; url: string; width: number; height: number; created_at: number; reviewed_at?: number | null; head?: { x: number; y: number; w: number; h: number } | null };   // head: 07's head box (shares)
 export type Group = { key: string; poses: string[]; steps: string[][]; title?: string };   // title: a label not in the i18n file (a uniform's name)   // e.g. battle: poses front/l45/r45, steps [[front], [l45, r45]]
 type Skip = { slot: string; code: string; message: string };         // a slot the backend did not queue, and why
 

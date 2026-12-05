@@ -2,11 +2,11 @@
 import uuid                                                          # path ids
 from typing import Any                                               # event detail
 
-from fastapi import APIRouter, Depends, Header, Query, WebSocket                # routes, injection, headers, query params
+from fastapi import APIRouter, Depends, Header, Path, Query, WebSocket                # routes, injection, headers, query params
 from pydantic import BaseModel, Field                                # request bodies
 from sqlalchemy.orm import Session                                   # type of the injected session only
 
-from controller import battle, district, friend, letter, live, maid_assign, maid_life, pbl, player, raid, slot, sortie, tester_login, world                # everything goes through the controllers
+from controller import battle, commerce, district, friend, stars, letter, live, maid_assign, maid_life, maid_log, pbl, player, raid, slot, sortie, tester_login, world                # everything goes through the controllers
 from core.database import get_db                                     # session per request
 from dependency.admin import admin                                   # admin key / Cloudflare Access
 from dependency.line import current_player                           # LINE token -> player
@@ -79,23 +79,37 @@ def alerts(p: Player = Depends(current_player), db: Session = Depends(get_db)) -
 
 @router.get("/sortie")                                               # 出擊準備: maids to send (picture, name, strength, endurance)
 def sortie_maids(era: str | None = Query(None, max_length=64), event: str | None = Query(None, max_length=32),
+                 rift: str | None = Query(None, max_length=32),     # owner 12-05: page 3's rift = the VS rift
+                 level: int | None = Query(None, ge=1, le=99),      # owner 12-05: page 3's drawn level
                  p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
-    return sortie.maids(db, p, era, event)                           # era + event: that event's sortie (from its scene)
+    return sortie.maids(db, p, era, event, rift, level)                     # era + event: that event's sortie (from its scene)
 
 
 class BattleIn(BaseModel):                                           # POST /player/battle: Go!
     maid: str = Field(..., max_length=64)                            # the maid sent (uuid)
     era: str | None = Field(None, max_length=64)                     # the event's era (None: from the slot)
     event: str | None = Field(None, max_length=32)                   # era.json event id
+    preview: str | None = Field(None, max_length=64)                 # owner 12-05: the Attack pop-up's draw (POST /battle/preview)
+    rift_id: str | None = Field(None, max_length=32)                 # owner 12-05: page 3's rift = the VS rift
+    rift_level: int | None = Field(None, ge=1, le=99)                # owner 12-05: page 3's drawn level
+
+
+class PreviewIn(BaseModel):                                          # POST /player/battle/preview: Go! on the Attack screen
+    maid: str = Field(..., max_length=64)                            # the maid to send
 
 
 class OpenIn(BaseModel):                                             # POST /player/battle/{id}/open
     i: int = Field(..., ge=0, le=9)                                  # which bundle
 
 
-@router.post("/battle")                                              # Go!: pay, decide, store (owner 12-01)
+@router.post("/battle/preview")                                      # owner 12-05: Attack's Go!: the foe + payout + fee pop-up, nothing paid
+def preview_battle(body: PreviewIn, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return battle.attack_preview(db, p, body.maid)
+
+
+@router.post("/battle")                                              # Go! / Attack!: pay, decide, store (owner 12-01)
 def start_battle(body: BattleIn, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
-    return battle.start(db, p, body.maid, body.era, body.event)
+    return battle.start(db, p, body.maid, body.era, body.event, body.preview, body.rift_id, body.rift_level)
 
 
 @router.get("/maps/current")                                         # 我的莊園 (owner 12-04): before {country}, else it matches
@@ -108,9 +122,24 @@ def world_map(country: str, db: Session = Depends(get_db), _: Player = Depends(c
     return world.get(db, country)                                    # picture, points, districts
 
 
+@router.get("/stars")                                                # real stars for the 3D sky (owner 12-04 "B"); the app asks once
+def stars_get(p: Player = Depends(current_player)) -> dict:
+    return {"stars": stars.get()}                                    # [] = not imported yet
+
+
 @router.get("/districts/current")                                    # 我的莊園 menu (owner 12-04): before {district_id}, else it matches
 def district_current(p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
     return district.first(db)                                        # the first district
+
+
+@router.get("/districts/{district_id}/weather")                      # live weather only (owner 12-04 "every 30min")
+def district_weather(district_id: str, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return district.weather_of(db, district_id)                      # {"weather": {...} | null}
+
+
+@router.get("/commerce/{cid}/buildings")                             # 商業區 buildings (owner 12-05): drawn after the streets + landmarks
+def commerce_buildings(cid: str, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return {"buildings": commerce.for_player(db, cid)}           # + x, z (metres around the center)
 
 
 @router.get("/districts/{district_id}")                              # 商業區 3D (owner 12-04): the district + its rules
@@ -208,9 +237,18 @@ def offer_decline(offer_id: uuid.UUID, p: Player = Depends(current_player), db: 
     return maid_life.decline(db, p, offer_id)
 
 
+@router.get("/maids/{maid_id}/pictures")                             # owner 12-05: her approved pictures (the carousel)
+def maid_pictures(maid_id: str, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return maid_life.pictures(db, p, maid_id)
+
+
+class TrainIn(BaseModel):                                            # owner 12-05: a class is for one stat
+    stat: str = Field(..., max_length=16)                            # strength / intelligence / endurance
+
+
 @router.post("/maids/{maid_id}/train")                               # pay, she goes to class
-def maid_train(maid_id: str, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
-    return maid_life.train(db, p, maid_id)
+def maid_train(maid_id: str, body: TrainIn, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return maid_life.train(db, p, maid_id, body.stat)
 
 
 @router.post("/maids/{maid_id}/train/skip")                          # gems: class ends now
@@ -221,6 +259,16 @@ def maid_train_skip(maid_id: str, p: Player = Depends(current_player), db: Sessi
 @router.get("/letter")                                               # the envelope (owner 11-29): a letter and its scene, at random
 def get_letter(p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
     return letter.letter(db, p)
+
+
+@router.get("/letters")                                              # owner 12-04: the envelope's inbox (newest first, unread = bold)
+def get_letters(page: int = Query(0, ge=0), p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:   # page: 0 = newest
+    return letter.inbox(db, p, page)
+
+
+@router.post("/letters/{letter_id}/open")                            # owner 12-04: open one letter (stores the click ts)
+def open_letter(letter_id: str, p: Player = Depends(current_player), db: Session = Depends(get_db)) -> dict:
+    return letter.open_letter(db, p, letter_id)
 
 
 @router.post("/slot/spin")                                           # one spin (server draws and pays; logged)
@@ -249,6 +297,17 @@ def player_log(player_id: uuid.UUID, kind: str | None = Query(None, max_length=6
 def player_ledger(player_id: uuid.UUID, kind: str | None = Query(None, max_length=64), before: int | None = Query(None),
                   limit: int = Query(50, ge=1, le=200), db: Session = Depends(get_db)) -> dict:
     return pbl.ledger(db, player_id, kind, before, limit)
+
+
+@admin_router.get("/players/{player_id}/maids")                      # owner 12-05: every maid this player has or had + her totals
+def player_maids(player_id: uuid.UUID, db: Session = Depends(get_db)) -> list[dict]:
+    return maid_log.maids(db, player_id)
+
+
+@admin_router.get("/players/{player_id}/maids/{maid_id}/log")        # owner 12-05: 女僕履歷, newest first
+def player_maid_log(player_id: uuid.UUID, maid_id: str = Path(..., max_length=12), kind: list[str] | None = Query(None),
+                    before: int | None = Query(None), limit: int = Query(50, ge=1, le=200), db: Session = Depends(get_db)) -> dict:
+    return maid_log.history(db, player_id, maid_id, kind, before, limit)
 
 
 @admin_router.get("/players/{player_id}/pbl")                        # points, badges, leaderboard places

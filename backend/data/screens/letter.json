@@ -8,7 +8,26 @@
   "zh_tw": "信"
  },
  "route": "/letter",
- "texts": [],
+ "texts": [
+  {
+   "key": "prev",
+   "value": {
+    "en": "<<",
+    "ja": "<<",
+    "zh_cn": "<<",
+    "zh_tw": "<<"
+   }
+  },
+  {
+   "key": "next",
+   "value": {
+    "en": ">>",
+    "ja": ">>",
+    "zh_cn": ">>",
+    "zh_tw": ">>"
+   }
+  }
+ ],
  "assets": [
   {
    "name": {
@@ -116,6 +135,22 @@
    "y": 71.6,
    "z": 4,
    "id": "go"
+  },
+  {
+   "h": 4.8,
+   "w": 12,
+   "x": 17,
+   "y": 72.4,
+   "z": 4,
+   "id": "prev_letter"
+  },
+  {
+   "h": 4.8,
+   "w": 12,
+   "x": 71,
+   "y": 72.4,
+   "z": 4,
+   "id": "next_letter"
   }
  ],
  "status": "building",
@@ -173,8 +208,36 @@
    },
    "note": "",
    "source": ""
+  },
+  {
+   "id": "prev_letter",
+   "kind": "button",
+   "name": {
+    "en": "<< newer letter",
+    "ja": "<< 新しい手紙",
+    "zh_cn": "<< 较新的信",
+    "zh_tw": "<< 較新的信"
+   },
+   "note": "owner 12-05",
+   "source": "letters/{id}/open prev_id"
+  },
+  {
+   "id": "next_letter",
+   "kind": "button",
+   "name": {
+    "en": ">> older letter",
+    "ja": ">> 古い手紙",
+    "zh_cn": ">> 较旧的信",
+    "zh_tw": ">> 較舊的信"
+   },
+   "note": "owner 12-05",
+   "source": "letters/{id}/open next_id"
   }
  ],
  "settings": [],
- "references": []
+ "references": [],
+ "top_bar_hide": [
+  "hud_attacks",
+  "hud_raids"
+ ]
 }

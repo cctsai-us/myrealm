@@ -22,8 +22,22 @@ def for_player(db, key: str, pid, default: Any = _MISSING) -> Any:
     """Owner 12-03: the value this player plays with. A tester gets tester_settings[key] over the normal value
     (a dict: only the keys given), a 模擬玩家 sim_settings[key]; everyone else the normal value. The only place that
     knows testers."""
+    return _tester(db, key, pid, get(db, key, default))               # the normal value, a tester's own on top
+
+
+def for_era(db, key: str, era: str | None, pid=None, default: Any = _MISSING) -> Any:
+    """Owner 12-05: rules by era (templates/era/rules.json). This era's era.json rules[key]; not set there = the shared
+    setting (沿用共用值); a tester's own values on top as for_player."""
+    from controller import era as era_c                              # here: era imports settings
+    v = (((era_c.get_data(db, era) or {}).get("rules") or {}).get(key)) if era else None   # the DB copy of the era's era.json
+    if v is None:
+        v = get(db, key, default)                                    # not set for this era: the shared value
+    return _tester(db, key, pid, v) if pid is not None else v
+
+
+def _tester(db, key: str, pid, v: Any) -> Any:
+    """v as this player plays it: a tester's tester_settings[key] (a 模擬玩家 sim_settings[key]) over v."""
     from controller import player                                    # here: player imports this module
-    v = get(db, key, default)                                        # the normal value
     if not player.tester_since(db, pid):                             # a normal player: the normal value
         return v
     which = "sim_settings" if player.is_sim(db, pid) else "tester_settings"   # owner 12-03: 模擬玩家 have their own set
@@ -56,6 +70,18 @@ def _check(db, key: str, value: Any) -> None:
     if key == "raid_rules":                                          # owner 12-02: a bad 搜寶 formula too
         from controller import raid                                  # here: raid reads settings
         raid.check_rules(value)
+    if key == "attack_rules":                                        # owner 12-05: Attack X, payout multipliers + odds
+        from controller import fees                                  # pure: no settings read
+        fees.check_attack(value)
+    if key in ("maid_wage", "maid_bonus"):                          # owner 12-05: wage of Lv, bonus of N (fights the day before)
+        from controller import maid_life                             # here: maid_life reads settings
+        maid_life.check_pay(key, value)
+    if key == "training_rules":                                      # owner 12-05: fee / hours / gain formulas of Lv, max classes per level
+        from controller import maid_life                             # here: maid_life reads settings
+        maid_life.check_training(value)
+    if key == "stamina_regen":                                       # owner 12-05: minutes to full = formula of M T Lv
+        from controller import maid_state                            # here: maid_state reads settings
+        maid_state.check_regen(value)
     if key == "activity_rules":                                      # owner 12-03: a bad fee formula is refused, never stored
         from controller import fees                                  # pure: no settings read
         fees.check(value)

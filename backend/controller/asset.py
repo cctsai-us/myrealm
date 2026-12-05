@@ -19,6 +19,7 @@ from uuid_utils.compat import uuid7
 
 from helper.errors import AppError
 from helper.time import now_ms
+from model.image_check import ImageCheckRepo                         # check rows go with the pictures
 from model.asset import Asset, AssetRepo, Refused                   # Repo only; no sqlalchemy here
 from model.era import EraRepo                                       # 0058: which character a figure picture shows
 from controller import setting                                      # image_sizes (admin-managed, owner 12-01)
@@ -31,6 +32,20 @@ HISTORY_KINDS = ("scene", "figure")                                  # owned thr
 POOL_KINDS = ("media", "model3d")                                    # the media pool (0028): no owner, origin.pool
 UPLOAD_MAX = 15 * 1024 * 1024                                        # 15 MB per uploaded image
 IMG = re.compile(r"\.(png|jpe?g|webp)$", re.I)                       # which keys get small copies
+
+
+def opaque_box(raw: bytes) -> list[float] | None:
+    """Where the picture is not fully transparent, as shares of its size [x0, y0, x1, y1] (0070); None: no alpha / all clear."""
+    import io                                                        # bytes in
+    from PIL import Image, UnidentifiedImageError                    # alpha channel; not a picture Pillow reads
+    try:
+        im = Image.open(io.BytesIO(raw))                             # webp / png
+    except UnidentifiedImageError:                                   # not readable as a picture: not measured (registering still works)
+        return None
+    if "A" not in im.getbands():                                     # no transparency: nothing to measure
+        return None
+    b = im.getchannel("A").getbbox()                                 # the box of alpha > 0
+    return [round(b[0] / im.width, 4), round(b[1] / im.height, 4), round(b[2] / im.width, 4), round(b[3] / im.height, 4)] if b else None
 
 
 def small_copies(raw: bytes, cfg: dict, widths: list[int]) -> list[tuple[int, bytes]]:
@@ -130,6 +145,7 @@ def register(db, data: dict) -> Asset:
     key = to_s3(path)                                              # S3 before the DB row
     s3 = {"storage": "s3", "s3_key": key, "s3_at": now_ms()} if key else {}   # where it is kept
     a = Asset(id=uuid7(), path=str(path), sha256=digest, origin=origin(db, data), **s3,
+              opaque_box=opaque_box(path.read_bytes()) if IMG.search(path.name) else None,   # 0070: where it is not transparent
               **{k: data.get(k) for k in FIELDS})
     try:
         return AssetRepo(db).add(a)                                  # insert + commit
@@ -143,9 +159,9 @@ def origin(db, data: dict) -> dict:
         return {"pool": data.get("pool") or {}}
     if data["kind"] in HISTORY_KINDS:                                # no owner column; remember the upload
         return {"upload": {"kind": data["kind"], "filename": data.get("filename") or ""}}
-    if data["kind"] == "team":                                       # 4 maids: no owner column (0026)
-        t = data.get("team") or {}                                   # {maid_ids, layout}
-        return {"team": {"maid_ids": [str(m) for m in t.get("maid_ids", [])], "layout": t.get("layout")}}
+    if data["kind"] == "team":                                       # any characters: no character column (0026, 0060)
+        t = data.get("team") or {}                                   # {character_ids, layout}; maid_ids from a worker before 0060
+        return {"team": {"character_ids": [str(m) for m in t.get("character_ids") or t.get("maid_ids", [])], "layout": t.get("layout")}}
     need = ("mansion_id",) if data["kind"] in MANSION_KINDS else ("maid_id", "outfit_id")
     if not any(data.get(k) for k in need):
         raise AppError(400, "asset.no_owner", "請指定這個素材屬於哪位女僕、哪套服裝或哪座館")
@@ -213,6 +229,17 @@ def make_small(db, a: Asset) -> Asset:
     return AssetRepo(db).set_sizes(a, sorted(have + put_small(db, a.s3_key, raw, need)))   # uploaded, then the DB
 
 
+def fill_opaque_boxes(db, limit: int) -> dict:
+    """Measure approved figure pictures that have no opaque_box yet (0070 backfill); the ai-02 copy first, else S3."""
+    repo, done = AssetRepo(db), 0
+    for a in repo.without_opaque_box(limit):                         # oldest first
+        p = Path(a.path)
+        raw = p.read_bytes() if p.is_file() else file_store.s3().get(a.s3_key)   # as make_small
+        repo.set_opaque_box(a, opaque_box(raw))                      # saved one by one
+        done += 1
+    return {"measured": done, "left": len(repo.without_opaque_box(1000))}   # how many are still to do
+
+
 def delete(db, asset_id: uuid.UUID) -> None:
     a = get(db, asset_id)
     if a.status == "approved":
@@ -222,8 +249,27 @@ def delete(db, asset_id: uuid.UUID) -> None:
     drop_files(path, key, sizes)                                     # then its file on ai-02 and on S3 (owner 12-01)
 
 
+def delete_sets(db, keep: int = 1) -> dict:
+    """Owner 12-04: one pool per role, no picture sets. Delete every picture of the other sets (approved too), its
+    check rows, then its files on ai-02 and S3. Returns the counts."""
+    r = AssetRepo(db)
+    rows = r.of_other_sets(keep)
+    files = [(a.path, a.s3_key, list(a.sizes or [])) for a in rows]  # kept before the rows go
+    checks = ImageCheckRepo(db).drop_for([a.id for a in rows])       # staged with the rows
+    r.purge_commit(rows)                                             # one transaction (0027 purge)
+    n = {"assets": len(rows), "checks": checks, "files": 0, "s3": 0}
+    for path, key, sizes in files:
+        d = drop_files(path, key, sizes)                             # picture + .json, local and S3
+        n["files"] += d["files"]; n["s3"] += d["s3"]
+    return n
+
 def search(db, status=None, maid_id=None, mansion_id=None, outfit_id=None, limit: int = 100, kind=None) -> list[Asset]:
     return AssetRepo(db).search(status, maid_id, mansion_id, outfit_id, limit, kind)   # + kind filter
+
+
+def global_maid_pictures(db) -> list[dict]:
+    """Owner 12-04: every picture of the non-era maids (編輯 tab, 誰有姿勢圖), same fields as GET /assets."""
+    return [admin_view(a) for a in AssetRepo(db).of_global_maids()]
 
 
 def _image_size(raw: bytes) -> tuple[str, int, int]:
@@ -239,11 +285,17 @@ def _image_size(raw: bytes) -> tuple[str, int, int]:
             if marker in (0xC0, 0xC1, 0xC2):                         # baseline / extended / progressive frame
                 return "jpg", int.from_bytes(raw[i + 7:i + 9], "big"), int.from_bytes(raw[i + 5:i + 7], "big")
             i += 2 + size                                            # next segment
-    raise AppError(400, "asset.bad_image", "只收 PNG 或 JPEG 圖檔")
+    raise AppError(400, "asset.bad_image", "只收 PNG、JPEG 圖檔或 glb 模型")
+
+
+def _file_kind(raw: bytes) -> tuple[str, int | None, int | None]:   # what was uploaded: (extension, width, height)
+    if raw[:4] == b"glTF":                                           # binary glTF header (owner 12-05: custom buildings)
+        return "glb", None, None                                     # a 3D model has no pixel size
+    return _image_size(raw)                                          # PNG / JPEG; anything else stays a 400
 
 
 def upload(db, kind: str, filename: str, data_b64: str) -> Asset:
-    """An image uploaded from the admin site: saved under ASSET_ROOT/uploads/, registered and approved at once
+    """An image or a glb model uploaded from the admin site: saved under ASSET_ROOT/uploads/, registered and approved at once
     (the owner uploads it). Same file twice: the existing asset is returned."""
     if kind not in HISTORY_KINDS + ("media",):                       # history images, or a picture for the media pool
         raise AppError(400, "asset.bad_kind", "只能上傳場景圖、人物圖或素材庫圖片")
@@ -253,7 +305,9 @@ def upload(db, kind: str, filename: str, data_b64: str) -> Asset:
         raise AppError(400, "asset.bad_base64", "檔案內容不是 base64") from e
     if not raw or len(raw) > UPLOAD_MAX:                             # empty / too big
         raise AppError(400, "asset.too_big", "檔案是空的或超過 15 MB")
-    ext, w, h = _image_size(raw)                                     # PNG / JPEG only
+    ext, w, h = _file_kind(raw)                                      # PNG / JPEG / glb
+    if ext == "glb" and kind != "media":                             # a model only goes to the media pool
+        raise AppError(400, "asset.bad_kind", "glb 只能上傳到素材庫")
     digest = hashlib.sha256(raw).hexdigest()                         # content name
     path = root() / "uploads" / f"{digest}.{ext}"                    # one file per content
     same = AssetRepo(db).by_path(str(path))                          # uploaded before?

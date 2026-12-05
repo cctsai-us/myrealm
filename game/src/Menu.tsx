@@ -2,6 +2,7 @@
 // 我的戰場, 介紹所, 更多. MenuPanel drops below the ☰ button; MenuButton is the same ☰ for the other pages (its
 // picture is the home screen's "menu" slot, so a theme change reaches every page).
 import { useEffect, useState } from 'react';
+import { dimStyle, useDim } from './overlay';                        // overlay_rules.dim
 import { Image, Pressable, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { assetUrl, publicApi } from './api';
@@ -14,8 +15,9 @@ const ITEMS = [['/', 'home'], ['/maids', 'maids'], ['/battlefield', 'battlefield
 
 export function MenuPanel({ onClose, dot, texts }: { onClose: () => void; dot?: string | null; texts?: Record<string, string> }) {   // texts: the home screen's (admin-managed, 4 languages)
   const router = useRouter();
+  const dim = useDim();                                              // owner 12-05: the same darkening for every pop-up
   return (
-    <Pressable onPress={onClose} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 300 }}>   {/* a tap outside closes it */}
+    <Pressable onPress={onClose} style={{ ...dimStyle(dim), zIndex: 300 }}>   {/* a tap outside closes it; the screen behind darker (overlay_rules.dim) */}
       <View style={{ position: 'absolute', top: '9%', right: '3%', width: 190, paddingVertical: 6, borderRadius: 12, backgroundColor: '#7a4a22',
                      borderWidth: 3, borderColor: '#e3b54a', shadowColor: '#000', shadowOpacity: 0.5, shadowRadius: 8 }}>   {/* wood plank, gold edge */}
         {ITEMS.map(([href, k], i) => (

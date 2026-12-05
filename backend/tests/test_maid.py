@@ -2,7 +2,6 @@
 = game.player_maid, key (player_id, maid_id). Admin word list and pool; maids not in any era; ownership checks;
 level up. Touches only rows it created (players by id, maids by their ids, words by their unique test keys);
 global/maids.json is copied to tmp_path, never written."""
-import shutil
 import uuid
 
 import pytest
@@ -29,42 +28,6 @@ def words(admin_h):
     yield add
     for w in added:
         client.delete(f"/api/v1/admin/words/{w}", headers=admin_h)
-
-
-@pytest.fixture
-def maids():
-    """ids of maids this test made; their player_maid rows and maid rows are removed afterwards."""
-    ids: list[str] = []
-    yield ids
-    with SessionLocal() as db:
-        db.execute(delete(PlayerMaid).where(PlayerMaid.maid_id.in_(ids)))
-        db.execute(delete(Maid).where(Maid.id.in_(ids)))
-        db.commit()
-
-
-@pytest.fixture
-def global_tmp(tmp_path, monkeypatch, put_setting):
-    """global/maids.json + names + personas copied to tmp_path; era_figure.render stubbed
-    (its settings and workflows are not in the throwaway DB)."""
-    from controller import era_figure, outfit_render
-    src = outfit_render.GLOBAL
-    for f in ("maids.json", "names.json", "traits.json"):
-        shutil.copy(src / f, tmp_path / f)
-    shutil.copytree(src / "personas", tmp_path / "personas")
-    monkeypatch.setattr(outfit_render, "GLOBAL", tmp_path)
-    put_setting("new_maid_level", {"reg_maid": 1})                   # test-only values (restored after)
-    put_setting("new_stat_range", [1, 10])
-    put_setting("stamina_initial", 10)
-    put_setting("season_months", {"spring": [3, 4, 5], "summer": [6, 7, 8], "autumn": [9, 10, 11], "winter": [12, 1, 2]})
-    jobs = []
-
-    def render(db, era, ids, yaws, lora, **kw):                      # era_figure.render: called, not run (its workflows are not here)
-        assert era == era_figure.GLOBAL_ERA and kw["outfit_text"] and kw["prefix"] == "s1_"   # global maids: her outfit words, slot s1_era_front
-        assert all(c in [x["id"] for x in outfit_render._g("maids.json")["list"]] for c in ids)   # she is in maids.json first
-        jobs.extend({"figure_id": c, "maid_id": c, **(kw["job_extra"] or {})} for c in ids)
-        return {"queued": [f"job-{c}" for c in ids]}
-    monkeypatch.setattr(era_figure, "render", render)
-    return jobs
 
 
 def test_words_admin(admin_h, words):
@@ -97,44 +60,59 @@ def test_global_maid_key_is_her_12_letter_id(global_tmp, maids):
         assert pms == []                                             # nobody has hired her
     assert [(j["maid_id"], j["figure_id"]) for j in global_tmp] == [(mid, mid)]
 
-def test_other_players_maid_is_404(global_tmp, players, maids, admin_h):
-    """A maid this player does not have (player_maid) is 404 for team pictures; the old outfit / pose-set renders are
-    gone (owner 12-04: every character picture goes through era_figure)."""
+def test_team_needs_angle_pictures(global_tmp, maids, admin_h, monkeypatch):
+    """Owner 12-04: a team picture can hold any characters, no player check; each needs an approved front + both 45
+    set. 4 new maids have none: 409 team.no_pose_picture, and nothing reaches the queue."""
     from controller import outfit_render
-    _, pid = players()
-    _, other = players()
+    monkeypatch.setattr(outfit_render, "_push", lambda *a, **k: pytest.fail("queued"))   # never the real queue
     with SessionLocal() as db:
         ids = outfit_render.global_maids(db, 4)["maids"]             # the layout needs 4
-        MaidRepo(db).add(*[PlayerMaid(player_id=pid, maid_id=i, data={}) for i in ids])   # pid hires them (test setup)
-        MaidRepo(db).commit()
     maids.extend(ids)
     lay = outfit_render.team_layouts()["layouts"][0]["code"]          # a real layout code
-    r = client.post("/api/v1/admin/maids/team", json={"maid_ids": ids, "layout": lay, "player_id": str(other)}, headers=admin_h)
-    assert (r.status_code, r.json()["detail"]["code"]) == (404, "maid.not_found"), r.text
-    for path in ("/api/v1/admin/maids/poses", "/api/v1/admin/maids/render"):   # removed routes
-        assert client.post(path, json={}, headers=admin_h).status_code in (404, 405), path   # 405: only DELETE /maids/{id} matches
+    r = client.post("/api/v1/admin/maids/team", json={"ids": ids, "sets": ["stand"] * 4, "layout": lay}, headers=admin_h)
+    assert (r.status_code, r.json()["detail"]["code"]) == (409, "team.no_pose_picture"), r.text
 
 
-def test_level_up_logged(players, put_setting, maids):              # owner 12-04: 玩家等級 counts maid_level_up
-    """A class that ended: her level in this player's game goes up AND one player_log maid_level_up {maid_id, from, to}."""
-    from controller import maid_life                                 # the code under test
-    from model.player import PlayerLog                               # the log row
-    put_setting("level_stat_ranges", {"stats": {"strength": {"2": [1, 99]}}})   # test-only range
-    put_setting("training_rules", {"levels": {"1": {"fee": 1, "hours": 1, "gain": {"strength": 5}}}})   # test-only gain
+def test_class_adds_points_no_level_up(players, put_setting, maids):   # owner 12-05
+    """A class is for one stat: fee / hours / points by the formulas of Lv; no level up; max_per_level classes per stat
+    per level; each class kept in data.training[Lv][stat] with its points and time, and in her history."""
+    from controller import maid_life, pbl                            # the code under test, the wallet
+    from helper.errors import AppError
+    from model.maid_log import MaidLogRepo
+    from model.player import PlayerRepo
+    put_setting("training_rules", {"fee": "Lv * 30000", "hours": "Lv * 1.5", "gain": "int(5 * random(2, 6) / Lv)",
+                                   "max_per_level": {"1": 1, "2": 1, "3": 2, "4": 3, "5": 3}, "gems_per_hour": 1})
     _, pid = players()
     mid = "Tst" + uuid.uuid4().hex[:9].translate(str.maketrans("0123456789", "abcdefghij"))   # 12 letters, this test's
     maids.append(mid)
-    with SessionLocal() as db:                                       # a hired maid whose Lv.1 -> 2 class just ended
-        db.add(Maid(id=mid, data={"id": mid}))
-        db.flush()
-        db.add(PlayerMaid(player_id=pid, maid_id=mid, data={"level": 1, "stats": {"strength": 10}}, training_to=2, training_until=1))
-        db.commit()
-        pm = db.get(PlayerMaid, (pid, mid))
-        maid_life._finish(db, pm); db.commit()
     with SessionLocal() as db:
-        pm = db.get(PlayerMaid, (pid, mid))
-        assert pm.data["level"] == 2 and pm.data["stats"]["strength"] == 15 and pm.training_to is None
-        logs = db.scalars(select(PlayerLog).where(PlayerLog.player_id == pid, PlayerLog.kind == "maid_level_up")).all()
-        assert [x.detail for x in logs] == [{"maid_id": mid, "from": 1, "to": 2}]   # one row
-        maid_life._finish(db, pm)                                    # nothing left to finish: no second row
-        assert db.scalars(select(PlayerLog).where(PlayerLog.player_id == pid, PlayerLog.kind == "maid_level_up")).all() == logs
+        db.add(Maid(id=mid, data={"id": mid})); db.flush()
+        db.add(PlayerMaid(player_id=pid, maid_id=mid, data={"level": 3, "stats": {"strength": 10, "intelligence": 10, "endurance": 10}}, hired_at=1))
+        db.commit()
+        pbl.award_many(db, pid, [("coin", 1_000_000, "test_seed", f"t:{uuid.uuid4()}"), ("gem", 100, "test_seed", f"t:{uuid.uuid4()}")])
+        p = PlayerRepo(db).get(pid)
+        with pytest.raises(AppError):
+            maid_life.train(db, p, mid, "stamina")                   # not one of the three
+        c0 = pbl.balance(db, pid, "coin")
+        maid_life.train(db, p, mid, "intelligence")                  # Lv.3: 90000, 4.5 h
+        assert c0 - pbl.balance(db, pid, "coin") == 90000
+        maid_life.train_skip(db, p, mid)                             # 5 started hours x 1 gem; ends now
+        pm = db.get(PlayerMaid, (pid, mid)); db.refresh(pm)
+        one = pm.data["training"]["3"]["intelligence"][0]
+        assert pm.data["level"] == 3 and pm.training_to is None and one["points"] in (3, 5, 6, 8, 10)   # int(5 x 2..6 / 3)
+        assert pm.data["stats"]["intelligence"] == 10 + one["points"] and pm.data["stats"]["strength"] == 10 and one["done_at"]
+        maid_life.train(db, p, mid, "intelligence"); maid_life.train_skip(db, p, mid)   # the 2nd and last Lv.3 class of this stat
+        with pytest.raises(AppError) as e:
+            maid_life.train(db, p, mid, "intelligence")
+        assert e.value.code == "maid.train_limit"
+        maid_life.train(db, p, mid, "strength")                      # another stat: its own count
+        kinds = [x.kind for x in MaidLogRepo(db).list(pid, mid, None, None, 20)]
+        assert kinds.count("class_start") == 3 and kinds.count("class_done") == 2 and kinds.count("class_skip") == 2
+
+
+def test_training_table_matches_owner_numbers(put_setting):          # owner 12-05: the page's results
+    from controller import maid_life
+    t = maid_life.training_table(SessionLocal(), {"fee": "Lv * 30000", "hours": "Lv * 1.5", "gain": "int(5 * random(2, 6) / Lv)",
+                                                  "max_per_level": {"1": 1, "2": 1, "3": 2, "4": 3, "5": 3}})
+    assert t["rows"][0]["gains"] == [10, 15, 20, 25, 30] and t["rows"][2]["gains"] == [3, 5, 6, 8, 10]
+    assert t["total"] == {"fee": 1080000, "hours": 54, "min": 33, "max": 104, "avg": 68.4, "n": 10} and t["all"]["fee"] == 3240000

@@ -1,0 +1,8 @@
+[
+ {
+  "ra_deg": "float（赤經°，J2000）",
+  "dec_deg": "float（赤緯°）",
+  "mag": "float（V 星等，越小越亮）",
+  "bv": "float|null（B−V 顏色）"
+ }
+]

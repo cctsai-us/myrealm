@@ -9,7 +9,7 @@ Every DB read / write: BattleRepo, pbl, maid_state (no sqlalchemy here)."""
 import random                                                        # the fight's seed (the stamina curve)
 import uuid                                                          # ids
 
-from controller import fees, live, maid_life, pbl, player, setting   # fee formula, hints, my maids, ledger, nicknames, settings
+from controller import fees, live, maid_life, maid_log, pbl, player, setting   # 女僕履歷 (owner 12-05); fee formula, hints, my maids, ledger, nicknames, settings
 from helper import formula                                           # raid_rules.formula
 from helper.errors import AppError                                   # 4xx
 from helper.time import now_ms                                       # clocks
@@ -74,6 +74,7 @@ def start(db, p, maid_id: str) -> dict:
     b = repo.add(Battle(player_id=p.id, maid_id=maid_id, fee=fee, me=mine, foe=foe, seed=random.randrange(1, 2**62),
                         won=True, rounds=1, timeline=[], rewards={"coin": 0, "gem": 0, "egg": 0}, bundles=[], started_at=now,
                         full_ms=full, ends_at=now + full, kind="raid", victim_id=vid, me_after=me_after))
+    maid_log.record_now(db, p.id, maid_id, "raid", data={"fee": fee, "victim": nick}, ref=b.id)   # owner 12-05: 女僕履歷
     return battle.view(db, b)
 
 

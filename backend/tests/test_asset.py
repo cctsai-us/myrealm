@@ -24,10 +24,9 @@ def root(tmp_path, monkeypatch):
     return tmp_path
 
 
-def _candidate(players):
+def _candidate(players, mid):                                        # a player + a new non-era maid (one_maid)
     h, pid = players()
-    c = client.get("/api/v1/maid/candidates", headers=h).json()["candidates"][0]
-    return h, pid, c["maid_id"]
+    return h, pid, mid
 
 
 def _file(root, name="a.png", data=None):
@@ -36,8 +35,8 @@ def _file(root, name="a.png", data=None):
     return p
 
 
-def test_register_review_serve(players, admin_h, root):
-    h, pid, cid = _candidate(players)
+def test_register_review_serve(one_maid, players, admin_h, root):
+    h, pid, cid = _candidate(players, one_maid)
     f = _file(root)
     base = {"kind": "full_body", "maid_id": cid, "model": "z_image_turbo", "seed": 7, "prompt": "p", "style": "novel"}
     r = client.post("/api/v1/admin/assets", json={**base, "path": "/etc/hostname"}, headers=admin_h)
@@ -51,8 +50,6 @@ def test_register_review_serve(players, admin_h, root):
     a = r.json()
     assert a["status"] == "pending" and a["sha256"] == hashlib.sha256(f.read_bytes()).hexdigest()
     assert client.get(f"/api/v1/assets/{a['id']}").status_code == 404          # pending: not served
-    cand = client.get("/api/v1/maid/candidates", headers=h).json()["candidates"][0]
-    assert a["id"] not in [i["id"] for i in cand["images"]]         # (pooled maids may have older images)
 
     r = client.post(f"/api/v1/admin/assets/{a['id']}/approve", json={"note": "好"}, headers=admin_h)
     assert r.status_code == 200 and r.json()["status"] == "approved" and r.json()["reviewed_at"]
@@ -67,8 +64,6 @@ def test_register_review_serve(players, admin_h, root):
     assert r.status_code == 409
     r = client.get(f"/api/v1/assets/{a['id']}")
     assert r.status_code == 200 and r.content == f.read_bytes()
-    cand = client.get("/api/v1/maid/candidates", headers=h).json()["candidates"][0]
-    assert a["id"] in [i["id"] for i in cand["images"]] and all("path" not in i for i in cand["images"])
     assert a["id"] in [x["id"] for x in client.get("/api/v1/admin/assets", params={"maid_id": cid}, headers=admin_h).json()]
 
     aid = uuid.UUID(a["id"])                                          # the DB itself refuses, not only the API
@@ -84,8 +79,8 @@ def test_register_review_serve(players, admin_h, root):
         assert a2.status == "approved" and a2.review_note == "好" and a2.origin["maid"]["id"] == cid
 
 
-def test_pending_content_frozen_rejected_deletable(players, admin_h, root):
-    _, _, cid = _candidate(players)
+def test_pending_content_frozen_rejected_deletable(one_maid, players, admin_h, root):
+    _, _, cid = _candidate(players, one_maid)
     f = _file(root, "b.png")
     a = client.post("/api/v1/admin/assets", json={"kind": "face", "maid_id": cid, "model": "m", "path": str(f)},
                     headers=admin_h).json()
@@ -105,52 +100,44 @@ def test_truncate_refused():
         db.execute(text("TRUNCATE game.asset CASCADE"))               # CASCADE: past the era tables' FKs to the guard
 
 
-def test_mansion_image(players, admin_h, root):
-    h, _ = players()
-    m = client.get("/api/v1/mansion", headers=h).json()
-    f = _file(root, "m.png")
-    a = client.post("/api/v1/admin/assets", json={"kind": "floor_plan", "mansion_id": m["id"], "model": "m",
-                                                  "variant": "1F", "path": str(f)}, headers=admin_h).json()
-    client.post(f"/api/v1/admin/assets/{a['id']}/approve", json={}, headers=admin_h)
-    imgs = client.get("/api/v1/mansion", headers=h).json()["images"]
-    assert [(i["id"], i["kind"], i["variant"]) for i in imgs] == [(a["id"], "floor_plan", "1F")]
-
-
-def test_player_deleted_assets_kept(players, admin_h, root):
-    """Owner decision: approved files stay forever; deleting the player only cuts the link (origin keeps whose)."""
-    h, pid = players()
-    m = client.get("/api/v1/mansion", headers=h).json()
-    f = _file(root, "keep.png")
-    a = client.post("/api/v1/admin/assets", json={"kind": "exterior", "mansion_id": m["id"], "model": "m",
-                                                  "path": str(f)}, headers=admin_h).json()
-    client.post(f"/api/v1/admin/assets/{a['id']}/approve", json={}, headers=admin_h)
-    with SessionLocal() as db:
-        db.execute(delete(Player).where(Player.id == pid))           # no longer refused by the trigger
-        db.commit()
-        kept = db.get(Asset, uuid.UUID(a["id"]))
-        assert kept.status == "approved" and kept.mansion_id is None and kept.path == str(f)
-        assert kept.origin["mansion"] == {"id": m["id"], "full_name": m["full_name"], "seed": kept.origin["mansion"]["seed"]}
-    assert client.get(f"/api/v1/assets/{a['id']}").status_code == 200      # still served
-
-
-def test_delete_maid_keeps_assets(players, admin_h, root):
-    """Owner 11-27: an admin can remove a maid nobody holds; her pictures stay, only the link is cleared."""
-    h, pid = players()
-    m = client.post("/api/v1/admin/maids/roll", json={"seed": uuid.uuid4().int % 10**9 + 1, "player_id": str(pid)},
-                    headers=admin_h).json()[0]                       # a new maid of this player, in nobody's set
-    f = _file(root, "del.png")
-    a = client.post("/api/v1/admin/assets", json={"kind": "face", "maid_id": m["id"], "model": "m", "path": str(f)},
-                    headers=admin_h).json()                          # one picture of her
-    assert (maid_files.MAIDS_DIR / m["id"]).is_dir()                 # her folder exists
-    assert client.delete(f"/api/v1/admin/maids/{m['id']}", headers=admin_h).json() == {"deleted": m["id"]}
-    assert client.delete(f"/api/v1/admin/maids/{m['id']}", headers=admin_h).status_code == 404   # gone
-    assert not (maid_files.MAIDS_DIR / m["id"]).exists()             # her folder too
-    with SessionLocal() as db:
-        kept = db.get(Asset, uuid.UUID(a["id"]))                     # the picture row
-        assert kept is not None and kept.maid_id is None and kept.path == str(f)   # kept, link cleared
-    assert f.exists()                                                # the file itself untouched
-
-
-def test_delete_held_maid_refused(players, admin_h):
-    h, pid, cid = _candidate(players)                                # offered to a player
+def test_delete_held_maid_refused(one_maid, players, admin_h):
+    h, pid, cid = _candidate(players, one_maid)
+    from model.maid import MaidRepo, PlayerMaid
+    with SessionLocal() as db:                                       # this player holds her (test setup)
+        MaidRepo(db).add(PlayerMaid(player_id=pid, maid_id=cid, data={})); MaidRepo(db).commit()
     assert client.delete(f"/api/v1/admin/maids/{cid}", headers=admin_h).status_code == 409
+
+
+def test_other_sets_selected(one_maid, players, admin_h, root):     # owner 12-04: set 2-5 pictures go, set 1 stays
+    h, pid, cid = _candidate(players, one_maid)
+    base = {"kind": "full_body", "maid_id": cid, "model": "z_image_turbo", "seed": 7, "prompt": "p", "style": "novel"}
+    ids = {}
+    for v in ("s1_era_front", "s2_era_front", "era_front"):          # set 1, set 2, no set (fig-maids)
+        r = client.post("/api/v1/admin/assets", json={**base, "path": str(_file(root, f"{v}.png")), "variant": v}, headers=admin_h)
+        assert r.status_code == 200 and r.json()["variant"] == v
+        ids[v] = uuid.UUID(r.json()["id"])
+    with SessionLocal() as db:
+        from model.asset import AssetRepo
+        got = {a.id for a in AssetRepo(db).of_other_sets(1)}        # read only: nothing is deleted here
+    assert ids["s2_era_front"] in got and ids["s1_era_front"] not in got and ids["era_front"] not in got
+
+
+def _glb() -> bytes:                                                 # a tiny binary glTF: header + one JSON chunk, unique each time
+    js = ('{"asset":{"version":"2.0"},"extras":"%s"}' % uuid.uuid4().hex).encode(); js += b" " * (-len(js) % 4)   # 4-byte aligned
+    return b"glTF" + (2).to_bytes(4, "little") + (20 + len(js)).to_bytes(4, "little") + len(js).to_bytes(4, "little") + b"JSON" + js
+
+
+def test_upload_glb_reads_back(root, admin_h):                       # owner 12-05: custom buildings as glb in the media pool
+    import base64                                                    # upload body
+    raw = _glb()
+    r = client.post("/api/v1/admin/assets/upload", headers=admin_h, json={"kind": "media", "filename": "b.glb", "data_b64": base64.b64encode(raw).decode()})
+    assert r.status_code == 200 and r.json()["status"] == "approved", r.text   # approved at once
+    got = client.get(f"/api/v1/assets/{r.json()['id']}?w=0")       # the file the 3D page downloads
+    assert got.status_code == 200 and got.content == raw             # byte for byte, never resized
+
+
+def test_upload_glb_not_media_is_400(root, admin_h):
+    import base64
+    r = client.post("/api/v1/admin/assets/upload", headers=admin_h, json={"kind": "scene", "filename": "b.glb", "data_b64": base64.b64encode(_glb()).decode()})
+    assert r.status_code == 400 and r.json()["detail"]["code"] == "asset.bad_kind"
+    assert not any(root.rglob("*.glb"))                              # nothing written

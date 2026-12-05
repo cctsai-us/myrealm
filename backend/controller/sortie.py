@@ -1,20 +1,23 @@
 """出擊準備 (owner 11-29): the maids a player can send, for the sortie screen's card and carousel. Each maid: her approved
 main picture, name, strength, intelligence, endurance, stamina with each bar's max (owner 11-29: all four). Count = setting sortie_maids.
 Owner 12-01: the player's own maids (maid_life), never the 54 old test maids; no made-up stats."""
-from controller import era as era_c, maid_life, pbl, player, setting
+from controller import era as era_c, maid_life, pbl, player, scene, setting   # + scene: the event's rift (owner 12-05)
+from helper.errors import AppError                                   # no such rift in this event
 from model.era import EraRepo
 from model.player import PlayerRepo
 
 
-def maids(db, p, era: str | None = None, event: str | None = None) -> dict:
+def maids(db, p, era: str | None = None, event: str | None = None, rift: str | None = None, level: int | None = None) -> dict:
     """era + event (era.json 12-letter id): the sortie of that event (owner 11-29: from its scene's 3rd page)."""
     n = int(setting.get(db, "sortie_maids", 6))                     # how many the carousel shows
-    if p is not None and era:
-        maid_life.starting(db, p, era)                               # owner 12-01: her start maids of this era (once)
     out = [m for m in maid_life.staff(db, p) if m["image"]][:n] if p else []   # owner 12-01: only her own maids, real stats
-    f = foe(db, p)
-    if f is not None and era and event:                              # this event, not a random one
+    f = foe(db, p)                                                   # Attack (no event): another player
+    if era and event:                                                # owner 12-05: an Event's only opponents are its rifts
         d = era_c.get_data(db, era) or {}
+        rf = scene.rift(db, p, era, d, event, rift, level)           # page 3's rift and level (none given: a new draw)
+        if rf is None:
+            raise AppError(404, "sortie.no_rift", "這個 Event 沒有這個 Rift")
+        f = {"kind": "rift", **rf}                                   # id, name, nickname, level, image (masked front)
         for st in d.get("sites") or []:
             for ev in st.get("events") or []:
                 if ev.get("id") == event:

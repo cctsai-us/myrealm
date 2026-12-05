@@ -204,7 +204,8 @@ def assets(db, era_code: str, ids: list[str]) -> dict:
     for a in AssetRepo(db).of_figures(ids):                          # one query
         out[a.figure_code].append({"id": str(a.id), "variant": a.variant, "status": a.status,
                                    "url": f"/api/v1/admin/assets/{a.id}/file",   # admin file route: any status
-                                   "width": a.width, "height": a.height, "created_at": a.created_at})
+                                   "width": a.width, "height": a.height, "created_at": a.created_at,
+                                   "reviewed_at": a.reviewed_at})                       # owner 12-04: image_round report windows
     return {"figures": out}
 
 
@@ -244,8 +245,12 @@ def _table(db, era_code: str, char_id: str, set_k: int | None) -> tuple:
     if kind == "rift":                                               # owner 12-01: + s{k}_lv{n}_mask_<slot>, n = 1..5
         for n in sorted({m["level"] for m in _g("rift_masks.json")["rift_masks"]}):
             for k2, v in base.items():
-                sn = f"s{set_k}_lv{n}_mask_{k2}"; table[sn] = v; lvl[sn] = n
+                sn = mask_variant(set_k, n, k2); table[sn] = v; lvl[sn] = n
     return kind, f, prefix, table, lvl, x
+
+
+def mask_variant(set_k: int, level: int, slot: str) -> str:          # a rift's masked picture, e.g. s1_lv3_mask_era_front
+    return f"s{set_k}_lv{level}_mask_{slot}"
 
 
 def _uniform(prefix: str, slot: str) -> tuple[str, str] | None:
@@ -262,8 +267,8 @@ def _need(slot: str, spec: tuple, lvl: dict, prefix: str, set_k: int | None, uco
     if ucode:                                                        # uniform front: her era front; sides: her uniform front
         return f"{prefix}era_front" if yaw == 0 else f"{prefix}uniform_{ucode}_front"
     if slot in lvl:                                                  # owner 12-02 (probe 6): masked slots
-        mf = f"s{set_k}_lv{lvl[slot]}_mask_era_front"                # this level's masked front
-        m1 = f"s{set_k}_lv1_mask_era_front"                          # Lv.2-5 fronts from the approved Lv.1 masked front
+        mf = mask_variant(set_k, lvl[slot], "era_front")                # this level's masked front
+        m1 = mask_variant(set_k, 1, "era_front")                       # Lv.2-5 fronts from the approved Lv.1 masked front
         return (f"{prefix}{outfit}_front" if slot == m1 else m1) if slot == mf else mf   # Lv.1 front: from the no-mask front
     if not (pose == "stand" and yaw == 0):                           # every other angle: from the approved front
         return f"{prefix}{outfit}_front"

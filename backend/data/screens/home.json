@@ -174,10 +174,10 @@
   {
    "key": "alert_raided",
    "value": {
-    "zh_tw": "Raid：從 {name} 拿到 {coins} 金幣",
-    "zh_cn": "Raid：从 {name} 拿到 {coins} 金币",
+    "en": "Raid: got {coins} coins from {name}",
     "ja": "Raid：{name} から金貨 {coins} を獲得",
-    "en": "Raid: got {coins} coins from {name}"
+    "zh_cn": "Raid：从 {name} 拿到 {coins} 金币",
+    "zh_tw": "Raid：從 {name} 拿到 {coins} 金幣"
    }
   }
  ],
@@ -664,7 +664,7 @@
   {
    "h": 4.4,
    "w": 7.6,
-   "x": 47,
+   "x": 45,
    "y": 1.9,
    "z": 4,
    "id": "coin_plus"
@@ -680,7 +680,7 @@
   {
    "h": 4.4,
    "w": 7.6,
-   "x": 47,
+   "x": 45,
    "y": 7.7,
    "z": 4,
    "id": "gem_plus"
@@ -826,8 +826,8 @@
   {
    "h": 4.3,
    "w": 9,
-   "x": 87.25,
-   "y": 8.1,
+   "x": 59.75,
+   "y": 2.3,
    "z": 3,
    "id": "hud_capsules"
   },
@@ -850,10 +850,18 @@
   {
    "h": 4.3,
    "w": 9,
-   "x": 60.75,
+   "x": 87.25,
    "y": 8.1,
    "z": 3,
    "id": "hud_raids"
+  },
+  {
+   "h": 4.3,
+   "w": 9,
+   "x": 60.75,
+   "y": 8.1,
+   "z": 3,
+   "id": "hud_shields"
   }
  ],
  "status": "planned",
@@ -1059,6 +1067,18 @@
    },
    "note": "owner 12-01",
    "source": "balances.raid"
+  },
+  {
+   "id": "hud_shields",
+   "kind": "text",
+   "name": {
+    "en": "🧿 shields held (top bar)",
+    "ja": "🧿 護符の数（上部バー）",
+    "zh_cn": "🧿 护符数量（上方栏）",
+    "zh_tw": "🧿 護符數量（上方列）"
+   },
+   "note": "owner 12-04",
+   "source": "balances.talisman"
   }
  ],
  "settings": [],

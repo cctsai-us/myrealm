@@ -1,7 +1,9 @@
 """Step 2 of doc/era_flow.md: fill the generated values of one era.json (templates/era.json): regular maids, figure maids,
 figures, rifts. Rules: doc/era_model_owner.md; numbers: admin settings (read through the API); options: the era's own
 traits_pool and weapon list; personas: backend/data/global/personas/{maid,rift}.json; names: <era folder>/names.json. Values already present are kept.
-python script/env_run.py envs/.env.dev python script/era_gen_values.py <era.json> [base_url] [seed]
+python script/env_run.py envs/.env.dev python script/era_gen_values.py <era.json> [base_url] [seed|-] [target]
+target (owner 12-04, script/image_round.py): regular maids, non-event maids and rifts up to this many each; more than the
+Events share them in turn (owner 12-04 B: one Event may have several).
 Reads: the settings / eras API, the era.json, global/personas/*.json, <era folder>/names.json. Writes: only that era.json."""
 import json                                                          # the files
 import os                                                            # ADMIN_KEY
@@ -18,7 +20,8 @@ LANGS = ("en", "ja", "zh_tw", "zh_cn")                               # every nam
 DATA = Path(__file__).resolve().parents[1] / "backend" / "data"      # backend/data
 ERA = Path(sys.argv[1])                                              # the era.json to fill (read, then written back)
 BASE = (sys.argv[2] if len(sys.argv) > 2 else "http://localhost:4800").rstrip("/") + "/api/v1/admin"
-RNG = random.Random(int(sys.argv[3]) if len(sys.argv) > 3 else None)  # a seed makes a run repeatable
+RNG = random.Random(int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3] != "-" else None)   # a seed makes a run repeatable; "-" = none
+TARGET = int(sys.argv[4]) if len(sys.argv) > 4 else None             # owner 12-04: people per kind; None = Event count / setting
 H = {"X-Admin-Key": os.environ["ADMIN_KEY"]}                         # admin API auth (env only)
 E4 = {"en": "", "ja": "", "zh_tw": "", "zh_cn": ""}                  # no source: empty in 4 languages
 MEDIA = {"images": [], "videos": []}                                 # filled by the pool later
@@ -73,15 +76,15 @@ def stats(have: dict, lo_hi: list, stamina: int) -> dict:
 
 def names(gender: str, count: int, taken: set[str]) -> list[dict]:
     """count names of this gender drawn at random from <era folder>/names.json (templates/era/names.json);
-    none may repeat a name already used in this era, or be part of a figure's name."""
+    unused names (not used in this era, not part of a figure's name) first, then repeats (owner 12-04)."""
     if count <= 0:                                                   # nothing to draw
         return []
     pool = json.loads((ERA.parent / "names.json").read_text(encoding="utf-8"))[gender]   # 100 names of this era
     free = [n for n in pool if not any(n[k] in taken for k in LANGS)           # not used in this era
             and not any(n[k] in f for k in LANGS for f in FIG_NAMES)]          # not part of a figure's name
-    if len(free) < count:                                            # the list is too short: stop, never invent
-        sys.exit(f"names.json 的 {gender} 名字只剩 {len(free)} 個，需要 {count} 個")
-    out = RNG.sample(free, count)                                    # random, no repeats
+    out = RNG.sample(free, min(count, len(free)))                    # unused names first, random
+    again = [n for n in pool if not any(n[k] in f for k in LANGS for f in FIG_NAMES)]   # repeats: still never a figure's name
+    out += [RNG.choice(again) for _ in range(count - len(out))]      # owner 12-04: repeats are fine when they run out
     taken.update(n[k] for n in out for k in LANGS)                   # used from now on
     return out
 
@@ -110,9 +113,10 @@ taken = set(json.dumps(era).split('"'))                              # every str
 events = sum(len(s["events"]) for s in era["sites"])                 # one maid and one rift per Event
 
 mp = U["maid"]["traits_pool"]["female"]                              # maids are women
-if len(U["maid"]["list"]) > events:                                  # 11-27 #2: maids = Events, never more
-    sys.exit(f"一般女僕 {len(U['maid']['list'])} 位，多於 Event {events} 個")
-while len(U["maid"]["list"]) < events:                               # new maids up to the Event count
+want_maid = TARGET or events                                         # owner 12-04: the target, else one per Event (11-27 #2)
+if len(U["maid"]["list"]) > want_maid:                               # never more than wanted
+    sys.exit(f"一般女僕 {len(U['maid']['list'])} 位，多於 {want_maid}")
+while len(U["maid"]["list"]) < want_maid:                            # new maids up to the target
     U["maid"]["list"].append({"id": new_id(taken), "name": dict(E4), "nickname": dict(E4), "site_id": None,
                               "event_id": None, "level": level["reg_maid"], "stats": {}, "weapon": [],
                               "traits": {"look": {}}, "media": {"normal": dict(MEDIA), "battle_suit": dict(MEDIA)}})
@@ -130,7 +134,7 @@ for m in U["maid"]["list"]:                                          # regular m
     t.setdefault("battle_suit", outfit(mp["battle_suit"]))           # battle suit
 
 sets = setting("era_starter_maids")                                  # owner 12-01: {"default": 20, <era code>: n}
-want = int(sets.get(ERA.parent.name, sets["default"]))               # how many non-event maids this era has
+want = TARGET or int(sets.get(ERA.parent.name, sets["default"]))     # owner 12-04: the target, else the setting
 if len(U["starter"]["list"]) > want:                                 # never more than the setting
     sys.exit(f"非時代女僕 {len(U['starter']['list'])} 位，多於設定 {want}")
 while len(U["starter"]["list"]) < want:                              # new ones up to the setting; same shape as a regular maid, no site / event
@@ -159,9 +163,10 @@ for f in U["figure"]:                                                # figures (
     fm["weapon"] = fm.get("weapon") or [RNG.choice(weapons)]         # one weapon at random
     fm["traits"].setdefault("battle_suit", outfit(mp["battle_suit"]))   # her normal is her own outfit (step 1)
 
-if len(U["rift"]["list"]) > events:                                  # one per Event, never more
-    sys.exit(f"Rift {len(U['rift']['list'])} 位，多於 Event {events} 個")
-while len(U["rift"]["list"]) < events:                               # new rifts up to the Event count (11-27 #5)
+want_rift = TARGET or events                                         # owner 12-04: the target, else one per Event (11-27 #5)
+if len(U["rift"]["list"]) > want_rift:                               # never more than wanted
+    sys.exit(f"Rift {len(U['rift']['list'])} 位，多於 {want_rift}")
+while len(U["rift"]["list"]) < want_rift:                            # new rifts up to the target
     U["rift"]["list"].append({"id": new_id(taken), "name": dict(E4), "nickname": dict(E4), "site_id": None,
                               "event_id": None, "gender": "", "level": None,   # level: when assigned (11-28 #33)
                               "stats": {}, "weapon": [], "traits": {"look": {"female": {}, "male": {}}},
@@ -178,6 +183,13 @@ for r in U["rift"]["list"]:                                          # every rif
     lk[g] = look(rp[g]["look"], allow, lk.get(g, {}))                # his / her look, race override
     r["traits"]["normal"] = r["traits"].get("normal") or outfit(rp[g]["normal"])   # disguise clothes
     r["traits"]["battle_suit"] = r["traits"].get("battle_suit") or {}   # owner 12-01: by role (pool suits), kept; empty until assigned
+for r in U["rift"]["list"]:                                          # owner 12-01 "依角色類型": one suit per type (doc/era_content_flow.md 5)
+    if not r["traits"]["battle_suit"]:                               # not assigned yet: the suit other rifts of this type wear
+        pid = r["persona"].get("id") if isinstance(r["persona"], dict) else r["persona"]
+        same = [x["traits"]["battle_suit"] for x in U["rift"]["list"] if x["traits"].get("battle_suit")
+                and (x["persona"].get("id") if isinstance(x["persona"], dict) else x["persona"]) == pid]
+        if same:                                                     # no rift of this type has one: left empty (never invented)
+            r["traits"]["battle_suit"] = dict(same[0])
     bs = r["media"].get("battle_suit")                               # one picture set per mask level (11-28)
     if not isinstance(bs, dict) or set(bs) != {"1", "2", "3", "4", "5"}:
         r["media"]["battle_suit"] = {str(n): dict(MEDIA) for n in range(1, 6)}   # level known only when assigned
@@ -195,6 +207,11 @@ for kind in ("maid", "rift"):
     for x in people:
         if not x.get("event_id") and free:                           # not assigned yet
             x["event_id"] = free.pop(); x["site_id"] = ev_site[x["event_id"]]
+    for x in people:                                                 # owner 12-04 B: more people than Events
+        if not x.get("event_id"):                                    # still none: the Event with the fewest of this kind
+            n = {e: sum(1 for y in people if y.get("event_id") == e) for e in ev_site}   # people per Event
+            x["event_id"] = min(ev_site, key=lambda e: (n[e], RNG.random()))   # fewest first, ties at random
+            x["site_id"] = ev_site[x["event_id"]]
 dist = setting("rift_level_dist")                                    # 11-27: {"default": {"1": 25, ...}, <era code>: ...}
 counts = {int(k): v for k, v in dist.get(ERA.parent.name, dist["default"]).items()}   # how many rifts per level
 for r in U["rift"]["list"]:

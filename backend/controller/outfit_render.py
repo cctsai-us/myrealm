@@ -267,8 +267,8 @@ def team(db, ids: list[str], layout: str, sets: list[str]) -> dict:
         src = (full.get(set_name) or {}).get(sl["body_yaw"])         # this character's picture at the slot's angle
         if src is None:
             missing.append(f"{cid}：{set_name} {sl['body_yaw']}°"); continue
-        slots.append({"maid_id": cid, "src": src.path, "asset_id": str(src.id), "variant": src.variant,
-                      "pass_prompt": _her_words(src)})               # maid_id key: the worker reads it (any character id)
+        slots.append({"character_id": cid, "src": src.path, "asset_id": str(src.id), "variant": src.variant,
+                      "pass_prompt": _her_words(src)})               # any character: maid / fig / rift id (owner 12-04)
     if missing:                                                      # never generate here: approve the angle pictures first
         raise AppError(409, "team.no_pose_picture", "這些角色缺少核准的角度圖：" + "、".join(missing))
     return {"queued": _push({"id": str(uuid7()), "kind": "team", "compose_only": True, "layout": lay, "slots": slots,

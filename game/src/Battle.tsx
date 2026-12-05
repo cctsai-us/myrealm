@@ -53,7 +53,7 @@ const STANDIN: Record<string, object> = {                            // until a 
   foe_panel: { backgroundColor: 'rgba(70,16,20,0.9)', borderColor: '#d6b25e', borderWidth: 2, borderRadius: 10 },
 };
 
-export default function Battle({ maid, target, raid: raidMode, onClose }: { maid: string; target?: { era: string; event: string }; raid?: boolean; onClose: () => void }) {   // raid: opened from Raid (its screen before the fight is read)
+export default function Battle({ maid, target, raid: raidMode, onClose }: { maid: string; target?: { era: string; event: string; rift?: string | null; level?: number | null }; raid?: boolean; onClose: () => void }) {   // raid: opened from Raid (its screen before the fight is read)
   useFonts({ AoyagiReishoTitle: require('../assets/fonts/AoyagiReishoTitle.ttf'), LuckiestGuy: require('../assets/fonts/LuckiestGuy.ttf') });
   const [d, setD] = useState<Data | null>(null);
   const barH = useTopBarHeight();                                    // the shared top bar's height on this phone

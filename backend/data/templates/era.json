@@ -43,6 +43,7 @@
   "figure": "templates/era/figure.json",
   "weapon": "templates/era/weapon.json"
  },
+ "rules": "templates/era/rules.json（費用規則依時代：遊戲 › 規則 › 費用，頁面最上面選時代；沒設的項目沿用共用設定）",
  "screens": {
   "<screen>.<slot>": "str（素材庫 asset id；只放遊戲畫面裡 scope＝era 的位置）"
  }

@@ -22,8 +22,11 @@ CLIENT_KEYS = ("os", "lang", "in_client", "line_ver")                # what the 
 STATUSES = ("active", "suspended", "left")                           # also a DB check
 
 
-def sign_in(db, line_user_id: str, name: str | None, picture: str | None = None) -> Player:   # LINE token verified -> player
-    return PlayerRepo(db).upsert_sign_in(line_user_id, name, now_ms(), picture)   # race-free upsert
+def sign_in(db, provider: str, sub: str, name: str | None, picture: str | None = None) -> Player:   # token verified -> player
+    p = PlayerRepo(db).upsert_sign_in(provider, sub, name, now_ms(), picture)   # find by (provider, sub) or create
+    from controller import maid_life                                 # here: maid_life imports controllers that use this one
+    maid_life.first_grant(db, p)                                     # owner 12-04: first login = her 5 maids (once)
+    return p
 
 
 def nickname(db, p: Player) -> str:

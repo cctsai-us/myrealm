@@ -41,6 +41,7 @@ class Asset(IdMixin, AuditMixin, Base):
     figure_code: Mapped[Optional[str]] = mapped_column(Text)       # era.json universe.figure id on this picture, NULL = not a figure (0034)
     width: Mapped[Optional[int]] = mapped_column(Integer)
     height: Mapped[Optional[int]] = mapped_column(Integer)
+    opaque_box: Mapped[Optional[Any]] = mapped_column(JSONB)       # [x0, y0, x1, y1] 0..1 where not transparent (0070); NULL = not measured
     gpu_job_id: Mapped[Optional[str]] = mapped_column(Text)
     status: Mapped[str] = mapped_column(Text, nullable=False, server_default=sql_text("'pending'"))
     review_note: Mapped[Optional[str]] = mapped_column(Text)
@@ -152,6 +153,20 @@ class AssetRepo:
                    Asset.s3_key.op("~*")(r"\.(png|jpe?g|webp)$"))                   # pictures only, not glb / json
             .order_by(Asset.created_at).limit(min(max(limit, 1), 1000))))
 
+    def set_opaque_box(self, a: Asset, box: list[float] | None) -> Asset:
+        """Where the picture is not transparent (0070; not a locked column)."""
+        a.opaque_box = box                                           # e.g. [0.1836, 0.1436, 0.8154, 0.97]
+        self.db.commit()                                             # saved
+        self.db.refresh(a)                                           # what the DB holds now
+        return a
+
+    def without_opaque_box(self, limit: int) -> list[Asset]:
+        """Approved figure pictures not measured yet, oldest first (backfill)."""
+        return list(self.db.scalars(select(Asset)
+            .where(Asset.status == "approved", Asset.kind == "figure",           # approved figure pictures
+                   Asset.opaque_box.is_(None))                                   # not measured yet
+            .order_by(Asset.created_at).limit(min(max(limit, 1), 1000))))
+
     def local_only(self, limit: int) -> list[Asset]:
         """Rows whose file is only on ai-02, oldest first (for the S3 backfill)."""
         return list(self.db.scalars(select(Asset).where(Asset.storage == "local").order_by(Asset.created_at)
@@ -176,12 +191,23 @@ class AssetRepo:
         figure pictures carry no maid_id, ck_asset_owner)."""
         return list(self.db.scalars(select(Asset).where(or_(Asset.maid_id == maid_id, Asset.figure_code == maid_id))))
 
+    def of_global_maids(self) -> list[Asset]:                        # owner 12-04: 編輯 tab, no 500 cap
+        """Every picture of every non-era maid (game.maid.era_id null), newest first."""
+        from model.maid import Maid                                  # here: model.maid imports model.era
+        return list(self.db.scalars(select(Asset).join(Maid, Maid.id == Asset.maid_id)
+                    .where(Maid.era_id.is_(None)).order_by(Asset.created_at.desc())))
+
     def purge(self, rows: list[Asset]) -> None:
         """Delete these rows even when approved; only the maid delete API (0027). Staged: the caller commits."""
         self.db.execute(sql_text("SET LOCAL myrealm.purge = 'on'"))  # this transaction only
         for a in rows:
             self.db.delete(a)                                        # each row
         self.db.flush()                                              # before her maid row goes
+
+    def of_other_sets(self, keep: int) -> list[Asset]:
+        """Every picture of a set other than `keep` (variant s{k}_..., any status; owner 12-04: one pool, set 1 only)."""
+        return list(self.db.scalars(select(Asset).where(Asset.variant.op("~")(r"^s\d+_"),
+                                                        ~Asset.variant.startswith(f"s{keep}_"))))
 
     def purge_commit(self, rows: list[Asset]) -> None:
         """Delete these rows even when approved and commit (owner 12-01: an era character's old pictures)."""

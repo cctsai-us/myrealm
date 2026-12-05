@@ -7,7 +7,7 @@ import { useFonts } from 'expo-font';
 import { playerApi } from '../src/api';
 import { FriendsPage, friendsPage, friendsTexts } from '../src/AddFriend';
 import { useTopBarHeight } from '../src/TopBar';
-import { fill } from '../src/MaidCard';
+import { fill } from '../src/maidKit';
 import { listen } from '../src/live';                              // 即時推播 (owner 12-02)
 
 const ago = (t: Record<string, string>, at: number | null) => {       // 剛剛 / n 分鐘前 / n 小時前 / n 天前

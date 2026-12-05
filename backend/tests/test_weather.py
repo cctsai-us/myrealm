@@ -51,7 +51,7 @@ def test_provider_error_is_none(db, fake, monkeypatch):
 def test_district_answer_has_weather(tmp_path, monkeypatch, players, fake, put_setting):
     _, ids = fake; m, did = "T" + uuid.uuid4().hex[:10], uuid.uuid4().hex[:12]; ids.append(m)
     (tmp_path / "districts.json").write_text(json.dumps([{"id": did, "metro": m, "center": "c", "cells": []}]), encoding="utf-8")
-    (tmp_path / "metro_view.json").write_text(json.dumps([{"metro": m, "center": {"lat": 1.0, "lon": 2.0}, "area": {"heights": None}}]), encoding="utf-8")
+    (tmp_path / "metro_view.json").write_text(json.dumps([{"metro": m, "center": {"lat": 1.0, "lon": 2.0}, "area": {"heights": None, "radius_m": 1}}]), encoding="utf-8")
     monkeypatch.setattr(estate_file, "DIR", tmp_path); monkeypatch.setattr(metro_view, "FILE", tmp_path / "metro_view.json")
     put_setting("district_rules", {"ew_streets": 1})                 # any rules: restored after the test
     h, _ = players()
@@ -69,3 +69,17 @@ def test_provider_asks_local_time_and_sun(monkeypatch):              # the reque
     w = weather.meteo.now(25.0, 121.5)
     assert seen["timezone"] == "auto" and "sunrise" in seen["daily"] and "sunset" in seen["daily"]   # local zone, today's sun
     assert (w["time"], w["sunrise"], w["sunset"], w["timezone"], w["utc_offset_s"]) == ("2026-12-05T04:45", "2026-12-05T06:24", "2026-12-05T17:04", "Asia/Taipei", 28800)
+
+
+def test_weather_only_and_every_s(tmp_path, monkeypatch, players, fake, put_setting):
+    calls, ids = fake; m, did = "T" + uuid.uuid4().hex[:10], uuid.uuid4().hex[:12]; ids.append(m)
+    (tmp_path / "districts.json").write_text(json.dumps([{"id": did, "metro": m, "center": "c", "cells": []}]), encoding="utf-8")
+    (tmp_path / "metro_view.json").write_text(json.dumps([{"metro": m, "center": {"lat": 1.0, "lon": 2.0}, "area": {"heights": None, "radius_m": 1}}]), encoding="utf-8")
+    monkeypatch.setattr(estate_file, "DIR", tmp_path); monkeypatch.setattr(metro_view, "FILE", tmp_path / "metro_view.json")
+    put_setting("district_rules", {"ew_streets": 1})                 # any rules: restored after the test
+    h, _ = players()
+    assert client.get(f"/api/v1/player/districts/{did}", headers=h).json()["weather_every_s"] == 60   # = weather_rules.ttl_s
+    r = client.get(f"/api/v1/player/districts/{did}/weather", headers=h)
+    assert r.status_code == 200 and r.json() == {"weather": FAKE}    # the weather only
+    assert calls == [(1.0, 2.0)]                                     # second ask = the cached copy
+    assert client.get(f"/api/v1/player/districts/nope{did}/weather", headers=h).status_code == 404   # unknown district

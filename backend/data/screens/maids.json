@@ -120,10 +120,10 @@
   {
    "key": "unpaid",
    "value": {
-    "en": "Unpaid {n} days",
-    "ja": "未払い {n} 日",
-    "zh_cn": "欠薪 {n} 天",
-    "zh_tw": "欠薪 {n} 天"
+    "zh_tw": "欠薪 {n} 天，共 ${x}",
+    "zh_cn": "欠薪 {n} 天，共 ${x}",
+    "ja": "未払い {n} 日、計 ${x}",
+    "en": "Unpaid {n} days, ${x} total"
    }
   },
   {
@@ -241,6 +241,51 @@
     "ja": "まだメイドがいません",
     "zh_cn": "还没有女仆",
     "zh_tw": "還沒有女僕"
+   }
+  },
+  {
+   "key": "train_send",
+   "value": {
+    "zh_tw": "送 {maid} 去上 {stat} 課（Lv.{lv}）",
+    "zh_cn": "送 {maid} 去上 {stat} 课（Lv.{lv}）",
+    "ja": "{maid} を {stat} の授業へ（Lv.{lv}）",
+    "en": "Send {maid} to {stat} class (Lv.{lv})"
+   }
+  },
+  {
+   "key": "train_fee",
+   "value": {
+    "zh_tw": "經費",
+    "zh_cn": "经费",
+    "ja": "経費",
+    "en": "Fee"
+   }
+  },
+  {
+   "key": "train_time",
+   "value": {
+    "zh_tw": "時間：{h} 小時 {m} 分",
+    "zh_cn": "时间：{h} 小时 {m} 分",
+    "ja": "時間：{h} 時間 {m} 分",
+    "en": "Time: {h} h {m} min"
+   }
+  },
+  {
+   "key": "train_left",
+   "value": {
+    "zh_tw": "這一級還能上 {n} 次",
+    "zh_cn": "这一级还能上 {n} 次",
+    "ja": "このレベルであと {n} 回",
+    "en": "{n} more at this level"
+   }
+  },
+  {
+   "key": "train_go",
+   "value": {
+    "zh_tw": "送去上課",
+    "zh_cn": "送去上课",
+    "ja": "授業へ",
+    "en": "Send"
    }
   }
  ],

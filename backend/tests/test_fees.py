@@ -84,3 +84,35 @@ def test_player_level_of_player(admin_h, players, put_setting):       # owner 12
     assert (n["spin"], n["coin_slot"], n["coin_fee"], n["visit"], n["event"]) == (3, 60, 30, 3, 0)   # visit: her sign-in + 2
     assert r["xp"] == 3 * 10 + 60 * 0.5 + 3 * 1 - 30 * 0.1 and r["level"] == 1   # 60 xp < 100 * 2: Lv.1
     assert c.get(f"/api/v1/admin/player-level/player/{uuid.uuid4()}", headers=admin_h).status_code == 404
+
+
+# ---------- Attack (owner 12-05): fee = X x max(levels), payout drawn by prob ----------
+
+def test_attack_formula_x_times_max_level():
+    from controller import fees
+    r = {"attack": {"fee": "X * max(Lv, fLv)"}}                      # owner 12-05: editable, on 費用 › 經費公式
+    fees.check(r)                                                    # X Lv fLv are allowed names
+    assert fees.fee(r, "attack", {}, {}, 0, X=1000, Lv=2, fLv=5) == 5000 and fees.fee(r, "attack", {}, {}, 0, X=1000, Lv=4, fLv=1) == 4000
+    assert fees.fee(r, "attack", {}, {}, 0, X=None, Lv=2, fLv=5) is None   # X not set: no fee yet (old rules)
+
+
+def test_attack_payout_follows_prob():
+    import random
+    from collections import Counter
+    from controller import fees
+    r = {"x": 1, "payout": [3, 5, 10, 15, 20], "prob": [0.5, 0.3, 0.1, 0.08, 0.02]}
+    rnd, n = random.Random(7), 20000
+    c = Counter(fees.attack_payout(r, rnd) for _ in range(n))
+    for v, p in zip(r["payout"], r["prob"]):
+        assert abs(c[float(v)] / n - p) < 0.01                       # each multiplier near its odds
+
+
+def test_attack_rules_refused_when_bad():
+    import pytest
+    from controller import fees
+    from helper.errors import AppError
+    fees.check_attack({"x": 1000, "payout": [3, 5], "prob": [0.5, 0.5]})   # fine
+    for bad in ({"x": -1, "payout": [3], "prob": [1]}, {"x": 1, "payout": [3, 5], "prob": [1]},
+                {"x": 1, "payout": [3, 5], "prob": [0.5, 0.4]}, {"x": 1, "payout": [3], "prob": [1], "y": 2}):
+        with pytest.raises(AppError):
+            fees.check_attack(bad)

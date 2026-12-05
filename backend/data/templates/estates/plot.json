@@ -1,0 +1,20 @@
+[
+ {
+  "id": "str（12 個英文字母）",
+  "commerce": "str（commerce.json 的 id）",
+  "square_id": "str（街名 zh_tw＋格號，例如 市府路12）",
+  "street": {
+   "en": "str",
+   "ja": "str",
+   "zh_tw": "str",
+   "zh_cn": "str"
+  },
+  "no": "int（格號，沿街一側由 1 起，到街尾繞到另一側接著編）",
+  "side": "int（-1／1：在街的哪一側）",
+  "lat": "float",
+  "lon": "float（格子臨街邊的中點）",
+  "rot_deg": "float（朝街方向，0＝北；由格子門前那一段街算出）",
+  "w_m": "float（臨街寬＝commerce.plot_w_m）",
+  "building": "str|null（占用這格的建築 id；null＝空地）"
+ }
+]

@@ -1,0 +1,44 @@
+{
+ "name": {
+  "en": "Attack pop-up",
+  "ja": "Attack ポップアップ",
+  "zh_tw": "Attack 彈窗",
+  "zh_cn": "Attack 弹窗"
+ },
+ "steps": [
+  {
+   "do": "wait",
+   "ms": 6000
+  },
+  {
+   "do": "tap",
+   "screen": "home",
+   "box": "hud_attacks",
+   "stage": "top",
+   "then_ms": 3000
+  },
+  {
+   "do": "read",
+   "api": "/sortie",
+   "as": "s"
+  },
+  {
+   "do": "tap",
+   "screen": "sortie",
+   "box": "next",
+   "then_ms": 1200
+  },
+  {
+   "do": "tap",
+   "screen": "sortie",
+   "box": "go_button",
+   "capture": "/player/battle/preview",
+   "as": "pop",
+   "then_ms": 3000
+  },
+  {
+   "do": "wait",
+   "ms": 15000
+  }
+ ]
+}

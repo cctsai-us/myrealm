@@ -7,7 +7,7 @@ from fastapi import APIRouter, Body, Depends, Query
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-from controller import battle, econ_sim, estate_area, metro, metro_view, weather, raid, schema, gpu_status, image_check, maid, outfit_render, render_log, maid_life, npc, screen, setting, theme, workflow   # + render workflows, game screens, themes (11-29); 我的莊園 › 都市管理 metro (12-02); GPU status, maid life, NPC players (12-01)
+from controller import battle, commerce, district, econ_sim, estate_area, metro, metro_view, stars, weather, raid, schema, gpu_status, image_check, maid, outfit_render, render_log, maid_life, maid_state, npc, screen, setting, theme, workflow   # + render workflows, game screens, themes (11-29); 我的莊園 › 都市管理 metro (12-02); GPU status, maid life, NPC players (12-01)
 from core.database import get_db
 from dependency.admin import admin
 
@@ -137,6 +137,22 @@ def choose_workflow(step: str, code: str = Body(..., embed=True), db: Session = 
 @router.put("/workflows/{code}/config")                              # edit one workflow's config (file + DB), owner 11-29
 def workflow_config(code: str, config: dict[str, Any] = Body(...), db: Session = Depends(get_db)) -> dict:
     return workflow.save_config(db, code, config)
+
+
+@router.get("/stamina-regen/preview")                                 # owner 12-05: 角色屬性 page, minutes to full by level (nothing stored)
+def stamina_regen_preview(formula: str = Query(..., max_length=500), db: Session = Depends(get_db)) -> dict:
+    return maid_state.regen_table(db, formula)
+
+
+@router.get("/pay/preview")                                          # owner 12-05: 角色屬性 page, wage / bonus / debt by level (nothing stored)
+def pay_preview(wage: str = Query(..., max_length=500), bonus: str = Query(..., max_length=500), days: int | None = Query(None, ge=0, le=365),
+                db: Session = Depends(get_db)) -> dict:
+    return maid_life.pay_table(db, wage, bonus, days)
+
+
+@router.get("/training/preview")                                     # owner 12-05: 角色屬性 page, training results by level (nothing stored)
+def training_preview(rules: str = Query(..., max_length=2000), db: Session = Depends(get_db)) -> dict:
+    return maid_life.training_preview(db, rules)
 
 
 @router.get("/settings")
@@ -355,6 +371,76 @@ def metro_view_get(metro_id: str, db: Session = Depends(get_db)) -> dict:
 @router.put("/metros/{metro_id}/view")                               # save them; 400 with the field's path when wrong
 def metro_view_put(metro_id: str, body: dict = Body(...), db: Session = Depends(get_db)) -> dict:
     return {"view": metro_view.put(db, metro_id, body)}              # what the file holds after the write
+
+
+@router.get("/commerce")                                             # 商業區 (owner 12-05): a metro's areas + streets
+def commerce_list(metro: str = Query(...), db: Session = Depends(get_db)) -> dict:
+    return {"commerce": commerce.of_metro(db, metro)}
+
+
+@router.post("/commerce")                                            # a new area; 400 with the field's path when wrong
+def commerce_new(body: dict = Body(...), db: Session = Depends(get_db)) -> dict:
+    return {"commerce": commerce.put(db, None, body)}
+
+
+@router.put("/commerce/{cid}")                                       # replace one area
+def commerce_put(cid: str, body: dict = Body(...), db: Session = Depends(get_db)) -> dict:
+    return {"commerce": commerce.put(db, cid, body)}
+
+
+@router.get("/commerce/{cid}")                                       # one area + streets
+def commerce_get(cid: str, db: Session = Depends(get_db)) -> dict:
+    return {"commerce": commerce.get(db, cid)}
+
+
+@router.get("/commerce/{cid}/buildings")                             # its buildings
+def commerce_buildings(cid: str, db: Session = Depends(get_db)) -> dict:
+    return {"buildings": commerce.for_player(db, cid)}           # + x, z like the app (the preview draws them)
+
+
+@router.post("/commerce/{cid}/buildings/import")                     # the whole list at once (replaces it)
+def commerce_import(cid: str, body: list = Body(...), db: Session = Depends(get_db)) -> dict:
+    return commerce.import_all(db, cid, body)                        # {"count": n}
+
+
+@router.post("/commerce/{cid}/buildings")                            # 蓋一棟
+def building_new(cid: str, body: dict = Body(...), db: Session = Depends(get_db)) -> dict:
+    return {"building": commerce.build(db, cid, body)}
+
+
+@router.get("/commerce/{cid}/plots")                                 # its squares (owner 12-05)
+def commerce_plots(cid: str, db: Session = Depends(get_db)) -> dict:
+    return {"plots": commerce.plots(db, cid)}
+
+
+@router.post("/commerce/{cid}/plots/build")                          # 建格子: {setback_m}; replaces the squares
+def commerce_plots_build(cid: str, body: dict = Body(...), db: Session = Depends(get_db)) -> dict:
+    return commerce.build_plots(db, cid, body.get("setback_m"))      # {"count": n}
+
+
+@router.post("/commerce/{cid}/place")                                # 放一棟 on squares: {square_id, n, d_m, …}
+def commerce_place(cid: str, body: dict = Body(...), db: Session = Depends(get_db)) -> dict:
+    return commerce.place(db, cid, body)                             # {"building", "check"}
+
+
+@router.patch("/buildings/{bid}")                                    # 改一棟
+def building_patch(bid: str, body: dict = Body(...), db: Session = Depends(get_db)) -> dict:
+    return {"building": commerce.change(db, bid, body)}
+
+
+@router.delete("/buildings/{bid}")                                   # 拆一棟
+def building_delete(bid: str, db: Session = Depends(get_db)) -> dict:
+    return commerce.tear_down(db, bid)
+
+
+@router.put("/stars")                                                # 星表匯入 (owner 12-04 "B"): the whole list; 400 with the field
+def stars_put(body: list = Body(...)) -> dict:
+    return stars.put(body)                                           # {"count": n}
+
+
+@router.get("/metros/{metro_id}/preview")                            # Metros 預覽: what the player gets for this metro (owner 12-04)
+def metro_preview(metro_id: str, db: Session = Depends(get_db)) -> dict:
+    return district.preview(db, metro_id)                            # 404 district.none when it has no district
 
 
 @router.post("/metros/{metro_id}/weather/refresh")                   # drop the cached weather, fetch it again (owner 12-04)

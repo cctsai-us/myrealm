@@ -1,0 +1,6 @@
+{"name": {"en": "Envelope inbox", "ja": "封筒の受信箱", "zh_tw": "信封收件匣", "zh_cn": "信封收件箱"},
+ "steps": [
+  {"do": "wait", "ms": 6000},
+  {"do": "tap", "screen": "home", "box": "hud_attacks", "stage": "top", "then_ms": 3000},
+  {"do": "wait", "ms": 15000}
+ ]}

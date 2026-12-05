@@ -102,6 +102,18 @@ def reply(db, run: str, issue: str, who: str, text: str) -> dict:
     return x
 
 
+def set_minutes(db, run: str, minutes: float) -> dict:
+    """Owner 12-04: type a run's minutes on its page (old runs have none); stored in its report.json."""
+    d = _run(db, run)                                                # checked name
+    r = _report(d)
+    if r is None:
+        raise AppError(404, "e2e.no_report", "這次測試沒有報告")
+    r["minutes"] = minutes                                           # only this field changes
+    tmp = d / "report.json.tmp"
+    tmp.write_text(json.dumps(r, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(d / "report.json")                                   # whole file or nothing
+    return {"minutes": minutes}
+
 def shot(db, run: str, name: str) -> Path:
     """A screenshot file of the run (png only, inside the run folder)."""
     d = _run(db, run)

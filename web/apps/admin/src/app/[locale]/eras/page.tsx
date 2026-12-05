@@ -10,7 +10,7 @@ import Pager, { pageOf, usePageSize } from '@/components/Pager';                
 
 type T = { zh?: string | null } & Name;                              // old {zh} names + 4-language names
 type Counts = { sites: number; events: number; maids: number; figures: number; rifts: number; weapons: number };
-type Era = { id: string; code: string; no: number; region_zh: string; name: T; years: string; counts: Counts | null };
+type Era = { id: string; code: string; no: number; region_zh: string; name: T; years: string; counts: Counts | null; published: boolean };   // published: owner 12-04 toggle
 type Result = { imported: { code: string; sites: number; events: number }[]; skipped: { code: string; why: string }[]; diff?: string[] };   // diff: owner 12-03
 
 export default function ErasPage() {
@@ -25,6 +25,9 @@ export default function ErasPage() {
 
   const load = () => api<Era[]>('/eras').then(setEras).catch((e) => setMsg(e.message));   // read the list
   useEffect(() => { load(); }, []);                                  // once
+
+  const toggle = (e: Era) => api(`/eras/${e.code}/published`, { method: 'PUT', headers: { 'Content-Type': 'application/json' },   // owner 12-04: era publish toggle
+    body: JSON.stringify({ on: !e.published }) }).then(load).catch((x) => setMsg(x.message));   // read the list again
 
   const doImport = (code: string) => {                               // owner 12-02: this row's era only
     setBusy(true); setRes((o) => ({ ...o, [code]: t('importing') })); // this row shows it is running
@@ -46,7 +49,7 @@ export default function ErasPage() {
       {msg && <div className="my-2 rounded bg-slate-100 p-2 text-sm">{msg}</div>}
       <table className="mt-2 w-fit bg-white text-sm">
         <thead className="text-left text-slate-500">
-          <tr>{['no', 'name', 'years', 'region', 'stored', '', 'result'].map((c) => <th key={c} className="border-b p-2">{c && t(c)}</th>)}</tr>
+          <tr>{['no', 'name', 'years', 'region', 'stored', 'published', '', 'result'].map((c) => <th key={c} className="border-b p-2">{c && t(c)}</th>)}</tr>
         </thead>
         <tbody>
           {pageOf(eras, page, size).map((e) => (
@@ -56,6 +59,9 @@ export default function ErasPage() {
               <td className="p-2">{e.years}</td>
               <td className="p-2">{e.region_zh}</td>
               <td className="p-2">{e.counts ? t('counts', e.counts) : t('notImported')}</td>
+              <td className="p-2">{/* owner 12-04: publish toggle */}<button onClick={() => toggle(e)} role="switch" aria-checked={e.published}
+                className={`relative h-5 w-9 rounded-full ${e.published ? 'bg-emerald-600' : 'bg-slate-300'}`}>
+                <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white transition-all ${e.published ? 'left-[18px]' : 'left-0.5'}`} /></button></td>
               <td className="p-2"><Link href={`/${locale}/eras/${e.code}`}
                   className="rounded border px-3 py-1 hover:bg-slate-100">{t('edit')}</Link>
                 <Link href={`/${locale}/eras/${e.code}/characters`}                  // owner 12-01: this era's characters

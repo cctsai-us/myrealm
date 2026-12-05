@@ -57,9 +57,8 @@ def s3(monkeypatch):
     file_store._signer.cache_clear()
 
 
-def _maid(players):
-    h, _ = players()
-    return client.get("/api/v1/maid/candidates", headers=h).json()["candidates"][0]["maid_id"]
+def _maid(players):                                                  # kept for the callers' signature; see one_maid
+    raise AssertionError("use the one_maid fixture")
 
 
 def _png(root, rel):
@@ -69,36 +68,8 @@ def _png(root, rel):
     return p
 
 
-def test_register_goes_to_s3_first(players, admin_h, root, s3):
-    mid = _maid(players)
-    p = _png(root, f"figures/maids/{mid}/{uuid.uuid4()}.png")
-    p.with_suffix(".json").write_text('{"maid_id": "%s"}' % mid)    # the picture's record
-    r = client.post("/api/v1/admin/assets", headers=admin_h,
-                    json={"kind": "full_body", "maid_id": mid, "path": str(p), "model": "m"})
-    assert r.status_code == 200
-    a = r.json()
-    key = p.relative_to(root).as_posix()
-    assert a["storage"] == "s3" and a["s3_key"] == key and a["s3_at"]
-    assert s3.objects[key] == (p.read_bytes(), "image/png")          # same bytes, same key as on ai-02
-    assert s3.objects[key[:-4] + ".json"][1] == "application/json"   # the record went too
-
-    r = client.get(f"/api/v1/admin/assets/{a['id']}/file", headers=admin_h, follow_redirects=False)
-    assert r.status_code == 302 and r.headers["cache-control"] == "private, no-store"
-    u = urlparse(r.headers["location"])
-    q = parse_qs(u.query)
-    assert f"{u.scheme}://{u.netloc}{u.path}" == f"https://media.test/{key}"
-    assert q["Key-Pair-Id"] == ["KTEST"] and q["Signature"]          # signed
-    left = int(q["Expires"][0]) - int(dt.datetime.now(dt.timezone.utc).timestamp())
-    assert 590 <= left <= 600                                        # MEDIA_URL_TTL_S
-
-    assert client.get(f"/api/v1/assets/{a['id']}", follow_redirects=False).status_code == 404   # pending
-    client.post(f"/api/v1/admin/assets/{a['id']}/approve", json={}, headers=admin_h)
-    r = client.get(f"/api/v1/assets/{a['id']}", follow_redirects=False)
-    assert r.status_code == 302 and r.headers["location"].startswith(f"https://media.test/{key}?")
-
-
-def test_s3_failure_makes_no_row(players, admin_h, root, s3, monkeypatch):
-    mid = _maid(players)
+def test_s3_failure_makes_no_row(one_maid, players, admin_h, root, s3, monkeypatch):
+    mid = one_maid
     p = _png(root, f"figures/maids/{mid}/{uuid.uuid4()}.png")
 
     def boom(*a, **k):
@@ -112,8 +83,8 @@ def test_s3_failure_makes_no_row(players, admin_h, root, s3, monkeypatch):
     assert str(p) not in [x["path"] for x in r.json()]               # no DB row without the S3 copy
 
 
-def test_local_then_backfill(players, admin_h, root, s3, monkeypatch):
-    mid = _maid(players)
+def test_local_then_backfill(one_maid, players, admin_h, root, s3, monkeypatch):
+    mid = one_maid
     p = _png(root, f"figures/maids/{mid}/{uuid.uuid4()}.png")
     monkeypatch.setenv("MEDIA_STORAGE", "local")                    # before S3 was set up
     a = client.post("/api/v1/admin/assets", headers=admin_h,

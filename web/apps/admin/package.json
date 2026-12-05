@@ -8,12 +8,18 @@
     "start": "next start -H localhost -p 5000"
   },
   "dependencies": {
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.2.2",
+    "@takram/three-atmosphere": "0.19.1",
     "d3-geo": "3.1.2",
     "embla-carousel-react": "8.6.0",
     "next": "^16.4.6",
     "next-intl": "^4.14.10",
+    "postprocessing": "6.39.6",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
+    "three": "0.187.0",
     "topojson-client": "3.1.0",
     "world-atlas": "2.0.2"
   },

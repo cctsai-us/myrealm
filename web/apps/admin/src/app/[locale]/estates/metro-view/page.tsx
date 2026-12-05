@@ -23,6 +23,7 @@ export default function MetroViewPage() {
     api<{ schema: Record<string, unknown>[] }>('/schemas/estates/metro_view.json').then((s) => setSpec(s.schema[0])).catch((e) => setMsg(e.message));
   }, []);
   useEffect(() => { if (id) api<{ view: Record<string, unknown> | null }>(`/metros/${id}/view`).then((r) => setV(r.view ?? {})).catch((e) => setMsg(e.message)); }, [id]);
+  useEffect(() => { if (id && v) localStorage.setItem(`metro_view_preview:${id}`, JSON.stringify(v)); }, [id, v]);   // the preview window reads it live
   const save = () => api<{ view: Record<string, unknown> }>(`/metros/${id}/view`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v) })
     .then((r) => { setV(r.view); setMsg(t('saved')); }).catch((e) => setMsg(e.message));   // 400: the field's path
   return <div className="space-y-4"><Breadcrumbs />
@@ -32,6 +33,7 @@ export default function MetroViewPage() {
     {id && <span className="ml-3 text-sm text-slate-600">{`region：${region(metros.find((m) => m.id === id)?.country ?? '')}`}</span>}{/* as on 都市管理 */}
     {msg && <div className="text-sm text-slate-600">{msg}</div>}
     {spec && v && <><SchemaForm spec={spec} value={v} skip={SKIP} readonly={RO} onChange={setV} />
-      <button className="rounded bg-blue-600 px-4 py-1 text-white" onClick={save}>{t('save')}</button></>}
+      <button className="rounded bg-blue-600 px-4 py-1 text-white" onClick={save}>{t('save')}</button>
+      <button className="ml-2 rounded border px-4 py-1" onClick={() => window.open(`${location.pathname.replace(/\/$/, '')}/preview?metro=${id}`, `metro_preview_${id}`)}>{t('preview')}</button></>}{/* new window, unsaved values */}
   </div>;
 }

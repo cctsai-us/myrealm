@@ -25,7 +25,7 @@
   "zh_tw": "讓圖 1 的人物擺出跟圖 2 人物完全相同的姿勢。不要改變圖 1 人物的畫風和背景。新姿勢要跟要模仿的姿勢精確到像素。手臂、頭和腿的位置要跟要模仿的姿勢相同。頭部傾斜和視線要跟圖 2 的人物一致。去掉圖 2 的背景，換成圖 1 的背景。全身。不要改變圖 1 人物的身分，保持他的外貌不變。成年 {gender}，{look}，{outfit}",
   "zh_cn": "让图 1 的人物摆出跟图 2 人物完全相同的姿势。不要改变图 1 人物的画风和背景。新姿势要跟要模仿的姿势精确到像素。手臂、头和腿的位置要跟要模仿的姿势相同。头部倾斜和视线要跟图 2 的人物一致。去掉图 2 的背景，换成图 1 的背景。全身。不要改变图 1 人物的身分，保持他的外貌不变。成年 {gender}，{look}，{outfit}"
  },
- "figure_base_workflow": "figure_base_qwen2512",
+ "figure_base_workflow": "",
  "sites": [
   {
    "id": "wZkyozggPYUU",
@@ -42506,10 +42506,10 @@
         "zh_cn": "目眦尽裂、迸发熊熊怒火与视死如归气魄的怒目铜铃眼型"
        },
        "eye_color": {
-        "en": "deep blood-streaked dark hazel",
-        "ja": "血走った深みのある暗い黄褐色",
-        "zh_tw": "布滿血絲、凶悍幽沉的深赤褐色",
-        "zh_cn": "布满血丝、凶悍幽沉的深赤褐色"
+        "en": "deep dark hazel",
+        "ja": "深いはしばみ色",
+        "zh_tw": "深褐色",
+        "zh_cn": "深褐色"
        },
        "brows": {
         "en": "bristling inverted broom-like black brows pointing upward",
@@ -43694,10 +43694,10 @@
      "look": {
       "male": {
        "age": {
-        "en": "54 years old",
-        "ja": "54歳",
-        "zh_tw": "54歲",
-        "zh_cn": "54岁"
+        "en": "45 years old",
+        "ja": "45歳",
+        "zh_tw": "45歲",
+        "zh_cn": "45岁"
        },
        "height": {
         "en": "184",
@@ -43706,28 +43706,28 @@
         "zh_cn": "184"
        },
        "figure": {
-        "en": "tall emaciated dignified chancellor frame frail with terminal illness yet upright in devotion",
-        "ja": "重い病に身を削られ極度に痩せ細りながらも気骨と威厳を失わぬ孤高の長身",
-        "zh_tw": "頎長消瘦、長年鞠躬盡瘁殫精竭慮致骨相嶙峋卻依然端正挺拔的丞相身姿",
-        "zh_cn": "颀长消瘦、长年鞠躬尽瘁殚精竭虑致骨相嶙峋却依然端正挺拔的丞相身姿"
+        "en": "tall slender upright scholar-statesman frame, healthy and composed",
+        "ja": "背が高くすらりとした、健康で落ち着いた文臣の体つき",
+        "zh_tw": "頎長挺拔、健康從容的文臣身姿",
+        "zh_cn": "颀长挺拔、健康从容的文臣身姿"
        },
        "face": {
-        "en": "gaunt noble ascetic face with hollow cheeks, clear high forehead, and transcendent tragic beauty",
-        "ja": "頬はこけ衰弱の色を隠せぬものの清廉で気品に満ちた高い額を持つ崇高な面貌",
-        "zh_tw": "顴骨微凸、兩頰深陷卻清矍俊朗如謫仙入凡的超拔悲劇美感面龐",
-        "zh_cn": "颧骨微凸、两颊深陷却清矍俊朗如谪仙入凡的超拔悲剧美感面庞"
+        "en": "refined oval face with clear high forehead and calm handsome features",
+        "ja": "広く澄んだ額と端正で穏やかな顔立ちの整った卵形の顔",
+        "zh_tw": "天庭飽滿、清秀沉穩的鵝蛋臉",
+        "zh_cn": "天庭饱满、清秀沉稳的鹅蛋脸"
        },
        "eye_shape": {
-        "en": "profound luminous deep-set eyes carrying the cosmic weight of an empire",
-        "ja": "三国の運命を背負い深く澄み渡りつつも尽きゆく命を宿す深邃な目",
-        "zh_tw": "深邃如洗、洞悉乾坤興亡卻掩映將星欲落之蒼涼沈痛的澄澈神目",
-        "zh_cn": "深邃如洗、洞悉乾坤兴亡却掩映将星欲落之苍凉沉痛的澄澈神目"
+        "en": "bright sharp intelligent eyes full of life and calm confidence",
+        "ja": "生気に満ちた聡明で鋭い目",
+        "zh_tw": "炯炯有神、睿智明亮而充滿生氣的雙目",
+        "zh_cn": "炯炯有神、睿智明亮而充满生气的双目"
        },
        "eye_color": {
-        "en": "clear deep dark obsidian with sorrowful glint",
-        "ja": "澄み切った深い憂いを秘めた黒曜石色",
-        "zh_tw": "明潤沉靜卻飽含悲憫滄桑的清曜黑色",
-        "zh_cn": "明润沉静却饱含悲悯沧桑的清曜黑色"
+        "en": "clear bright black with a lively glint",
+        "ja": "生き生きとした輝きのある澄んだ黒色",
+        "zh_tw": "明亮有神的黑色",
+        "zh_cn": "明亮有神的黑色"
        },
        "brows": {
         "en": "slender straight elegant grey-frosted scholar brows with faint wistful furrow",
@@ -43736,10 +43736,10 @@
         "zh_cn": "修长如墨裁且微染雪霜、常带悲天悯人之态的清隽卧蚕眉"
        },
        "skin": {
-        "en": "pallid translucent parchment-like white skin drained by cold northern winds and exhaustion",
-        "ja": "五丈原の夜風と過労により血色を失い紙のように青白く透き通った肌",
-        "zh_tw": "五丈原朔風所侵、極度耗損氣血致如素絹白玉般的病弱蒼白膚質",
-        "zh_cn": "五丈原朔风所侵、极度耗损气血致如素绢白玉般的病弱苍白肤质"
+        "en": "weathered aged skin with deep wrinkles and a healthy warm tone",
+        "ja": "深い皺のある年季の入った健康的で温かみのある肌",
+        "zh_tw": "歷經風霜、皺紋深刻而氣色溫潤健康的老年膚質",
+        "zh_cn": "历经风霜、皱纹深刻而气色温润健康的老年肤质"
        },
        "hair_length": {
         "en": "waist-length gathered immaculately into a sage scholar topknot",
@@ -43754,10 +43754,10 @@
         "zh_cn": "纤细柔弱、因操劳过度而大半斑白易落的霜丝直发"
        },
        "hair_color": {
-        "en": "predominantly silver-white with remnants of faded black",
-        "ja": "わずかに薄黒を残す銀白の霜髪",
-        "zh_tw": "蒼茫如雪且僅餘稀落殘墨的霜白銀絲",
-        "zh_cn": "苍茫如雪且仅余稀落残墨的霜白银丝"
+        "en": "deep black with a few grey strands at the temples",
+        "ja": "こめかみに少し白髪の混じる深い黒",
+        "zh_tw": "烏黑、兩鬢微見幾絲白髮",
+        "zh_cn": "乌黑、两鬓微见几丝白发"
        },
        "mole": {
         "en": "none",
@@ -43766,16 +43766,16 @@
         "zh_cn": "无"
        },
        "features": {
-        "en": "long flowing elegant silver-white beard reaching upper chest and faint cough-worn lips",
-        "ja": "胸元まで流れる美しく整えられた白銀の長髭と咳に苦しむかすかな唇",
-        "zh_tw": "長垂至胸前、飄逸潔淨的雪白五綹清修美髯與蒼白微乾的雙唇",
-        "zh_cn": "长垂至胸前、飘逸洁净的雪白五绺清修美髯与苍白微干的双唇"
+        "en": "long neat black beard reaching upper chest, calm closed lips",
+        "ja": "胸元まで届く整った黒い長いひげ、穏やかに結んだ唇",
+        "zh_tw": "長及胸前、修整齊的黑色長鬚，雙唇沉穩",
+        "zh_cn": "长及胸前、修整齐的黑色长须，双唇沉稳"
        },
        "expression": {
-        "en": "sublime tragic resolve knowing the end approaches yet laboring till death for his sworn lord",
-        "ja": "天命の限界を悟りつつも主君への誓いに殉じ尽くさんとする至高の哀愁と崇高な決意",
-        "zh_tw": "知天命難違卻死守先帝重託、鞠躬盡瘁死而後已的聖哲悲壯堅毅神容",
-        "zh_cn": "知天命难违却死守先帝重托、鞠躬尽瘁死而后已的圣哲悲壮坚毅神容"
+        "en": "serene confident wisdom, calm and composed",
+        "ja": "穏やかで自信に満ちた知性、落ち着いた表情",
+        "zh_tw": "從容自信、睿智沉穩的神情",
+        "zh_cn": "从容自信、睿智沉稳的神情"
        }
       },
       "female": {}

@@ -96,6 +96,6 @@ def save(db, player_id: uuid.UUID, era: str, ids: list[str], k: int) -> dict:
     for sid in want - set(held):
         x = listed[sid]                                              # owner 12-02: ticked = given, picture or not
         maid_life.hire(r, p.id, Maid(id=sid, kind="persona", status="approved", era_id=e.id,
-                                     data=maid_life.maid_data(x)), now)   # as starting(); first wage tomorrow
+                                     data=maid_life.maid_data(x)), now, "assigned", {"era": era})   # as starting(); first wage tomorrow
     r.commit()                                                       # all or none (set + maids)
     return view(db, player_id, era)

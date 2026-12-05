@@ -2,12 +2,16 @@
 stat (era.json event "prefer"); the battle screen plays the stamina timeline and the clock, then shows the result on the
 same screen. One fight at a time per player. Every DB read / write goes through BattleRepo, pbl and the other
 controllers; this module never imports sqlalchemy or touches db.* (MVC, owner 11-27). Rules: setting battle_rules;
-rewards: setting battle_rewards (both edited on the admin 對戰 page)."""
+rewards: battle_rewards by era (owner 12-05: era.json rules, else the shared setting; admin 費用 page)."""
+import json                                                          # the Attack pop-up's draw in Redis
 import math                                                          # skip price per started minute
 import random                                                        # seeded fights, the demo foe
 import uuid                                                          # ids
 
-from controller import asset, era as era_c, fees, letter, live, maid_life, maid_state, pbl, player, setting, sortie   # era.json, the event's rift, live push, my maids, stats, ledger, owners, settings, fee
+from uuid_utils.compat import uuid7                                  # the fight's id, known before it is stored (its escrow book)
+
+from controller import asset, era as era_c, fees, letter, scene, live, maid_life, maid_log, maid_state, pbl, player, setting, sortie   # era.json, the event's rift, live push, my maids, stats, ledger, owners, settings, fee
+from core.redis import get_redis                                     # the Attack pop-up's draw (owner 12-05)
 from helper import formula                                           # battle_rules.stat_formula (owner 12-02)
 from helper.errors import AppError                                   # 4xx answers
 from helper.time import now_ms                                       # clocks
@@ -65,6 +69,28 @@ def _curve(seed: int, side: str, steps: int, f: float) -> float:
         at += x
     return 1.0
 
+def attack_fight(ar: dict | None, me: dict, foe: dict, prefer: str | None, rounds: int) -> dict:
+    """Owner 12-05: an Attack (players only) has no dice. me / foe: {stat: {value, level}}. In the event's stat: the
+    higher level wins; same -> the higher stamina level; same -> the higher points ((level - 1) x 100 + value, e.g. 15 at
+    Lv.2 = 115); all the same -> mine (as simulate). My stamina left = int(x x my stamina) with x from
+    attack_rules.stamina_left by points diff (mine - foe's) >= diff_min; not set: all kept on a win, 0 on a loss. The foe
+    ends at 0 when I win, else keeps hers. Same shape as simulate (the timeline is a straight line; the screen curves it)."""
+    lv = lambda s, k: int((s.get(k) or {}).get("level") or 1)       # noqa: E731
+    val = lambda s, k: float((s.get(k) or {}).get("value") or 0)    # noqa: E731
+    pts = lambda s: (lv(s, prefer) - 1) * 100 + val(s, prefer)      # noqa: E731
+    steps = ((lv(me, prefer), lv(foe, prefer)), (lv(me, "stamina"), lv(foe, "stamina")), (pts(me), pts(foe)))
+    won = next((a > b for a, b in steps if a != b), True)           # the first difference decides
+    sl = (ar or {}).get("stamina_left") or {}
+    lo, xs, diff = sl.get("diff_min") or [], sl.get("x") or [], pts(me) - pts(foe)
+    i = max((j for j, m in enumerate(lo) if diff >= m), default=None)   # the last band the diff reaches
+    a0, b0 = val(me, "stamina"), val(foe, "stamina")
+    a1 = float(int(xs[i] * a0)) if i is not None and i < len(xs) else (a0 if won else 0.0)
+    b1 = 0.0 if won else b0
+    n = max(1, int(rounds))
+    return {"won": bool(won), "rounds": n, "diff": diff,
+            "timeline": [[r, round(a0 + (a1 - a0) * r / n, 1), round(b0 + (b1 - b0) * r / n, 1)] for r in range(n + 1)]}
+
+
 def simulate(rules: dict, a: dict, b: dict, prefer: str | None, seed: int) -> dict:
     """One fight. a / b: {strength, intelligence, endurance, stamina} (numbers). Each round both attack, in a random
     order (fair): hit chance = hit_base + hit_int * (I_att - I_def) / (I_att + I_def); damage = base_dmg * S_att /
@@ -103,16 +129,21 @@ def simulate(rules: dict, a: dict, b: dict, prefer: str | None, seed: int) -> di
     return {"won": bool(won), "rounds": r, "timeline": line}
 
 
-def _rewards(rw: dict, won: bool, fee: int, rnd: random.Random) -> tuple[dict, list]:
-    """Setting battle_rewards: {coin, gem, egg} and, on a win, the shuffled bundles [{tier, kind, amount}]."""
+def _rewards(rw: dict, won: bool, fee: int, rnd: random.Random, payout: float | None = None) -> tuple[dict, list]:
+    """Setting battle_rewards: {coin, gem, egg} and, on a win, the shuffled bundles [{tier, kind, amount}].
+    payout: an Attack win's coins = fee x payout (owner 12-05: attack_rules, drawn before the fight) instead of win.coin_x."""
     pick = lambda v: rnd.randint(v[0], v[1]) if isinstance(v, list) else v   # [min, max] or a number
     side = rw["win" if won else "lose"]
-    rewards = {"coin": int(fee * side.get("coin_x", 0)), "gem": int(pick(side.get("gem", 0))), "egg": int(pick(side.get("egg", 0)))}
+    rewards = {"coin": int(fee * (payout if won and payout is not None else side.get("coin_x", 0))), "gem": int(pick(side.get("gem", 0))), "egg": int(pick(side.get("egg", 0)))}
     bundles = []
     if won:
         for tier in rnd.sample(rw["bundles"]["tiers"], len(rw["bundles"]["tiers"])):   # big / mid / mid / small, shuffled
             items = rw["bundles"]["items"][tier]
-            it = rnd.choices(items, weights=[i.get("weight", 1) for i in items])[0]
+            w = [max(0.0, float(i.get("weight", 1) or 0)) for i in items]
+            if not items or sum(w) <= 0:                             # owner 12-05: every weight 0 = an empty bag (was a 500)
+                bundles.append({"tier": tier, "kind": (items[0]["kind"] if items else "coin").replace("coin_x", "coin"), "amount": 0})
+                continue
+            it = rnd.choices(items, weights=w)[0]
             amt = int(fee * it["amount"]) if it["kind"] == "coin_x" else int(pick(it["amount"]))
             bundles.append({"tier": tier, "kind": "coin" if it["kind"] == "coin_x" else it["kind"], "amount": amt})
     return rewards, bundles
@@ -120,51 +151,145 @@ def _rewards(rw: dict, won: bool, fee: int, rnd: random.Random) -> tuple[dict, l
 
 # ---------- the player ----------
 
-def start(db, p, maid_id: str, era: str | None, event: str | None) -> dict:
-    """Go!: pay the fee and one attack, decide the fight, store it. 409 battle.running while one is on the clock."""
+def start(db, p, maid_id: str, era: str | None, event: str | None, preview: str | None = None, rift_id: str | None = None, rift_level: int | None = None) -> dict:
+    """Go!: pay the fee and one attack, decide the fight, store it. 409 battle.running while one is on the clock.
+    preview (owner 12-05): an Attack fights the foe, fee and payout the pop-up showed (attack_preview)."""
     if p is None:
         raise AppError(401, "player.none", "請先登入")
     now = now_ms()
+    release_due(db)                                                  # owner 12-05: no Attack payout stays held
     repo = BattleRepo(db)
     if repo.running(p.id, now, "attack"):                            # owner 12-02: a raid never blocks a sortie
         raise AppError(409, "battle.running", "目前的戰鬥還沒結束")
-    sortie.maids(db, p, era, event)                                  # as 出擊準備: her start maids of this era (the fee: fees.fee below)
+    sortie.maids(db, p, era, event, rift_id, rift_level)             # as 出擊準備 (owner 12-05: a wrong rift is a 404 here): her start maids of this era (the fee: fees.fee below)
     me = maid_life.usable(db, p, maid_id)                            # mine, here, not in class (owner 12-01)
     if (me["stats"]["stamina"]["value"] or 0) <= 0:
         raise AppError(409, "maid.tired", "這位女僕體力不足")        # she fights with the stamina she has now
-    d = era_c.get_data(db, era) if era else None                     # the event's era.json
-    ev = next((e for st in (d or {}).get("sites") or [] for e in st.get("events") or [] if e.get("id") == event), None)
-    rules, rw = setting.for_player(db, "battle_rules", p.id), setting.get(db, "battle_rewards")   # owner 12-03: a tester's own values
-    foe = _foe(db, p, era, d, event)                                 # another player's maid, or the event's rift (first: the fee needs it)
-    F = int((ev or {}).get("mission_fee") or 0)                      # the event's era.json fee (no more random demo fee)
-    me_v = {k: me["stats"][k]["value"] or 0 for k in STATS}          # my maid's stats now
-    fee = fees.fee(setting.get(db, "activity_rules", None), "event", me_v,
-                   {k: (foe["stats"].get(k) or {}).get("value") or 0 for k in STATS}, F)   # owner 12-03: by formula
-    fee = F if fee is None else fee                                  # no formula: the event's fee, as before
-    bid = uuid.uuid4().hex                                           # this request's ledger keys
-    pbl.award_many(db, p.id, [("sortie", -1, "battle_start", f"battle:{bid}:sortie")] +   # one attack (三把刀), then the fee
-                   ([("coin", -fee, "battle_fee", f"battle:{bid}:fee")] if fee else []))  # 409 points.insufficient when short
-    if not foe.get("pose"):                                          # owner 12-02: no fight picture -> a stand-in, fixed for this fight
+    a = None
+    if event is None:                                                # ⚔ Attack: the foe drawn on Go! (the pop-up), else drawn now
+        a = _preview_take(p, maid_id, preview) if preview else _draw_attack(db, p, me)
+    attack = a is not None                                           # owner 12-05: ⚔ Attack (no event given, its formula set)
+    if attack:
+        era, event, foe, fee, payout, held = a["era"], a["event"], a["foe"], a["fee"], a["payout"], a["held"]
+        ev = {"prefer": a["prefer"]}                                 # the random event's stat
+        ar = setting.for_era(db, "attack_rules", era, None, None) or {}   # this era's Attack rules (win / loss, stamina left)
+    else:
+        act = setting.for_era(db, "activity_rules", era, None, None)  # owner 12-05: 費用 rules by era (經費公式)
+        d = era_c.get_data(db, era) if era else None                 # the event's era.json
+        ev = next((e for st in (d or {}).get("sites") or [] for e in st.get("events") or [] if e.get("id") == event), None)
+        foe = _foe(db, p, era, d, event, rift_id, rift_level)        # the event's rift: page 3's (owner 12-05; first: the fee needs it)
+        F = int((ev or {}).get("mission_fee") or 0)                  # the event's era.json fee (no more random demo fee)
+        me_v = {k: me["stats"][k]["value"] or 0 for k in STATS}      # my maid's stats now
+        fee = fees.fee(act, "event", me_v, {k: (foe["stats"].get(k) or {}).get("value") or 0 for k in STATS}, F)   # owner 12-03: by formula
+        fee = F if fee is None else fee                              # no formula: the event's fee, as before
+        payout, held = None, 0                                       # wins pay battle_rewards.win.coin_x (the bank, as before)
+    rules, rw = setting.for_player(db, "battle_rules", p.id), setting.for_era(db, "battle_rewards", era)   # this era's rewards (owner 12-05)
+    # owner 12-05: the whole fight and its rewards first; money moves only when nothing can fail any more
+    if not foe.get("pose") and foe.get("kind") != "rift":            # owner 12-02: no fight picture -> a stand-in; owner 12-05: never for a rift
         foe["pose"] = asset.fight_fallback(db)
     seed = random.randrange(1, 2**62)
     mine = {"name": me["name"], "image": me["image"], "pose": maid_life.pic_of(db, p.id, maid_id, POSE["me"]), "stats": {k: me["stats"][k] for k in STATS}}
-    f = simulate(rules, {k: mine["stats"][k]["value"] or 0 for k in STATS}, {k: foe["stats"][k]["value"] or 0 for k in STATS},
-                 (ev or {}).get("prefer"), seed)
-    rewards, bundles = _rewards(rw, f["won"], fee, random.Random(seed + 1))
+    f = attack_fight(ar, mine["stats"], foe["stats"], (ev or {}).get("prefer"), rules["rounds"]) if attack else \
+        simulate(rules, {k: mine["stats"][k]["value"] or 0 for k in STATS}, {k: foe["stats"][k]["value"] or 0 for k in STATS},
+                 (ev or {}).get("prefer"), seed)                     # owner 12-05: an Attack by levels / points, an Event by dice
+    rewards, bundles = _rewards(rw, f["won"], fee, random.Random(seed + 1), payout)   # Attack: fee x the drawn payout
+    if held:
+        rewards.update(payer=foe["player_id"], held=held)            # owner 12-05: whose coins sit in escrow, and how many
+        if f["won"]:
+            rewards["coin"] = held                                   # the win's coins = exactly what was held
     me_after = after(rules, mine["stats"], foe["stats"], f["won"], f["rounds"], (ev or {}).get("prefer"), f["timeline"][-1][1])   # owner 12-02
     foe_after = after(rules, foe["stats"], mine["stats"], not f["won"], f["rounds"], (ev or {}).get("prefer"), f["timeline"][-1][2]) \
         if foe["kind"] == "maid" else None                           # a rift: era.json, never changes
+    bid = uuid.uuid4().hex                                           # this request's ledger keys
+    pbl.award_many(db, p.id, [("sortie", -1, "battle_start", f"battle:{bid}:sortie")] +   # one attack (三把刀), then the fee
+                   ([("coin", -fee, "battle_fee", f"battle:{bid}:fee")] if fee else []))  # 409 points.insufficient when short
+    battle_id = uuid7()                                              # owner 12-05: the escrow book is this fight's
+    if held:                                                         # owner 12-05 (A): the foe's payout held from Go!, win or lose
+        try:
+            pbl.transfer(db, ("player", uuid.UUID(foe["player_id"])), ("escrow", str(battle_id)), "coin", held,
+                         "attack_escrow", f"battle:{battle_id}:escrow")
+        except AppError:                                             # the foe spent it a moment ago: give my attack and fee back
+            pbl.award_many(db, p.id, [("sortie", 1, "battle_refund", f"battle:{bid}:sortie_back")] +
+                           ([("coin", fee, "battle_refund", f"battle:{bid}:fee_back")] if fee else []))
+            raise AppError(404, "battle.no_foe", "現在找不到對手") from None
     full = int(rules["minutes"] * 60_000)                            # the whole clock
-    b = repo.add(Battle(player_id=p.id, maid_id=maid_id, era_code=era, event_id=event, prefer=(ev or {}).get("prefer"),
+    b = repo.add(Battle(id=battle_id, player_id=p.id, maid_id=maid_id, era_code=era, event_id=event, prefer=(ev or {}).get("prefer"),
                         fee=fee, me=mine, foe=foe, seed=seed, won=f["won"], rounds=f["rounds"], timeline=f["timeline"],
                         rewards=rewards, bundles=bundles, started_at=now, full_ms=full, me_after=me_after, foe_after=foe_after,
                         ends_at=now + full))                         # owner 12-02: always the whole clock (an early stop would tell the result)
+    maid_log.record_now(db, p.id, maid_id, "sortie", data={"attack": attack, "era": era, "event": event, "fee": fee,
+                        "foe": {"kind": foe.get("kind"), "name": (foe.get("name") or {}).get("zh_tw"), "owner": foe.get("owner")}}, ref=b.id)   # owner 12-05: 女僕履歷
     return view(db, b)
+
+
+# ---------- ⚔ Attack: the foe, fee and payout drawn on Go!, shown in the pop-up, fought on Attack! (owner 12-05) ----------
+
+K_PREVIEW = "attack_preview:"                                        # Redis key per pop-up; the fight takes it once
+PREVIEW_S = 600                                                      # the pop-up's draw is kept 10 minutes
+
+
+def _draw_attack(db, p, me: dict) -> dict | None:
+    """A random published event (its era, its stat), then a player's maid whose owner can pay what I may win (ledger B):
+    fee by this era's Attack formula, payout drawn by its odds. None = no event or no Attack formula (the old sortie)."""
+    pick = random.choice(letter.published(db) or [None])
+    if pick is None:
+        return None
+    era, _d, _s, ev = pick
+    act = setting.for_era(db, "activity_rules", era, None, None)     # this era's 經費公式
+    if not ((act or {}).get("attack") or {}).get("fee"):
+        return None
+    pf, ar = ev.get("prefer"), setting.for_era(db, "attack_rules", era, None, None) or {}   # this era's Attack X + payout odds
+    win_x = float((setting.for_era(db, "battle_rewards", era)["win"]).get("coin_x") or 0)   # no payout odds: the win coins x the fee
+    for _ in range(5):                                               # only a foe whose wallet can pay what I may win
+        foe = _foe(db, p, era, None, ev.get("id"))                   # no era.json: never the rift (Attack = players only, owner 12-03)
+        fee = fees.fee(act, "attack", {k: me["stats"][k]["value"] or 0 for k in STATS},
+                       {k: (foe["stats"].get(k) or {}).get("value") or 0 for k in STATS}, int(ev.get("mission_fee") or 0),
+                       X=ar.get("x"), Lv=(me["stats"].get(pf) or {}).get("level"), fLv=(foe["stats"].get(pf) or {}).get("level"))   # e.g. X * max(Lv, fLv)
+        fee = int(ev.get("mission_fee") or 0) if fee is None else fee   # X not set yet: the event's fee, as before
+        payout = fees.attack_payout(ar, random.Random())             # the win's multiplier (x the fee); None = not set
+        held = int(fee * (payout if payout is not None else win_x))  # what the foe pays if I win
+        if foe.get("player_id") and pbl.balance(db, uuid.UUID(foe["player_id"]), "coin") >= held:
+            return {"era": era, "event": ev.get("id"), "prefer": pf, "foe": foe, "fee": fee, "payout": payout, "held": held}
+    raise AppError(404, "battle.no_foe", "現在找不到對手")             # nobody drawn could pay
+
+
+def attack_preview(db, p, maid_id: str) -> dict:
+    """Go! on the Attack screen (owner 12-05): draw the foe and the amounts, keep them for Attack!, show them in the
+    pop-up: the foe's avatar + nickname, the payout (what I win), the fee, my coins (short = Attack! greyed)."""
+    if p is None:
+        raise AppError(401, "player.none", "請先登入")
+    release_due(db)
+    if BattleRepo(db).running(p.id, now_ms(), "attack"):
+        raise AppError(409, "battle.running", "目前的戰鬥還沒結束")
+    me = maid_life.usable(db, p, maid_id)                            # mine, here, not in class
+    if (me["stats"]["stamina"]["value"] or 0) <= 0:
+        raise AppError(409, "maid.tired", "這位女僕體力不足")
+    a = _draw_attack(db, p, me)
+    if a is None:
+        raise AppError(409, "attack.off", "Attack 還沒開放")          # no published event / no Attack formula
+    tok = uuid.uuid4().hex                                           # this pop-up's draw
+    get_redis().setex(K_PREVIEW + tok, PREVIEW_S, json.dumps({**a, "player": str(p.id), "maid": maid_id}, ensure_ascii=False))
+    coin = pbl.balance(db, p.id, "coin")
+    return {"preview": tok, "foe": {"nickname": a["foe"].get("owner"), "picture": a["foe"].get("owner_picture")},
+            "payout": a["held"], "fee": a["fee"], "coin": coin, "short": coin < a["fee"]}
+
+
+def _preview_take(p, maid_id: str, tok: str) -> dict:
+    """The pop-up's draw, once (read and delete); 409 when it timed out or is not this player's / maid's."""
+    r = get_redis()
+    raw = r.get(K_PREVIEW + tok) if tok.isalnum() else None
+    if raw and not r.delete(K_PREVIEW + tok):                        # taken by another request a moment ago: once only
+        raw = None
+    a = json.loads(raw) if raw else None
+    if not a or a.get("player") != str(p.id) or a.get("maid") != maid_id:
+        raise AppError(409, "attack.preview_gone", "對手已經換了，請再按一次 Go!")
+    return a
 
 
 def current(db, p, kind: str = "attack") -> dict | None:
     """The fight to show: the running one, or the newest ended one not yet looked at. Ended: rewards credited once.
     kind (owner 12-02): sorties and raids apart; a raid has no screen, the game only reads its clock and settles it."""
+    release_due(db)                                                  # owner 12-05: no Attack payout stays held
     b = BattleRepo(db).latest(p.id, kind) if p else None
     if b is None:
         return None
@@ -197,8 +322,11 @@ def claim(db, p, battle_id: uuid.UUID) -> dict:
     if b.claimed_at:
         raise AppError(409, "battle.claimed", "已經領取過了")
     if _gone(b):
+        _release(db, b)                                              # owner 12-05: held coins go back to the foe
         raise AppError(410, "battle.claim_gone", "戰利品已經消失")
-    items = [(k, int(b.rewards.get(k) or 0), "battle_reward", f"battle:{b.id}:{k}") for k in ("coin", "gem") if b.rewards.get(k)]
+    paid = _release(db, b)                                           # owner 12-05: a won Attack: the foe's held coins -> me
+    items = [(k, int(b.rewards.get(k) or 0), "battle_reward", f"battle:{b.id}:{k}") for k in ("coin", "gem")
+             if b.rewards.get(k) and not (k == "coin" and paid)]     # those coins came from the foe, not the bank
     if items:
         pbl.award_many(db, p.id, items)                              # the keys the old auto-credit used: a retry writes nothing new
     b.claimed_at = now_ms()
@@ -242,7 +370,7 @@ def open_bundle(db, p, battle_id: uuid.UUID, i: int) -> dict:
     if _gone(b):
         raise AppError(410, "battle.claim_gone", "戰利品已經消失")     # owner 12-02: bundles too
     it = b.bundles[i]
-    if it["kind"] in ("coin", "gem"):                                # owner 12-02: straight into the wallet; eggs: the inventory proposal
+    if it["kind"] in ("coin", "gem") and it["amount"]:               # owner 12-02: straight into the wallet (an empty bag: nothing); eggs: the inventory proposal
         pbl.award_many(db, p.id, [(it["kind"], it["amount"], "battle_bundle", f"battle:{b.id}:b{i}")])
     b.opened = [*b.opened, i]
     BattleRepo(db).save(b)
@@ -330,7 +458,37 @@ def _mine(db, p, battle_id: uuid.UUID) -> Battle:
 
 
 def _pick(db, b: Battle) -> int:
-    return int(setting.get(db, "battle_rewards")["bundles"]["pick"]) if b.won else 0
+    return int(setting.for_era(db, "battle_rewards", b.era_code)["bundles"]["pick"]) if b.won else 0   # the fight's era (owner 12-05)
+
+
+def _release(db, b: Battle) -> bool:
+    """Owner 12-05 (A): an Attack's held coins leave escrow once: to me when I won and claim in time, else back to the foe.
+    True = they went to me. Nothing held / already released: False, nothing moves."""
+    rw = b.rewards or {}
+    if not rw.get("payer") or rw.get("released"):
+        return False
+    mine = bool(b.won) and not _gone(b)                              # won and still in time
+    to = b.player_id if mine else uuid.UUID(rw["payer"])
+    pbl.transfer(db, ("escrow", str(b.id)), ("player", to), "coin", int(rw["held"]),
+                 "attack_payout" if mine else "attack_refund", f"battle:{b.id}:release")   # a retry writes nothing
+    b.rewards = {**rw, "released": now_ms(), "to": str(to)}          # a new dict: the JSON column sees the change
+    BattleRepo(db).save(b)
+    return mine
+
+
+def release_due(db) -> int:
+    """Owner 12-05: held coins of ended Attacks that will never be claimed (lost, or the 領取 deadline passed) go back to the
+    foe. Run on every Go! and fight read, so nothing stays held."""
+    n = 0
+    for b in BattleRepo(db).held_open(now_ms()):
+        if not b.won:
+            n += _release(db, b) is False                            # lost: back to the foe
+        else:
+            mins = setting.for_player(db, "battle_rules", b.player_id).get("claim_minutes")
+            if mins and b.ends_at + int(float(mins) * 60_000) <= now_ms():
+                b.claim_until = b.claim_until or b.ends_at + int(float(mins) * 60_000)
+                n += _release(db, b) is False                        # the deadline passed: back to the foe
+    return n
 
 
 def _credit(db, p, b: Battle) -> None:
@@ -344,6 +502,8 @@ def _credit(db, p, b: Battle) -> None:
         mins = setting.for_player(db, "battle_rules", p.id).get("claim_minutes")  # owner 12-02: 領取 within X minutes; unset = no deadline
         b.claim_until = b.ends_at + int(float(mins) * 60_000) if mins else None   # fixed now: a later change of X does not touch it
         _apply_stats(db, b)
+        if not b.won:
+            _release(db, b)                                          # owner 12-05: I lost: the foe's held coins go back
     b.credited_at = now_ms()
     BattleRepo(db).save(b)
     if b.kind == "attack":
@@ -366,34 +526,38 @@ def _apply_stats(db, b: Battle) -> None:
             change = {"stamina": b.timeline[-1][1] - before["stamina"]}   # a fight from before 0044: stamina as before
         else:
             continue
-        owner = maid_state.apply_change(db, pid, mid, change)        # this player's version of her
+        mine = pid == b.player_id and mid == b.maid_id                # my maid (else the foe player's maid)
+        kind = ("raid_result" if b.kind == "raid" else "sortie_result") if mine else "attacked"   # owner 12-05: 女僕履歷
+        info = {"won": bool(b.won) if mine else not b.won, "era": b.era_code, "event": b.event_id, "fee": b.fee if mine else None,
+                "foe": ((b.foe.get("name") or {}).get("zh_tw") or b.foe.get("owner")) if mine else ((b.me.get("name") or {}).get("zh_tw")),
+                "attack": bool((b.rewards or {}).get("payer")) or b.foe.get("kind") == "maid"}
+        if b.kind == "raid" and mine:
+            info["stolen"] = int(b.stolen or 0)                      # coins taken from the victim
+        owner = maid_state.apply_change(db, pid, mid, change, kind, info, b.id)   # this player's version of her
         if owner and owner != b.player_id:
             live.to_player(owner, "maids")                           # the defender's game reads her maids again
 
 
-def _foe(db, p, era: str | None, d: dict | None, event: str | None) -> dict:
-    """The other side: half the time the event's rift (DEMO stats until rifts have stats), else a maid of another
-    player (an NPC player or a person; owner 12-01) with her real stats and stamina now. No maid anywhere: the rift."""
-    if d is None or random.random() >= 0.5:
+def _foe(db, p, era: str | None, d: dict | None, event: str | None, rift_id: str | None = None, rift_level: int | None = None) -> dict:
+    """The other side. An Event (era.json given): ONLY its rift — page 3's rift_id, else one of the event's (owner 12-05).
+    ⚔ Attack (no era.json): a maid of another player (an NPC player or a person; owner 12-01)."""
+    if d is None:                                                    # Attack: players only
         for _ in range(5):                                           # a few players: one may have no maid with a picture yet
             o = PlayerRepo(db).random_other(p.id)
             team = [m for m in maid_life.staff(db, o) if m["image"] and not m["training"]] if o else []
             if team:
                 m = random.choice(team)
                 return {"kind": "maid", "id": m["id"], "player_id": str(o.id),   # (player_id, maid_id): her owner's version
-                        "name": m["name"], "image": m["image"], "owner": player.nickname(db, o),
+                        "name": m["name"], "image": m["image"], "owner": player.nickname(db, o), "owner_picture": o.picture_url,
                         "pose": maid_life.pic_of(db, o.id, m["id"], POSE["foe"]), "stats": {k: dict(m["stats"][k]) for k in STATS}}
-    rf = letter.rift(db, p, era, d, event) if d is not None else None
-    if rf is None and d is not None:
-        pool = ((d.get("universe") or {}).get("rift") or {}).get("list") or []
-        x = random.choice(pool) if pool else None
-        rf = x and {"id": x.get("id"), "name": x.get("name") or {}, "level": x.get("level"), "image": None}
+        raise AppError(404, "battle.no_foe", "現在找不到對手")
+    rf = scene.rift(db, p, era, d, event, rift_id, rift_level)       # the event's rift at page 3's level
     if rf is None:
         raise AppError(404, "battle.no_foe", "現在找不到對手")
     st = _rift_stats(d, rf["id"])                                     # owner 12-02: era.json, never changed by fights
     if st is None:
         raise AppError(404, "battle.no_foe", "現在找不到對手")         # a rift without stats in era.json cannot fight
-    return {"kind": "rift", "id": rf["id"], "name": rf["name"], "image": rf["image"], "pose": None, "level": rf["level"],
+    return {"kind": "rift", "id": rf["id"], "name": rf["name"], "image": rf["image"], "pose": rf["pose"], "level": rf["level"],
             "stats": {k: {"value": st[k], "max": None, "level": rf["level"]} for k in STATS}}   # no max: the screen shows the number
 
 

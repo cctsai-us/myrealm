@@ -19,23 +19,18 @@ from playwright.sync_api import sync_playwright                      # the brows
 import browser                                                       # admin API, open_game, Run, report
 import flows                                                         # run_random
 
-PLAYERS = browser.E2E_DIR / "sim_players.json"                       # owner 12-03: the 模擬玩家 ids, reused run after run
-
-
 def players(n: int) -> list[str]:
-    """n 模擬玩家: the ones made before first, new ones made through the admin API (a player without LINE), each
-    ticked tester + sim again (her spin count starts again)."""
-    ids = json.loads(PLAYERS.read_text()) if PLAYERS.exists() else []
+    """Owner 12-04: every test makes n new 模擬玩家 (admin API, a player without LINE), ticked tester + sim;
+    her play, maids and books all hang on her own id. Never reused."""
     a = browser.admin()
-    while len(ids) < n:
+    ids = []
+    for _ in range(n):
         name = "sim_" + "".join(secrets.choice(string.ascii_letters) for _ in range(12))   # 12 random letters (owner 11-28)
         r = a.post("/players", json={"display_name": name})
         r.raise_for_status()
-        ids.append(r.json()["id"])
-        PLAYERS.write_text(json.dumps(ids))                          # kept at once: never made twice
-    for pid in ids[:n]:
-        a.put(f"/players/{pid}/tester", json={"on": True, "sim": True}).raise_for_status()
-    return ids[:n]
+        ids.append(r.json()["id"])                                   # a new player each time
+        a.put(f"/players/{ids[-1]}/tester", json={"on": True, "sim": True}).raise_for_status()
+    return ids
 
 
 def one(pid: str, folder: str, flow: str, until: float) -> None:
@@ -71,6 +66,7 @@ def main() -> int:
     folder = browser.E2E_DIR / f"{time.strftime('%Y%m%d-%H%M%S')}-sim"   # owner 12-03: one folder per run
     folder.mkdir(parents=True)
     ids = players(a.players)
+    (folder / "players.json").write_text(json.dumps(ids))           # owner 12-04: which testers this run made
     until = time.time() + a.minutes * 60
     ps = [mp.Process(target=one, args=(pid, str(folder), a.flow, until)) for pid in ids]
     for x in ps:
@@ -80,8 +76,8 @@ def main() -> int:
               f"錯誤 {sum(len((d / 'errors.jsonl').read_text().splitlines()) for d in folder.iterdir() if (d / 'errors.jsonl').exists())} 筆", flush=True)
         for x in ps:
             x.join(timeout=60 / len(ps))
-    errors, players = browser.sim_gather(folder)                    # all players together
-    rep = browser.report(folder, "sim", [], not errors, errors, players, a.minutes)   # report.json (admin tab) + report.html
+    errors, played = browser.sim_gather(folder)                    # all players together
+    rep = browser.report(folder, "sim", [], not errors, errors, played, a.minutes)   # report.json (admin tab) + report.html
     subprocess.run(["scp", "-q", "-o", "BatchMode=yes", str(rep), f"ms:~/Downloads/e2e_{folder.name}.html"], check=False)
     print(f"完成：{folder}（錯誤 {len(errors)} 筆；報告已送到 Mac：~/Downloads/e2e_{folder.name}.html）", flush=True)
     return 0 if not errors else 1

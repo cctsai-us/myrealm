@@ -1,5 +1,5 @@
 """經濟模擬 v2 (owner 12-03): same inputs -> same result; raid coins only move inside the crowd; no regen without
-stamina_regen_per_hour. No DB: the steps run on a g built from repo files (slot.json, honnoji era.json, read only)."""
+stamina_regen. No DB: the steps run on a g built from repo files (slot.json, honnoji era.json, read only)."""
 import json                                                          # repo files
 import random                                                        # seeds
 from pathlib import Path                                             # repo files
@@ -19,7 +19,7 @@ def _g(**over) -> dict:
     c, d = json.loads((DATA / "global/slot.json").read_text()), json.loads((DATA / "eras/honnoji_1582/era.json").read_text())
     u, syms = d["universe"], [s for s in c["symbols"] if s.get("active", True)]
     return {"battle_rules": RULES, "battle_rewards": REWARDS, "raid_rules": RAID, "level_stat_ranges": None, "stamina_max": 100,
-            "stamina_regen_per_hour": None, "training_rules": None, "starting_maids": 2, "events_per_day": 6, "activity_rules": None, "npc_stat_rules": None, "unset": [], "slot": c,
+            "stamina_regen": None, "maid_wage": None, "maid_bonus": None, "training_rules": None, "starting_maids": 2, "events_per_day": 6, "activity_rules": None, "npc_stat_rules": None, "unset": [], "slot": c,
             "all": {k: get(u) for k, get in npc_stats.KINDS.items()},
             "figs": [x for x in npc_stats.KINDS["fig"](u) if x.get("stats")], "n_events": sum(len(x["events"]) for x in d["sites"]),
             "offer_rules": None, "npc_rules": None, "player_level_rules": None, "shop": {},
@@ -96,7 +96,7 @@ def test_no_npcs_same_as_before():
 
 def test_npcs_head_start_offers_and_lines():
     """NPCs play head_start_days first (people join after), act by npc_rules.p, get offers by first wins, train."""
-    tr = {"levels": {"1": {"fee": 10, "hours": 1, "gain": {}}}, "gems_per_hour": 0}
+    tr = {"fee": "10", "hours": "1", "gain": "random(2, 6)", "max_per_level": {"1": 3}, "gems_per_hour": 0}   # owner 12-05 shape
     rr = {"tick_minutes": 60, "start_coins": 10_000_000, "p": {k: 1 for k in ("spin", "hire", "train", "sortie", "raid")},
           "p_accept": 1, "head_start_days": 3}
     g = _g(npc_rules=rr, offer_rules={"hours": 12}, training_rules=tr)
@@ -104,7 +104,7 @@ def test_npcs_head_start_offers_and_lines():
     assert all(len(b["line"]) == 2 for b in bots + people)           # a line a day, from the day people join
     assert all(p["join"] == 72 for p in people) and all(b["join"] == 0 for b in bots)
     assert sum(len(b["won"]) for b in bots) > 0 and sum(len(b["maids"]) for b in bots) > 2 * 2   # first wins -> offers -> hired
-    assert any(m["lv"] > 1 for b in bots for m in b["maids"])         # trained
+    assert any(sum(m.get("classes", {}).values()) for b in bots for m in b["maids"])   # trained (owner 12-05: points, no level up)
     assert len(gaps) == 0                                            # no pause set: nothing checked
 
 

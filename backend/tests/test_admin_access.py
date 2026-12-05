@@ -91,10 +91,9 @@ def test_access_off_when_not_configured(access, monkeypatch):
     assert _get(access()).status_code == 401                          # a token alone is not enough without config
 
 
-def test_admin_file_serves_pending_but_players_do_not(players, admin_h, tmp_path, monkeypatch):
+def test_admin_file_serves_pending_but_players_do_not(one_maid, admin_h, tmp_path, monkeypatch):
     monkeypatch.setenv("ASSET_ROOT", str(tmp_path))
-    h, _ = players()
-    cid = client.get("/api/v1/maid/candidates", headers=h).json()["candidates"][0]["maid_id"]
+    cid = one_maid                                                   # a new non-era maid
     f = tmp_path / "p.png"
     f.write_bytes(uuid.uuid4().bytes * 8)
     a = client.post("/api/v1/admin/assets", json={"kind": "full_body", "maid_id": cid, "model": "m", "seed": 1,

@@ -1,0 +1,82 @@
+{
+ "attack_rules": {
+  "x": "float 或 null（Attack 經費公式裡的 X；null＝還沒設，Attack 收 Event 的經費）",
+  "payout": [
+   "float（派彩倍數，打贏的金幣＝經費 × 倍數；空＝用 battle_rewards.win.coin_x）"
+  ],
+  "prob": [
+   "float（每個倍數的機率，跟 payout 一樣多個，合計 1）"
+  ],
+  "stamina_left": {
+   "diff_min": [
+    "float（點差下限，由小到大；點差＝我方點數 − 對手點數，點數＝(等級−1)×100＋該等級內的值）"
+   ],
+   "x": [
+    "float（點差 ≥ 對應下限時，我方剩下體力＝int(x × 開打時體力)；跟 diff_min 一樣多個）"
+   ]
+  }
+ },
+ "activity_rules": {
+  "event": {
+   "fee": "str（Event 經費公式；空＝收 Event 的 mission_fee）"
+  },
+  "attack": {
+   "fee": "str（Attack 經費公式，例 X * max(Lv, fLv)；空＝照舊）"
+  },
+  "raid": {
+   "fee": "str（Raid 經費公式；空＝不收）"
+  },
+  "_vars": "公式變數：S I E T＝我方女僕力量、智力、耐力、體力；fS fI fE fT＝對手；L＝莊園等級；F＝Event 經費；X＝attack_rules.x；Lv／fLv＝我方／對手女僕在 Event 屬性的等級"
+ },
+ "battle_rewards": {
+  "win": {
+   "coin_x": "float（打贏的金幣＝經費 × 這個數；Attack 有 payout 時改用 payout）",
+   "gem": "int 或 [int（最少）, int（最多）]",
+   "egg": "int 或 [int（最少）, int（最多）]"
+  },
+  "lose": {
+   "coin_x": "float（撤退的金幣＝經費 × 這個數）",
+   "gem": "int 或 [int, int]",
+   "egg": "int 或 [int, int]"
+  },
+  "bundles": {
+   "pick": "int（可開包袱數）",
+   "tiers": [
+    "str（一個包袱一筆：big、mid、small；同一等級可重複＝那個等級有幾個包袱）"
+   ],
+   "items": {
+    "big": [
+     {
+      "kind": "str（gem、coin_x＝經費的倍數、egg）",
+      "amount": "float 或 [float（最少）, float（最多）]",
+      "weight": "float（在同一等級裡被抽中的權重）"
+     }
+    ],
+    "mid": [
+     {
+      "kind": "str",
+      "amount": "float 或 [float, float]",
+      "weight": "float"
+     }
+    ],
+    "small": [
+     {
+      "kind": "str",
+      "amount": "float 或 [float, float]",
+      "weight": "float"
+     }
+    ]
+   }
+  }
+ },
+ "raid_rules": {
+  "minutes": "int（按 Go! 後幾分鐘結束）",
+  "cooldown_hours": "int（被偷過的玩家幾小時內不再被挑中）",
+  "min_coins": "int（錢包至少多少金幣才會被挑中）",
+  "formula": "str（偷走的金幣公式；變數 coins＝對方錢包、D＝金庫防禦、S I E T 與 S_max…；空＝0）",
+  "defense": "float（金庫防禦 D）",
+  "victim_weights": {
+   "friend": "float（好友被挑中的權重；沒設＝1）"
+  }
+ }
+}

@@ -52,7 +52,7 @@ class AssetIn(BaseModel):
     width: int | None = None
     height: int | None = None
     gpu_job_id: str | None = None
-    team: dict | None = None                                         # kind team: {maid_ids, layout} (0026)
+    team: dict | None = None                                         # kind team: {character_ids, layout} (0026, 0060)
     pool: dict | None = None                                         # kind media: {folder, source} (owner 12-03: landmarks/<metro>)
 
 
@@ -114,6 +114,11 @@ def sync_s3(limit: int = Query(100, ge=1, le=1000), db: Session = Depends(get_db
     return asset.sync_s3(db, limit)
 
 
+@admin_router.post("/assets/opaque-boxes")                           # before /assets/{asset_id}: measure figure pictures (0070 backfill)
+def opaque_boxes(limit: int = Query(200, ge=1, le=1000), db: Session = Depends(get_db)) -> dict:
+    return asset.fill_opaque_boxes(db, limit)
+
+
 @admin_router.get("/assets/{asset_id}")
 def get(asset_id: uuid.UUID, db: Session = Depends(get_db)) -> dict:
     return asset.admin_view(asset.get(db, asset_id))
@@ -157,6 +162,11 @@ def approve(asset_id: uuid.UUID, body: ReviewIn, db: Session = Depends(get_db)) 
 @admin_router.post("/assets/{asset_id}/reject")
 def reject(asset_id: uuid.UUID, body: ReviewIn, db: Session = Depends(get_db)) -> dict:
     return asset.admin_view(asset.review(db, asset_id, "rejected", body.note))
+
+
+@admin_router.delete("/assets/sets")                                 # owner 12-04: delete every picture of sets other than keep
+def delete_sets(keep: int = Query(1, ge=1), db: Session = Depends(get_db)) -> dict:
+    return asset.delete_sets(db, keep)
 
 
 @admin_router.delete("/assets/{asset_id}")

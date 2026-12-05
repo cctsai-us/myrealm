@@ -78,4 +78,6 @@ def resolve(db, code: str, lang: str = "zh_tw", era_code: str | None = None) -> 
                       "source": (e or {}).get("source", "")})
     texts = {t["key"]: (t["value"].get(lang) or t["value"].get("zh_tw") or "") for t in s.get("texts", [])}
     return {"code": code, "theme": active, "era": era_code, "lang": lang, "boxes": sorted(boxes, key=lambda x: x["z"]), "texts": texts,
-            "styles": s.get("styles") or {}}                           # fonts etc. set on the admin site (owner 11-29: brush title)
+            "styles": s.get("styles") or {},                           # fonts etc. set on the admin site (owner 11-29: brush title)
+            "top_bar_hide": s.get("top_bar_hide") or [],               # owner 12-05: top-bar boxes hidden while this screen is open
+            "overlay": setting.get(db, "overlay_rules", {})}            # owner 12-05: one darkening for every pop-up over the slot (系統 settings)

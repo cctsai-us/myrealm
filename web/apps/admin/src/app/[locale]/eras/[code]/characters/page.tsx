@@ -9,6 +9,7 @@ import { loc, type Name } from '@/lib/loc';                          // 4-langua
 import Breadcrumbs from '@/components/Breadcrumbs';                  // 後台 › 時代 › <era> › 角色
 import TextField, { type T4 } from '@/components/TextField';         // 4-language field, saves on blur
 import CharPics, { PicModal, type Pic, type Group } from '@/components/CharPics';
+import { useSortKey, sortOrder, sortTh } from '@/lib/useSort';      // owner 12-04: every table sortable
 import HeadThumb from '@/components/HeadThumb';                     // owner 12-01: the list shows the head only   // picture slots + generate + review (07's APIs)
 
 type Opt = { id: string; name: Name };                               // one traits_pool choice
@@ -60,6 +61,8 @@ export default function CharactersPage() {
   const [kind, setKind] = useState<'fig' | 'reg'>(sq.get('kind') === 'reg' ? 'reg' : 'fig');   // maids tab: fig-maids or regular maids (?kind=)
   const [pics, setPics] = useState<Record<string, Pic[]>>({});       // pictures by figure id (newest first)
   const [lv, setLv] = useState(1);                                   // rifts: which mask level is shown
+  const [sortS, setSortS] = useSortKey();                            // owner 12-04: the character lists' clicked column
+  const [setSort, setSetSort] = useSortKey();                        // owner 12-04: the set list's clicked column
   const [sets, setSets] = useState<Record<string, number> | null>(null);   // setting era_image_sets {default, <era code>}
   useEffect(() => { api<{ value: Record<string, number> }>('/settings/era_image_sets').then((r) => setSets(r.value)).catch((e) => setErr(e.message)); }, []);
   const [big, setBig] = useState<Pic | null>(null);                  // a list thumbnail opened large
@@ -133,6 +136,19 @@ export default function CharactersPage() {
   };
   const riftSlots = (k: number) => [...slotNames(RIFT, `s${k}_nomask_`),   // no mask + Lv.1-5 masks (as the mask buttons)
     ...[1, 2, 3, 4, 5].flatMap((n) => slotNames(RIFT, `s${k}_lv${n}_mask_`))];
+  const counts = (fid: string, names: string[]) => {                 // owner 12-04: pictures of these slots: pending / approved / all + last change
+    const want = new Set(names); const ps = (pics[fid] ?? []).filter((p) => want.has(p.variant));
+    return { pending: ps.filter((p) => p.status === 'pending').length, approved: ps.filter((p) => p.status === 'approved').length, total: ps.length,
+             last: ps.reduce((m, p) => Math.max(m, p.created_at, p.reviewed_at ?? 0), 0) };   // newest drawn or reviewed time (ms)
+  };
+  const rowsOf = <X extends { id: string }>(xs: X[], cells: (x: X, n: number) => React.ReactNode[], names: (x: X) => string[]) => {   // owner 12-04: + counts, sorted
+    const rs = xs.map((x, n) => { const ns = names(x); const c = counts(x.id, ns);
+      const cs = [...cells(x, n), c.pending, c.approved, c.total, c.last ? new Date(c.last).toLocaleString() : '—'];   // the 4 new columns at the end
+      const vs = cs.map((v, i) => i === 1 || i === 2 ? c.approved / (ns.length || 1) : i === cs.length - 1 ? c.last   // picture / status: approved share; time: ms
+        : typeof v === 'number' || typeof v === 'string' ? v : '');  // other cells: their text or number
+      return { x, cells: cs, vals: vs }; });
+    return sortOrder(rs, (r, k) => r.vals[+k], sortS).map((i) => rs[i]);   // in the clicked order
+  };
   const genTab = async (ids: string[]) => {                         // every character of this tab: slots ["all"], one by one
     if (!confirm(t('genTabConfirm', { n: ids.length }))) return;
     const b: Bulk = { at: Date.now(), total: ids.length, sent: 0, jobs: {}, left: {}, skipped: {} };
@@ -169,9 +185,6 @@ export default function CharactersPage() {
     return { ...c, total: setChars.length * per };
   };
   const openSet = (k: number) => router.replace(`?tab=${tab}${tab === 'maid' ? '&kind=reg' : ''}&set=${k}`);   // a set's list of all maids / rifts
-  const addSet = () => sets && confirm(t('addSetConfirm', { n: X + 1 })) &&
-    api('/settings/era_image_sets', { method: 'PUT', body: JSON.stringify({ value: { ...sets, [code]: X + 1 } }) })
-      .then(() => api<{ value: Record<string, number> }>('/settings/era_image_sets')).then((r) => setSets(r.value)).catch((e) => setErr(e.message));
   const tabIds = tab === 'figure' ? men.map((f) => f.id) : tab === 'maid' ? (kind === 'fig' ? figMaids.map((f) => f.id) : u.maid.list.map((m) => m.id)) : tab === 'starter' ? starters.map((m) => m.id) : u.rift.list.map((r) => r.id);   // what this tab shows
   const hasPics = (id: string) => (pics[id] ?? []).some((p) => !setK || p.variant.startsWith(`s${setK}_`));   // pictures of this set (or any, for figures)
   const restIds = tabIds.filter((id) => !hasPics(id));               // owner 12-01: 「產其餘」 = characters of this list without a picture yet
@@ -190,7 +203,7 @@ export default function CharactersPage() {
   const review = Object.fromEntries(TABS.map((k) => [k, tabOf[k].reduce((n, id) => n + (pics[id] ?? []).filter((p) => p.status === 'pending').length, 0)]));   // owner 12-02: pictures waiting for review per tab
 
   const Head = ({ cols }: { cols: string[] }) => (                  // owner 12-01: a header row on every list
-    <thead><tr className="border-b text-left text-slate-600">{cols.map((c) => <th key={c} className="p-2 font-medium">{c === '#' ? '#' : t(c)}</th>)}<th className="p-2 font-medium">{t('hGen')}</th></tr></thead>
+    <thead><tr className="border-b text-left text-slate-600">{[...cols, 'st.pending', 'st.approved', 'hTotal', 'hUpdated'].map((c, i) => sortTh(sortS, setSortS, String(i), c === '#' ? '#' : t(c)))}<th className="p-2 font-medium">{t('hGen')}</th></tr></thead>
   );
   const Row = ({ id, cells, children }: { id: string; cells: React.ReactNode[]; children: React.ReactNode }) => (
     <>
@@ -270,8 +283,9 @@ export default function CharactersPage() {
           <option value="">—</option>{unis.map((o) => <option key={o.code} value={o.code}>{loc(o.names, locale) || o.name}</option>)}</select></label>}
       {bySet && !setK && <section className="space-y-2">           {/* owner 12-01: the list of picture sets, with progress */}
         <table className="w-fit bg-white text-sm">
-          <thead><tr className="border-b text-left text-slate-600">{['set', 'hChars', 'hGen', 'st.pending', 'st.approved', 'st.rejected', 'hDone', ''].map((h) => <th key={h} className="p-2 font-medium">{h && t(h)}</th>)}</tr></thead>
-          <tbody>{Array.from({ length: X }, (_, i) => i + 1).map((k) => { const c = setStats(k); const run = typeof window !== 'undefined' && localStorage.getItem(`mym8.chargen.${code}.${tab}.${tab === 'maid' ? kind : ''}.${k}`); const b = run ? JSON.parse(run) as Bulk : null; return (
+          <thead><tr className="border-b text-left text-slate-600">{['set', 'hChars', 'hGen', 'st.pending', 'st.approved', 'st.rejected', 'hDone'].map((h, i) => sortTh(setSort, setSetSort, String(i), t(h)))}<th className="p-2" /></tr></thead>
+          <tbody>{(() => { const ks = Array.from({ length: X }, (_, i) => i + 1); const st = ks.map(setStats);   // owner 12-04: sortable too
+            return sortOrder(ks, (k, c) => { const x = st[k - 1]; return [k, setChars.length, x.gen, x.pending, x.approved, x.rejected, x.approved / (x.total || 1)][+c]; }, setSort).map((i) => ks[i]); })().map((k) => { const c = setStats(k); const run = typeof window !== 'undefined' && localStorage.getItem(`mym8.chargen.${code}.${tab}.${tab === 'maid' ? kind : ''}.${k}`); const b = run ? JSON.parse(run) as Bulk : null; return (
             <tr key={k} className="border-b">
               <td className="p-2 font-medium">{t('setN', { k })}</td><td className="p-2">{setChars.length}</td>
               <td className="p-2">{c.gen}／{c.total}</td><td className="p-2">{c.pending}</td><td className="p-2 text-green-700">{c.approved}</td><td className="p-2 text-orange-600">{c.rejected}</td>
@@ -281,7 +295,7 @@ export default function CharactersPage() {
             </tr>); })}
           </tbody>
         </table>
-        <button onClick={addSet} className="rounded border px-3 py-1 text-sm">{t('addSet')}</button>
+        {/* owner 12-04: one pool, set 1 only — no 加一組 */}
       </section>}
       {bySet && !!setK && <div className="flex items-center gap-3 text-sm">
         <button onClick={() => router.replace(`?tab=${tab}${tab === 'maid' ? '&kind=reg' : ''}`)} className="text-blue-700 hover:underline">← {t('allSets')}</button>
@@ -303,8 +317,8 @@ export default function CharactersPage() {
 
       {big && <PicModal pic={big} onClose={() => setBig(null)} onReview={reviewBig} />}
       {tab === 'figure' && <table className="w-full max-w-6xl bg-white text-sm"><Head cols={['#', 'hPic', 'hStatus', 'name', 'role', 'hWhere']} /><tbody>
-        {men.map((f, n) => (
-          <Row key={f.id} id={f.id} cells={[n + 1, thumb(f.id, 'era_front'), status(f.id, slotNames(FIG_MEN, '')), loc(f.name, locale), loc(f.role, locale), (where(f.id).length ? where(f.id) : '—')]}>
+        {rowsOf(men, (f, n) => [n + 1, thumb(f.id, 'era_front'), status(f.id, slotNames(FIG_MEN, '')), loc(f.name, locale), loc(f.role, locale), (where(f.id).length ? where(f.id) : '—')], () => slotNames(FIG_MEN, '')).map(({ x: f, cells }) => (
+          <Row key={f.id} id={f.id} cells={cells}>
             <div className="space-y-3">
               <CharPics code={code} charId={f.id} prefix="" groups={FIG_MEN} pics={pics[f.id] ?? []} reload={reloadPics} all />
               <div className="grid gap-3 md:grid-cols-2">
@@ -323,8 +337,8 @@ export default function CharactersPage() {
         {(kind === 'fig' || !!setK) && <table className="w-full max-w-6xl bg-white text-sm">
           <Head cols={kind === 'fig' ? ['#', 'hPic', 'hStatus', 'name', 'level', 'weapon', 'hWhere'] : ['#', 'hPic', 'hStatus', 'name', 'nickname', 'level', 'weapon']} />
           <tbody>
-          {kind === 'fig' && figMaids.map((f, n) => (
-            <Row key={f.id} id={f.id} cells={[n + 1, thumb(f.id, 'era_front'), status(f.id, slotNames(maidGroups('maid'), '')), loc(f.name, locale), `Lv.${f.maid?.level ?? '—'}`, weapon(f.maid?.weapon), (where(f.id).length ? where(f.id) : '—')]}>
+          {kind === 'fig' && rowsOf(figMaids, (f, n) => [n + 1, thumb(f.id, 'era_front'), status(f.id, slotNames(maidGroups('maid'), '')), loc(f.name, locale), `Lv.${f.maid?.level ?? '—'}`, weapon(f.maid?.weapon), (where(f.id).length ? where(f.id) : '—')], () => slotNames(maidGroups('maid'), '')).map(({ x: f, cells }) => (
+            <Row key={f.id} id={f.id} cells={cells}>
               <div className="space-y-3">
                 <CharPics code={code} charId={f.id} prefix="" groups={maidGroups('maid')} pics={pics[f.id] ?? []} reload={reloadPics} all />
                 <TextField label={t('name')} value={f.name} onSave={(v) => save(f.id, { name: v })} />
@@ -337,8 +351,8 @@ export default function CharactersPage() {
                 <PersonaBox p={f.persona} onSave={(p) => save(f.id, { persona: p })} />
               </div>
             </Row>))}
-          {kind === 'reg' && !!setK && u.maid.list.map((m, n) => (
-            <Row key={m.id} id={m.id} cells={[n + 1, thumb(m.id, `s${setK}_era_front`), status(m.id, slotNames(maidGroups('maid'), `s${setK}_`)), loc(m.name, locale), loc(m.nickname, locale) || '—', `Lv.${m.level ?? '—'}`, weapon(m.weapon)]}>
+          {kind === 'reg' && !!setK && rowsOf(u.maid.list, (m, n) => [n + 1, thumb(m.id, `s${setK}_era_front`), status(m.id, slotNames(maidGroups('maid'), `s${setK}_`)), loc(m.name, locale), loc(m.nickname, locale) || '—', `Lv.${m.level ?? '—'}`, weapon(m.weapon)], () => slotNames(maidGroups('maid'), `s${setK}_`)).map(({ x: m, cells }) => (
+            <Row key={m.id} id={m.id} cells={cells}>
               <div className="space-y-3">
                 <CharPics code={code} charId={m.id} prefix="" set={setK} groups={maidGroups('maid')} pics={pics[m.id] ?? []} reload={reloadPics} all />
                 <div className="grid gap-3 md:grid-cols-2">
@@ -359,8 +373,8 @@ export default function CharactersPage() {
       {/* owner 12-01: non-event maids, same editor as regular maids */}
       {tab === 'starter' && !!setK && <table className="w-full max-w-6xl bg-white text-sm">
         <Head cols={['#', 'hPic', 'hStatus', 'name', 'nickname', 'level', 'weapon']} />
-        <tbody>{starters.map((m, n) => (
-          <Row key={m.id} id={m.id} cells={[n + 1, thumb(m.id, `s${setK}_era_front`), status(m.id, slotNames(maidGroups('starter'), `s${setK}_`)), loc(m.name, locale), loc(m.nickname, locale) || '—', `Lv.${m.level ?? '—'}`, weapon(m.weapon)]}>
+        <tbody>{rowsOf(starters, (m, n) => [n + 1, thumb(m.id, `s${setK}_era_front`), status(m.id, slotNames(maidGroups('starter'), `s${setK}_`)), loc(m.name, locale), loc(m.nickname, locale) || '—', `Lv.${m.level ?? '—'}`, weapon(m.weapon)], () => slotNames(maidGroups('starter'), `s${setK}_`)).map(({ x: m, cells }) => (
+          <Row key={m.id} id={m.id} cells={cells}>
             <div className="space-y-3">
               <CharPics code={code} charId={m.id} prefix="" set={setK} groups={maidGroups('starter')} pics={pics[m.id] ?? []} reload={reloadPics} all />
               <div className="grid gap-3 md:grid-cols-2">
@@ -378,10 +392,10 @@ export default function CharactersPage() {
         </tbody></table>}
 
       {tab === 'rift' && !!setK && <table className="w-full max-w-6xl bg-white text-sm"><Head cols={['#', 'hPic', 'hStatus', 'name', 'nickname', 'hEvent', 'level', 'weapon']} /><tbody>
-        {u.rift.list.map((r, n) => {
+        {rowsOf(u.rift.list, (r, n) => [n + 1, thumb(r.id, `s${setK}_nomask_era_front`), status(r.id, riftSlots(setK)), loc(r.name, locale), loc(r.nickname, locale) || '—', evName(r.event_id), `Lv.${r.level ?? '—'}`, weapon(r.weapon)], () => riftSlots(setK)).map(({ x: r, cells }) => {
           const g = (r.gender === 'female' ? 'female' : 'male');          // look block by gender
           return (
-            <Row key={r.id} id={r.id} cells={[n + 1, thumb(r.id, `s${setK}_nomask_era_front`), status(r.id, riftSlots(setK)), loc(r.name, locale), loc(r.nickname, locale) || '—', evName(r.event_id), `Lv.${r.level ?? '—'}`, weapon(r.weapon)]}>
+            <Row key={r.id} id={r.id} cells={cells}>
               <div className="space-y-3">
                 <div className="text-sm font-semibold">{t('nomask')}</div>
                 <CharPics code={code} charId={r.id} prefix="nomask_" set={setK} groups={RIFT} pics={pics[r.id] ?? []} reload={reloadPics} all />

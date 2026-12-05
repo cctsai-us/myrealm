@@ -5,14 +5,15 @@ from helper.errors import AppError                                   # 409 when 
 
 
 def preview(db, body: dict) -> dict:
-    """body: {rules: activity_rules draft, my_level: "1", F: int, estates: [1..]} -> {event|attack|raid: rows x cols}."""
+    """body: {rules: activity_rules draft, era: code (owner 12-05), my_level: "1", F: int, estates: [1..]} -> {event|attack|raid: rows x cols}."""
     fees.check(body.get("rules") or {})                              # a bad draft: the same 400 as 儲存
     ranges = setting.get(db, "level_stat_ranges", None)
     if not ranges:
         raise AppError(409, "fees.no_ranges", "level_stat_ranges 還沒設")
     smax = float(setting.get(db, "stamina_max", 0) or 0)             # stamina in the grid = the bar's top
     est = [int(x) for x in body.get("estates") or []]                # estate levels to try (rows)
-    return {k: fees.matrix(body.get("rules") or {}, k, ranges, smax, str(body.get("my_level") or "1"), int(body.get("F") or 0), est)
+    X = (setting.for_era(db, "attack_rules", body.get("era") or None, None, None) or {}).get("x")   # owner 12-05: the picked era's Attack X
+    return {k: fees.matrix(body.get("rules") or {}, k, ranges, smax, str(body.get("my_level") or "1"), int(body.get("F") or 0), est, X)
             for k in fees.KINDS}
 
 

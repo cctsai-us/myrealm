@@ -5,7 +5,6 @@ import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/lib/api';
 import Breadcrumbs from '@/components/Breadcrumbs';
-import E2eReports from '@/components/E2eReports';                   // owner 12-03: 測試報告
 
 type Rules = Record<string, number>;
 type TS = Record<string, unknown>;                                 // setting tester_settings: {setting key: the testers' value} (owner 12-03)
@@ -38,7 +37,7 @@ export default function BattlePage() {
   const [rows, setRows] = useState<Row[]>([]);
   const [open, setOpen] = useState<string | null>(null);              // a fight's timeline shown
   const [ts, setTs] = useState<TS>({});                              // tester_settings or sim_settings (owner 12-03)
-  const [which, setWhich] = useState<'tester_settings' | 'sim_settings' | 'reports'>('tester_settings');   // owner 12-03: 測試員 / 模擬玩家 / 測試報告
+  const [which, setWhich] = useState<'tester_settings' | 'sim_settings'>('tester_settings');   // owner 12-03: 測試員 / 模擬玩家 (測試報告: 遊戲 › SIM, owner 12-04)
   const [syms, setSyms] = useState<{ id: string; name: Record<string, string> }[]>([]);   // slot symbols for 指定結果
   const loadTs = () => api<{ value: TS }>(`/settings/${which}`).then((r) => setTs(r.value ?? {})).catch(() => setTs({}));   // 404 = none yet
 
@@ -48,7 +47,7 @@ export default function BattlePage() {
     api<{ value: Record<string, number | boolean> }>('/settings/friend_rules').then((r) => setFr(r.value)).catch(() => {});   // missing: empty form
     api<{ data: { symbols: { id: string; name: Record<string, string> }[] } }>('/slot').then((r) => setSyms(r.data.symbols)).catch(() => {});   // 測試 tab
   }, []);
-  useEffect(() => { if (which !== 'reports') loadTs(); }, [which]);                           // the set shown: read it again on switch
+  useEffect(() => { loadTs(); }, [which]);                           // the set shown: read it again on switch
   const sub = (k: string, f: string, v: string) => {                 // one number inside a dict setting; blank = the normal value
     const o = { ...((ts[k] as Record<string, number>) ?? {}) }; if (v === '') delete o[f]; else o[f] = Number(v);
     const n = { ...ts }; if (Object.keys(o).length) n[k] = o; else delete n[k]; setTs(n); };
@@ -129,9 +128,9 @@ export default function BattlePage() {
         {open === r.id && <td colSpan={8}><Curve line={r.timeline} /></td>}</tr>)}</tbody></table>}
 
     {tab === 'test' && <section className="space-y-3">{/* owner 12-03: testers differ from players only by these values */}
-      <div className="flex gap-2">{(['tester_settings', 'sim_settings', 'reports'] as const).map((w) =>   /* owner 12-03: two sets, same fields; then the reports */
-        <button key={w} className={`rounded border px-3 py-1 ${which === w ? 'bg-slate-800 text-white' : 'bg-white'}`} onClick={() => setWhich(w)}>{t(w === 'reports' ? 'test_which_reports' : w === 'sim_settings' ? 'test_which_sim' : 'test_which_tester')}</button>)}</div>
-      {which === 'reports' ? <E2eReports /> : <>
+      <div className="flex gap-2">{(['tester_settings', 'sim_settings'] as const).map((w) =>   /* owner 12-03: two sets, same fields */
+        <button key={w} className={`rounded border px-3 py-1 ${which === w ? 'bg-slate-800 text-white' : 'bg-white'}`} onClick={() => setWhich(w)}>{t(w === 'sim_settings' ? 'test_which_sim' : 'test_which_tester')}</button>)}</div>
+      <>
       <div className="rounded border bg-white p-3 text-sm">{t(which === 'sim_settings' ? 'test_note_sim' : 'test_note')}</div>
       {([['battle_rules', 'minutes', 'test_battle_minutes'], ['raid_rules', 'minutes', 'test_raid_minutes']] as const).map(([k, f, label]) =>
         <label key={k} className="flex items-center gap-3"><span className="w-48">{t(label)}</span>
@@ -149,7 +148,7 @@ export default function BattlePage() {
           <td className="p-2"><button className="text-red-600" onClick={() => setFixed(fixed.filter((_, j) => j !== i))}>✕</button></td></tr>)}</tbody></table>
       <div className="flex gap-2">
         <button className="rounded border bg-white px-3 py-1" disabled={!syms.length} onClick={() => setFixed([...fixed, { n: Math.max(0, ...fixed.map((x) => x.n)) + 1, reels: [0, 1, 2].map(() => syms[0].id) }])}>{t('fixedAdd')}</button>
-        <button className="rounded bg-slate-800 px-4 py-1 text-white" onClick={saveTs}>{t('test_save')}</button></div></>}
+        <button className="rounded bg-slate-800 px-4 py-1 text-white" onClick={saveTs}>{t('test_save')}</button></div></>
     </section>}
   </div>;
 }

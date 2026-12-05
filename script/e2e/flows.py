@@ -114,7 +114,7 @@ def _do(run, s: dict) -> None:
     elif d == "read":                                                # "admin:/…" = the admin API, else the player API
         run.vars[s["as"]] = run.admin_api(s["api"][6:]) if s["api"].startswith("admin:") else run.api(s["api"])
     elif d in ("tap", "tap_each"):
-        r = rect(run, s)
+        r = [s["page_at"][0] / 100 * page.viewport_size["width"], s["page_at"][1] / 100 * page.viewport_size["height"], 0, 0] if "page_at" in s else rect(run, s)   # page_at: [x%, y%] of the page, for parts drawn without a screen box (the inbox's rows)
         n = int(val(run, s.get("count", 1)) or 0) if d == "tap_each" else 1
         if s.get("repeat"):                                          # owner 12-03: a person taps a random number of times, e.g. [0, 4]
             n = random.randint(*s["repeat"])

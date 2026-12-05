@@ -288,14 +288,14 @@ def run_team(job: dict) -> None:                                     # kind "tea
     d.mkdir(parents=True, exist_ok=True)                             # first one: create it
     p = d / f"team_{job['id']}.png"                                  # one file per job
     p.write_bytes(gpu_mgmt.fetch(_first(o)))                         # the team picture
-    maid_ids = [s["maid_id"] for s in job["slots"]]                  # who is in it
+    ids = [s.get("character_id") or s["maid_id"] for s in job["slots"]]   # who is in it (maid_id: jobs queued before 0060)
     lay = job["layout"]                                              # the layout used
-    record = {"image": p.name, "render_job_id": job["id"], "kind": "team", "maid_ids": maid_ids, "layout": lay,
+    record = {"image": p.name, "render_job_id": job["id"], "kind": "team", "character_ids": ids, "layout": lay,
               "slots": job["slots"], "steps": steps, "seed": seed, "trigger": job["trigger"],
               "light_25d": {"gpu_job_id": o.get("job_id"), "workflow": lg}, "body3d": bodies, "created_at": int(time.time() * 1000)}
     p.with_suffix(".json").write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")   # next to it (to S3 too)
     r = httpx.post(f"{API}/api/v1/admin/assets", headers={"X-Admin-Key": os.environ["ADMIN_KEY"]}, timeout=120,
-                   json={"path": str(p), "kind": "team", "team": {"maid_ids": maid_ids, "layout": lay["code"]},
+                   json={"path": str(p), "kind": "team", "team": {"character_ids": ids, "layout": lay["code"]},
                          "model": ("approved_pose_pictures" if job.get("compose_only") else "anypose+pose3d+head25d+hires" if bodies else "qwen_image_edit_2511_lightning+style_25d") + "+team_light_25d", "seed": seed,
                          "prompt": job["trigger"], "style": "mymaid25d", "width": lay["width"], "height": lay["height"],
                          "gpu_job_id": o.get("job_id")})             # pending; the API copies it (and the .json) to S3, then the DB

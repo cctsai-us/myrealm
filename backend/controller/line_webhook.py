@@ -30,7 +30,7 @@ def handle(events: list[dict]) -> None:
             uid = (ev.get("source") or {}).get("userId")
             if not uid or (ev.get("source") or {}).get("type") != "user":   # 1:1 chats only
                 continue
-            player.sign_in(db, uid, None)                            # same provider: same id as the MINI App
+            player.sign_in(db, "line", uid, None)                    # same provider: same id as the MINI App
     except Exception:  # noqa: BLE001 - LINE already got its 200; keep the error in the log
         log.exception("webhook events")
         ChatRepo(db).rollback()

@@ -44,33 +44,19 @@
    }
   },
   "weather": {
-   "now": "str（kinds 的一個 key）",
-   "kinds": {
-    "<key>": {
-     "name": {
-      "en": "str",
-      "ja": "str",
-      "zh_tw": "str",
-      "zh_cn": "str"
-     },
-     "sky": "#hex（地平線）",
-     "sky_top": "#hex（天頂）",
-     "fog": "[float,float]（鏡頭距離的倍數）",
-     "clouds": "int",
-     "cloud": "#hex",
-     "sun": "float",
-     "ambient": "float",
-     "rain": "int（0＝不下雨）",
-     "rain_speed": "float"
-    }
-   }
-  },
-  "sky": {
-   "dist": "float（雲離鏡頭）",
-   "el_deg": "[float,float]（雲的仰角）",
-   "size": "float（雲大小倍數）",
-   "drift": "float（雲飄速 rad/s）",
-   "grad": "[float,float]（天空漸層起訖，0–1 的高度）"
+   "clouds_max": "int（雲量 100% 時的雲朵數）",
+   "cloud_height_m": "[float,float]（雲底高度範圍，公尺）",
+   "cloud_size_m": "float（一朵雲的寬，公尺）",
+   "cloud_segments": "int（一朵雲用幾片）",
+   "wind_x": "float（雲飄速＝即時風速 × 這個倍數；1＝真實速度）",
+   "rain_max": "int（每小時 10 mm 以上時的雨點數）",
+   "rain_fall_mps": "float（雨落下速度，公尺/秒）",
+   "rain_len_m": "float（雨絲長度，公尺）",
+   "rain_color": "#hex",
+   "rain_alpha": "float（雨的透明度 0–1）",
+   "flash_every_s": "[float,float]（雷雨時閃電間隔，秒）",
+   "flash_s": "float（一次閃電亮幾秒）",
+   "flash_power": "float（閃電亮度）"
   },
   "camera": {
    "fov": "float（視角°）",
@@ -82,7 +68,10 @@
    "max_x": "float（最近／最遠，終點距離的倍數）",
    "polar_max_deg": "float（最低仰角°）",
    "night_exposure": "float（夜晚最暗時的曝光 0–1）",
-   "sky_light": "float（天空散射光的比例，加在環境光上）"
+   "sky_light": "float（天空散射光的比例，加在環境光上）",
+   "eye_m": "float（雙擊近看：剛飛到時，眼睛離地幾公尺；之後可自己調高低）",
+   "focus_s": "float（雙擊近看：飛過去、飛回來的秒數）",
+   "double_tap_ms": "int（雙擊：兩次點擊間隔幾毫秒以內算雙擊）"
   },
   "blocks": {
    "cell_m": "int（一格幾公尺）",
@@ -95,7 +84,13 @@
    "highrise_share": "float（高樓比例 0–1）",
    "highrise_floors": "[int,int]",
    "shop_floors": "[int,int]",
-   "flat_max_m": "int（比中心地面高幾公尺以上不放街區）"
+   "flat_max_m": "int（比中心地面高幾公尺以上不放街區）",
+   "floors_mix": [
+    {
+     "floors": "[int,int]（樓層範圍）",
+     "pct": "int（這個範圍的建築比例，合計 100）"
+    }
+   ]
   },
   "street": {
    "tree_every": "float",
@@ -110,7 +105,8 @@
   },
   "window": {
    "w": "float（窗寬）",
-   "alpha": "float（濃度 0–1）"
+   "alpha": "float（濃度 0–1）",
+   "lit_pct": "[int,int]（天黑後亮燈的窗戶比例範圍 0–100，每分鐘在範圍內變動）"
   },
   "look": {
    "floor_h": "float（一層樓高，格）",
@@ -127,8 +123,20 @@
    "window": "#hex",
    "tree": "#hex",
    "trunk": "#hex",
-   "lamp": "#hex",
+   "lamp": "#hex（路燈桿）",
+   "lamp_light": "#hex（路燈燈光、地上光暈的顏色）",
    "roof": "#hex",
+   "sea": "#hex（海的顏色）",
+   "styles": [
+    {
+     "wall": "#hex（外牆）",
+     "trim": "#hex（窗框、陽臺、屋頂邊）",
+     "awning": "[#hex,#hex]（雨遮條紋兩色）",
+     "sign_bg": "#hex（招牌底色）",
+     "sign_fg": "#hex（招牌字色）",
+     "roof": "str（flat／gable／garden）"
+    }
+   ],
    "cars": [
     "#hex"
    ]

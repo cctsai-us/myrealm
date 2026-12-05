@@ -54,6 +54,12 @@ class BattleRepo:
         self.db.add(b); self.db.commit(); self.db.refresh(b)         # store it, read server defaults back
         return b
 
+    def held_open(self, now: int, n: int = 50) -> list[Battle]:
+        """Owner 12-05: ended Attack fights whose payout still sits in escrow (rewards.payer set, rewards.released not)."""
+        return list(self.db.scalars(select(Battle).where(Battle.kind == "attack", Battle.ends_at <= now, Battle.claimed_at.is_(None),
+                                                         Battle.rewards["payer"].astext.isnot(None), Battle.rewards["released"].astext.is_(None))
+                                    .order_by(Battle.ends_at).limit(n)))
+
     def save(self, b: Battle) -> Battle:
         self.db.commit(); self.db.refresh(b)                         # the changed row
         return b

@@ -1,0 +1,41 @@
+[
+ {
+  "id": "str（12 個英文字母）",
+  "metro": "str（都市的 Wikidata id，例如 Q1867）",
+  "name": {
+   "en": "str",
+   "ja": "str",
+   "zh_tw": "str",
+   "zh_cn": "str"
+  },
+  "boundary": [
+   "[float,float]（商業區邊界多邊形的頂點 [lat,lon]）"
+  ],
+  "streets": [
+   {
+    "osm": "int（OSM way id）",
+    "name": {
+     "en": "str",
+     "ja": "str",
+     "zh_tw": "str",
+     "zh_cn": "str",
+     "<nullable>": "null＝OSM 沒有街名（不放格子）"
+    },
+    "kind": "str（OSM highway：primary／secondary／tertiary／residential／service）",
+    "w_m": "float（路寬：OSM 有 width 就用它，否則照 kind_w_m）",
+    "pts": [
+     "[float,float]（[lat,lon]，由 OSM 照原樣取）"
+    ]
+   }
+  ],
+  "kind_w_m": {
+   "<key>": "float（各 kind 的預設路寬，公尺）"
+  },
+  "plot_w_m": "float（一格的臨街寬，公尺）",
+  "gap_m": "float（相鄰建築之間的空隙，公尺；建築寬＝plot_w_m × 格數 − gap_m）",
+  "landmarks": [
+   "str（先畫出來的地標 Wikidata id，例如 Q83101）"
+  ],
+  "updated_at": "int（ms）"
+ }
+]

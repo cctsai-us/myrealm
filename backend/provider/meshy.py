@@ -81,3 +81,29 @@ def image_task(task_id: str) -> dict:
     if r.status_code != 200:
         raise MeshyError(f"HTTP {r.status_code}")
     return r.json()
+
+
+def create_text_to_3d(body: dict) -> str:
+    """POST /openapi/v2/text-to-3d (owner 12-05: custom buildings; costs credits: owner-approved calls only).
+    body = the docs' fields (prompt, ai_model, should_texture, texture_model, target_formats …). Returns the task id
+    (v2 answers the task object, field "id"; the legacy form answers {"result": id})."""
+    try:
+        r = httpx.post(BASE + "/openapi/v2/text-to-3d", json=body, headers={"Authorization": f"Bearer {_key()}"}, timeout=60)
+    except httpx.HTTPError as e:
+        raise MeshyError(type(e).__name__) from e
+    if r.status_code not in (200, 201, 202):
+        raise MeshyError(f"HTTP {r.status_code}")
+    d = r.json()
+    return d.get("id") or d["result"]
+
+
+def task(task_id: str) -> dict:
+    """GET /openapi/v2/tasks/{id} (any v2 task): status PENDING / IN_PROGRESS / SUCCEEDED / FAILED, progress,
+    output.model_urls / output.thumbnail_url when SUCCEEDED, task_error when FAILED."""
+    try:
+        r = httpx.get(f"{BASE}/openapi/v2/tasks/{task_id}", headers={"Authorization": f"Bearer {_key()}"}, timeout=30)
+    except httpx.HTTPError as e:
+        raise MeshyError(type(e).__name__) from e
+    if r.status_code != 200:
+        raise MeshyError(f"HTTP {r.status_code}")
+    return r.json()

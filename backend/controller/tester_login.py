@@ -34,4 +34,7 @@ def player_of(db, code: str):
     pid = get_redis().get(KEY.format(code)) if enabled() else None   # None when off or expired
     if not pid or not player.tester_since(db, uuid.UUID(pid)):
         raise line_auth.NotSignedIn("測試登入碼無效或過期")
-    return player.get(db, uuid.UUID(pid))                            # still a tester, code not expired
+    p = player.get(db, uuid.UUID(pid))                               # still a tester, code not expired
+    from controller import maid_life                                 # here: maid_life imports controllers that use this one
+    maid_life.first_grant(db, p)                                     # owner 12-04: a tester's first login too
+    return p

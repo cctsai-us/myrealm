@@ -14,6 +14,7 @@ HOST = "https://mymaid-admin-dev1.yoii.ai"                           # the dev a
 H = {"CF-Access-Client-Id": os.environ["CF_ACCESS_E2E_ID"],          # service token: only ever sent to HOST
      "CF-Access-Client-Secret": os.environ["CF_ACCESS_E2E_SECRET"]}
 OUT = sys.argv[1]                                                    # where screenshots go
+ONLY = sys.argv[2] if len(sys.argv) > 2 else ""                      # "attack": only 費用 › Attack (owner 12-05), then stop
 READ_ONLY = ("/api/v1/admin/slot/odds", "/api/v1/admin/fees/preview", "/api/v1/admin/raid/test", "/api/v1/admin/econ-sim/run",
              "/api/v1/admin/player-level/preview")   # POSTs that only calculate
 caught: list[tuple[str, str, dict]] = []                             # (method, path, body) of every write the page tried
@@ -56,6 +57,98 @@ with sync_playwright() as p:
     miss: list[str] = []                                             # 404s: only settings that are not set may 404
     pg.on("response", lambda r: r.status == 404 and miss.append(r.url[len(HOST):]))
 
+    # ----- 0. 費用 › Attack (owner 12-05): the section on top, X / payout rows / odds total, save body; 出擊獎勵 inside it -----
+    pg.goto(HOST + "/zh-TW/game/rules/fees", wait_until="networkidle")
+    h2s = pg.locator("main h2").all_inner_texts()
+    check(pg.locator("main section").first.locator("select").count() == 1 and pg.get_by_text("先在最上面選時代").count() == 1,
+          f"費用頁最上面只有時代選單；沒選時代時規則都不顯示：{h2s[:2]}")   # owner 12-05: every rule by era
+    ERA = "honnoji_1582"                                             # the era the checks below edit (writes are blocked)
+    pg.locator("main select").first.select_option(ERA); pg.wait_for_load_state("networkidle")
+    h2s = pg.locator("main h2").all_inner_texts()
+    check(h2s[:2] == ["經費公式", "Attack"] and pg.get_by_text("SIM 用的 Event 經費").count() == 0, f"選了時代：選單下面是經費公式，再來 Attack；沒有 Event 經費表：{h2s[:2]}")
+    era_rules = pg.request.get(HOST + f"/api/v1/admin/eras/{ERA}/rules", headers=H).json()   # what the page must show
+    want_sl = (era_rules["attack_rules"]["value"] or {}).get("stamina_left") or {"diff_min": [], "x": []}
+    pg.wait_for_timeout(1500)                                         # every editor has read its rule
+    shown = pg.get_by_text("沿用共用值").count()
+    want_sh = sum(1 for v in era_rules.values() if v["shared"])
+    check(shown == want_sh, f"「沿用共用值」標示數 = API 沿用共用的規則數：{shown} / {want_sh}")
+    att = pg.locator("section", has=pg.locator("h2", has_text="Attack")).first
+    check(att.locator("h3", has_text="出擊獎勵").count() == 1, "出擊獎勵在 Attack 區塊裡")
+    tb = att.locator("table").first                                  # the payout table (出擊獎勵's table comes after it)
+    rows = tb.locator("tbody tr").count() - 1                        # minus the "+ add" row
+    want = len((era_rules["attack_rules"]["value"] or {}).get("payout") or [])
+    check(rows == want, f"派彩列數 = API：{rows} / {want}")
+    att.locator("label", has_text="基數 X").locator("input").fill("1000")
+    while tb.locator("tbody tr").count() > 1:                        # start from no rows
+        tb.get_by_role("button", name="刪除").first.click()
+    for v, pr in zip([3, 5, 10, 15, 20], [0.5, 0.3, 0.1, 0.08, 0.02]):
+        tb.get_by_role("button", name="＋ 加一列").click()
+        r = tb.locator("tbody tr").nth(tb.locator("tbody tr").count() - 2)
+        r.locator("input").nth(0).fill(str(v)); r.locator("input").nth(1).fill(str(pr))
+    total = att.locator("div.text-sm", has_text="機率合計").inner_text()
+    check("1（" in total.replace(" ", "") or "：1（" in total, f"機率合計顯示 1：{total}")
+    caught.clear(); att.get_by_role("button", name="儲存 Attack").click(); pg.wait_for_timeout(800)
+    body = caught[0][2]["value"] if caught else {}
+    check(len(caught) == 1 and caught[0][1] == f"/api/v1/admin/eras/{ERA}/rules/attack_rules"
+          and {k: body.get(k) for k in ("x", "payout", "prob")} == {"x": 1000, "payout": [3, 5, 10, 15, 20], "prob": [0.5, 0.3, 0.1, 0.08, 0.02]}
+          and body.get("stamina_left") == want_sl, f"儲存 Attack 送出的內容（被攔下）：{caught}")
+    st = att.locator("table").nth(1)                                 # owner 12-05: Attack win / loss, stamina left table
+    check(att.get_by_text("Attack 勝負與剩餘體力").count() == 1, "Attack 區有勝負與剩餘體力表")
+    n0 = st.locator("tbody tr").count() - 1
+    shown_sl = [[st.locator("tbody tr").nth(i).locator("input").nth(j).input_value() for j in (0, 1)] for i in range(n0)]
+    check(shown_sl == [[f"{a:g}", f"{x:g}"] for a, x in zip(want_sl["diff_min"], want_sl["x"])], f"剩餘體力表 = API：{shown_sl}")
+    pg.screenshot(path=f"{OUT}/fees_attack_loaded.png", full_page=True)   # as loaded, before any typing
+    st.get_by_role("button", name="＋ 加一列").click(); st.get_by_role("button", name="＋ 加一列").click()
+    for i, (lo, x) in enumerate([("-1000", "0"), ("100", "0.2")]):
+        r = st.locator("tbody tr").nth(n0 + i)
+        for j, v in enumerate((lo, x)):
+            c = r.locator("input").nth(j); c.click(); c.press("Control+a"); c.press("Backspace"); c.type(v)
+    caught.clear(); att.get_by_role("button", name="儲存 Attack").click(); pg.wait_for_timeout(800)
+    got = (caught[0][2]["value"].get("stamina_left") if caught else None) or {}
+    check(got.get("diff_min", [])[-2:] == [-1000, 100] and got.get("x", [])[-2:] == [0, 0.2],
+          f"剩餘體力表加兩列並送出（被攔下）：{got}")
+    win = att.locator("div", has=pg.locator("span", has_text="勝利")).locator("label", has_text="金幣").locator("input").first   # owner 12-05: must take 0
+    win.click(); win.press("Control+a"); win.press("Backspace")
+    check(win.input_value() == "", f"勝利金幣可以清空：{win.input_value()!r}")
+    win.type("0")
+    caught.clear(); att.get_by_role("button", name="儲存", exact=True).click(); pg.wait_for_timeout(800)
+    got = caught[0][2]["value"]["win"]["coin_x"] if caught else None
+    check(win.input_value() == "0" and got == 0, f"勝利金幣改成 0 並送出（被攔下）：畫面 {win.input_value()!r}、送出 {got!r}")
+    bt = att.locator("table").nth(2)                                 # the bags table (owner 12-05: every cell editable)
+    n0 = bt.locator("tbody tr").count() - 1
+    amt = bt.locator("tbody tr").first.locator("input").nth(0)
+    amt.click(); amt.press("Control+a"); amt.press("Backspace"); amt.type("[0,10]")
+    w = bt.locator("tbody tr").first.locator("input").nth(1)
+    w.click(); w.press("Control+a"); w.press("Backspace"); w.type("3")
+    bt.locator("tbody tr").first.locator("select").nth(1).select_option("coin_x")
+    bt.get_by_role("button", name="＋ 加一列").click()
+    check(bt.locator("tbody tr").count() - 1 == n0 + 1, f"加一列：{n0} → {bt.locator('tbody tr').count() - 1}")
+    bt.get_by_role("button", name="刪除").last.click()
+    check(bt.locator("tbody tr").count() - 1 == n0, "刪除一列")
+    cnt = att.locator("label", has_text="大獎").locator("input").first
+    cnt.click(); cnt.press("Control+a"); cnt.type("2")
+    caught.clear(); att.get_by_role("button", name="儲存", exact=True).click(); pg.wait_for_timeout(800)
+    bb = caught[0][2]["value"]["bundles"] if caught else {}
+    big = (bb.get("items") or {}).get("big") or [{}]
+    check(big[0] == {"kind": "coin_x", "amount": [0, 10], "weight": 3} and bb.get("tiers", []).count("big") == 2,
+          f"包袱表改種類、數量、權重、大獎個數並送出（被攔下）：{big[0]}、tiers {bb.get('tiers')}")
+    check(caught and caught[0][1] == f"/api/v1/admin/eras/{ERA}/rules/battle_rewards", f"出擊獎勵存到這個時代：{caught[:1] and caught[0][1]}")
+    fs = pg.locator("section", has=pg.locator("h2", has_text="經費公式")).first   # owner 12-05: 經費公式 by era too
+    check(fs.locator("label", has_text="Attack").locator("input").input_value() == ((era_rules["activity_rules"]["value"] or {}).get("attack") or {}).get("fee", ""),
+          "經費公式 Attack 欄 = 這個時代的規則")
+    caught.clear(); fs.get_by_role("button", name="儲存公式").click(); pg.wait_for_timeout(800)
+    check(caught and caught[0][1] == f"/api/v1/admin/eras/{ERA}/rules/activity_rules", f"經費公式存到這個時代：{caught[:1] and caught[0][1]}")
+    rs = pg.locator("section", has=pg.locator("h2", has_text="Raid")).last
+    caught.clear(); rs.get_by_role("button", name="儲存").first.click(); pg.wait_for_timeout(800)
+    check(caught and caught[0][1] == f"/api/v1/admin/eras/{ERA}/rules/raid_rules", f"Raid 存到這個時代：{caught[:1] and caught[0][1]}")
+    pg.screenshot(path=f"{OUT}/fees_attack.png", full_page=True)
+    if ONLY == "attack":
+        check(not errs, f"瀏覽器沒有錯誤：{errs[:3]}")
+        b.close()
+        bad = [w for ok, w in results if not ok]
+        print(f"\n{len(results) - len(bad)} / {len(results)} 通過")
+        sys.exit(1 if bad else 0)
+
     # ----- 1. menu group pages + breadcrumbs -----
     pg.goto(HOST + "/zh-TW/game/rules", wait_until="networkidle")
     links = pg.locator("main table a").all_inner_texts()
@@ -69,7 +162,8 @@ with sync_playwright() as p:
         got = nav.inner_text().replace("\n", "").replace(" ", "")
         check(got == crumb, f"點「{name}」→ {url}，麵包屑 {got}")
     pg.goto(HOST + "/zh-TW/game", wait_until="networkidle")
-    check(pg.locator("main table a").all_inner_texts() == ["規則", "商城"], "遊戲頁列出 規則、商城")
+    got = pg.locator("main table a").all_inner_texts()
+    check(got == ["遊戲畫面", "SIM", "規則", "商城"], f"遊戲頁列出 遊戲畫面、SIM、規則、商城：{got}")   # owner 12-04
 
     # ----- 2. 拉霸機: live odds, totals, combo add / delete, sort -----
     pg.goto(HOST + "/zh-TW/slot", wait_until="networkidle")
@@ -110,12 +204,32 @@ with sync_playwright() as p:
     pg.goto(HOST + "/zh-TW/game/rules/stats", wait_until="networkidle")
     st = pg.locator("table", has=pg.locator("caption", has_text="體力"))
     smax = float(st.locator("input").nth(0).input_value() or "nan")
-    st.locator("input").nth(1).fill("10")                            # 每小時回復 (not saved: the PUT is caught)
+    F = "(M - T) / M * Lv * 60"                                      # owner 12-05: minutes to full (not saved: the PUT is caught)
+    st.locator("input").nth(1).fill("(M - T) * Q"); pg.wait_for_timeout(1200)
+    check(st.locator(".text-rose-700").count() == 1, "公式用了不存在的變數 Q：下方顯示錯誤")
+    st.locator("input").nth(1).fill(F); pg.wait_for_timeout(1200)
+    tb = pg.locator("table", has=pg.locator("caption", has_text="回滿需要的時間"))
+    rows = [[num(x) for x in r.locator("td").all_inner_texts()[1:]] for r in tb.locator("tbody tr").all()]
+    want = [[round(lv * 60 * (10 - k) / 10, 1) for k in range(10)] + [round(100 / lv, 2)] for lv in range(1, len(rows) + 1)]   # T = k x 10 % of M (100): Lv x 60 x (1 - k/10); per hour M / Lv
+    check(rows == want and len(rows) == 5, f"回滿時間表 Lv.1-5 × 體力 0-90 + 每小時回復：{rows[0]} … {rows[-1]}")
     sums = pg.locator("table", has=pg.locator("caption", has_text="試算"))
     got = sums.locator("tbody tr").first.locator("td").nth(1).inner_text()
-    check(num(got) == smax / 10, f"體力上限 {smax:g}、每小時回復 10 → 0→滿 {got} 小時")
+    check(num(got) == 1, f"試算 Lv.1 體力 0 → 滿 = {got} 小時（60 分鐘）")
+    F2 = F.replace("60", "90")                                       # a value unlike the stored one, so 儲存 sends it (caught, never stored)
+    st.locator("input").nth(1).fill(F2); pg.wait_for_timeout(1200)
     caught.clear(); pg.get_by_role("button", name="儲存").click(); pg.wait_for_timeout(800)
-    check(caught == [("PUT", "/api/v1/admin/settings/stamina_regen_per_hour", {"value": 10})], f"儲存只送改過的那一項：{caught}")
+    check(caught == [("PUT", "/api/v1/admin/settings/stamina_regen", {"value": {"full_minutes": F2}})], f"儲存只送改過的那一項：{caught}")
+    st.locator("input").nth(1).fill(F); pg.wait_for_timeout(1200)    # back to the stored formula for the screenshot
+    one = pg.locator("table", has=pg.locator("caption", has_text="上一次課"))   # owner 12-05: training results by the stored formulas
+    r1 = one.locator("tbody tr").first.locator("td").all_inner_texts()
+    check(r1 == ["Lv.1", "30,000", "1.5", "10", "15", "20", "25", "30", "20"], f"上一次課 Lv.1：{r1}")
+    tot = pg.locator("table", has=pg.locator("caption", has_text="上滿次數")).locator("tfoot tr").all_inner_texts()
+    check("1,080,000" in tot[0] and "54" in tot[0] and "33～104" in tot[0] and "3,240,000" in tot[1] and "162" in tot[1], f"上滿合計：{tot}")
+    pay = pg.locator("table", has=pg.locator("caption", has_text="薪水試算"))   # owner 12-05: wage / bonus by the stored formulas
+    p1 = pay.locator("tbody tr").first.locator("td").all_inner_texts()
+    check(p1[:2] == ["Lv.1", "3,000"] and p1[3:] == ["0", "1,000", "2,000", "5,000", "10,000"], f"薪水試算 Lv.1：{p1}")
+    p5 = pay.locator("tbody tr").last.locator("td").all_inner_texts()
+    check(p5[:2] == ["Lv.5", "15,000"], f"薪水試算 Lv.5：{p5}")
     pg.screenshot(path=f"{OUT}/stats.png", full_page=True)
 
     # ----- 4. 費用: era fees, grids, bad formula, save body, rewards / raid -----
@@ -157,7 +271,7 @@ with sync_playwright() as p:
     took = pg.locator("section div.text-sm", has=pg.locator("b")).last.inner_text()
     check(re.search(r"\d", took) is not None, f"Raid 公式試算有結果：{took}")
     caught.clear()
-    for b_ in pg.locator("section", has=pg.locator("h2", has_text="出擊獎勵")).get_by_role("button", name="儲存").all():
+    for b_ in pg.locator("section", has=pg.locator("h3", has_text="出擊獎勵")).get_by_role("button", name="儲存", exact=True).all():   # owner 12-05: inside Attack
         b_.click()
     pg.wait_for_timeout(800)
     check([c[1] for c in caught] == ["/api/v1/admin/settings/battle_rewards"], f"出擊獎勵的儲存送到 battle_rewards：{[c[1] for c in caught]}")
@@ -232,6 +346,8 @@ with sync_playwright() as p:
     pg.goto(HOST + "/zh-TW/battle", wait_until="networkidle")
     tabs = pg.locator("main button.rounded.px-3").all_inner_texts()
     check("獎勵" not in "".join(tabs) and "測試" in "".join(tabs), f"對戰頁分頁：{tabs}")
+    pg.get_by_role("button", name="測試", exact=True).click()
+    check(pg.get_by_role("button", name="測試報告").count() == 0, "對戰 › 測試 沒有「測試報告」了（搬到 遊戲 › SIM）")
 
     # ----- 5b. 規則 › 玩家等級: every code has a row, preview = the formula, 儲存 sends player_level_rules -----
     pg.goto(HOST + "/zh-TW/game/rules/level", wait_until="networkidle")
@@ -283,6 +399,43 @@ with sync_playwright() as p:
     check(pg.get_by_test_id("books-ok").inner_text() == "全部對得上", "頁面顯示「全部對得上」")
     check(pg.locator("main").get_by_text("帳本").count() >= 1, "麵包屑有「帳本」")
     pg.screenshot(path=f"{OUT}/books.png", full_page=True)
+
+    # ----- 7. 遊戲 › SIM: the list = the API, 檢視 drills down to one report's page, ← 報告清單 back, 刪除 blocked -----
+    with pg.expect_response(lambda r: r.url.endswith("/admin/e2e/runs")) as rs:
+        pg.goto(HOST + "/zh-TW/game/sim", wait_until="networkidle")
+    runs = rs.value.json()
+    rows = pg.locator("main table tbody tr")
+    check(rows.count() == len(runs), f"SIM 清單 {rows.count()} 列＝API {len(runs)} 筆")
+    crumb = pg.locator("nav[aria-label=breadcrumb]").inner_text().replace("\n", "").replace(" ", "")
+    check(crumb == "MyM8›遊戲›SIM", f"麵包屑 {crumb}")
+    pg.screenshot(path=f"{OUT}/sim_list.png", full_page=True)
+    one = next(r for r in runs if r["has_report"] and r["flow"] == "sim")   # a sim run with a report
+    with pg.expect_response(lambda r: r.url.endswith(f"/admin/e2e/runs/{one['run']}")) as rs:
+        rows.filter(has_text=one["id"]).get_by_role("link", name="檢視").click()
+        pg.wait_for_url(f"**/zh-TW/game/sim/{one['run']}")
+    rep = rs.value.json()
+    pg.wait_for_timeout(500)
+    head = pg.locator("main h3").inner_text()
+    check(head.startswith(f"#{rep['id']}"), f"點「檢視」→ 該份報告的頁面：{head}")
+    prow = pg.locator("main table").last.locator("tbody tr")
+    check(prow.count() == len(rep["players"]) and all(prow.nth(i).locator("td").first.inner_text() == p["name"]
+          for i, p in enumerate(rep["players"])), f"玩家表＝報告：{[p['name'] for p in rep['players']]}")
+    n0 = len(caught)
+    pg.get_by_label("分鐘數").fill("60")
+    pg.locator("main").get_by_role("button", name="儲存").click()
+    pg.wait_for_timeout(500)
+    check(caught[n0:] == [("PUT", f"/api/v1/admin/e2e/runs/{one['run']}/minutes", {"minutes": 60})], f"分鐘數送出 60（被攔下）：{caught[n0:]}")
+    pg.screenshot(path=f"{OUT}/sim_report.png", full_page=True)
+    n0 = len(caught)
+    pg.once("dialog", lambda d: d.accept())
+    pg.locator("main").get_by_role("button", name="刪除").click()
+    pg.wait_for_url("**/zh-TW/game/sim")
+    check(caught[n0:] == [("DELETE", f"/api/v1/admin/e2e/runs/{one['run']}", None)], f"刪除被攔下，沒送到伺服器：{caught[n0:]}")
+    pg.goto(HOST + f"/zh-TW/game/sim/{one['run']}", wait_until="networkidle")
+    pg.get_by_role("link", name="← 報告清單").click()
+    pg.wait_for_url("**/zh-TW/game/sim")
+    check(True, "「← 報告清單」回到清單")
+    check(any(r["run"] == one["run"] for r in pg.evaluate("fetch('/api/v1/admin/e2e/runs').then(r => r.json())")), "該次測試還在（沒被刪）")
 
     check(not errs, f"瀏覽器沒有其他錯誤：{errs[:3]}")
     unset = sorted({m for m in miss})

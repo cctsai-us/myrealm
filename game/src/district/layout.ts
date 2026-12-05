@@ -2,7 +2,9 @@
 export type Rules = { ew_streets: number; ns_streets: number; buildings_min: number; buildings_max: number;   // owner: 2 / 4 / 30 / 50
   block_w: number; block_d: number; highrise_share: number; highrise_floors: [number, number]; shop_floors: [number, number];   // owner gives
   cell_m: number; rings: number; flat_max_m: number; traffic_rings: number; tree_every: number; lamp_every: number;
-  cars_per_street: number; car_speed: number; clouds: number; window_w: number; fog: [number, number]; center_tiers: number };   // owner 12-04
+  cars_per_street: number; car_speed: number; clouds: number; window_w: number; fog?: [number, number]; center_tiers: number;   // owner 12-04
+  camera: Cam; tower_pct: number[]; window_alpha: number; window_lit: [number, number] };   // Metros params (4b, owner 12-04)
+export type Cam = { fov: number; fly_s: number; start_x: number; end_dir: [number, number, number]; margin: number; min_x: number; max_x: number; polar_max_deg: number; night_exposure: number; eye_m: number; focus_s: number; double_tap_ms: number };   // view.camera; eye_m / focus_s: double-click close look
 export type Building = { x: number; z: number; size: 1 | 2; floors: number; kind: 'center' | 'highrise' | 'shop' };
 export type Layout = { w: number; d: number; streetX: number[]; streetZ: number[]; buildings: Building[] };
 

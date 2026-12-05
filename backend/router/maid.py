@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field                                # request b
 from sqlalchemy import select                                        # (list_outfits; moves to MaidRepo in MVC group maid)
 from sqlalchemy.orm import Session                                   # type of the injected session
 
-from controller import maid, outfit_render                           # maid logic, new-outfit queue
+from controller import asset, maid, outfit_render                    # pictures, maid logic, new-outfit queue
 from controller import headshot as headshot_ctl                     # owner 12-02: head-shot maids
 from core.database import get_db                                     # session per request
 from dependency.admin import admin                                   # admin key / Cloudflare Access
@@ -70,6 +70,11 @@ class TeamIn(BaseModel):                                             # POST /adm
     ids: list[str] = Field(..., min_length=1, max_length=8)          # slot order: maid / fig / rift ids
     sets: list[str] = Field(..., min_length=1, max_length=8)         # each one's angle set (from /team/characters)
     layout: str = Field(..., max_length=40)                          # global/poses/team_layouts.json code
+
+
+@admin_router.get("/maids/global/pictures")                          # owner 12-04: non-era maids' pictures, no cap
+def global_maid_pictures(db: Session = Depends(get_db)) -> list[dict]:
+    return asset.global_maid_pictures(db)
 
 
 @admin_router.get("/team/characters")                                # owner 12-04: who can be in a team picture

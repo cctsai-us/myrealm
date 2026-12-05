@@ -80,6 +80,14 @@ def _book(r, player_id, rows: list, others: dict | None = None) -> list:
     return out
 
 
+def _earned(db, player_id: uuid.UUID, rows: list) -> None:
+    """Owner 12-05: coins a player just earned pay her maids' debts first (maid_life.pay_debts). Called after the commit."""
+    got = sum(t.delta for t in rows if t.kind == "coin" and t.delta > 0 and t.player_id == player_id)
+    if got > 0:
+        from controller import maid_life                             # here: maid_life uses this module
+        maid_life.pay_debts(db, player_id, got)
+
+
 def transfer(db, src: tuple, dst: tuple, kind: str, n: int, reason: str, idem: str) -> dict:
     """owner 12-04: n of kind from src to dst (("bank", None) / ("player", player_id) / ("maid", maid_id, player_id)) as ONE transfer, one commit (raids, wages,
     gifts). Player sides also get their old-ledger row (idem <idem>:out / <idem>:in); a retry writes nothing; the payer
@@ -115,6 +123,8 @@ def transfer(db, src: tuple, dst: tuple, kind: str, n: int, reason: str, idem: s
         r.add_txns(rows, es)                                         # one commit: old ledger + both book sides
     except PblClash:                                                 # the same transfer committed meanwhile
         return {"duplicate": True}
+    if dst[0] == "player":
+        _earned(db, dst[1], rows)                                    # owner 12-05: debts first
     return {"duplicate": False, "transfer_id": str(tid)}
 
 
@@ -160,6 +170,7 @@ def award_points(db, player_id: uuid.UUID, kind: str, delta: int, reason: str,
     t = PointTxn(id=uuid7(), player_id=player_id, kind=kind, delta=delta, balance_after=bal + delta, reason=reason,
                  idem_key=idem_key, at=now_ms())
     r.add_txns([t], _book(r, player_id, [t]))                       # + both sides in the books
+    _earned(db, player_id, [t])                                      # owner 12-05: debts first
     return {**txn_view(t), "duplicate": False}
 
 
@@ -198,6 +209,7 @@ def award_many(db, player_id: uuid.UUID, items: list[tuple[str, int, str, str]])
         r.add_txns(rows, _book(r, player_id, rows))                  # + both sides in the books
     except PblClash:                                                 # the same request committed meanwhile (unique idem)
         return stored()
+    _earned(db, player_id, rows)                                     # owner 12-05: debts first
     return {"duplicate": False, "rows": [txn_view(x) for x in rows]}
 
 
@@ -225,6 +237,11 @@ def slot_spins_since(db, player_id: uuid.UUID, since: int) -> int:
 def last_txn_at(db, player_id: uuid.UUID, kind: str, reasons: tuple[str, ...]) -> int | None:
     """When the player's latest ledger row of this kind with one of these reasons was written (ms), or None."""
     return PblRepo(db).last_at(player_id, kind, reasons)
+
+
+def balance(db, player_id: uuid.UUID, kind: str) -> int:
+    """One kind's balance of one player (owner 12-05: can the Attack foe pay the payout)."""
+    return PblRepo(db).balance(player_id, kind)
 
 
 def balances(db, player_id: uuid.UUID) -> dict:

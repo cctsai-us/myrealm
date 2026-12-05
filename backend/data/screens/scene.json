@@ -17,6 +17,15 @@
     "zh_cn": "Go!",
     "zh_tw": "Go!"
    }
+  },
+  {
+   "key": "level",
+   "value": {
+    "en": "Lv.",
+    "ja": "Lv.",
+    "zh_cn": "等级",
+    "zh_tw": "等級"
+   }
   }
  ],
  "assets": [
@@ -159,20 +168,20 @@
    "id": "go"
   },
   {
-   "h": 55,
+   "h": 80,
    "w": 80,
    "x": 10,
-   "y": 18,
+   "y": 10,
    "z": 2,
    "id": "figures"
   },
   {
-   "id": "text_rift",
+   "h": 24,
+   "w": 90,
    "x": 5,
    "y": 58,
-   "w": 90,
-   "h": 24,
-   "z": 3
+   "z": 3,
+   "id": "text_rift"
   }
  ],
  "status": "building",
@@ -186,7 +195,7 @@
    "from": 50
   },
   "figure_crop": 1,
-  "figure_zoom": 1.6,
+  "figure_zoom": 1.76,
   "figure_width": 0.5,
   "scene_opacity": 0.55,
   "blur_under_overlay": 6
@@ -290,5 +299,9 @@
   }
  ],
  "settings": [],
- "references": []
+ "references": [],
+ "top_bar_hide": [
+  "hud_attacks",
+  "hud_raids"
+ ]
 }

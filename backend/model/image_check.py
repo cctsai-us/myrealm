@@ -53,6 +53,13 @@ class ImageCheckRepo:
         self.db.refresh(c)                                           # created_at from the DB
         return c
 
+    def drop_for(self, asset_ids: list[uuid.UUID]) -> int:
+        """Delete these pictures' check rows (owner 12-04: their data goes with them). Staged: the caller commits."""
+        rows = list(self.db.scalars(select(ImageCheck).where(ImageCheck.asset_id.in_(asset_ids))))
+        for c in rows:
+            self.db.delete(c)
+        return len(rows)
+
     def get(self, check_id: uuid.UUID) -> Optional[ImageCheck]:
         return self.db.get(ImageCheck, check_id)                     # None when missing
 

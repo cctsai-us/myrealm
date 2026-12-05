@@ -282,6 +282,15 @@ class PublishIn(BaseModel):                                          # owner 11-
     published: bool
 
 
+class OnIn(BaseModel):                                               # owner 12-04: era publish toggle
+    on: bool
+
+
+@admin_router.put("/eras/{code}/published")                          # owner 12-04: the /eras page toggle
+def era_published(code: str, body: OnIn, db: Session = Depends(get_db)) -> dict:
+    return era.set_published(db, code, body.on)                      # one controller call
+
+
 @admin_router.put("/eras/{code}/events/{event_id}/publish")          # publish only when the letter and every scene are approved
 def publish_event(code: str, event_id: str, body: PublishIn, who: str = Depends(admin), db: Session = Depends(get_db)) -> dict:
     return era_review.publish_event(db, code, event_id, body.published, who)
@@ -300,6 +309,17 @@ class RegenIn(BaseModel):                                            # optional 
 def regen_event(code: str, event_id: str, body: Optional[RegenIn] = Body(None), who: str = Depends(admin),
                 db: Session = Depends(get_db)) -> dict:
     return era_review.regen_event(db, code, event_id, who, body.page_ids if body else None)
+
+
+@admin_router.get("/eras/{code}/rules")                               # owner 12-05: 費用 page, this era's rules (+ shared when not set)
+def era_rules(code: str = Path(..., pattern=CODE), db: Session = Depends(get_db)) -> dict:
+    return era_review.rules_view(db, code)
+
+
+@admin_router.put("/eras/{code}/rules/{key}")                         # one rule of one era -> its era.json rules
+def put_era_rule(key: str, value: Any = Body(..., embed=True), code: str = Path(..., pattern=CODE), who: str = Depends(admin),
+                 db: Session = Depends(get_db)) -> dict:
+    return era_review.put_rule(db, code, key, value, who)
 
 
 @admin_router.patch("/eras/{code}/nodes/{node_id}")                  # change some fields of one site / Event / page

@@ -43,3 +43,12 @@ class ReplyIn(BaseModel):                                            # POST /adm
 @admin_router.post("/e2e/runs/{run}/replies")                        # a reply under one issue
 def reply(run: str, body: ReplyIn, db: Session = Depends(get_db)) -> dict:
     return e2e_report.reply(db, run, body.issue, body.who, body.text)
+
+
+class MinutesIn(BaseModel):                                          # PUT /admin/e2e/runs/{run}/minutes
+    minutes: float = Field(..., gt=0, le=1440)                       # how long the 模擬玩家 played
+
+
+@admin_router.put("/e2e/runs/{run}/minutes")                         # owner 12-04: type it on the report page
+def set_minutes(run: str, body: MinutesIn, db: Session = Depends(get_db)) -> dict:
+    return e2e_report.set_minutes(db, run, body.minutes)

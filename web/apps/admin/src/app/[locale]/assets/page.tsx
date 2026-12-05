@@ -77,7 +77,7 @@ export default function AssetsPage() {                               // the page
 
   const load = useCallback(() => {                                   // pictures + maids
     setError('');                                                    // fresh start
-    api<Asset[]>('/assets?limit=1000').then((xs) => setAll(xs.filter((a) => a.maid_id))).catch((e) => setError(e.message));   // maid pictures only
+    api<Asset[]>('/maids/global/pictures').then(setAll).catch((e) => setError(e.message));   // owner 12-04: non-era maids only, no cap
     api<Asset[]>('/assets?kind=team&limit=100').then(setTeams).catch((e) => setError(e.message));   // team pictures
     api<TeamOpts>('/team-layouts').then((o) => { setTeamOpts(o); setLayout((l) => l || o.layouts[0]?.code || ''); }).catch((e) => setError(e.message));
     api<Maid[]>('/maids?limit=1000').then((ms) => setMaids(Object.fromEntries(ms.map((m) => [m.id, m])))).catch((e) => setError(e.message));

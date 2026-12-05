@@ -22,6 +22,7 @@ class Era(IdMixin, AuditMixin, Base):
     code: Mapped[str] = mapped_column(Text, nullable=False, unique=True)   # honnoji_1582
     sid: Mapped[str] = mapped_column(Text, nullable=False, unique=True, server_default=sql_text("sys.new_sid('game.era')"))   # 8 letters (0018)
     no: Mapped[int] = mapped_column(Integer, nullable=False)         # appendix order
+    published: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_text("false"))   # owner 12-04: era publish toggle (admin /eras)
     region: Mapped[str] = mapped_column(Text, nullable=False)        # japan
     region_zh: Mapped[str] = mapped_column(Text, nullable=False, server_default="")   # 日本
     name: Mapped[Any] = mapped_column(JSONB, nullable=False)         # {zh, en}
@@ -123,6 +124,22 @@ class EraRepo:
     def get(self, cls, row_id: uuid.UUID):
         return self.db.get(cls, row_id)                              # None when missing
 
+    def sync_characters(self, era_id, maids: list[dict], figs: list[dict], rifts: list[dict]) -> list[str]:
+        """Owner 12-04: an era's characters into game.maid / fig / rift (insert or update data; no commit, no player).
+        Returns ids in the DB for this era that the new data no longer has (kept; listed for the owner)."""
+        from sqlalchemy.dialects.postgresql import insert            # upsert
+        from model.maid import Maid                                  # here: model.maid imports model.era
+        for t, rows in ((Fig, figs), (Rift, rifts)):
+            for r in rows:
+                self.db.execute(insert(t).values(id=r["id"], era_id=era_id, data=r)
+                                .on_conflict_do_update(index_elements=["id"], set_={"data": r, "updated_at": func.sys.now_ms()}))
+        for m in maids:                                              # {id, kind, figure_id, era_site, era_event, data}
+            self.db.execute(insert(Maid).values(status="approved", era_id=era_id, **m)
+                            .on_conflict_do_update(index_elements=["id"], set_={"data": m["data"], "updated_at": func.sys.now_ms()}))
+        have = {r["id"] for r in maids + figs + rifts}
+        old = [i for t in (Maid, Fig, Rift) for i in self.db.scalars(select(t.id).where(t.era_id == era_id))]
+        return sorted(set(old) - have)
+
     def characters(self, era_id, typ: str) -> list[tuple[str, str, dict]]:
         """(id, column, data) of one era's characters of one type (owner 12-04 team filter); era_id None = non-era maids."""
         from model.maid import Maid                                  # here: model.maid imports model.era
@@ -170,6 +187,19 @@ class EraRepo:
 
     def eras(self) -> list[Era]:
         return list(self.db.scalars(select(Era).order_by(Era.no)))   # appendix order
+
+    def set_published(self, code: str, on: bool) -> Optional[Era]:
+        """Owner 12-04: turn one era's publish toggle on / off; None when there is no such era."""
+        e = self.db.scalars(select(Era).where(Era.code == code)).first()   # the era row
+        if e is None:                                                # unknown code
+            return None
+        e.published = on                                             # the toggle
+        self.db.commit()                                             # saved
+        return e
+
+    def published_codes(self) -> list[str]:
+        """Owner 12-04: codes of the published eras (the first-login maid grant draws from these)."""
+        return list(self.db.scalars(select(Era.code).where(Era.published).order_by(Era.no)))   # appendix order
 
     def sites(self, era_id: Optional[uuid.UUID] = None) -> list[Site]:
         q = select(Site).order_by(Site.no)                           # in era order

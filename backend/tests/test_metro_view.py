@@ -20,19 +20,18 @@ def _row() -> dict:                                                  # one valid
                      "hill": {"mode": "skip", "max_slope_deg": 10},
                      "slope": {"on": False, "from_m": 1, "max_slope_deg": 1, "every_m": 1, "floors": [1, 2],
                                "size_m": [1, 2], "colors": ["#111111"], "roof": []}},
-            "weather": {"now": "w", "kinds": {"w": {"name": N, "sky": "#111111", "sky_top": "#222222", "fog": [1, 2],
-                        "clouds": 1, "cloud": "#333333", "sun": 1, "ambient": 1, "rain": 0, "rain_speed": 0}}},
-            "sky": {"dist": 1, "el_deg": [1, 2], "size": 1, "drift": 1, "grad": [0, 1]},
+            "weather": {"clouds_max": 1, "cloud_height_m": [1, 2], "cloud_size_m": 1, "cloud_segments": 1, "wind_x": 1, "rain_max": 1,
+                        "rain_fall_mps": 1, "rain_len_m": 1, "rain_color": "#111111", "rain_alpha": 1, "flash_every_s": [1, 2], "flash_s": 1, "flash_power": 1},
             "camera": {"fov": 1, "fly_s": 1, "start_x": 1, "end_dir": [1, 1, 1], "margin": 1, "min_x": 1, "max_x": 2,
-                       "polar_max_deg": 1},
+                       "polar_max_deg": 1, "night_exposure": 0.5, "sky_light": 0.5, "eye_m": 1.6, "focus_s": 1.0, "double_tap_ms": 350},
             "blocks": {"cell_m": 1, "block_w": 1, "block_d": 1, "ns_streets": 1, "ew_streets": 1, "buildings_min": 1,
                        "buildings_max": 2, "highrise_share": 0.5, "highrise_floors": [1, 2], "shop_floors": [1, 2],
-                       "flat_max_m": 1},
+                       "flat_max_m": 1, "floors_mix": [{"floors": [1, 2], "pct": 100}]},
             "street": {"tree_every": 1, "lamp_every": 1, "cars_per_street": 1, "car_speed": 1, "traffic_rings": 1},
-            "tower": {"tiers": 1, "parts_pct": [25, 25, 25, 25]}, "window": {"w": 1, "alpha": 1},
+            "tower": {"tiers": 1, "parts_pct": [25, 25, 25, 25]}, "window": {"w": 1, "alpha": 1, "lit_pct": [40, 70]},
             "look": {"floor_h": 1, "ground": "#111111", "street": "#111111", "center": "#111111", "highrise": ["#111111"],
                      "shop": ["#111111"], "forest": "#111111", "window": "#111111", "tree": "#111111", "trunk": "#111111",
-                     "lamp": "#111111", "roof": "#111111", "cars": ["#111111"]},
+                     "lamp": "#111111", "lamp_light": "#111111", "roof": "#111111", "sea": "#111111", "styles": [{"wall": "#111111", "trim": "#111111", "awning": ["#111111", "#111111"], "sign_bg": "#111111", "sign_fg": "#111111", "roof": "flat"}], "cars": ["#111111"]},
             "map": {"max_zoom": 1, "dive_zoom": 1, "dive_s": 1, "fade_s": 1, "label_bg": "#111111", "label_px": 1},
             "buildings": [{"id": "B", "name": N, "model": None, "footprint_m": [1, 2], "floors": 1, "color": None, "fit": "flat"}],
             "placements": [{"building": "B", "lat": 1, "lon": 2, "rot_deg": 0, "by": "admin", "player": None}]}
@@ -76,7 +75,7 @@ def _set(row: dict, path: str, value) -> dict:                       # row with 
     ("buildings[0].model", 3, "buildings[0].model"),                 # str|null given a number
     ("area.lod[1].to_m", 30, "area.lod"),                            # not increasing
     ("area.radius_m", 90, "area.lod"),                               # last layer != radius
-    ("weather.now", "nope", "weather.now"),                          # not a kind
+    ("weather.rain_color", "blue", "weather.rain_color"),            # not #hex
     ("placements[0].building", "Z", "placements[0].building"),       # not in the catalogue
     ("tower.parts_pct", [25, 25, 25, 24], "tower.parts_pct"),        # sum != 100
 ])

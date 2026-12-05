@@ -81,11 +81,20 @@ def _counts(d: dict) -> dict:
 
 def era_view(e: Era) -> dict:
     return {"id": str(e.id), "sid": e.sid, "code": e.code, **{k: getattr(e, k) for k in ERA_FIELDS},   # every field
-            "counts": _counts(e.data) if e.data else None, "updated_at": e.updated_at}   # None: not imported yet
+            "counts": _counts(e.data) if e.data else None, "updated_at": e.updated_at,   # None: not imported yet
+            "published": e.published}                                # owner 12-04: era publish toggle
 
 
 def eras(db) -> list[dict]:
     return [era_view(e) for e in EraRepo(db).eras()]                 # appendix order
+
+
+def set_published(db, code: str, on: bool) -> dict:
+    """Owner 12-04: the /eras page toggle; 404 for an unknown era."""
+    e = EraRepo(db).set_published(code, on)                          # write through the Repo
+    if e is None:                                                    # no such era
+        raise AppError(404, "era.not_found", "沒有這個時代")
+    return era_view(e)                                               # the row as the page shows it
 
 
 def put_era(db, code: str, data: dict) -> dict:
@@ -113,9 +122,19 @@ def put_data(db, code: str, data: dict) -> dict:
     if e is None:
         raise AppError(404, "era.not_found", "沒有這個時代")
     e.data = data                                                    # the whole era, as sent
-    _save(repo, e)                                                   # commit
+    from controller import maid_life                                 # here: maid_life imports this module
+    u = data.get("universe") or {}                                   # owner 12-04: every character into its table
+    maids = [{"id": m["id"], "kind": k, "figure_id": None, "era_site": m.get("site_id"), "era_event": m.get("event_id"),
+              "data": maid_life.maid_data(m)} for key, k in (("starter", "persona"), ("maid", "commoner"))
+             for m in (u.get(key) or {}).get("list") or []]           # start maids, regular maids
+    maids += [{"id": f["id"], "kind": "famous", "figure_id": f["id"], "era_site": None, "era_event": None,
+               "data": maid_life.maid_data({"id": f["id"], "name": f.get("name") or {}, "nickname": f.get("nickname") or {}, **f["maid"]})}
+              for f in u.get("figure") or [] if f.get("maid")]        # figure maids
+    gone = repo.sync_characters(e.id, maids, u.get("figure") or [], (u.get("rift") or {}).get("list") or [])
+    _save(repo, e)                                                   # commit (era data + characters together)
     return {"code": code, "sites": len(data.get("sites") or []),     # what was stored, for the reply
-            "events": sum(len(s.get("events") or []) for s in data.get("sites") or [])}
+            "events": sum(len(s.get("events") or []) for s in data.get("sites") or []),
+            "gone": gone}                                            # in the DB, no longer in era.json (kept)
 
 
 def import_one(db, code: str) -> dict:                               # owner 12-02: never every era at once

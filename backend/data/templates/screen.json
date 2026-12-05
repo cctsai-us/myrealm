@@ -48,6 +48,9 @@
    "asset_id": "str（scope＝game 才填）"
   }
  ],
+ "top_bar_hide": [
+  "str（上方列元件 id：這個畫面打開時隱藏；沒有列＝全部顯示）"
+ ],
  "settings": [
   "str（系統設定的 key）"
  ],

@@ -135,6 +135,11 @@ class MaidRepo:
                                .where(PlayerMaid.player_id == player_id, Maid.era_id == era_id,
                                       Maid.figure_id == figure_id)).first() is not None   # one per player + era + figure
 
+    def ever(self, player_id: uuid.UUID) -> list[PlayerMaid]:
+        """Every maid this player has or had (left ones too), oldest hire first (owner 12-05: 女僕履歷)."""
+        return list(self.db.scalars(select(PlayerMaid).where(PlayerMaid.player_id == player_id)
+                                    .order_by(PlayerMaid.hired_at, PlayerMaid.created_at)))
+
     def staff(self, player_id: uuid.UUID) -> list[tuple[PlayerMaid, Maid]]:
         """This player's maids still with her, oldest hire first (was: list[Maid])."""
         return list(self.db.execute(select(PlayerMaid, Maid).join(Maid, Maid.id == PlayerMaid.maid_id)
@@ -166,6 +171,10 @@ class MaidRepo:
         """This player has or had one of these maids (a row stays after she left)."""
         return self.db.scalars(select(PlayerMaid.maid_id).where(PlayerMaid.player_id == player_id,
                                                                 PlayerMaid.maid_id.in_(maid_ids))).first() is not None
+
+    def ever_had_any(self, player_id: uuid.UUID) -> bool:
+        """Owner 12-04: this player has or had any maid at all (rows stay after she left): the first-login grant is once."""
+        return self.db.scalars(select(PlayerMaid.maid_id).where(PlayerMaid.player_id == player_id).limit(1)).first() is not None
 
     def players_of(self, maid_id: str) -> list[PlayerMaid]:
         """Every player's version of her (admin: who has her; a maid with players is never deleted)."""
